@@ -415,20 +415,6 @@
           "entryNote": "not a visible link: reached by typing or a choice (search, filter, sort, date, product, unit or price), or after one"
         },
         {
-          "route": "f2.hub",
-          "label": "Inventory hub: links to every inventory workflow",
-          "figmaNode1440": null,
-          "figmaNode375": null,
-          "status": "designed",
-          "page": "areas/inventory/inventory-hub.html",
-          "view": {
-            "screen": "hub",
-            "primary": 1
-          },
-          "entry": "url",
-          "entryNote": "not a visible link: reached by the sidebar"
-        },
-        {
           "route": "f2.batch-record",
           "label": "Batch record",
           "figmaNode1440": null,
@@ -29305,8 +29291,8 @@
   ],
   "navigation": {
     "start": {
-      "route": "f2.hub",
-      "page": "areas/inventory/inventory-hub.html"
+      "route": "f11.dashboard",
+      "page": "areas/overview/dashboard.html"
     },
     "destinations": [
       {
