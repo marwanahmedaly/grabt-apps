@@ -1,0 +1,229 @@
+{
+  "branch": "Al Olaya · BR-001",
+  "crumb": "Al Olaya · RG-001",
+  "user": {
+    "name": "Karim Samir",
+    "who": "Customer service"
+  },
+  "_note": "Customers (flow 61, Sales). Designed from the plan's rules, not from Figma (no frames). Rules: a customer is optional: a sale can be anonymous; a possible duplicate is reviewed before a merge, and a merge needs a second reviewer; restricted personal information (national ID) is not shown to this role; the marketing consent is recorded with its date. Phone numbers are masked in lists.",
+  "screens": {
+    "list": {
+      "type": "list",
+      "title": "Customers",
+      "sub": "Al Olaya branch · customer directory",
+      "head": [
+        "Customer",
+        "Phone",
+        "Last visit",
+        "Consent",
+        "Action"
+      ],
+      "rows": [
+        {
+          "name": "Salma Adel",
+          "cells": [
+            "Salma Adel",
+            "+966 5• ••• 1234",
+            "17 Oct 2026",
+            "Marketing: yes",
+            "Open"
+          ],
+          "action": {
+            "label": "Open",
+            "route": "f61.customer-detail"
+          }
+        },
+        {
+          "name": "Samir Nabil",
+          "cells": [
+            "Samir Nabil",
+            "+966 5• ••• 4321",
+            "15 Oct 2026",
+            {
+              "text": "Possible duplicate",
+              "tone": "warning"
+            },
+            "Review"
+          ],
+          "action": {
+            "label": "Review",
+            "route": "f61.customer-merge"
+          }
+        }
+      ],
+      "toasts": {
+        "saved": "Customer saved.",
+        "merged": "Merge requested. It takes effect after a second reviewer approves it."
+      },
+      "sectionNav": "sales",
+      "sectionActive": "customers"
+    },
+    "detail": {
+      "type": "detail",
+      "title": "Salma Adel",
+      "crumbs": [
+        {
+          "label": "Customers",
+          "route": "f61.customers"
+        },
+        {
+          "label": "Salma Adel"
+        }
+      ],
+      "card": "Profile",
+      "intro": "Linked sales show only the transactions this role may see.",
+      "facts": [
+        [
+          "Phone",
+          "+966 5• ••• 1234"
+        ],
+        [
+          "Marketing consent",
+          "Yes · recorded 17 Oct 2026"
+        ],
+        [
+          "Linked sales",
+          "S-023 · 17 Oct 2026"
+        ],
+        [
+          "Loyalty",
+          "Basic · 0 points"
+        ],
+        [
+          "National ID",
+          "Restricted: not shown to this role"
+        ]
+      ],
+      "toasts": {
+        "saved": "Customer saved."
+      },
+      "primary": {
+        "label": "Edit customer",
+        "route": "f61.customer-form"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f61.customers"
+        }
+      ]
+    },
+    "form": {
+      "type": "form",
+      "title": "Edit customer",
+      "crumbs": [
+        {
+          "label": "Customers",
+          "route": "f61.customers"
+        },
+        {
+          "label": "Salma Adel",
+          "route": "f61.customer-detail"
+        },
+        {
+          "label": "Edit"
+        }
+      ],
+      "card": "Customer details",
+      "fields": [
+        {
+          "id": "name",
+          "label": "Name",
+          "kind": "input",
+          "rule": "required",
+          "value": "Salma Adel"
+        },
+        {
+          "id": "phone",
+          "label": "Phone",
+          "kind": "input",
+          "rule": "required",
+          "value": "+966 5• ••• 1234"
+        },
+        {
+          "id": "consent",
+          "label": "Marketing consent (yes or no)",
+          "kind": "input",
+          "rule": "required",
+          "value": "yes"
+        }
+      ],
+      "text": "Consent is recorded with its date. A customer can change it at any time.",
+      "primary": {
+        "label": "Save customer",
+        "route": "f61.customer-detail",
+        "needsValid": true,
+        "extraQuery": {
+          "toast": "saved"
+        }
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f61.customer-detail"
+        }
+      ],
+      "dialogs": {
+        "discard": {
+          "title": "Discard changes?",
+          "text": "The customer details you changed will not be saved.",
+          "keep": {
+            "label": "Keep editing",
+            "route": "f61.customer-form",
+            "query": true
+          },
+          "discard": {
+            "label": "Discard changes",
+            "route": "f61.customer-detail"
+          }
+        }
+      }
+    },
+    "merge": {
+      "type": "detail",
+      "title": "Possible duplicate · Samir Nabil",
+      "crumbs": [
+        {
+          "label": "Customers",
+          "route": "f61.customers"
+        },
+        {
+          "label": "Possible duplicate"
+        }
+      ],
+      "card": "Compare the two profiles",
+      "intro": "Compare the two profiles before a merge. A merge needs a reviewer other than the person who asks for it.",
+      "banner": "Possible duplicate: the same phone ending in 4321 on two profiles.",
+      "facts": [
+        [
+          "Profile A",
+          "Samir Nabil · linked sales 3"
+        ],
+        [
+          "Profile B",
+          "Samir N. · linked sales 1"
+        ],
+        [
+          "Marketing consent",
+          "A: yes · B: not recorded"
+        ],
+        [
+          "Merge",
+          "Needs a second reviewer"
+        ]
+      ],
+      "primary": {
+        "label": "Request merge",
+        "route": "f61.customers",
+        "disabled": true,
+        "reason": "A merge needs a second reviewer."
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f61.customers"
+        }
+      ]
+    }
+  }
+}

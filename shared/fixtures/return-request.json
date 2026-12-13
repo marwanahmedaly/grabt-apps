@@ -1,0 +1,21 @@
+{
+  "_note": "Return for changes (flow 7). The form is copied from Figma 45:169135 ('return10blank', REQ-018 · YOG-018). The batch and the request come from discount-shared.json. The reason-required and saving states are designed. A returned request goes back to the Discounts list with a toast (flow 8).",
+  "branch": "Al Olaya branch",
+  "user": "Manager",
+  "crumbs": [
+    {"label": "Discounts"},
+    {"label": "Return for changes"}
+  ],
+  "title": "Return for changes",
+  "sub": "Al Olaya branch · 18 Oct 2026",
+  "requestLabel": "Return this request",
+  "requestLine": "{requestCode} · {code} · {rate}% requested",
+  "cardTitle": "{product} · {rate}% requested",
+  "cardCode": "{requestCode} · {code}",
+  "reasonLabel": "Reason (required)",
+  "reasonHelp": "The store team will see this reason.",
+  "reasonError": "Enter a reason before you return the request.",
+  "cancel": "Cancel",
+  "submit": "Return request",
+  "submitting": "Returning…"
+}

@@ -1,0 +1,597 @@
+{
+  "_note": "Branch and warehouse transfers (flow 36, Figma 296:582667 to 296:598314, 19 frames copied at 1440). Stock is counted in units (the frames say cups). Business rules: a request is at most the saleable stock in the warehouse (108 units: 96 in the cold room and 12 on the cold shelf); a request moves no stock until it is approved and picked; the requester cannot approve their own request; dispatched is not received: the stock in transit stays in the business total until the branch receives it; a receipt counts what was received, and the rest stays unresolved until reviewed. Placeholders in braces are filled by transfers.js.",
+  "company": "Al Noor Markets",
+  "scope": "Central warehouse → Al Olaya",
+  "crumb": "Central warehouse",
+  "branchCrumb": "Al Olaya branch",
+  "user": "Manager",
+  "transfer": "TR-012",
+  "revision": "TR-012",
+  "product": "Fresh yogurt",
+  "productCode": "P-001",
+  "lot": "YOG-1023",
+  "expiry": "23 Oct 2026",
+  "source": "Central warehouse · WH-001",
+  "destination": "Al Olaya backroom · BR-001/backroom",
+  "reason": "Shelf replenishment",
+  "neededBy": "21 Oct 2026",
+  "requestedBy": "Manager · current account",
+  "saleable": 108,
+  "coldRoom": 96,
+  "coldShelf": 12,
+  "pickCold": 48,
+  "pickShelf": 12,
+  "defaultQty": "60",
+  "cold": {
+    "code": "WH-001/cold",
+    "shelf": "WH-001/cold/C-01"
+  },
+  "home": {
+    "title": "Transfers",
+    "subtitle": "{company} · Central warehouse → Al Olaya",
+    "card": {
+      "name": "New branch transfer",
+      "meta": "Warehouse → branch",
+      "summary": "Request eligible stock for an assigned destination",
+      "action": "Request transfer"
+    }
+  },
+  "form": {
+    "title": "Request transfer",
+    "crumbs": [
+      "Transfers",
+      "Request transfer"
+    ],
+    "card": "Transfer details",
+    "transfer": "Transfer",
+    "productLot": "Product / batch",
+    "source": "Source",
+    "destination": "Destination",
+    "qty": "Requested quantity (units)",
+    "reason": "Reason",
+    "requestedBy": "Requested by",
+    "neededBy": "Needed by",
+    "cancel": "Cancel",
+    "review": "Review request",
+    "qtyRequired": "Enter a positive whole number of units.",
+    "qtyExcess": "Only {saleable} saleable units are available in this warehouse.",
+    "discard": {
+      "title": "Discard changes?",
+      "text": "Only the unsaved changes will be discarded. Posted stock movements remain recorded.",
+      "keep": "Keep editing",
+      "discard": "Discard changes"
+    }
+  },
+  "review": {
+    "title": "Review transfer request",
+    "crumbs": [
+      "Transfers",
+      "Review transfer request"
+    ],
+    "card": "Exact request to submit",
+    "facts": [
+      [
+        "Transfer revision",
+        "TR-012"
+      ],
+      [
+        "Product / batch",
+        "Fresh yogurt · YOG-1023"
+      ],
+      [
+        "From / to",
+        "Central warehouse → Al Olaya backroom"
+      ],
+      [
+        "Requested quantity",
+        "{qty} units"
+      ],
+      [
+        "Source available",
+        "96 cold room + 12 cold shelf = 108 units"
+      ],
+      [
+        "Requested by",
+        "Manager · current account"
+      ],
+      [
+        "Reason",
+        "Shelf replenishment"
+      ],
+      [
+        "Stock effect",
+        "None until physical dispatch"
+      ]
+    ],
+    "back": "Back to request",
+    "primary": "Submit for approval"
+  },
+  "submitted": {
+    "title": "Transfers",
+    "crumbs": [
+      "Transfers",
+      "Transfers"
+    ],
+    "card": {
+      "name": "TR-012",
+      "meta": "Awaiting another approver",
+      "summary": "{qty} units · No stock dispatched",
+      "action": "View details"
+    },
+    "toast": "Transfer request submitted for approval"
+  },
+  "pending": {
+    "title": "TR-012 · Awaiting approval",
+    "crumbs": [
+      "Transfers",
+      "TR-012 · Awaiting approval"
+    ],
+    "card": "Transfer record",
+    "facts": [
+      [
+        "Transfer revision",
+        "TR-012"
+      ],
+      [
+        "Product / batch",
+        "Fresh yogurt · YOG-1023"
+      ],
+      [
+        "From / to",
+        "Central warehouse → Al Olaya backroom"
+      ],
+      [
+        "Requested quantity",
+        "{qty} units"
+      ],
+      [
+        "Source available",
+        "96 cold room + 12 cold shelf = 108 units"
+      ],
+      [
+        "Requested by",
+        "Manager · current account"
+      ],
+      [
+        "Reason",
+        "Shelf replenishment"
+      ],
+      [
+        "Approval",
+        "Pending a different authorized employee"
+      ]
+    ],
+    "back": "Back to requests",
+    "backRoute": "requests"
+  },
+  "ownGuard": {
+    "title": "Self-approval is not allowed",
+    "crumbs": [
+      "Transfers",
+      "Self-approval is not allowed"
+    ],
+    "card": "Transfer record",
+    "facts": [
+      [
+        "Request",
+        "TR-012"
+      ],
+      [
+        "Requested by",
+        "Current store manager"
+      ],
+      [
+        "Quantity",
+        "{qty} units"
+      ],
+      [
+        "Approval",
+        "A different authorized employee is required"
+      ],
+      [
+        "Stock effect",
+        "No reservation or dispatch"
+      ]
+    ],
+    "back": "Back to transfers",
+    "primary": "View submitted request"
+  },
+  "pickQueue": {
+    "title": "Transfer dispatch queue",
+    "crumbs": [
+      "Inventory",
+      "Transfer dispatch queue"
+    ],
+    "card": {
+      "name": "TR-012",
+      "meta": "Approved {qty} units · Rana Adel",
+      "summary": "Pick 48 from cold room and 12 from cold shelf C-01",
+      "action": "Prepare pick"
+    }
+  },
+  "pick": {
+    "title": "Pick approved transfer",
+    "crumbs": [
+      "Transfers",
+      "Pick approved transfer"
+    ],
+    "card": "Pick locations",
+    "approved": "Approved request",
+    "productLot": "Product / batch",
+    "coldPick": "Cold-room pick (units)",
+    "shelfPick": "Cold-shelf pick (units)",
+    "scanCold": "Scanned cold-room code",
+    "scanShelf": "Scanned shelf code",
+    "destination": "Destination",
+    "expiry": "Expiry",
+    "cancel": "Cancel",
+    "review": "Review pick",
+    "destinationValue": "BR-001/backroom"
+  },
+  "pickReview": {
+    "title": "Review transfer pick",
+    "crumbs": [
+      "Transfers",
+      "Review transfer pick"
+    ],
+    "card": "Reserve exact pick",
+    "facts": [
+      [
+        "Request",
+        "TR-012 · Approved {qty} units"
+      ],
+      [
+        "Product / batch",
+        "Fresh yogurt · YOG-1023"
+      ],
+      [
+        "Cold room / shelf pick",
+        "48 / 12 units"
+      ],
+      [
+        "Total picked",
+        "{qty} units"
+      ],
+      [
+        "Source available after reservation",
+        "48 units"
+      ],
+      [
+        "Physical warehouse total",
+        "108 units until dispatch"
+      ],
+      [
+        "Destination receipt",
+        "0 units"
+      ],
+      [
+        "Expiry",
+        "23 Oct 2026"
+      ]
+    ],
+    "back": "Back to picking",
+    "primary": "Confirm pick"
+  },
+  "dispatchReview": {
+    "title": "Review physical dispatch",
+    "crumbs": [
+      "Transfers",
+      "Review physical dispatch"
+    ],
+    "card": "Dispatch to Al Olaya",
+    "facts": [
+      [
+        "Transfer",
+        "TR-012"
+      ],
+      [
+        "Product / batch",
+        "Fresh yogurt · YOG-1023"
+      ],
+      [
+        "Dispatch quantity",
+        "{qty} units"
+      ],
+      [
+        "Source physical stock after dispatch",
+        "48 units"
+      ],
+      [
+        "In transit after dispatch",
+        "{qty} units"
+      ],
+      [
+        "Destination received",
+        "0 units"
+      ],
+      [
+        "Business stock including transit",
+        "108 units"
+      ],
+      [
+        "Expiry",
+        "23 Oct 2026"
+      ]
+    ],
+    "back": "Back to picked transfers",
+    "primary": "Confirm dispatch",
+    "saving": "Dispatching…"
+  },
+  "dispatched": {
+    "title": "Transfers in transit",
+    "crumbs": [
+      "Inventory",
+      "Transfers in transit"
+    ],
+    "card": {
+      "name": "TR-012",
+      "meta": "In transit · {qty} units",
+      "summary": "Warehouse 48 · Branch received 0",
+      "action": "View details"
+    },
+    "toast": "{qty} units dispatched to Al Olaya"
+  },
+  "inTransit": {
+    "title": "TR-012 · In transit",
+    "crumbs": [
+      "Transfers",
+      "TR-012 · In transit"
+    ],
+    "card": "Transfer record",
+    "facts": [
+      [
+        "Transfer",
+        "TR-012"
+      ],
+      [
+        "Product / batch",
+        "Fresh yogurt · YOG-1023"
+      ],
+      [
+        "Dispatch quantity",
+        "{qty} units"
+      ],
+      [
+        "Source physical stock after dispatch",
+        "48 units"
+      ],
+      [
+        "In transit after dispatch",
+        "{qty} units"
+      ],
+      [
+        "Destination received",
+        "0 units"
+      ],
+      [
+        "Business stock including transit",
+        "108 units"
+      ],
+      [
+        "Expiry",
+        "23 Oct 2026"
+      ]
+    ],
+    "back": "Back to in-transit transfers",
+    "primary": "Receive at Al Olaya"
+  },
+  "receiveCounted": {
+    "title": "Receive branch transfer",
+    "crumbs": [
+      "Transfers",
+      "Receive branch transfer"
+    ],
+    "card": "Transfer details",
+    "transfer": "Transfer",
+    "alreadyReceived": "Already received",
+    "stillExpected": "Still expected",
+    "counted": "Counted and accepted (units)",
+    "scan": "Scanned receiving location",
+    "condition": "Delivery condition",
+    "conditionValue": "Chilled · Saleable",
+    "expiry": "Expiry",
+    "cancel": "Cancel",
+    "review": "Review receipt",
+    "countedError": "Enter the units counted and accepted.",
+    "scanHelp": "Scan the receiving location to continue.",
+    "productLot": "Product / batch"
+  },
+  "receiveReview": {
+    "title": "Review first transfer receipt",
+    "crumbs": [
+      "Transfers",
+      "Review first transfer receipt"
+    ],
+    "card": "Transfer record",
+    "facts": [
+      [
+        "Transfer",
+        "TR-012 · Dispatched {qty} units"
+      ],
+      [
+        "Product / batch",
+        "Fresh yogurt · YOG-1023"
+      ],
+      [
+        "Receipt quantity",
+        "{received} units"
+      ],
+      [
+        "Destination accepted to date",
+        "{received} units"
+      ],
+      [
+        "Unresolved in transit",
+        "{unresolved} units"
+      ],
+      [
+        "Warehouse stock",
+        "48 units"
+      ],
+      [
+        "Total including unresolved transit",
+        "108 units"
+      ],
+      [
+        "Expiry",
+        "23 Oct 2026"
+      ]
+    ],
+    "back": "Back to receipt",
+    "primary": "Post {received}-unit receipt",
+    "toast": "{received} units received; {unresolved} remain unresolved"
+  },
+  "discrepancy": {
+    "title": "Transfer receipts",
+    "crumbs": [
+      "Transfers",
+      "Transfer receipts"
+    ],
+    "card": {
+      "name": "TR-012",
+      "meta": "58 received of 60 dispatched",
+      "summary": "Warehouse 48 · Backroom 58 · Unresolved transit 2",
+      "action": "Review discrepancy"
+    },
+    "toast": "28 units received; 2 remain unresolved"
+  },
+  "completed": {
+    "title": "Transfers",
+    "crumbs": [
+      "Inventory",
+      "Transfers"
+    ],
+    "card": {
+      "name": "TR-012",
+      "meta": "Resolved · 58 received / 2 approved loss",
+      "summary": "Warehouse 48 · Branch 58 · In transit 0",
+      "action": "View details"
+    }
+  },
+  "record": {
+    "title": "TR-012 · Resolved",
+    "crumbs": [
+      "Transfers",
+      "TR-012 · Resolved"
+    ],
+    "card": "Transfer and stock history",
+    "facts": [
+      [
+        "Product / batch",
+        "Fresh yogurt · YOG-1023"
+      ],
+      [
+        "Dispatch / receipt",
+        "60 / 58 units"
+      ],
+      [
+        "Receipts",
+        "TRR-012-1: 30 · TRR-012-2: 28 units"
+      ],
+      [
+        "Approved transfer loss",
+        "ADJ-012 · 2 units · SAR 5.00"
+      ],
+      [
+        "Warehouse stock",
+        "48 units"
+      ],
+      [
+        "Branch backroom",
+        "58 units"
+      ],
+      [
+        "Unresolved in transit",
+        "0 units"
+      ],
+      [
+        "Expiry",
+        "23 Oct 2026"
+      ]
+    ],
+    "back": "Back to transfers",
+    "primary": "Review shelf refill",
+    "reason": "Shelf replenishment is not built yet"
+  },
+  "discard": {
+    "title": "Discard changes?",
+    "text": "Only the unsaved changes will be discarded. Posted stock movements remain recorded.",
+    "keep": "Keep editing",
+    "discard": "Discard changes"
+  },
+  "table": {
+    "head": [
+      "Transfer",
+      "Product",
+      "Quantity",
+      "From and to",
+      "Status",
+      "Action"
+    ],
+    "route": "Central warehouse → Al Olaya",
+    "older": [
+      {
+        "code": "TR-011",
+        "product": "Fresh milk",
+        "qty": "36 units",
+        "status": "Received",
+        "tone": "success",
+        "note": "12 Oct 2026",
+        "rec": {
+          "code": "TR-011",
+          "product": "Fresh milk",
+          "qty": "36 units",
+          "when": "12 Oct 2026"
+        }
+      },
+      {
+        "code": "TR-010",
+        "product": "Bananas",
+        "qty": "24 units",
+        "status": "Received",
+        "tone": "success",
+        "note": "9 Oct 2026",
+        "rec": {
+          "code": "TR-010",
+          "product": "Bananas",
+          "qty": "24 units",
+          "when": "9 Oct 2026"
+        }
+      }
+    ],
+    "stages": {
+      "submitted": {
+        "status": "Awaiting approval",
+        "tone": "warning",
+        "note": "Waiting for another approver",
+        "action": "View request"
+      },
+      "pick": {
+        "status": "Approved",
+        "tone": "info",
+        "note": "Ready to pick",
+        "action": "Prepare pick"
+      },
+      "dispatched": {
+        "status": "In transit",
+        "tone": "info",
+        "note": "Branch has received 0 of {qty}",
+        "action": "View transfer"
+      },
+      "receipts": {
+        "status": "Needs review",
+        "tone": "warning",
+        "note": "58 of 60 received",
+        "action": "Review discrepancy"
+      },
+      "completed": {
+        "status": "Received",
+        "tone": "success",
+        "note": "58 received, 2 approved loss",
+        "action": "View record"
+      }
+    },
+    "closedNote": "Closed",
+    "empty": "No transfers yet. Request one to send stock to a branch."
+  }
+}

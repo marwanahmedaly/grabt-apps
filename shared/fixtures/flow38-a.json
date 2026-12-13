@@ -1,0 +1,2876 @@
+{
+  "_note": "Stock counts, part A (flow 38, Inventory): 50 Figma frames at 1440 (cycle count entry, full warehouse count lists and locations, saved-location reviews, shelf count A-01, count home lists, create and review count plans). Units: 1 case = 12 units; cases and loose units are counted apart; zero is an explicit count; save and review stay off until the fields are valid; the discard dialog keeps saved locations. Differences from the frames are listed in the capture file.",
+  "branch": "Al Noor Markets · Central warehouse",
+  "crumb": "Central warehouse",
+  "user": {
+    "name": "Manager",
+    "who": "Manager"
+  },
+  "users": {
+    "shelf": {
+      "name": "Manager",
+      "who": "Manager",
+      "crumb": "Al Olaya branch"
+    },
+    "create": {
+      "name": "Manager",
+      "who": "Manager",
+      "crumb": "WH-001 and BR-001"
+    }
+  },
+  "screens": {
+    "f38aCycleCountForm": {
+      "type": "form",
+      "title": "Record physical count",
+      "crumbs": [
+        {
+          "label": "Stock counts",
+          "route": "f38.count-home"
+        },
+        {
+          "label": "Record physical count"
+        }
+      ],
+      "card": "Count details",
+      "fields": [
+        {
+          "id": "ref",
+          "kind": "readonly",
+          "label": "Count reference",
+          "value": "CNT-024"
+        },
+        {
+          "id": "product",
+          "kind": "readonly",
+          "label": "Product / batch",
+          "value": "Fresh yogurt · P-001 · YOG-1023"
+        },
+        {
+          "id": "location",
+          "kind": "readonly",
+          "label": "Count location",
+          "value": "Cold room · WH-001/cold"
+        },
+        {
+          "id": "cutoff",
+          "kind": "readonly",
+          "label": "Movement cutoff",
+          "value": "16 Oct 2026, 12:00 · STK-104"
+        },
+        {
+          "id": "cases",
+          "kind": "input",
+          "label": "Full cases",
+          "rule": "count",
+          "value": "3",
+          "whole": true,
+          "error": "Cases must be whole numbers; record remaining units separately."
+        },
+        {
+          "id": "loose",
+          "kind": "input",
+          "label": "Loose units",
+          "rule": "count",
+          "value": "",
+          "max": 11,
+          "maxError": "Enter 0 to 11 remaining whole units; enter full cases separately."
+        },
+        {
+          "id": "expiry",
+          "kind": "readonly",
+          "label": "Expiry",
+          "value": "23 Oct 2026"
+        }
+      ],
+      "primary": {
+        "label": "Review count",
+        "route": "f38.count-review",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f38.count-cycle"
+        }
+      ],
+      "count": {
+        "label": "Calculated count",
+        "unit": "units",
+        "unavailable": "Not recorded",
+        "parts": [
+          {
+            "id": "cases",
+            "per": 12
+          },
+          {
+            "id": "loose",
+            "per": 1,
+            "max": 11
+          }
+        ]
+      }
+    },
+    "f38aFullColdDraft": {
+      "type": "form",
+      "title": "Record physical count",
+      "crumbs": [
+        {
+          "label": "Full warehouse count",
+          "route": "f38.full-start"
+        },
+        {
+          "label": "Record physical count"
+        }
+      ],
+      "card": "Count details",
+      "fields": [
+        {
+          "id": "ref",
+          "kind": "readonly",
+          "label": "Count reference",
+          "value": "FULL-024"
+        },
+        {
+          "id": "product",
+          "kind": "readonly",
+          "label": "Product / batch",
+          "value": "Fresh yogurt · P-001 · YOG-1023"
+        },
+        {
+          "id": "location",
+          "kind": "readonly",
+          "label": "Count location",
+          "value": "Cold room · WH-001/cold"
+        },
+        {
+          "id": "cutoff",
+          "kind": "readonly",
+          "label": "Movement cutoff",
+          "value": "16 Oct 2026, 12:00 · STK-104"
+        },
+        {
+          "id": "cases",
+          "kind": "input",
+          "label": "Full cases",
+          "rule": "count",
+          "value": ""
+        },
+        {
+          "id": "loose",
+          "kind": "input",
+          "label": "Loose units",
+          "rule": "count",
+          "value": "",
+          "max": 11,
+          "maxError": "Enter 0 to 11 remaining whole units; enter full cases separately."
+        },
+        {
+          "id": "expiry",
+          "kind": "readonly",
+          "label": "Expiry",
+          "value": "23 Oct 2026"
+        }
+      ],
+      "primary": {
+        "label": "Save location count",
+        "route": "f38.a-full-cold-ready",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f38.full-start"
+        }
+      ],
+      "text": "Enter full cases first; use zero if none.",
+      "count": {
+        "label": "Calculated count",
+        "unit": "units",
+        "unavailable": "Not recorded",
+        "parts": [
+          {
+            "id": "cases",
+            "per": 12
+          },
+          {
+            "id": "loose",
+            "per": 1,
+            "max": 11
+          }
+        ]
+      }
+    },
+    "f38aFullColdCases": {
+      "type": "form",
+      "title": "Record physical count",
+      "crumbs": [
+        {
+          "label": "Full warehouse count",
+          "route": "f38.full-start"
+        },
+        {
+          "label": "Record physical count"
+        }
+      ],
+      "card": "Count details",
+      "fields": [
+        {
+          "id": "ref",
+          "kind": "readonly",
+          "label": "Count reference",
+          "value": "FULL-024"
+        },
+        {
+          "id": "product",
+          "kind": "readonly",
+          "label": "Product / batch",
+          "value": "Fresh yogurt · P-001 · YOG-1023"
+        },
+        {
+          "id": "location",
+          "kind": "readonly",
+          "label": "Count location",
+          "value": "Cold room · WH-001/cold"
+        },
+        {
+          "id": "cutoff",
+          "kind": "readonly",
+          "label": "Movement cutoff",
+          "value": "16 Oct 2026, 12:00 · STK-104"
+        },
+        {
+          "id": "cases",
+          "kind": "input",
+          "label": "Full cases",
+          "rule": "count",
+          "value": ""
+        },
+        {
+          "id": "loose",
+          "kind": "input",
+          "label": "Loose units",
+          "rule": "count",
+          "value": "",
+          "max": 11,
+          "maxError": "Enter 0 to 11 remaining whole units; enter full cases separately."
+        },
+        {
+          "id": "expiry",
+          "kind": "readonly",
+          "label": "Expiry",
+          "value": "23 Oct 2026"
+        }
+      ],
+      "primary": {
+        "label": "Save location count",
+        "route": "f38.a-full-cold-ready",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f38.full-start"
+        }
+      ],
+      "count": {
+        "label": "Calculated count",
+        "unit": "units",
+        "unavailable": "Not recorded",
+        "parts": [
+          {
+            "id": "cases",
+            "per": 12
+          },
+          {
+            "id": "loose",
+            "per": 1,
+            "max": 11
+          }
+        ]
+      }
+    },
+    "f38aFullColdReady": {
+      "type": "form",
+      "title": "Record physical count",
+      "crumbs": [
+        {
+          "label": "Full warehouse count",
+          "route": "f38.full-start"
+        },
+        {
+          "label": "Record physical count"
+        }
+      ],
+      "card": "Count details",
+      "fields": [
+        {
+          "id": "ref",
+          "kind": "readonly",
+          "label": "Count reference",
+          "value": "FULL-024"
+        },
+        {
+          "id": "product",
+          "kind": "readonly",
+          "label": "Product / batch",
+          "value": "Fresh yogurt · P-001 · YOG-1023"
+        },
+        {
+          "id": "location",
+          "kind": "readonly",
+          "label": "Count location",
+          "value": "Cold room · WH-001/cold"
+        },
+        {
+          "id": "cutoff",
+          "kind": "readonly",
+          "label": "Movement cutoff",
+          "value": "16 Oct 2026, 12:00 · STK-104"
+        },
+        {
+          "id": "cases",
+          "kind": "input",
+          "label": "Full cases",
+          "rule": "count",
+          "value": ""
+        },
+        {
+          "id": "loose",
+          "kind": "input",
+          "label": "Loose units",
+          "rule": "count",
+          "value": "",
+          "max": 11,
+          "maxError": "Enter 0 to 11 remaining whole units; enter full cases separately."
+        },
+        {
+          "id": "expiry",
+          "kind": "readonly",
+          "label": "Expiry",
+          "value": "23 Oct 2026"
+        }
+      ],
+      "primary": {
+        "label": "Save location count",
+        "route": "f38.full-cold-saved",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f38.full-start"
+        }
+      ],
+      "dialogs": {
+        "discard": {
+          "title": "Discard changes?",
+          "text": "Unsaved entries will be discarded. Previously saved locations and stock movements remain recorded.",
+          "keep": {
+            "label": "Keep counting",
+            "route": "f38.a-full-cold-ready"
+          },
+          "discard": {
+            "label": "Discard changes",
+            "route": "f38.full-start"
+          }
+        }
+      },
+      "count": {
+        "label": "Calculated count",
+        "unit": "units",
+        "unavailable": "Not recorded",
+        "parts": [
+          {
+            "id": "cases",
+            "per": 12
+          },
+          {
+            "id": "loose",
+            "per": 1,
+            "max": 11
+          }
+        ]
+      }
+    },
+    "f38aFullReceivingDraft": {
+      "type": "form",
+      "title": "Record physical count",
+      "crumbs": [
+        {
+          "label": "Full warehouse count",
+          "route": "f38.full-cold-saved"
+        },
+        {
+          "label": "Record physical count"
+        }
+      ],
+      "card": "Count details",
+      "fields": [
+        {
+          "id": "ref",
+          "kind": "readonly",
+          "label": "Count reference",
+          "value": "FULL-024"
+        },
+        {
+          "id": "product",
+          "kind": "readonly",
+          "label": "Product / batch",
+          "value": "Fresh yogurt · P-001 · YOG-1023"
+        },
+        {
+          "id": "location",
+          "kind": "readonly",
+          "label": "Count location",
+          "value": "Receiving bay · WH-001/receiving"
+        },
+        {
+          "id": "cutoff",
+          "kind": "readonly",
+          "label": "Movement cutoff",
+          "value": "16 Oct 2026, 12:00 · STK-104"
+        },
+        {
+          "id": "cases",
+          "kind": "input",
+          "label": "Full cases",
+          "rule": "count",
+          "value": ""
+        },
+        {
+          "id": "loose",
+          "kind": "input",
+          "label": "Loose units",
+          "rule": "count",
+          "value": "",
+          "max": 11,
+          "maxError": "Enter 0 to 11 remaining whole units; enter full cases separately."
+        },
+        {
+          "id": "expiry",
+          "kind": "readonly",
+          "label": "Expiry",
+          "value": "23 Oct 2026"
+        }
+      ],
+      "primary": {
+        "label": "Save location count",
+        "route": "f38.a-full-receiving-saved",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f38.full-cold-saved"
+        }
+      ],
+      "text": "Enter full cases first; use zero if none.",
+      "count": {
+        "label": "Calculated count",
+        "unit": "units",
+        "unavailable": "Not recorded",
+        "parts": [
+          {
+            "id": "cases",
+            "per": 12
+          },
+          {
+            "id": "loose",
+            "per": 1,
+            "max": 11
+          }
+        ]
+      }
+    },
+    "f38aFullReceivingCases": {
+      "type": "form",
+      "title": "Record physical count",
+      "crumbs": [
+        {
+          "label": "Full warehouse count",
+          "route": "f38.full-cold-saved"
+        },
+        {
+          "label": "Record physical count"
+        }
+      ],
+      "card": "Count details",
+      "fields": [
+        {
+          "id": "ref",
+          "kind": "readonly",
+          "label": "Count reference",
+          "value": "FULL-024"
+        },
+        {
+          "id": "product",
+          "kind": "readonly",
+          "label": "Product / batch",
+          "value": "Fresh yogurt · P-001 · YOG-1023"
+        },
+        {
+          "id": "location",
+          "kind": "readonly",
+          "label": "Count location",
+          "value": "Receiving bay · WH-001/receiving"
+        },
+        {
+          "id": "cutoff",
+          "kind": "readonly",
+          "label": "Movement cutoff",
+          "value": "16 Oct 2026, 12:00 · STK-104"
+        },
+        {
+          "id": "cases",
+          "kind": "input",
+          "label": "Full cases",
+          "rule": "count",
+          "value": ""
+        },
+        {
+          "id": "loose",
+          "kind": "input",
+          "label": "Loose units",
+          "rule": "count",
+          "value": "",
+          "max": 11,
+          "maxError": "Enter 0 to 11 remaining whole units; enter full cases separately."
+        },
+        {
+          "id": "expiry",
+          "kind": "readonly",
+          "label": "Expiry",
+          "value": "23 Oct 2026"
+        }
+      ],
+      "primary": {
+        "label": "Save location count",
+        "route": "f38.a-full-receiving-saved",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f38.full-cold-saved"
+        }
+      ],
+      "count": {
+        "label": "Calculated count",
+        "unit": "units",
+        "unavailable": "Not recorded",
+        "parts": [
+          {
+            "id": "cases",
+            "per": 12
+          },
+          {
+            "id": "loose",
+            "per": 1,
+            "max": 11
+          }
+        ]
+      }
+    },
+    "f38aFullReceivingReady": {
+      "type": "form",
+      "title": "Record physical count",
+      "crumbs": [
+        {
+          "label": "Full warehouse count",
+          "route": "f38.full-cold-saved"
+        },
+        {
+          "label": "Record physical count"
+        }
+      ],
+      "card": "Count details",
+      "fields": [
+        {
+          "id": "ref",
+          "kind": "readonly",
+          "label": "Count reference",
+          "value": "FULL-024"
+        },
+        {
+          "id": "product",
+          "kind": "readonly",
+          "label": "Product / batch",
+          "value": "Fresh yogurt · P-001 · YOG-1023"
+        },
+        {
+          "id": "location",
+          "kind": "readonly",
+          "label": "Count location",
+          "value": "Receiving bay · WH-001/receiving"
+        },
+        {
+          "id": "cutoff",
+          "kind": "readonly",
+          "label": "Movement cutoff",
+          "value": "16 Oct 2026, 12:00 · STK-104"
+        },
+        {
+          "id": "cases",
+          "kind": "input",
+          "label": "Full cases",
+          "rule": "count",
+          "value": ""
+        },
+        {
+          "id": "loose",
+          "kind": "input",
+          "label": "Loose units",
+          "rule": "count",
+          "value": "",
+          "max": 11,
+          "maxError": "Enter 0 to 11 remaining whole units; enter full cases separately."
+        },
+        {
+          "id": "expiry",
+          "kind": "readonly",
+          "label": "Expiry",
+          "value": "23 Oct 2026"
+        }
+      ],
+      "primary": {
+        "label": "Save location count",
+        "route": "f38.a-full-receiving-saved",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f38.full-cold-saved"
+        }
+      ],
+      "dialogs": {
+        "discard": {
+          "title": "Discard changes?",
+          "text": "Unsaved entries will be discarded. Previously saved locations and stock movements remain recorded.",
+          "keep": {
+            "label": "Keep counting",
+            "route": "f38.a-full-receiving-ready"
+          },
+          "discard": {
+            "label": "Discard changes",
+            "route": "f38.full-cold-saved"
+          }
+        }
+      },
+      "count": {
+        "label": "Calculated count",
+        "unit": "units",
+        "unavailable": "Not recorded",
+        "parts": [
+          {
+            "id": "cases",
+            "per": 12
+          },
+          {
+            "id": "loose",
+            "per": 1,
+            "max": 11
+          }
+        ]
+      }
+    },
+    "f38aFullShelfDraft": {
+      "type": "form",
+      "title": "Record physical count",
+      "crumbs": [
+        {
+          "label": "Full warehouse count",
+          "route": "f38.a-full-receiving-saved"
+        },
+        {
+          "label": "Record physical count"
+        }
+      ],
+      "card": "Count details",
+      "fields": [
+        {
+          "id": "ref",
+          "kind": "readonly",
+          "label": "Count reference",
+          "value": "FULL-024"
+        },
+        {
+          "id": "product",
+          "kind": "readonly",
+          "label": "Product / batch",
+          "value": "Fresh yogurt · P-001 · YOG-1023"
+        },
+        {
+          "id": "location",
+          "kind": "readonly",
+          "label": "Count location",
+          "value": "Cold shelf C-01 · WH-001/cold/C-01"
+        },
+        {
+          "id": "cutoff",
+          "kind": "readonly",
+          "label": "Movement cutoff",
+          "value": "16 Oct 2026, 12:00 · STK-104"
+        },
+        {
+          "id": "cases",
+          "kind": "input",
+          "label": "Full cases",
+          "rule": "count",
+          "value": ""
+        },
+        {
+          "id": "loose",
+          "kind": "input",
+          "label": "Loose units",
+          "rule": "count",
+          "value": "",
+          "max": 11,
+          "maxError": "Enter 0 to 11 remaining whole units; enter full cases separately."
+        },
+        {
+          "id": "expiry",
+          "kind": "readonly",
+          "label": "Expiry",
+          "value": "23 Oct 2026"
+        }
+      ],
+      "primary": {
+        "label": "Save location count",
+        "route": "f38.a-full-shelf-saved",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f38.a-full-receiving-saved"
+        }
+      ],
+      "text": "Enter full cases first; use zero if none.",
+      "count": {
+        "label": "Calculated count",
+        "unit": "units",
+        "unavailable": "Not recorded",
+        "parts": [
+          {
+            "id": "cases",
+            "per": 12
+          },
+          {
+            "id": "loose",
+            "per": 1,
+            "max": 11
+          }
+        ]
+      }
+    },
+    "f38aFullShelfCases": {
+      "type": "form",
+      "title": "Record physical count",
+      "crumbs": [
+        {
+          "label": "Full warehouse count",
+          "route": "f38.a-full-receiving-saved"
+        },
+        {
+          "label": "Record physical count"
+        }
+      ],
+      "card": "Count details",
+      "fields": [
+        {
+          "id": "ref",
+          "kind": "readonly",
+          "label": "Count reference",
+          "value": "FULL-024"
+        },
+        {
+          "id": "product",
+          "kind": "readonly",
+          "label": "Product / batch",
+          "value": "Fresh yogurt · P-001 · YOG-1023"
+        },
+        {
+          "id": "location",
+          "kind": "readonly",
+          "label": "Count location",
+          "value": "Cold shelf C-01 · WH-001/cold/C-01"
+        },
+        {
+          "id": "cutoff",
+          "kind": "readonly",
+          "label": "Movement cutoff",
+          "value": "16 Oct 2026, 12:00 · STK-104"
+        },
+        {
+          "id": "cases",
+          "kind": "input",
+          "label": "Full cases",
+          "rule": "count",
+          "value": ""
+        },
+        {
+          "id": "loose",
+          "kind": "input",
+          "label": "Loose units",
+          "rule": "count",
+          "value": "",
+          "max": 11,
+          "maxError": "Enter 0 to 11 remaining whole units; enter full cases separately."
+        },
+        {
+          "id": "expiry",
+          "kind": "readonly",
+          "label": "Expiry",
+          "value": "23 Oct 2026"
+        }
+      ],
+      "primary": {
+        "label": "Save location count",
+        "route": "f38.a-full-shelf-saved",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f38.a-full-receiving-saved"
+        }
+      ],
+      "count": {
+        "label": "Calculated count",
+        "unit": "units",
+        "unavailable": "Not recorded",
+        "parts": [
+          {
+            "id": "cases",
+            "per": 12
+          },
+          {
+            "id": "loose",
+            "per": 1,
+            "max": 11
+          }
+        ]
+      }
+    },
+    "f38aFullShelfReady": {
+      "type": "form",
+      "title": "Record physical count",
+      "crumbs": [
+        {
+          "label": "Full warehouse count",
+          "route": "f38.a-full-receiving-saved"
+        },
+        {
+          "label": "Record physical count"
+        }
+      ],
+      "card": "Count details",
+      "fields": [
+        {
+          "id": "ref",
+          "kind": "readonly",
+          "label": "Count reference",
+          "value": "FULL-024"
+        },
+        {
+          "id": "product",
+          "kind": "readonly",
+          "label": "Product / batch",
+          "value": "Fresh yogurt · P-001 · YOG-1023"
+        },
+        {
+          "id": "location",
+          "kind": "readonly",
+          "label": "Count location",
+          "value": "Cold shelf C-01 · WH-001/cold/C-01"
+        },
+        {
+          "id": "cutoff",
+          "kind": "readonly",
+          "label": "Movement cutoff",
+          "value": "16 Oct 2026, 12:00 · STK-104"
+        },
+        {
+          "id": "cases",
+          "kind": "input",
+          "label": "Full cases",
+          "rule": "count",
+          "value": ""
+        },
+        {
+          "id": "loose",
+          "kind": "input",
+          "label": "Loose units",
+          "rule": "count",
+          "value": "",
+          "max": 11,
+          "maxError": "Enter 0 to 11 remaining whole units; enter full cases separately."
+        },
+        {
+          "id": "expiry",
+          "kind": "readonly",
+          "label": "Expiry",
+          "value": "23 Oct 2026"
+        }
+      ],
+      "primary": {
+        "label": "Save location count",
+        "route": "f38.a-full-shelf-saved",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f38.a-full-receiving-saved"
+        }
+      ],
+      "dialogs": {
+        "discard": {
+          "title": "Discard changes?",
+          "text": "Unsaved entries will be discarded. Previously saved locations and stock movements remain recorded.",
+          "keep": {
+            "label": "Keep counting",
+            "route": "f38.a-full-shelf-ready"
+          },
+          "discard": {
+            "label": "Discard changes",
+            "route": "f38.a-full-receiving-saved"
+          }
+        }
+      },
+      "count": {
+        "label": "Calculated count",
+        "unit": "units",
+        "unavailable": "Not recorded",
+        "parts": [
+          {
+            "id": "cases",
+            "per": 12
+          },
+          {
+            "id": "loose",
+            "per": 1,
+            "max": 11
+          }
+        ]
+      }
+    },
+    "f38aFullHoldDraft": {
+      "type": "form",
+      "title": "Record physical count",
+      "crumbs": [
+        {
+          "label": "Full warehouse count",
+          "route": "f38.a-full-shelf-saved"
+        },
+        {
+          "label": "Record physical count"
+        }
+      ],
+      "card": "Count details",
+      "fields": [
+        {
+          "id": "ref",
+          "kind": "readonly",
+          "label": "Count reference",
+          "value": "FULL-024"
+        },
+        {
+          "id": "product",
+          "kind": "readonly",
+          "label": "Product / batch",
+          "value": "Fresh yogurt · P-001 · YOG-1023"
+        },
+        {
+          "id": "location",
+          "kind": "readonly",
+          "label": "Count location",
+          "value": "Inspection hold · WH-001/hold"
+        },
+        {
+          "id": "cutoff",
+          "kind": "readonly",
+          "label": "Movement cutoff",
+          "value": "16 Oct 2026, 12:00 · STK-104"
+        },
+        {
+          "id": "cases",
+          "kind": "input",
+          "label": "Full cases",
+          "rule": "count",
+          "value": ""
+        },
+        {
+          "id": "loose",
+          "kind": "input",
+          "label": "Loose units",
+          "rule": "count",
+          "value": "",
+          "max": 11,
+          "maxError": "Enter 0 to 11 remaining whole units; enter full cases separately."
+        },
+        {
+          "id": "expiry",
+          "kind": "readonly",
+          "label": "Expiry",
+          "value": "23 Oct 2026"
+        }
+      ],
+      "primary": {
+        "label": "Save location count",
+        "route": "f38.a-full-hold-saved",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f38.a-full-shelf-saved"
+        }
+      ],
+      "text": "Enter full cases first; use zero if none.",
+      "count": {
+        "label": "Calculated count",
+        "unit": "units",
+        "unavailable": "Not recorded",
+        "parts": [
+          {
+            "id": "cases",
+            "per": 12
+          },
+          {
+            "id": "loose",
+            "per": 1,
+            "max": 11
+          }
+        ]
+      }
+    },
+    "f38aFullHoldCases": {
+      "type": "form",
+      "title": "Record physical count",
+      "crumbs": [
+        {
+          "label": "Full warehouse count",
+          "route": "f38.a-full-shelf-saved"
+        },
+        {
+          "label": "Record physical count"
+        }
+      ],
+      "card": "Count details",
+      "fields": [
+        {
+          "id": "ref",
+          "kind": "readonly",
+          "label": "Count reference",
+          "value": "FULL-024"
+        },
+        {
+          "id": "product",
+          "kind": "readonly",
+          "label": "Product / batch",
+          "value": "Fresh yogurt · P-001 · YOG-1023"
+        },
+        {
+          "id": "location",
+          "kind": "readonly",
+          "label": "Count location",
+          "value": "Inspection hold · WH-001/hold"
+        },
+        {
+          "id": "cutoff",
+          "kind": "readonly",
+          "label": "Movement cutoff",
+          "value": "16 Oct 2026, 12:00 · STK-104"
+        },
+        {
+          "id": "cases",
+          "kind": "input",
+          "label": "Full cases",
+          "rule": "count",
+          "value": ""
+        },
+        {
+          "id": "loose",
+          "kind": "input",
+          "label": "Loose units",
+          "rule": "count",
+          "value": "",
+          "max": 11,
+          "maxError": "Enter 0 to 11 remaining whole units; enter full cases separately."
+        },
+        {
+          "id": "expiry",
+          "kind": "readonly",
+          "label": "Expiry",
+          "value": "23 Oct 2026"
+        }
+      ],
+      "primary": {
+        "label": "Save location count",
+        "route": "f38.a-full-hold-saved",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f38.a-full-shelf-saved"
+        }
+      ],
+      "count": {
+        "label": "Calculated count",
+        "unit": "units",
+        "unavailable": "Not recorded",
+        "parts": [
+          {
+            "id": "cases",
+            "per": 12
+          },
+          {
+            "id": "loose",
+            "per": 1,
+            "max": 11
+          }
+        ]
+      }
+    },
+    "f38aFullHoldReady": {
+      "type": "form",
+      "title": "Record physical count",
+      "crumbs": [
+        {
+          "label": "Full warehouse count",
+          "route": "f38.a-full-shelf-saved"
+        },
+        {
+          "label": "Record physical count"
+        }
+      ],
+      "card": "Count details",
+      "fields": [
+        {
+          "id": "ref",
+          "kind": "readonly",
+          "label": "Count reference",
+          "value": "FULL-024"
+        },
+        {
+          "id": "product",
+          "kind": "readonly",
+          "label": "Product / batch",
+          "value": "Fresh yogurt · P-001 · YOG-1023"
+        },
+        {
+          "id": "location",
+          "kind": "readonly",
+          "label": "Count location",
+          "value": "Inspection hold · WH-001/hold"
+        },
+        {
+          "id": "cutoff",
+          "kind": "readonly",
+          "label": "Movement cutoff",
+          "value": "16 Oct 2026, 12:00 · STK-104"
+        },
+        {
+          "id": "cases",
+          "kind": "input",
+          "label": "Full cases",
+          "rule": "count",
+          "value": ""
+        },
+        {
+          "id": "loose",
+          "kind": "input",
+          "label": "Loose units",
+          "rule": "count",
+          "value": "",
+          "max": 11,
+          "maxError": "Enter 0 to 11 remaining whole units; enter full cases separately."
+        },
+        {
+          "id": "expiry",
+          "kind": "readonly",
+          "label": "Expiry",
+          "value": "23 Oct 2026"
+        }
+      ],
+      "primary": {
+        "label": "Save location count",
+        "route": "f38.a-full-hold-saved",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f38.a-full-shelf-saved"
+        }
+      ],
+      "dialogs": {
+        "discard": {
+          "title": "Discard changes?",
+          "text": "Unsaved entries will be discarded. Previously saved locations and stock movements remain recorded.",
+          "keep": {
+            "label": "Keep counting",
+            "route": "f38.a-full-hold-ready"
+          },
+          "discard": {
+            "label": "Discard changes",
+            "route": "f38.a-full-shelf-saved"
+          }
+        }
+      },
+      "count": {
+        "label": "Calculated count",
+        "unit": "units",
+        "unavailable": "Not recorded",
+        "parts": [
+          {
+            "id": "cases",
+            "per": 12
+          },
+          {
+            "id": "loose",
+            "per": 1,
+            "max": 11
+          }
+        ]
+      }
+    },
+    "f38aShelfCountDraft": {
+      "type": "form",
+      "title": "Record shelf count",
+      "crumbs": [
+        {
+          "label": "Shelf A-01 count",
+          "route": "f38.a-shelf-count-detail"
+        },
+        {
+          "label": "Record shelf count"
+        }
+      ],
+      "card": "Count details",
+      "fields": [
+        {
+          "id": "ref",
+          "kind": "readonly",
+          "label": "Count reference",
+          "value": "SHELF-024"
+        },
+        {
+          "id": "product",
+          "kind": "readonly",
+          "label": "Product / batch",
+          "value": "Fresh yogurt · P-001 · YOG-1023"
+        },
+        {
+          "id": "location",
+          "kind": "readonly",
+          "label": "Count location",
+          "value": "Shelf A-01 · BR-001/floor/A/01"
+        },
+        {
+          "id": "cutoff",
+          "kind": "readonly",
+          "label": "Movement cutoff",
+          "value": "16 Oct 2026, 12:00 · STK-104"
+        },
+        {
+          "id": "cases",
+          "kind": "input",
+          "label": "Full cases",
+          "rule": "count",
+          "value": "",
+          "whole": true,
+          "error": "Cases must be whole numbers; record remaining units separately."
+        },
+        {
+          "id": "loose",
+          "kind": "input",
+          "label": "Loose units",
+          "rule": "count",
+          "value": "",
+          "max": 11,
+          "maxError": "Enter 0 to 11 remaining whole units; enter full cases separately."
+        },
+        {
+          "id": "expiry",
+          "kind": "readonly",
+          "label": "Expiry",
+          "value": "23 Oct 2026"
+        }
+      ],
+      "primary": {
+        "label": "Review count",
+        "route": "f38.a-shelf-count-review",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f38.a-shelf-count-detail"
+        }
+      ],
+      "text": "Enter full cases first; use zero if none.",
+      "as": "shelf",
+      "count": {
+        "label": "Calculated count",
+        "unit": "units",
+        "unavailable": "Not recorded",
+        "parts": [
+          {
+            "id": "cases",
+            "per": 12
+          },
+          {
+            "id": "loose",
+            "per": 1,
+            "max": 11
+          }
+        ]
+      }
+    },
+    "f38aShelfCountCases": {
+      "type": "form",
+      "title": "Record shelf count",
+      "crumbs": [
+        {
+          "label": "Shelf A-01 count",
+          "route": "f38.a-shelf-count-detail"
+        },
+        {
+          "label": "Record shelf count"
+        }
+      ],
+      "card": "Count details",
+      "fields": [
+        {
+          "id": "ref",
+          "kind": "readonly",
+          "label": "Count reference",
+          "value": "SHELF-024"
+        },
+        {
+          "id": "product",
+          "kind": "readonly",
+          "label": "Product / batch",
+          "value": "Fresh yogurt · P-001 · YOG-1023"
+        },
+        {
+          "id": "location",
+          "kind": "readonly",
+          "label": "Count location",
+          "value": "Shelf A-01 · BR-001/floor/A/01"
+        },
+        {
+          "id": "cutoff",
+          "kind": "readonly",
+          "label": "Movement cutoff",
+          "value": "16 Oct 2026, 12:00 · STK-104"
+        },
+        {
+          "id": "cases",
+          "kind": "input",
+          "label": "Full cases",
+          "rule": "count",
+          "value": "",
+          "whole": true,
+          "error": "Cases must be whole numbers; record remaining units separately."
+        },
+        {
+          "id": "loose",
+          "kind": "input",
+          "label": "Loose units",
+          "rule": "count",
+          "value": "",
+          "max": 11,
+          "maxError": "Enter 0 to 11 remaining whole units; enter full cases separately."
+        },
+        {
+          "id": "expiry",
+          "kind": "readonly",
+          "label": "Expiry",
+          "value": "23 Oct 2026"
+        }
+      ],
+      "primary": {
+        "label": "Review count",
+        "route": "f38.a-shelf-count-review",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f38.a-shelf-count-detail"
+        }
+      ],
+      "as": "shelf",
+      "count": {
+        "label": "Calculated count",
+        "unit": "units",
+        "unavailable": "Not recorded",
+        "parts": [
+          {
+            "id": "cases",
+            "per": 12
+          },
+          {
+            "id": "loose",
+            "per": 1,
+            "max": 11
+          }
+        ]
+      }
+    },
+    "f38aShelfCountReady": {
+      "type": "form",
+      "title": "Record shelf count",
+      "crumbs": [
+        {
+          "label": "Shelf A-01 count",
+          "route": "f38.a-shelf-count-detail"
+        },
+        {
+          "label": "Record shelf count"
+        }
+      ],
+      "card": "Count details",
+      "fields": [
+        {
+          "id": "ref",
+          "kind": "readonly",
+          "label": "Count reference",
+          "value": "SHELF-024"
+        },
+        {
+          "id": "product",
+          "kind": "readonly",
+          "label": "Product / batch",
+          "value": "Fresh yogurt · P-001 · YOG-1023"
+        },
+        {
+          "id": "location",
+          "kind": "readonly",
+          "label": "Count location",
+          "value": "Shelf A-01 · BR-001/floor/A/01"
+        },
+        {
+          "id": "cutoff",
+          "kind": "readonly",
+          "label": "Movement cutoff",
+          "value": "16 Oct 2026, 12:00 · STK-104"
+        },
+        {
+          "id": "cases",
+          "kind": "input",
+          "label": "Full cases",
+          "rule": "count",
+          "value": "",
+          "whole": true,
+          "error": "Cases must be whole numbers; record remaining units separately."
+        },
+        {
+          "id": "loose",
+          "kind": "input",
+          "label": "Loose units",
+          "rule": "count",
+          "value": "",
+          "max": 11,
+          "maxError": "Enter 0 to 11 remaining whole units; enter full cases separately."
+        },
+        {
+          "id": "expiry",
+          "kind": "readonly",
+          "label": "Expiry",
+          "value": "23 Oct 2026"
+        }
+      ],
+      "primary": {
+        "label": "Review count",
+        "route": "f38.a-shelf-count-review",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f38.a-shelf-count-detail"
+        }
+      ],
+      "dialogs": {
+        "discard": {
+          "title": "Discard changes?",
+          "text": "Unsaved entries will be discarded. Previously saved locations and stock movements remain recorded.",
+          "keep": {
+            "label": "Keep counting",
+            "route": "f38.a-shelf-count-ready"
+          },
+          "discard": {
+            "label": "Discard changes",
+            "route": "f38.a-shelf-count-detail"
+          }
+        }
+      },
+      "as": "shelf",
+      "count": {
+        "label": "Calculated count",
+        "unit": "units",
+        "unavailable": "Not recorded",
+        "parts": [
+          {
+            "id": "cases",
+            "per": 12
+          },
+          {
+            "id": "loose",
+            "per": 1,
+            "max": 11
+          }
+        ]
+      }
+    },
+    "f38aCreateCountCycle": {
+      "type": "form",
+      "title": "Create stock count",
+      "crumbs": [
+        {
+          "label": "Stock counts",
+          "route": "f38.count-home"
+        },
+        {
+          "label": "Create stock count"
+        }
+      ],
+      "card": "Count setup",
+      "fields": [
+        {
+          "id": "type",
+          "kind": "readonly",
+          "label": "Count type",
+          "value": "Cycle count"
+        },
+        {
+          "id": "scope",
+          "kind": "readonly",
+          "label": "Count scope",
+          "value": "Cold room · WH-001/cold"
+        },
+        {
+          "id": "lots",
+          "kind": "readonly",
+          "label": "Products and lots",
+          "value": "Fresh yogurt · P-001 · lot YOG-1023"
+        },
+        {
+          "id": "assigned",
+          "kind": "readonly",
+          "label": "Assigned to",
+          "value": "Me · Manager"
+        },
+        {
+          "id": "snapshot",
+          "kind": "readonly",
+          "label": "Stock snapshot",
+          "value": "Captured when counting starts"
+        },
+        {
+          "id": "changes",
+          "kind": "readonly",
+          "label": "Stock changes",
+          "value": "Creation and assignment do not change stock"
+        }
+      ],
+      "primary": {
+        "label": "Review count plan",
+        "route": "f38.a-create-count-review-cycle"
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f38.count-home"
+        }
+      ],
+      "text": "Active employees with count access to this location",
+      "as": "create"
+    },
+    "f38aCreateCountFull": {
+      "type": "form",
+      "title": "Create stock count",
+      "crumbs": [
+        {
+          "label": "Stock counts",
+          "route": "f38.count-home"
+        },
+        {
+          "label": "Create stock count"
+        }
+      ],
+      "card": "Count setup",
+      "fields": [
+        {
+          "id": "type",
+          "kind": "readonly",
+          "label": "Count type",
+          "value": "Full warehouse count"
+        },
+        {
+          "id": "scope",
+          "kind": "readonly",
+          "label": "Count scope",
+          "value": "Central warehouse · all four storage locations"
+        },
+        {
+          "id": "lots",
+          "kind": "readonly",
+          "label": "Products and lots",
+          "value": "All products and lots in the warehouse"
+        },
+        {
+          "id": "assigned",
+          "kind": "readonly",
+          "label": "Assigned to",
+          "value": "Me · Manager"
+        },
+        {
+          "id": "snapshot",
+          "kind": "readonly",
+          "label": "Stock snapshot",
+          "value": "Captured when counting starts"
+        },
+        {
+          "id": "changes",
+          "kind": "readonly",
+          "label": "Stock changes",
+          "value": "Creation and assignment do not change stock"
+        }
+      ],
+      "primary": {
+        "label": "Review count plan",
+        "route": "f38.a-create-count-review-full"
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f38.count-home"
+        }
+      ],
+      "text": "Active employees with count access to this location",
+      "as": "create"
+    },
+    "f38aCreateCountShelf": {
+      "type": "form",
+      "title": "Create stock count",
+      "crumbs": [
+        {
+          "label": "Stock counts",
+          "route": "f38.count-home"
+        },
+        {
+          "label": "Create stock count"
+        }
+      ],
+      "card": "Count setup",
+      "fields": [
+        {
+          "id": "type",
+          "kind": "readonly",
+          "label": "Count type",
+          "value": "Shelf count"
+        },
+        {
+          "id": "scope",
+          "kind": "readonly",
+          "label": "Count scope",
+          "value": "Shelf A-01 · BR-001/floor/A/01"
+        },
+        {
+          "id": "lots",
+          "kind": "readonly",
+          "label": "Products and lots",
+          "value": "All products and lots on shelf A-01"
+        },
+        {
+          "id": "assigned",
+          "kind": "readonly",
+          "label": "Assigned to",
+          "value": "Me · Manager"
+        },
+        {
+          "id": "snapshot",
+          "kind": "readonly",
+          "label": "Stock snapshot",
+          "value": "Captured when counting starts"
+        },
+        {
+          "id": "changes",
+          "kind": "readonly",
+          "label": "Stock changes",
+          "value": "Creation and assignment do not change stock"
+        }
+      ],
+      "primary": {
+        "label": "Review count plan",
+        "route": "f38.a-create-count-review-shelf"
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f38.count-home"
+        }
+      ],
+      "text": "Active employees with count access to this location",
+      "as": "create"
+    },
+    "f38aCreateCountTypeStart": {
+      "type": "form",
+      "title": "Create stock count",
+      "crumbs": [
+        {
+          "label": "Stock counts",
+          "route": "f38.count-home"
+        },
+        {
+          "label": "Create stock count"
+        }
+      ],
+      "card": "Count setup",
+      "fields": [
+        {
+          "id": "type",
+          "kind": "readonly",
+          "label": "Count type",
+          "value": "Choose an option"
+        },
+        {
+          "id": "scope",
+          "kind": "readonly",
+          "label": "Count scope",
+          "value": "Choose a count type first"
+        },
+        {
+          "id": "lots",
+          "kind": "readonly",
+          "label": "Products and lots",
+          "value": "Determined by the selected scope"
+        },
+        {
+          "id": "assigned",
+          "kind": "readonly",
+          "label": "Assigned to",
+          "value": "Choose a count type first"
+        },
+        {
+          "id": "snapshot",
+          "kind": "readonly",
+          "label": "Stock snapshot",
+          "value": "Captured when counting starts"
+        },
+        {
+          "id": "changes",
+          "kind": "readonly",
+          "label": "Stock changes",
+          "value": "Creation and assignment do not change stock"
+        }
+      ],
+      "primary": {
+        "label": "Review count plan",
+        "disabled": true,
+        "reason": "Choose a count type first"
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f38.count-home"
+        }
+      ],
+      "as": "create"
+    },
+    "f38aReviewCountCycle": {
+      "type": "detail",
+      "title": "Review count plan",
+      "crumbs": [
+        {
+          "label": "Stock counts",
+          "route": "f38.count-home"
+        },
+        {
+          "label": "Review count plan"
+        }
+      ],
+      "card": "Count plan",
+      "facts": [
+        [
+          "Count type",
+          "Cycle count"
+        ],
+        [
+          "Scope",
+          "Cold room · WH-001/cold"
+        ],
+        [
+          "Products and lots",
+          "Fresh yogurt · P-001 · lot YOG-1023"
+        ],
+        [
+          "Assigned to",
+          "Current store manager"
+        ],
+        [
+          "Snapshot policy",
+          "Freeze scoped stock when counting starts; recheck movements before submission"
+        ],
+        [
+          "Publication effect",
+          "Create an assignment only; no stock or financial posting"
+        ],
+        [
+          "Counting rule",
+          "Record each required location, including explicit zero"
+        ],
+        [
+          "Adjustment rule",
+          "A confirmed variance needs independent approval"
+        ]
+      ],
+      "primary": {
+        "label": "Create count",
+        "route": "f38.a-created-count-cycle"
+      },
+      "secondary": [
+        {
+          "label": "Back to setup",
+          "route": "f38.a-create-count-cycle"
+        }
+      ],
+      "as": "create"
+    },
+    "f38aReviewCountFull": {
+      "type": "detail",
+      "title": "Review count plan",
+      "crumbs": [
+        {
+          "label": "Stock counts",
+          "route": "f38.count-home"
+        },
+        {
+          "label": "Review count plan"
+        }
+      ],
+      "card": "Count plan",
+      "facts": [
+        [
+          "Count type",
+          "Full warehouse count"
+        ],
+        [
+          "Scope",
+          "Central warehouse · all four storage locations"
+        ],
+        [
+          "Products and lots",
+          "All products and lots in the warehouse"
+        ],
+        [
+          "Assigned to",
+          "Current store manager"
+        ],
+        [
+          "Snapshot policy",
+          "Freeze scoped stock when counting starts; recheck movements before submission"
+        ],
+        [
+          "Publication effect",
+          "Create an assignment only; no stock or financial posting"
+        ],
+        [
+          "Counting rule",
+          "Record each required location, including explicit zero"
+        ],
+        [
+          "Adjustment rule",
+          "A confirmed variance needs independent approval"
+        ]
+      ],
+      "primary": {
+        "label": "Create count",
+        "route": "f38.a-created-count-full"
+      },
+      "secondary": [
+        {
+          "label": "Back to setup",
+          "route": "f38.a-create-count-full"
+        }
+      ],
+      "as": "create"
+    },
+    "f38aReviewCountShelf": {
+      "type": "detail",
+      "title": "Review count plan",
+      "crumbs": [
+        {
+          "label": "Stock counts",
+          "route": "f38.count-home"
+        },
+        {
+          "label": "Review count plan"
+        }
+      ],
+      "card": "Count plan",
+      "facts": [
+        [
+          "Count type",
+          "Shelf count"
+        ],
+        [
+          "Scope",
+          "Shelf A-01 · BR-001/floor/A/01"
+        ],
+        [
+          "Products and lots",
+          "All products and lots on shelf A-01"
+        ],
+        [
+          "Assigned to",
+          "Current store manager"
+        ],
+        [
+          "Snapshot policy",
+          "Freeze scoped stock when counting starts; recheck movements before submission"
+        ],
+        [
+          "Publication effect",
+          "Create an assignment only; no stock or financial posting"
+        ],
+        [
+          "Counting rule",
+          "Record each required location, including explicit zero"
+        ],
+        [
+          "Adjustment rule",
+          "A confirmed variance needs independent approval"
+        ]
+      ],
+      "primary": {
+        "label": "Create count",
+        "route": "f38.a-created-count-shelf"
+      },
+      "secondary": [
+        {
+          "label": "Back to setup",
+          "route": "f38.a-create-count-shelf"
+        }
+      ],
+      "as": "create"
+    },
+    "f38aCreatedCountCycle": {
+      "type": "detail",
+      "title": "CNT-027 · Assigned",
+      "crumbs": [
+        {
+          "label": "Stock counts",
+          "route": "f38.count-home"
+        },
+        {
+          "label": "CNT-027 · Assigned"
+        }
+      ],
+      "card": "Count plan",
+      "facts": [
+        [
+          "Count reference",
+          "CNT-027"
+        ],
+        [
+          "Count type",
+          "Cycle count"
+        ],
+        [
+          "Scope",
+          "Cold room · WH-001/cold"
+        ],
+        [
+          "Products and lots",
+          "Fresh yogurt · P-001 · lot YOG-1023"
+        ],
+        [
+          "Assigned to",
+          "Current store manager"
+        ],
+        [
+          "Status",
+          "Assigned · Not started"
+        ],
+        [
+          "Stock snapshot",
+          "Not captured yet"
+        ],
+        [
+          "Stock effect",
+          "None; physical counting and review are still required"
+        ]
+      ],
+      "primary": {
+        "label": "Start blind count",
+        "route": "f38.count-draft"
+      },
+      "secondary": [
+        {
+          "label": "Back to counts",
+          "route": "f38.count-home"
+        }
+      ],
+      "as": "create"
+    },
+    "f38aCreatedCountFull": {
+      "type": "detail",
+      "title": "FULL-025 · Assigned",
+      "crumbs": [
+        {
+          "label": "Stock counts",
+          "route": "f38.count-home"
+        },
+        {
+          "label": "FULL-025 · Assigned"
+        }
+      ],
+      "card": "Count plan",
+      "facts": [
+        [
+          "Count reference",
+          "FULL-025"
+        ],
+        [
+          "Count type",
+          "Full warehouse count"
+        ],
+        [
+          "Scope",
+          "Central warehouse · all four storage locations"
+        ],
+        [
+          "Products and lots",
+          "All products/lots · 1 product and 1 lot in this warehouse snapshot"
+        ],
+        [
+          "Assigned to",
+          "Current store manager"
+        ],
+        [
+          "Status",
+          "Assigned · Not started"
+        ],
+        [
+          "Stock snapshot",
+          "Not captured yet"
+        ],
+        [
+          "Stock effect",
+          "None; physical counting and review are still required"
+        ]
+      ],
+      "primary": {
+        "label": "Start warehouse count",
+        "route": "f38.full-start"
+      },
+      "secondary": [
+        {
+          "label": "Back to counts",
+          "route": "f38.count-home"
+        }
+      ],
+      "as": "create"
+    },
+    "f38aCreatedCountShelf": {
+      "type": "detail",
+      "title": "SHELF-025 · Assigned",
+      "crumbs": [
+        {
+          "label": "Stock counts",
+          "route": "f38.count-home"
+        },
+        {
+          "label": "SHELF-025 · Assigned"
+        }
+      ],
+      "card": "Count plan",
+      "facts": [
+        [
+          "Count reference",
+          "SHELF-025"
+        ],
+        [
+          "Count type",
+          "Shelf count"
+        ],
+        [
+          "Scope",
+          "Shelf A-01 · BR-001/floor/A/01"
+        ],
+        [
+          "Products and lots",
+          "All products and lots on shelf A-01"
+        ],
+        [
+          "Assigned to",
+          "Current store manager"
+        ],
+        [
+          "Status",
+          "Assigned · Not started"
+        ],
+        [
+          "Stock snapshot",
+          "Not captured yet"
+        ],
+        [
+          "Stock effect",
+          "None; physical counting and review are still required"
+        ]
+      ],
+      "primary": {
+        "label": "Start blind count",
+        "route": "f38.a-shelf-count-draft"
+      },
+      "secondary": [
+        {
+          "label": "Back to counts",
+          "route": "f38.count-home"
+        }
+      ],
+      "as": "create"
+    },
+    "f38aFullReceivingSaved": {
+      "type": "list",
+      "title": "Full warehouse count",
+      "sub": "Al Noor Markets · FULL-024 · 2 of 4 locations recorded · Assigned route",
+      "crumbs": [
+        {
+          "label": "Stock counts",
+          "route": "f38.count-home"
+        },
+        {
+          "label": "Full warehouse count"
+        }
+      ],
+      "head": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "rows": [
+        {
+          "name": "Cold room · WH-001/cold",
+          "cells": [
+            "Cold room · WH-001/cold",
+            "Recorded",
+            "47 units counted",
+            ""
+          ],
+          "action": {
+            "label": "Review saved counts",
+            "route": "f38.a-full-saved-review-2"
+          }
+        },
+        {
+          "name": "Receiving bay · WH-001/receiving",
+          "cells": [
+            "Receiving bay · WH-001/receiving",
+            "Recorded",
+            "0 units counted",
+            ""
+          ],
+          "action": {
+            "label": "Review saved counts",
+            "route": "f38.a-full-saved-review-2"
+          }
+        },
+        {
+          "name": "Cold shelf C-01 · WH-001/cold/C-01",
+          "cells": [
+            "Cold shelf C-01 · WH-001/cold/C-01",
+            "Not yet recorded",
+            "A physical count is required, including explicit zero",
+            ""
+          ],
+          "action": {
+            "label": "Count location",
+            "route": "f38.a-full-shelf-draft"
+          }
+        },
+        {
+          "name": "Inspection hold · WH-001/hold",
+          "cells": [
+            "Inspection hold · WH-001/hold",
+            "Later in assigned route",
+            "Count the current location before continuing.",
+            "Waiting"
+          ]
+        }
+      ],
+      "footnote": "2 of 4 location counts saved"
+    },
+    "f38aFullShelfSaved": {
+      "type": "list",
+      "title": "Full warehouse count",
+      "sub": "Al Noor Markets · FULL-024 · 3 of 4 locations recorded · Assigned route",
+      "crumbs": [
+        {
+          "label": "Stock counts",
+          "route": "f38.count-home"
+        },
+        {
+          "label": "Full warehouse count"
+        }
+      ],
+      "head": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "rows": [
+        {
+          "name": "Cold room · WH-001/cold",
+          "cells": [
+            "Cold room · WH-001/cold",
+            "Recorded",
+            "47 units counted",
+            ""
+          ],
+          "action": {
+            "label": "Review saved counts",
+            "route": "f38.a-full-saved-review-3"
+          }
+        },
+        {
+          "name": "Receiving bay · WH-001/receiving",
+          "cells": [
+            "Receiving bay · WH-001/receiving",
+            "Recorded",
+            "0 units counted",
+            ""
+          ],
+          "action": {
+            "label": "Review saved counts",
+            "route": "f38.a-full-saved-review-3"
+          }
+        },
+        {
+          "name": "Cold shelf C-01 · WH-001/cold/C-01",
+          "cells": [
+            "Cold shelf C-01 · WH-001/cold/C-01",
+            "Recorded",
+            "0 units counted",
+            ""
+          ],
+          "action": {
+            "label": "Review saved counts",
+            "route": "f38.a-full-saved-review-3"
+          }
+        },
+        {
+          "name": "Inspection hold · WH-001/hold",
+          "cells": [
+            "Inspection hold · WH-001/hold",
+            "Not yet recorded",
+            "A physical count is required, including explicit zero",
+            ""
+          ],
+          "action": {
+            "label": "Count location",
+            "route": "f38.a-full-hold-draft"
+          }
+        }
+      ],
+      "footnote": "3 of 4 location counts saved"
+    },
+    "f38aFullHoldSaved": {
+      "type": "list",
+      "title": "Full warehouse count",
+      "sub": "Al Noor Markets · FULL-024 · 4 of 4 locations recorded · Assigned route",
+      "crumbs": [
+        {
+          "label": "Stock counts",
+          "route": "f38.count-home"
+        },
+        {
+          "label": "Full warehouse count"
+        }
+      ],
+      "head": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "rows": [
+        {
+          "name": "Cold room · WH-001/cold",
+          "cells": [
+            "Cold room · WH-001/cold",
+            "Recorded",
+            "47 units counted",
+            ""
+          ],
+          "action": {
+            "label": "Review saved counts",
+            "route": "f38.a-full-saved-review-4"
+          }
+        },
+        {
+          "name": "Receiving bay · WH-001/receiving",
+          "cells": [
+            "Receiving bay · WH-001/receiving",
+            "Recorded",
+            "0 units counted",
+            ""
+          ],
+          "action": {
+            "label": "Review saved counts",
+            "route": "f38.a-full-saved-review-4"
+          }
+        },
+        {
+          "name": "Cold shelf C-01 · WH-001/cold/C-01",
+          "cells": [
+            "Cold shelf C-01 · WH-001/cold/C-01",
+            "Recorded",
+            "0 units counted",
+            ""
+          ],
+          "action": {
+            "label": "Review saved counts",
+            "route": "f38.a-full-saved-review-4"
+          }
+        },
+        {
+          "name": "Inspection hold · WH-001/hold",
+          "cells": [
+            "Inspection hold · WH-001/hold",
+            "Recorded",
+            "0 units counted",
+            ""
+          ],
+          "action": {
+            "label": "Review saved counts",
+            "route": "f38.a-full-saved-review-4"
+          }
+        }
+      ],
+      "footnote": "4 of 4 location counts saved",
+      "links": [
+        {
+          "route": "f38.full-count-review",
+          "label": "Review all locations",
+          "role": "footer"
+        }
+      ]
+    },
+    "f38aFullSavedReview1": {
+      "type": "detail",
+      "title": "FULL-024 · Saved locations",
+      "crumbs": [
+        {
+          "label": "Full warehouse count",
+          "route": "f38.full-cold-saved"
+        },
+        {
+          "label": "Saved locations"
+        }
+      ],
+      "card": "Saved location counts",
+      "facts": [
+        [
+          "Cold room · WH-001/cold",
+          "47 units"
+        ],
+        [
+          "Receiving bay · WH-001/receiving",
+          "Not yet counted"
+        ],
+        [
+          "Cold shelf C-01 · WH-001/cold/C-01",
+          "Not yet counted"
+        ],
+        [
+          "Inspection hold · WH-001/hold",
+          "Not yet counted"
+        ],
+        [
+          "Location coverage",
+          "1 of 4 recorded"
+        ],
+        [
+          "Recorded subtotal",
+          "47 units · partial"
+        ],
+        [
+          "Submission",
+          "Blocked until all locations are recorded"
+        ]
+      ],
+      "primary": {
+        "label": "Back to count",
+        "route": "f38.full-cold-saved"
+      }
+    },
+    "f38aFullSavedReview2": {
+      "type": "detail",
+      "title": "FULL-024 · Saved locations",
+      "crumbs": [
+        {
+          "label": "Full warehouse count",
+          "route": "f38.a-full-receiving-saved"
+        },
+        {
+          "label": "Saved locations"
+        }
+      ],
+      "card": "Saved location counts",
+      "facts": [
+        [
+          "Cold room · WH-001/cold",
+          "47 units"
+        ],
+        [
+          "Receiving bay · WH-001/receiving",
+          "0 units · explicitly counted"
+        ],
+        [
+          "Cold shelf C-01 · WH-001/cold/C-01",
+          "Not yet counted"
+        ],
+        [
+          "Inspection hold · WH-001/hold",
+          "Not yet counted"
+        ],
+        [
+          "Location coverage",
+          "2 of 4 recorded"
+        ],
+        [
+          "Recorded subtotal",
+          "47 units · partial"
+        ],
+        [
+          "Submission",
+          "Blocked until all locations are recorded"
+        ]
+      ],
+      "primary": {
+        "label": "Back to count",
+        "route": "f38.a-full-receiving-saved"
+      }
+    },
+    "f38aFullSavedReview3": {
+      "type": "detail",
+      "title": "FULL-024 · Saved locations",
+      "crumbs": [
+        {
+          "label": "Full warehouse count",
+          "route": "f38.a-full-shelf-saved"
+        },
+        {
+          "label": "Saved locations"
+        }
+      ],
+      "card": "Saved location counts",
+      "facts": [
+        [
+          "Cold room · WH-001/cold",
+          "47 units"
+        ],
+        [
+          "Receiving bay · WH-001/receiving",
+          "0 units · explicitly counted"
+        ],
+        [
+          "Cold shelf C-01 · WH-001/cold/C-01",
+          "0 units · explicitly counted"
+        ],
+        [
+          "Inspection hold · WH-001/hold",
+          "Not yet counted"
+        ],
+        [
+          "Location coverage",
+          "3 of 4 recorded"
+        ],
+        [
+          "Recorded subtotal",
+          "47 units · partial"
+        ],
+        [
+          "Submission",
+          "Blocked until all locations are recorded"
+        ]
+      ],
+      "primary": {
+        "label": "Back to count",
+        "route": "f38.a-full-shelf-saved"
+      }
+    },
+    "f38aFullSavedReview4": {
+      "type": "detail",
+      "title": "FULL-024 · Saved locations",
+      "crumbs": [
+        {
+          "label": "Full warehouse count",
+          "route": "f38.a-full-hold-saved"
+        },
+        {
+          "label": "Saved locations"
+        }
+      ],
+      "card": "Saved location counts",
+      "facts": [
+        [
+          "Cold room · WH-001/cold",
+          "47 units"
+        ],
+        [
+          "Receiving bay · WH-001/receiving",
+          "0 units · explicitly counted"
+        ],
+        [
+          "Cold shelf C-01 · WH-001/cold/C-01",
+          "0 units · explicitly counted"
+        ],
+        [
+          "Inspection hold · WH-001/hold",
+          "0 units · explicitly counted"
+        ],
+        [
+          "Location coverage",
+          "4 of 4 recorded"
+        ],
+        [
+          "Recorded subtotal",
+          "47 units"
+        ],
+        [
+          "Submission",
+          "Ready for review"
+        ]
+      ],
+      "primary": {
+        "label": "Back to count",
+        "route": "f38.a-full-hold-saved"
+      }
+    },
+    "f38aFullCountSubmitted": {
+      "type": "list",
+      "title": "Stock counts",
+      "sub": "Al Noor Markets · Central warehouse",
+      "head": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "rows": [
+        {
+          "name": "FULL-024",
+          "cells": [
+            "FULL-024",
+            "Full count submitted · 47 units",
+            "Four locations covered; comparison remains open",
+            ""
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f38.a-full-saved-review-4"
+          }
+        }
+      ],
+      "toasts": {
+        "submitted": "FULL-024 submitted; all 4 locations recorded"
+      }
+    },
+    "f38aShelfCountSubmitted": {
+      "type": "list",
+      "title": "Stock counts",
+      "sub": "Al Noor Markets · Central warehouse",
+      "as": "shelf",
+      "head": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "rows": [
+        {
+          "name": "SHELF-024",
+          "cells": [
+            "SHELF-024",
+            "24 units counted",
+            "Comparison required before closing",
+            ""
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f38.a-shelf-count-review"
+          }
+        }
+      ],
+      "toasts": {
+        "submitted": "Shelf A-01 count submitted"
+      }
+    },
+    "f38aShelfCountDetail": {
+      "type": "detail",
+      "title": "SHELF-024 · Shelf count",
+      "as": "shelf",
+      "crumbs": [
+        {
+          "label": "Stock counts",
+          "route": "f38.count-home"
+        },
+        {
+          "label": "SHELF-024 · Shelf count"
+        }
+      ],
+      "card": "Count record",
+      "facts": [
+        [
+          "Location",
+          "Shelf A-01 · BR-001/floor/A/01"
+        ],
+        [
+          "Product / batch",
+          "Fresh yogurt · P-001 · YOG-1023"
+        ],
+        [
+          "Scope",
+          "Shelf A-01 only; backroom excluded"
+        ],
+        [
+          "Counter",
+          "Manager · current account"
+        ],
+        [
+          "Unit conversion",
+          "12 units per case"
+        ],
+        [
+          "Expected quantity",
+          "Hidden until you submit, so you count what is on the shelf, not what the system expects"
+        ]
+      ],
+      "primary": {
+        "label": "Start shelf count",
+        "route": "f38.a-shelf-count-draft"
+      },
+      "secondary": [
+        {
+          "label": "Back to counts",
+          "route": "f38.count-home"
+        }
+      ]
+    },
+    "f38aShelfCountReview": {
+      "type": "detail",
+      "title": "Review shelf count",
+      "as": "shelf",
+      "crumbs": [
+        {
+          "label": "Shelf count entry",
+          "route": "f38.a-shelf-count-ready"
+        },
+        {
+          "label": "Review shelf count"
+        }
+      ],
+      "card": "Count record",
+      "facts": [
+        [
+          "Count",
+          "SHELF-024"
+        ],
+        [
+          "Location",
+          "Shelf A-01 · BR-001/floor/A/01"
+        ],
+        [
+          "Physical count",
+          "2 cases + 0 loose = 24 units"
+        ],
+        [
+          "Coverage",
+          "1 shelf"
+        ],
+        [
+          "Stock effect",
+          "No stock change on submission"
+        ]
+      ],
+      "primary": {
+        "label": "Submit shelf count",
+        "route": "f38.a-shelf-count-submitted"
+      },
+      "secondary": [
+        {
+          "label": "Back to count",
+          "route": "f38.a-shelf-count-ready"
+        }
+      ]
+    },
+    "f38aCountHomeFull2": {
+      "type": "list",
+      "title": "Stock counts",
+      "sub": "Al Noor Markets · Central warehouse",
+      "head": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "rows": [
+        {
+          "name": "CNT-024 · Cold room",
+          "cells": [
+            "Cycle count",
+            "CNT-024 · Cold room",
+            "Count the assigned product and location",
+            ""
+          ],
+          "action": {
+            "label": "Start count",
+            "route": "f38.count-cycle"
+          }
+        },
+        {
+          "name": "FULL-024 · In progress",
+          "cells": [
+            "Full warehouse count",
+            "FULL-024 · In progress",
+            "2 of 4 locations recorded",
+            ""
+          ],
+          "action": {
+            "label": "Continue count",
+            "route": "f38.a-full-receiving-saved"
+          }
+        },
+        {
+          "name": "SHELF-024 · Al Olaya",
+          "cells": [
+            "Shelf count",
+            "SHELF-024 · Al Olaya",
+            "Count shelf A-01 separately from backroom stock",
+            ""
+          ],
+          "action": {
+            "label": "Start count",
+            "route": "f38.a-shelf-count-detail"
+          }
+        }
+      ]
+    },
+    "f38aCountHomeFull3": {
+      "type": "list",
+      "title": "Stock counts",
+      "sub": "Al Noor Markets · Central warehouse",
+      "head": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "rows": [
+        {
+          "name": "CNT-024 · Cold room",
+          "cells": [
+            "Cycle count",
+            "CNT-024 · Cold room",
+            "Count the assigned product and location",
+            ""
+          ],
+          "action": {
+            "label": "Start count",
+            "route": "f38.count-cycle"
+          }
+        },
+        {
+          "name": "FULL-024 · In progress",
+          "cells": [
+            "Full warehouse count",
+            "FULL-024 · In progress",
+            "3 of 4 locations recorded",
+            ""
+          ],
+          "action": {
+            "label": "Continue count",
+            "route": "f38.a-full-shelf-saved"
+          }
+        },
+        {
+          "name": "SHELF-024 · Al Olaya",
+          "cells": [
+            "Shelf count",
+            "SHELF-024 · Al Olaya",
+            "Count shelf A-01 separately from backroom stock",
+            ""
+          ],
+          "action": {
+            "label": "Start count",
+            "route": "f38.a-shelf-count-detail"
+          }
+        }
+      ]
+    },
+    "f38aCountHomeFull4": {
+      "type": "list",
+      "title": "Stock counts",
+      "sub": "Al Noor Markets · Central warehouse",
+      "head": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "rows": [
+        {
+          "name": "CNT-024 · Cold room",
+          "cells": [
+            "Cycle count",
+            "CNT-024 · Cold room",
+            "Count the assigned product and location",
+            ""
+          ],
+          "action": {
+            "label": "Start count",
+            "route": "f38.count-cycle"
+          }
+        },
+        {
+          "name": "FULL-024 · In progress",
+          "cells": [
+            "Full warehouse count",
+            "FULL-024 · In progress",
+            "4 of 4 locations recorded",
+            ""
+          ],
+          "action": {
+            "label": "Continue count",
+            "route": "f38.a-full-hold-saved"
+          }
+        },
+        {
+          "name": "SHELF-024 · Al Olaya",
+          "cells": [
+            "Shelf count",
+            "SHELF-024 · Al Olaya",
+            "Count shelf A-01 separately from backroom stock",
+            ""
+          ],
+          "action": {
+            "label": "Start count",
+            "route": "f38.a-shelf-count-detail"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "_note": "Internal stock movements (flow 35, group A): Figma 293:538552, 293:538836, 294:579453 and 294:579741 at 1440, four frames of the Movement details form, read as text and checked by screenshot. One form screen (f35aMoveForm): the frames differ only by the scanned codes, the destination menu (open or closed) and the destination help line, which are state values. Kept: the form text, the breadcrumb, the sub-line with the branch, the destination menu with its two radio options. Dropped: sidebar, avatar and header strip text. Differences: the frames say cups, this page says units; the cold room option is labelled (source) and is greyed in Figma, but the shared dropdown has no disabled option, so here it is plain and selectable (Review stays off unless the shelf is the destination). Rules: whole units from 1 to 108 (the units available, as in movements.json for flow 35); the source scan is WH-001/cold; the destination scan must be the selected shelf; the help line says what to scan next. The quantity messages and the discard dialog are not in these frames and are not written here (they are on the movements page). Routes live in flows.json.",
+  "branch": "Al Noor Markets · Central warehouse",
+  "crumb": "Central warehouse",
+  "user": {
+    "name": "Manager",
+    "who": "Manager"
+  },
+  "task": "MOV-024",
+  "product": "Fresh yogurt",
+  "productCode": "P-001",
+  "lot": "YOG-1023",
+  "expiry": "23 Oct 2026",
+  "available": 108,
+  "source": {
+    "name": "Cold room · WH-001/cold",
+    "code": "WH-001/cold"
+  },
+  "destinations": {
+    "shelf": {
+      "name": "Cold shelf C-01 · WH-001/cold/C-01",
+      "code": "WH-001/cold/C-01"
+    },
+    "cold": {
+      "name": "Cold room · WH-001/cold (source)"
+    }
+  },
+  "screens": {
+    "f35aMoveForm": {
+      "type": "form",
+      "title": "Move stock",
+      "crumbs": [
+        "Warehouse stock",
+        "Move stock"
+      ],
+      "card": "Movement details",
+      "task": "Task",
+      "productLot": "Product / batch",
+      "source": "Source location",
+      "destination": "Destination location",
+      "qty": "Quantity (units)",
+      "scanSource": "Scanned source code",
+      "scanDest": "Scanned destination code",
+      "expiry": "Expiry",
+      "sourceHelp": "Scan the source first, then the selected destination.",
+      "destHelp": "Scan the selected destination before continuing.",
+      "rules": {
+        "qty": "count",
+        "scanSource": "required",
+        "scanDest": "required"
+      },
+      "cancel": "Cancel",
+      "review": "Review movement"
+    }
+  }
+}

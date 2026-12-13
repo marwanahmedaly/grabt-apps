@@ -1,0 +1,987 @@
+{
+  "_note": "Holds and recalls, part B (flow 41, Inventory): 24 Figma frames at 1440 (recall released and its record, release guards for an active recall, expired stock and a repeated release, hold and recall form errors, the inspection form, the failed-inspection review and record, stock origin, disposed, returned, in-transit, disposal-pending and return-pending records). Cups in the frames are written as units. Review notes in the frames are not copied: 'Scenario scope' (expired guard) and 'alternate resolution scenario' (disposed record). Open differences are listed in the capture file: the inspection result is a required text field (the designed engine has no dropdown), so the five open-menu frames show the closed form; RTN-025 and WO-H024 records are not built, so their primary buttons are disabled with a reason.",
+  "branch": "Al Noor Markets · WH-001 and BR-001",
+  "crumb": "WH-001 and BR-001",
+  "user": {
+    "name": "Manager",
+    "who": "Manager"
+  },
+  "screens": {
+    "f41bRecallReleased": {
+      "type": "list",
+      "title": "Holds and recalls",
+      "head": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "rows": [
+        {
+          "name": "RCL-024 · Resolved",
+          "cells": [
+            "RCL-024 · Resolved",
+            "Approved by Rana Adel",
+            "106 physical / 106 saleable units",
+            "View details"
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f41.b-recall-released-record"
+          }
+        }
+      ],
+      "toasts": {
+        "released": "106 units released; physical quantity unchanged"
+      }
+    },
+    "f41bRecallReleasedRecord": {
+      "type": "detail",
+      "title": "RCL-024 · Resolved",
+      "crumbs": [
+        {
+          "label": "Holds and recalls",
+          "route": "f41.condition-home"
+        },
+        {
+          "label": "RCL-024 · Resolved"
+        }
+      ],
+      "card": "Condition and traceability",
+      "facts": [
+        [
+          "Approved release",
+          "REL-R024 · v1"
+        ],
+        [
+          "Product / batch",
+          "Fresh yogurt · P-001 · YOG-1023"
+        ],
+        [
+          "Released quantity",
+          "106 units"
+        ],
+        [
+          "Location result",
+          "Warehouse 48 / backroom 34 / shelf 24 saleable units"
+        ],
+        [
+          "Physical stock before / after",
+          "106 / 106 units"
+        ],
+        [
+          "Saleable stock before / after",
+          "0 / 106 units"
+        ],
+        [
+          "Final checks",
+          "16 Oct 2026 · expiry valid; no other active block"
+        ],
+        [
+          "History",
+          "RCL-024 resolved with CLEAR-024; original notice retained"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f41.b-recall-released"
+      }
+    },
+    "f41bReleaseRecallGuard": {
+      "type": "detail",
+      "title": "Release blocked by active recall",
+      "crumbs": [
+        {
+          "label": "Holds and recalls",
+          "route": "f41.condition-home"
+        },
+        {
+          "label": "Active recall"
+        }
+      ],
+      "card": "Condition and traceability",
+      "facts": [
+        [
+          "Product / batch",
+          "Fresh yogurt · P-001 · YOG-1023"
+        ],
+        [
+          "Current restriction",
+          "New active supplier recall applies to this lot"
+        ],
+        [
+          "Physical / saleable",
+          "106 / 0 units"
+        ],
+        [
+          "Earlier release approval",
+          "Cannot override the current recall"
+        ],
+        [
+          "Next step",
+          "Keep stock blocked and investigate the active notice"
+        ]
+      ],
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f41.hold-release-confirm"
+        }
+      ],
+      "primary": {
+        "label": "Return to holds and recalls",
+        "route": "f41.condition-home"
+      }
+    },
+    "f41bReleaseExpiredGuard": {
+      "type": "detail",
+      "title": "Expired stock cannot be released",
+      "crumbs": [
+        {
+          "label": "Holds and recalls",
+          "route": "f41.condition-home"
+        },
+        {
+          "label": "Expired stock"
+        }
+      ],
+      "card": "Condition and traceability",
+      "facts": [
+        [
+          "Product / batch",
+          "Fresh yogurt · P-001 · YOG-1023"
+        ],
+        [
+          "Inspection / expiry",
+          "24 Oct / 23 Oct 2026"
+        ],
+        [
+          "Physical / saleable",
+          "106 / 0 units"
+        ],
+        [
+          "Release approval",
+          "Cannot override expiry"
+        ],
+        [
+          "Next step",
+          "Keep blocked and arrange an authorized return or disposal"
+        ]
+      ],
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f41.hold-release-confirm"
+        }
+      ],
+      "primary": {
+        "label": "Return to holds and recalls",
+        "route": "f41.condition-home"
+      }
+    },
+    "f41bReleaseDuplicateGuard": {
+      "type": "detail",
+      "title": "Release already recorded",
+      "crumbs": [
+        {
+          "label": "Holds and recalls",
+          "route": "f41.condition-home"
+        },
+        {
+          "label": "Release recorded"
+        }
+      ],
+      "card": "Condition and traceability",
+      "facts": [
+        [
+          "Release",
+          "REL-H024 · v1"
+        ],
+        [
+          "Repeated confirmation",
+          "Blocked; allocation cannot be released twice"
+        ],
+        [
+          "Physical / saleable",
+          "106 / 106 units"
+        ]
+      ],
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f41.hold-release-confirm"
+        }
+      ],
+      "primary": {
+        "label": "Open released hold",
+        "route": "f41.hold-released-record"
+      }
+    },
+    "f41bHoldSubmitError": {
+      "type": "form",
+      "title": "Record stock hold",
+      "crumbs": [
+        {
+          "label": "Holds and recalls",
+          "route": "f41.condition-home"
+        },
+        {
+          "label": "Record stock hold"
+        }
+      ],
+      "card": "Record stock hold",
+      "fields": [
+        {
+          "id": "holdRef",
+          "kind": "readonly",
+          "label": "Hold reference",
+          "value": "HOL-024 · v1"
+        },
+        {
+          "id": "product",
+          "kind": "readonly",
+          "label": "Product / batch",
+          "value": "Fresh yogurt · P-001 · YOG-1023"
+        },
+        {
+          "id": "location",
+          "kind": "readonly",
+          "label": "Location",
+          "value": "Backroom · BR-001/backroom"
+        },
+        {
+          "id": "selected",
+          "kind": "readonly",
+          "label": "Selected quantity",
+          "value": "4 of 34 units"
+        },
+        {
+          "id": "inspectionDate",
+          "kind": "readonly",
+          "label": "Inspection date / expiry",
+          "value": "16 Oct / 23 Oct 2026"
+        },
+        {
+          "id": "stockEffect",
+          "kind": "readonly",
+          "label": "Stock effect",
+          "value": "106 physical / 102 saleable after block"
+        },
+        {
+          "id": "reason",
+          "kind": "input",
+          "label": "Reason",
+          "rule": "required",
+          "value": "Four units require a seal-condition inspection before sale."
+        },
+        {
+          "id": "evidence",
+          "kind": "input",
+          "label": "Inspection evidence",
+          "rule": "required",
+          "value": "Four selected units identified in the backroom; no physical relocation recorded."
+        }
+      ],
+      "error": "Hold was not saved. The draft is retained; do not assume a new block was applied.",
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f41.condition-home"
+        }
+      ],
+      "primary": {
+        "label": "Retry hold review",
+        "route": "f41.hold-review",
+        "needsValid": true
+      }
+    },
+    "f41bRecallClearanceError": {
+      "type": "form",
+      "title": "Record supplier clearance",
+      "crumbs": [
+        {
+          "label": "Holds and recalls",
+          "route": "f41.condition-home"
+        },
+        {
+          "label": "Record supplier clearance"
+        }
+      ],
+      "card": "Record supplier clearance",
+      "fields": [
+        {
+          "id": "recall",
+          "kind": "readonly",
+          "label": "Recall",
+          "value": "RCL-024 · v1"
+        },
+        {
+          "id": "product",
+          "kind": "readonly",
+          "label": "Product / batch",
+          "value": "Fresh yogurt · P-001 · YOG-1023"
+        },
+        {
+          "id": "verified",
+          "kind": "readonly",
+          "label": "Verified locations",
+          "value": "3 of 3 · 106 physical units"
+        },
+        {
+          "id": "supplierNotice",
+          "kind": "readonly",
+          "label": "Supplier notice",
+          "value": "NOTICE-024 · Active until resolved"
+        },
+        {
+          "id": "inspectionDate",
+          "kind": "readonly",
+          "label": "Inspection / expiry",
+          "value": "16 Oct / 23 Oct 2026"
+        },
+        {
+          "id": "releaseScope",
+          "kind": "readonly",
+          "label": "Release scope",
+          "value": "All 106 lot units · WH-001 and BR-001"
+        },
+        {
+          "id": "clearance",
+          "kind": "input",
+          "label": "Supplier clearance evidence",
+          "rule": "required",
+          "value": "CLEAR-024: supplier withdrew NOTICE-024 on 16 Oct; assigned stock inspected with no damage, expiry valid."
+        }
+      ],
+      "error": "Clearance was not submitted. All affected stock remains blocked and the evidence draft is retained.",
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f41.recall-tasks"
+        }
+      ],
+      "primary": {
+        "label": "Retry release review",
+        "route": "f41.a-recall-release-review",
+        "needsValid": true
+      }
+    },
+    "f41bHoldInspectionPass": {
+      "type": "form",
+      "title": "Inspect held allocation",
+      "crumbs": [
+        {
+          "label": "Holds and recalls",
+          "route": "f41.condition-home"
+        },
+        {
+          "label": "Inspect held allocation"
+        }
+      ],
+      "card": "Inspection details",
+      "fields": [
+        {
+          "id": "hold",
+          "kind": "readonly",
+          "label": "Hold",
+          "value": "HOL-024 · v1"
+        },
+        {
+          "id": "product",
+          "kind": "readonly",
+          "label": "Product / batch",
+          "value": "Fresh yogurt · P-001 · YOG-1023"
+        },
+        {
+          "id": "inspected",
+          "kind": "readonly",
+          "label": "Inspected quantity",
+          "value": "4 units"
+        },
+        {
+          "id": "location",
+          "kind": "readonly",
+          "label": "Location",
+          "value": "BR-001/backroom"
+        },
+        {
+          "id": "inspectionDate",
+          "kind": "readonly",
+          "label": "Inspection / expiry",
+          "value": "16 Oct / 23 Oct 2026"
+        },
+        {
+          "id": "result",
+          "kind": "input",
+          "label": "Inspection result",
+          "rule": "required",
+          "requiredError": "Choose an option",
+          "value": ""
+        },
+        {
+          "id": "evidence",
+          "kind": "input",
+          "label": "Inspection evidence",
+          "rule": "required",
+          "requiredError": "Select an inspection result first",
+          "value": ""
+        }
+      ],
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f41.hold-record"
+        }
+      ],
+      "primary": {
+        "label": "Review release request",
+        "route": "f41.a-hold-release-review",
+        "needsValid": true
+      }
+    },
+    "f41bHoldInspectionFail": {
+      "type": "form",
+      "title": "Inspect held allocation",
+      "crumbs": [
+        {
+          "label": "Holds and recalls",
+          "route": "f41.condition-home"
+        },
+        {
+          "label": "Inspect held allocation"
+        }
+      ],
+      "card": "Inspection details",
+      "fields": [
+        {
+          "id": "hold",
+          "kind": "readonly",
+          "label": "Hold",
+          "value": "HOL-024 · v1"
+        },
+        {
+          "id": "product",
+          "kind": "readonly",
+          "label": "Product / batch",
+          "value": "Fresh yogurt · P-001 · YOG-1023"
+        },
+        {
+          "id": "inspected",
+          "kind": "readonly",
+          "label": "Inspected quantity",
+          "value": "4 units"
+        },
+        {
+          "id": "location",
+          "kind": "readonly",
+          "label": "Location",
+          "value": "BR-001/backroom"
+        },
+        {
+          "id": "inspectionDate",
+          "kind": "readonly",
+          "label": "Inspection / expiry",
+          "value": "16 Oct / 23 Oct 2026"
+        },
+        {
+          "id": "result",
+          "kind": "input",
+          "label": "Inspection result",
+          "rule": "required",
+          "requiredError": "Choose an option",
+          "value": ""
+        },
+        {
+          "id": "evidence",
+          "kind": "input",
+          "label": "Inspection evidence",
+          "rule": "required",
+          "requiredError": "Select an inspection result first",
+          "value": ""
+        }
+      ],
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f41.hold-record"
+        }
+      ],
+      "primary": {
+        "label": "Review failed inspection",
+        "route": "f41.b-hold-failed-review",
+        "needsValid": true
+      }
+    },
+    "f41bHoldFailedReview": {
+      "type": "detail",
+      "title": "Review failed inspection",
+      "crumbs": [
+        {
+          "label": "Holds and recalls",
+          "route": "f41.condition-home"
+        },
+        {
+          "label": "Review failed inspection"
+        }
+      ],
+      "card": "Condition and traceability",
+      "facts": [
+        [
+          "Hold / inspection",
+          "HOL-024 · INS-H024-F"
+        ],
+        [
+          "Product / batch",
+          "Fresh yogurt · P-001 · YOG-1023"
+        ],
+        [
+          "Blocked allocation",
+          "4 units · BR-001/backroom"
+        ],
+        [
+          "Inspection result",
+          "All four selected seals failed inspection"
+        ],
+        [
+          "Evidence",
+          "INS-H024-F: four selected seals failed inspection; hold remains active."
+        ],
+        [
+          "Business physical / saleable",
+          "106 / 102 units"
+        ],
+        [
+          "Backroom physical / saleable",
+          "34 / 30 units"
+        ],
+        [
+          "Eligible actions",
+          "Request supplier return or approved disposal; release prohibited"
+        ]
+      ],
+      "secondary": [
+        {
+          "label": "Back to inspection",
+          "route": "f41.b-hold-inspection-failed-ready"
+        }
+      ],
+      "primary": {
+        "label": "Save inspection result",
+        "route": "f41.b-hold-failed-saved"
+      }
+    },
+    "f41bHoldFailedSaved": {
+      "type": "list",
+      "title": "Holds and recalls",
+      "head": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "rows": [
+        {
+          "name": "HOL-024 · Failed inspection",
+          "cells": [
+            "HOL-024 · Failed inspection",
+            "4 units · BR-001/backroom",
+            "Awaiting an authorized disposition",
+            "View details"
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f41.b-hold-failed-record"
+          }
+        }
+      ],
+      "toasts": {
+        "failed": "Failed inspection recorded; 4 units remain blocked"
+      }
+    },
+    "f41bHoldFailedRecord": {
+      "type": "detail",
+      "title": "HOL-024 · Failed inspection",
+      "crumbs": [
+        {
+          "label": "Holds and recalls",
+          "route": "f41.condition-home"
+        },
+        {
+          "label": "HOL-024 · Failed inspection"
+        }
+      ],
+      "card": "Condition and traceability",
+      "facts": [
+        [
+          "Hold / inspection",
+          "HOL-024 · INS-H024-F"
+        ],
+        [
+          "Product / batch",
+          "Fresh yogurt · P-001 · YOG-1023"
+        ],
+        [
+          "Blocked allocation",
+          "4 units · BR-001/backroom"
+        ],
+        [
+          "Inspection result",
+          "All four selected seals failed inspection"
+        ],
+        [
+          "Evidence",
+          "INS-H024-F: four selected seals failed inspection; hold remains active."
+        ],
+        [
+          "Business physical / saleable",
+          "106 / 102 units"
+        ],
+        [
+          "Backroom physical / saleable",
+          "34 / 30 units"
+        ],
+        [
+          "Eligible actions",
+          "Request supplier return or approved disposal; release prohibited"
+        ]
+      ],
+      "secondary": [
+        {
+          "label": "Back to holds",
+          "route": "f41.condition-home"
+        },
+        {
+          "label": "Request disposal",
+          "route": "f40.damage-draft"
+        }
+      ],
+      "primary": {
+        "label": "View stock origin",
+        "route": "f41.b-hold-stock-trace"
+      }
+    },
+    "f41bHoldStockTrace": {
+      "type": "detail",
+      "title": "HOL-024 · Stock origin",
+      "crumbs": [
+        {
+          "label": "Holds and recalls",
+          "route": "f41.condition-home"
+        },
+        {
+          "label": "HOL-024 · Stock origin"
+        }
+      ],
+      "card": "Condition and traceability",
+      "facts": [
+        [
+          "Supplier",
+          "Fresh Dairy Supply · SUP-001"
+        ],
+        [
+          "Purchase / receipt",
+          "PO-024 / REC-024"
+        ],
+        [
+          "Receipt allocation",
+          "60 accepted units allocated to TR-024"
+        ],
+        [
+          "Transfer",
+          "60 dispatched; 58 received; 2 confirmed transfer loss"
+        ],
+        [
+          "Received branch stock",
+          "Backroom 34 / shelf 24 = 58 units"
+        ],
+        [
+          "Held allocation",
+          "4 of the 34 backroom units; still physically present"
+        ],
+        [
+          "Original unit cost",
+          "SAR 2.50 per unit · recorded purchase cost"
+        ],
+        [
+          "Trace policy",
+          "Receipt allocation is retained with later movements and disposition"
+        ]
+      ],
+      "primary": {
+        "label": "Back to hold",
+        "route": "f41.b-hold-failed-record"
+      }
+    },
+    "f41bHoldDisposedRecord": {
+      "type": "detail",
+      "title": "HOL-024 · Disposed",
+      "crumbs": [
+        {
+          "label": "Holds and recalls",
+          "route": "f41.condition-home"
+        },
+        {
+          "label": "HOL-024 · Disposed"
+        }
+      ],
+      "card": "Condition and traceability",
+      "facts": [
+        [
+          "Hold / inspection",
+          "HOL-024 · INS-H024-F"
+        ],
+        [
+          "Disposition",
+          "WO-H024 · 4 units physically disposed"
+        ],
+        [
+          "Approval",
+          "Rana Adel · APP-H024"
+        ],
+        [
+          "Physical / saleable after",
+          "102 / 102 units"
+        ],
+        [
+          "Location result",
+          "Backroom 30 / shelf 24 / warehouse 48"
+        ],
+        [
+          "Loss recorded",
+          "SAR 10.00"
+        ],
+        [
+          "Hold state",
+          "Resolved by disposal; not eligible for return or release"
+        ],
+        [
+          "Inspection history",
+          "Failed-seal evidence retained"
+        ]
+      ],
+      "secondary": [
+        {
+          "label": "Back to holds",
+          "route": "f41.condition-home"
+        }
+      ],
+      "primary": {
+        "label": "View posted disposal",
+        "disabled": true,
+        "reason": "The posted WO-H024 disposal record is not built yet"
+      }
+    },
+    "f41bHoldReturnedRecord": {
+      "type": "detail",
+      "title": "HOL-024 · Returned",
+      "crumbs": [
+        {
+          "label": "Holds and recalls",
+          "route": "f41.condition-home"
+        },
+        {
+          "label": "HOL-024 · Returned"
+        }
+      ],
+      "card": "Condition and traceability",
+      "facts": [
+        [
+          "Hold / inspection",
+          "HOL-024 · INS-H024-F"
+        ],
+        [
+          "Disposition",
+          "RTN-025 · 4 units accepted by supplier"
+        ],
+        [
+          "Approval / dispatch",
+          "Amina Saleh · RET-DN-025"
+        ],
+        [
+          "Retailer physical / saleable",
+          "102 / 102 units"
+        ],
+        [
+          "Location result",
+          "Backroom 30 / shelf 24 / warehouse 48"
+        ],
+        [
+          "Financial status",
+          "Expected credit SAR 10.00; no credit posted by stock resolution"
+        ],
+        [
+          "Hold state",
+          "Resolved by supplier return; not eligible for disposal or release"
+        ],
+        [
+          "Inspection history",
+          "Failed-seal evidence and stock-origin trace retained"
+        ]
+      ],
+      "secondary": [
+        {
+          "label": "Back to holds",
+          "route": "f41.condition-home"
+        }
+      ],
+      "primary": {
+        "label": "View supplier return",
+        "disabled": true,
+        "reason": "The RTN-025 supplier return record is not built yet"
+      }
+    },
+    "f41bHoldReturnInTransit": {
+      "type": "detail",
+      "title": "HOL-024 · Return dispatched",
+      "crumbs": [
+        {
+          "label": "Holds and recalls",
+          "route": "f41.condition-home"
+        },
+        {
+          "label": "Return dispatched"
+        }
+      ],
+      "card": "Condition and traceability",
+      "facts": [
+        [
+          "Hold / inspection",
+          "HOL-024 · INS-H024-F"
+        ],
+        [
+          "Return / dispatch",
+          "RTN-025 / RET-DN-025 · 4 units handed to carrier"
+        ],
+        [
+          "Retailer physical / saleable",
+          "102 / 102 units"
+        ],
+        [
+          "Supplier return in transit",
+          "4 units; supplier receipt pending"
+        ],
+        [
+          "Disposition restriction",
+          "Reserved by this dispatched return; no disposal or release"
+        ],
+        [
+          "Financial status",
+          "Expected credit SAR 10.00; not posted"
+        ],
+        [
+          "Location result",
+          "Backroom 30 / shelf 24 / warehouse 48"
+        ]
+      ],
+      "secondary": [
+        {
+          "label": "Back to holds",
+          "route": "f41.condition-home"
+        }
+      ],
+      "primary": {
+        "label": "View dispatched supplier return",
+        "disabled": true,
+        "reason": "The RTN-025 dispatched return record is not built yet"
+      }
+    },
+    "f41bHoldDispositionConflict": {
+      "type": "detail",
+      "title": "HOL-024 · Disposal pending",
+      "crumbs": [
+        {
+          "label": "Holds and recalls",
+          "route": "f41.condition-home"
+        },
+        {
+          "label": "HOL-024 · Disposal pending"
+        }
+      ],
+      "card": "Condition and traceability",
+      "facts": [
+        [
+          "Hold",
+          "HOL-024 · 4 units"
+        ],
+        [
+          "Active disposition",
+          "WO-H024 · approval pending"
+        ],
+        [
+          "Other dispositions",
+          "Release and supplier return unavailable while this allocation is reserved"
+        ],
+        [
+          "Physical / saleable",
+          "106 / 102 units"
+        ],
+        [
+          "Required next action",
+          "Review the existing disposal request"
+        ]
+      ],
+      "secondary": [
+        {
+          "label": "Back to holds",
+          "route": "f41.condition-home"
+        }
+      ],
+      "primary": {
+        "label": "Open pending disposal",
+        "disabled": true,
+        "reason": "The WO-H024 pending disposal record is not built yet"
+      }
+    },
+    "f41bHoldReturnPending": {
+      "type": "detail",
+      "title": "HOL-024 · Return pending",
+      "crumbs": [
+        {
+          "label": "Holds and recalls",
+          "route": "f41.condition-home"
+        },
+        {
+          "label": "HOL-024 · Return pending"
+        }
+      ],
+      "card": "Condition and traceability",
+      "facts": [
+        [
+          "Hold / inspection",
+          "HOL-024 · INS-H024-F"
+        ],
+        [
+          "Reserved disposition",
+          "RTN-025 · v1 · 4 units"
+        ],
+        [
+          "Approval",
+          "Awaiting Amina Saleh; no dispatch recorded"
+        ],
+        [
+          "Physical / saleable",
+          "106 / 102 units"
+        ],
+        [
+          "Other dispositions",
+          "Release and disposal unavailable while this allocation is reserved"
+        ],
+        [
+          "Financial status",
+          "Expected supplier credit SAR 10.00; not posted"
+        ]
+      ],
+      "secondary": [
+        {
+          "label": "Back to holds",
+          "route": "f41.condition-home"
+        }
+      ],
+      "primary": {
+        "label": "Open pending supplier return",
+        "disabled": true,
+        "reason": "The RTN-025 pending return record is not built yet"
+      }
+    }
+  }
+}

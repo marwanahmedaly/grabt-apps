@@ -1,0 +1,315 @@
+{
+  "_note": "Registers and devices (flow 43, Figma 343:784782 to 346:863968 at 1440; 11 frames copied, the add form and its saving are designed from the same frames). Money is in SAR; stock is counted in units. Business rules: a register has one device; the device cannot be reassigned while a session is open; a register with an open session cannot be archived; a cashier cannot change the register configuration (a manager with register-configuration access must); a register created without a device needs device setup before checkout.",
+  "company": "Al Noor Markets",
+  "branch": "Al Olaya branch",
+  "crumb": "Al Olaya branch",
+  "cashierCrumb": "Al Olaya · RG-001",
+  "user": "Manager",
+  "cashier": {
+    "name": "Mona Hassan Ali",
+    "who": "Cashier"
+  },
+  "list": {
+    "title": "Registers",
+    "subtitle": "{branch}",
+    "add": "Add register",
+    "history": "Sales history",
+    "head": [
+      "Register",
+      "Branch",
+      "Device",
+      "Session",
+      "Status",
+      "Action"
+    ],
+    "rows": [
+      {
+        "name": "Front counter 01 · RG-001",
+        "meta": "Al Olaya · BR-001",
+        "branch": "Al Olaya",
+        "device": "POS-001",
+        "session": "SES-024",
+        "status": "Active",
+        "action": "View register",
+        "route": "detail",
+        "tone": "success"
+      },
+      {
+        "name": "Front counter 02 · RG-002",
+        "meta": "Al Olaya · BR-001",
+        "branch": "Al Olaya",
+        "device": "Unassigned",
+        "session": "None",
+        "status": "Setup required",
+        "action": "View register",
+        "route": "detail",
+        "tone": "warning"
+      }
+    ],
+    "createdToast": "Register created. Device setup is required before checkout."
+  },
+  "detail": {
+    "title": "Front counter 01",
+    "crumbs": [
+      "Registers",
+      "Front counter 01"
+    ],
+    "card": "Register details",
+    "facts": [
+      [
+        "Register",
+        "Front counter 01 · RG-001"
+      ],
+      [
+        "Branch",
+        "Al Olaya · BR-001"
+      ],
+      [
+        "Device",
+        "POS-001 · Connected"
+      ],
+      [
+        "Status",
+        "Active"
+      ],
+      [
+        "Open session",
+        "SES-024"
+      ],
+      [
+        "Cashier",
+        "Mona Hassan Ali"
+      ],
+      [
+        "Opening float",
+        "SAR 100.00"
+      ],
+      [
+        "Session activity",
+        "Register cash only; not attendance"
+      ]
+    ],
+    "back": "Back",
+    "primary": "Edit register",
+    "relatedTitle": "Related records",
+    "related": {
+      "device": "Device"
+    },
+    "archive": "Archive register"
+  },
+  "device": {
+    "title": "POS-001",
+    "crumbs": [
+      "Registers",
+      "POS-001"
+    ],
+    "card": "Assigned device",
+    "facts": [
+      [
+        "Device",
+        "POS-001"
+      ],
+      [
+        "Branch",
+        "Al Olaya · BR-001"
+      ],
+      [
+        "Register",
+        "RG-001"
+      ],
+      [
+        "Connection",
+        "Connected"
+      ],
+      [
+        "Receipt printer",
+        "Printer-001 · Ready"
+      ],
+      [
+        "Open session",
+        "SES-024"
+      ],
+      [
+        "Reassignment",
+        "Blocked while a session is open"
+      ]
+    ],
+    "back": "Back"
+  },
+  "deviceOffline": {
+    "title": "POS-001",
+    "crumbs": [
+      "Registers",
+      "POS-001"
+    ],
+    "card": "Assigned device",
+    "facts": [
+      [
+        "Device",
+        "POS-001"
+      ],
+      [
+        "Branch",
+        "Al Olaya · BR-001"
+      ],
+      [
+        "Register",
+        "RG-001"
+      ],
+      [
+        "Connection",
+        "Unavailable"
+      ],
+      [
+        "Receipt printer",
+        "Cannot be reached"
+      ],
+      [
+        "Sale S-023",
+        "Already paid; do not repeat payment"
+      ],
+      [
+        "Open session",
+        "SES-024 · Preserved"
+      ]
+    ],
+    "banner": "Check the device connection before retrying. Reconnecting does not post a payment.",
+    "back": "Back",
+    "primary": "Retry connection"
+  },
+  "archiveBlocked": {
+    "title": "Register cannot be archived",
+    "crumbs": [
+      "Registers",
+      "Register cannot be archived"
+    ],
+    "card": "Open session must be closed",
+    "facts": [
+      [
+        "Register",
+        "RG-001"
+      ],
+      [
+        "Open session",
+        "SES-024"
+      ],
+      [
+        "Cashier",
+        "Mona Hassan Ali"
+      ],
+      [
+        "Required before archiving",
+        "Close and reconcile the register session"
+      ]
+    ],
+    "banner": "This register has an open session. It must remain available until the session is closed.",
+    "back": "Back"
+  },
+  "edit": {
+    "title": "Edit register",
+    "crumbs": [
+      "Front counter 01",
+      "Edit register"
+    ],
+    "card": "Register details",
+    "name": "Register name",
+    "branch": "Branch",
+    "branchValue": "Al Olaya · BR-001",
+    "device": "Device",
+    "deviceValue": "POS-001 · Assignment locked during open session",
+    "status": "Status",
+    "statusValue": "Active · SES-024 open",
+    "nameError": "Enter a register name.",
+    "cancel": "Cancel",
+    "review": "Review changes",
+    "value": "Front counter 01"
+  },
+  "review": {
+    "title": "Review register changes",
+    "crumbs": [
+      "Front counter 01",
+      "Review register changes"
+    ],
+    "card": "Register changes",
+    "facts": [
+      [
+        "Register",
+        "RG-001"
+      ],
+      [
+        "Name",
+        "{old} → {new}"
+      ],
+      [
+        "Branch",
+        "Al Olaya · BR-001 · Unchanged"
+      ],
+      [
+        "Device",
+        "POS-001 · Unchanged"
+      ],
+      [
+        "Open session",
+        "SES-024 · Preserved"
+      ],
+      [
+        "Historical receipts",
+        "Keep their saved register name"
+      ]
+    ],
+    "back": "Back",
+    "primary": "Save changes",
+    "saving": "Saving…"
+  },
+  "updatedToast": "Register updated.",
+  "newForm": {
+    "title": "Add register",
+    "crumbs": [
+      "Registers",
+      "Add register"
+    ],
+    "card": "Register details",
+    "name": "Register name",
+    "value": "Front counter 02",
+    "branch": "Branch",
+    "branchValue": "Al Olaya · BR-001",
+    "device": "Device",
+    "deviceValue": "Unassigned",
+    "cancel": "Cancel",
+    "review": "Review register"
+  },
+  "discard": {
+    "title": "Discard changes?",
+    "text": "Your unsaved register details will be lost.",
+    "keep": "Keep editing",
+    "discard": "Discard changes"
+  },
+  "denied": {
+    "title": "Register configuration unavailable",
+    "crumbs": [
+      "Register session",
+      "Register configuration unavailable"
+    ],
+    "subtitle": "{cashierCrumb} · Front counter 01",
+    "card": "Permission required",
+    "facts": [
+      [
+        "Role",
+        "Cashier"
+      ],
+      [
+        "Location",
+        "Al Olaya · BR-001"
+      ],
+      [
+        "Register configuration",
+        "Not permitted"
+      ],
+      [
+        "Next step",
+        "Ask a manager with register-configuration access"
+      ]
+    ],
+    "back": "Back"
+  }
+}

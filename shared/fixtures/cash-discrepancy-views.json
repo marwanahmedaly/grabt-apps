@@ -1,0 +1,837 @@
+{
+  "_note": "Cash discrepancy views (flow 47, Sales): the cashier's account and assigned stock after approval and closing, the store manager's account, approved list, approval and history, and the closed receipt, print, sale stock, sale cash and history views. Copied from 15 Figma frames (351:922891 to 354:951292; see the scratchpad capture). The shortage is SAR 1.50 (counted 110.00 against expected 111.50) and stays open until explained. The store manager's cash-difference authority is SAR 2.00 at Al Olaya; self-approval is denied. Designed on the shared designed-page engine.",
+  "branch": "Al Olaya · BR-001",
+  "crumb": "Al Olaya · RG-001",
+  "user": {
+    "name": "Mona Hassan Ali",
+    "who": "Cashier"
+  },
+  "users": {
+    "store": {
+      "name": "Omar Khaled",
+      "who": "Store manager",
+      "crumb": "Al Olaya · Cash reviews"
+    }
+  },
+  "screens": {
+    "profileApproved": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f47.diff-pending"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "Cashier access",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Assigned location",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Register session",
+          "SES-024 · Closing review"
+        ],
+        [
+          "Request",
+          "DIF-024 v1"
+        ],
+        [
+          "Request status",
+          "Approved for closing"
+        ],
+        [
+          "Self-approval",
+          "Not permitted"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f47.diff-pending"
+      }
+    },
+    "stockApproved": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f47.diff-pending"
+        },
+        {
+          "label": "Assigned stock"
+        }
+      ],
+      "card": "Shelf availability",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Location",
+          "Al Olaya · Shelf A-01"
+        ],
+        [
+          "Product",
+          "Fresh yogurt · P-001"
+        ],
+        [
+          "Lot",
+          "YOG-1023"
+        ],
+        [
+          "Saleable shelf quantity",
+          "22 units"
+        ],
+        [
+          "Expiry",
+          "24 Oct 2026"
+        ],
+        [
+          "Confirmed at",
+          "17 Oct 2026, 10:00 · S-023"
+        ],
+        [
+          "Stock permissions",
+          "View only; no move, count or release"
+        ],
+        [
+          "Branch scope",
+          "BR-001 only"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f47.diff-pending"
+      }
+    },
+    "stockClosed": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f47.diff-pending"
+        },
+        {
+          "label": "Assigned stock"
+        }
+      ],
+      "card": "Shelf availability",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Location",
+          "Al Olaya · Shelf A-01"
+        ],
+        [
+          "Product",
+          "Fresh yogurt · P-001"
+        ],
+        [
+          "Lot",
+          "YOG-1023"
+        ],
+        [
+          "Saleable shelf quantity",
+          "22 units"
+        ],
+        [
+          "Expiry",
+          "24 Oct 2026"
+        ],
+        [
+          "Confirmed at",
+          "17 Oct 2026, 10:00 · S-023"
+        ],
+        [
+          "Stock permissions",
+          "View only; no move, count or release"
+        ],
+        [
+          "Branch scope",
+          "BR-001 only"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f47.diff-pending"
+      }
+    },
+    "profileClosed": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f47.diff-pending"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "Cashier access",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Assigned location",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Register session",
+          "SES-024 · Closed"
+        ],
+        [
+          "Request",
+          "DIF-024 v1"
+        ],
+        [
+          "Request status",
+          "Closed with approved shortage"
+        ],
+        [
+          "Self-approval",
+          "Not permitted"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f47.diff-pending"
+      }
+    },
+    "omarProfilePending": {
+      "type": "detail",
+      "as": "store",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "Cash reviews",
+          "route": "f47.diff-omar-pending"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "Cash review authority",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Omar Khaled · EMP-MGR-001"
+        ],
+        [
+          "Role",
+          "Manager"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Cash review authority",
+          "Al Olaya cash differences"
+        ],
+        [
+          "Approval limit",
+          "SAR 2.00 absolute difference"
+        ],
+        [
+          "Self-approval",
+          "Denied"
+        ],
+        [
+          "Current request",
+          "DIF-024 v1"
+        ],
+        [
+          "Decision status",
+          "Awaiting review"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f47.diff-omar-pending"
+      }
+    },
+    "omarProfileApproved": {
+      "type": "detail",
+      "as": "store",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "Cash reviews",
+          "route": "f47.diff-omar-pending"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "Cash review authority",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Omar Khaled · EMP-MGR-001"
+        ],
+        [
+          "Role",
+          "Manager"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Cash review authority",
+          "Al Olaya cash differences"
+        ],
+        [
+          "Approval limit",
+          "SAR 2.00 absolute difference"
+        ],
+        [
+          "Self-approval",
+          "Denied"
+        ],
+        [
+          "Current request",
+          "DIF-024 v1"
+        ],
+        [
+          "Decision status",
+          "Approved; awaiting cashier closure"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f47.diff-omar-approved"
+      }
+    },
+    "omarApproved": {
+      "type": "list",
+      "as": "store",
+      "title": "Cash difference reviews",
+      "sub": "Al Olaya · RG-001 · SES-024",
+      "head": [
+        "Request",
+        "Requested by",
+        "Difference",
+        "Status",
+        "Action"
+      ],
+      "rows": [
+        {
+          "name": "DIF-024",
+          "cells": [
+            "DIF-024 · SES-024",
+            "Mona Hassan Ali · Al Olaya",
+            "−SAR 1.50",
+            "Approved; awaiting cashier closure",
+            "View decision"
+          ],
+          "action": {
+            "label": "View decision",
+            "route": "f47.diff-omar-decision"
+          }
+        }
+      ]
+    },
+    "omarConfirm": {
+      "type": "detail",
+      "as": "store",
+      "title": "Approve exact cash review",
+      "crumbs": [
+        {
+          "label": "Cash reviews",
+          "route": "f47.diff-omar-pending"
+        },
+        {
+          "label": "DIF-024"
+        }
+      ],
+      "card": "Approve DIF-024 v1",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Register session",
+          "RG-001 · SES-024"
+        ],
+        [
+          "Requester",
+          "Mona Hassan Ali"
+        ],
+        [
+          "Expected cash",
+          "SAR 111.50"
+        ],
+        [
+          "Recounted cash",
+          "SAR 110.00"
+        ],
+        [
+          "Difference",
+          "−SAR 1.50"
+        ],
+        [
+          "Reason",
+          "Recount confirmed; possible change error."
+        ],
+        [
+          "Your authority",
+          "Al Olaya · Cash differences up to SAR 2.00"
+        ],
+        [
+          "Approval effect",
+          "Allows this quote to close; does not close it"
+        ]
+      ],
+      "primary": {
+        "label": "Approve exact request",
+        "route": "f47.diff-omar-decision"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f47.diff-omar-review"
+        }
+      ]
+    },
+    "omarHistory": {
+      "type": "detail",
+      "as": "store",
+      "title": "Decision history for DIF-024",
+      "crumbs": [
+        {
+          "label": "Cash reviews",
+          "route": "f47.diff-omar-pending"
+        },
+        {
+          "label": "History"
+        }
+      ],
+      "card": "Review activity",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Request",
+          "DIF-024 · Version 1"
+        ],
+        [
+          "17 Oct, 10:15",
+          "Mona Hassan Ali · Initial count SAR 110.00"
+        ],
+        [
+          "17 Oct, 10:17",
+          "Mona Hassan Ali · Recount SAR 110.00"
+        ],
+        [
+          "17 Oct, 10:18",
+          "Mona Hassan Ali · Submitted shortage SAR 1.50"
+        ],
+        [
+          "17 Oct, 10:20",
+          "Omar Khaled · Approved DIF-024 v1 · CAP-DIFF-001"
+        ],
+        [
+          "Reason",
+          "Recount confirmed; possible change error."
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f47.diff-omar-decision"
+      }
+    },
+    "receiptClosed": {
+      "type": "detail",
+      "title": "Receipt R-023",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f47.diff-pending"
+        },
+        {
+          "label": "Receipt R-023"
+        }
+      ],
+      "card": "Sale details",
+      "intro": "Receipt R-023 for sale S-023, paid in cash.",
+      "facts": [
+        [
+          "Receipt",
+          "R-023 · Sale S-023"
+        ],
+        [
+          "Paid at",
+          "17 Oct 2026, 10:00"
+        ],
+        [
+          "Payment",
+          "Cash · Paid"
+        ],
+        [
+          "Subtotal before tax",
+          "SAR 10.00"
+        ],
+        [
+          "Tax · 15%",
+          "SAR 1.50"
+        ],
+        [
+          "Customer total",
+          "SAR 11.50"
+        ],
+        [
+          "Cash tendered",
+          "SAR 20.00"
+        ],
+        [
+          "Change returned",
+          "SAR 8.50"
+        ],
+        [
+          "Cash retained",
+          "SAR 11.50"
+        ]
+      ],
+      "primary": {
+        "label": "Print receipt",
+        "disabled": true,
+        "reason": "Printing is not built yet."
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f42.sales-home"
+        }
+      ],
+      "links": [
+        {
+          "label": "Stock movement",
+          "route": "f35.move-stock",
+          "role": "related"
+        }
+      ]
+    },
+    "printedClosed": {
+      "type": "detail",
+      "title": "Receipt R-023",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f47.diff-pending"
+        },
+        {
+          "label": "Receipt R-023"
+        }
+      ],
+      "card": "Sale details",
+      "intro": "Receipt R-023 for sale S-023, paid in cash.",
+      "notice": "Receipt sent to printer.",
+      "facts": [
+        [
+          "Receipt",
+          "R-023 · Sale S-023"
+        ],
+        [
+          "Paid at",
+          "17 Oct 2026, 10:00"
+        ],
+        [
+          "Payment",
+          "Cash · Paid"
+        ],
+        [
+          "Subtotal before tax",
+          "SAR 10.00"
+        ],
+        [
+          "Tax · 15%",
+          "SAR 1.50"
+        ],
+        [
+          "Customer total",
+          "SAR 11.50"
+        ],
+        [
+          "Cash tendered",
+          "SAR 20.00"
+        ],
+        [
+          "Change returned",
+          "SAR 8.50"
+        ],
+        [
+          "Cash retained",
+          "SAR 11.50"
+        ]
+      ],
+      "primary": {
+        "label": "Print another copy",
+        "disabled": true,
+        "reason": "Printing is not built yet."
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f42.sales-home"
+        }
+      ],
+      "links": [
+        {
+          "label": "Stock movement",
+          "route": "f35.move-stock",
+          "role": "related"
+        }
+      ]
+    },
+    "printErrorClosed": {
+      "type": "detail",
+      "title": "Receipt R-023",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f47.diff-pending"
+        },
+        {
+          "label": "Receipt R-023"
+        }
+      ],
+      "card": "Sale details",
+      "intro": "Receipt R-023 for sale S-023, paid in cash.",
+      "banner": "The printer could not be reached. This sale is paid. Retrying prints a copy without taking another payment.",
+      "facts": [
+        [
+          "Receipt",
+          "R-023 · Sale S-023"
+        ],
+        [
+          "Paid at",
+          "17 Oct 2026, 10:00"
+        ],
+        [
+          "Payment",
+          "Cash · Paid"
+        ],
+        [
+          "Subtotal before tax",
+          "SAR 10.00"
+        ],
+        [
+          "Tax · 15%",
+          "SAR 1.50"
+        ],
+        [
+          "Customer total",
+          "SAR 11.50"
+        ],
+        [
+          "Cash tendered",
+          "SAR 20.00"
+        ],
+        [
+          "Change returned",
+          "SAR 8.50"
+        ],
+        [
+          "Cash retained",
+          "SAR 11.50"
+        ]
+      ],
+      "primary": {
+        "label": "Retry print",
+        "disabled": true,
+        "reason": "Printing is not built yet."
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f42.sales-home"
+        }
+      ],
+      "links": [
+        {
+          "label": "Stock movement",
+          "route": "f35.move-stock",
+          "role": "related"
+        }
+      ]
+    },
+    "saleStockClosed": {
+      "type": "detail",
+      "title": "Stock movement for S-023",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f47.diff-pending"
+        },
+        {
+          "label": "Stock movement"
+        }
+      ],
+      "card": "Sale stock movement",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Product",
+          "Fresh yogurt · P-001"
+        ],
+        [
+          "Lot",
+          "YOG-1023"
+        ],
+        [
+          "Batch attribution",
+          "Recorded lot barcode"
+        ],
+        [
+          "Location",
+          "BR-001 · Shelf A-01"
+        ],
+        [
+          "Posted at",
+          "17 Oct 2026, 10:00"
+        ],
+        [
+          "Movement",
+          "Sale · −2 units"
+        ],
+        [
+          "Shelf balance",
+          "24 → 22 units"
+        ],
+        [
+          "Assigned branch balance",
+          "58 → 56 units"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f42.sales-home"
+      }
+    },
+    "saleCashClosed": {
+      "type": "detail",
+      "title": "Cash for S-023",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f47.diff-pending"
+        },
+        {
+          "label": "Cash for S-023"
+        }
+      ],
+      "card": "Register cash",
+      "intro": "Opening float is separate from sales revenue.",
+      "facts": [
+        [
+          "Register",
+          "RG-001 · Al Olaya"
+        ],
+        [
+          "Session",
+          "SES-024 · Closed"
+        ],
+        [
+          "Opening float",
+          "SAR 100.00"
+        ],
+        [
+          "Sale cash received",
+          "SAR 20.00"
+        ],
+        [
+          "Change returned",
+          "SAR 8.50"
+        ],
+        [
+          "Net sale cash",
+          "SAR 11.50"
+        ],
+        [
+          "Other cash movements",
+          "SAR 0.00"
+        ],
+        [
+          "Counted closing cash",
+          "SAR 110.00 · Shortage SAR 1.50 (explanation pending)"
+        ]
+      ],
+      "primary": {
+        "label": "Explain difference",
+        "route": "f47.diff-reason"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f42.sales-home"
+        }
+      ]
+    },
+    "historyClosed": {
+      "type": "detail",
+      "title": "History for DIF-024",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f47.diff-pending"
+        },
+        {
+          "label": "Cash review history"
+        }
+      ],
+      "card": "Cash review history",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Request",
+          "DIF-024 · Version 1"
+        ],
+        [
+          "17 Oct, 10:15",
+          "Mona Hassan Ali · Initial count SAR 110.00"
+        ],
+        [
+          "17 Oct, 10:17",
+          "Mona Hassan Ali · Recount SAR 110.00"
+        ],
+        [
+          "17 Oct, 10:18",
+          "Mona Hassan Ali · Submitted shortage SAR 1.50"
+        ],
+        [
+          "17 Oct, 10:20",
+          "Omar Khaled · Approved DIF-024 v1 · CAP-DIFF-001"
+        ],
+        [
+          "17 Oct, 10:22",
+          "Mona Hassan Ali · Closed SES-024 with SAR 110.00"
+        ],
+        [
+          "Reason",
+          "Recount confirmed; possible change error."
+        ],
+        [
+          "Sales and stock",
+          "S-023 and its stock movement unchanged"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f42.sales-home"
+      }
+    }
+  }
+}

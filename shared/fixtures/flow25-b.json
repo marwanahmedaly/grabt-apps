@@ -1,0 +1,264 @@
+{
+  "_note": "Employees and invitations, flow 25 group b (Team area). Built from Figma frames 263:389281, 263:389338, 263:389683, 263:389988, 263:390234, 296:611125 and 333:661846 (read only). The inventory list with the joined toast and the quiet inventory list share one screen; the toast is a state. Left out, per the rules: the account email on the sign-in screen and the Email row on the profile (no email addresses in files), the Show password toggle (no engine control), the toast on the sign-in screen (forms do not render toasts), the Back and Forgot password links on the sign-in screen (targets not built yet), the Youssef Samir crumb and the Back button (target not built yet; Back is browser history only). Sign out and View role access are disabled until their targets are built. Receiver screens use the receiver persona; the employee records use the store persona. Detail screens show the fixture branch as their sub line, so the Rana and Youssef sub lines are not shown. Counts read as units.",
+  "branch": "Al Noor Markets · Central warehouse",
+  "crumb": "Central warehouse",
+  "user": {
+    "name": "Mona Hassan Ali",
+    "who": "Cashier"
+  },
+  "users": {
+    "store": {
+      "name": "Omar Khaled",
+      "who": "Store manager",
+      "crumb": "All assigned locations"
+    },
+    "receiver": {
+      "name": "Nour Adel",
+      "who": "Warehouse receiver",
+      "crumb": "Central warehouse"
+    }
+  },
+  "screens": {
+    "f25bInviteMemberResetDone": {
+      "type": "form",
+      "title": "Sign in to Al Noor Markets",
+      "crumbs": [],
+      "card": "",
+      "fields": [
+        {
+          "id": "password",
+          "kind": "input",
+          "rule": "required",
+          "label": "Password",
+          "value": "••••••••••••"
+        }
+      ],
+      "primary": {
+        "label": "Sign in",
+        "route": "f25.b-inventory-quiet",
+        "needsValid": true
+      }
+    },
+    "f25bReceiverInventory": {
+      "type": "list",
+      "title": "Inventory",
+      "sub": "Al Noor Markets · Central warehouse",
+      "head": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "rows": [
+        {
+          "name": "Fresh yogurt",
+          "cells": [
+            "Fresh yogurt",
+            "P-001 · YOG-1023",
+            "48 units · Cold room · Expires 23 Oct 2026",
+            "Review stock"
+          ],
+          "action": {
+            "label": "Review stock",
+            "route": "f25.b-batch"
+          }
+        }
+      ],
+      "toasts": {
+        "joined": "You joined Al Noor Markets"
+      }
+    },
+    "f25bReceiverBatch": {
+      "type": "detail",
+      "title": "Fresh yogurt · YOG-1023",
+      "crumbs": [
+        {
+          "label": "Inventory",
+          "route": "f25.b-inventory-quiet"
+        },
+        {
+          "label": "Fresh yogurt · YOG-1023"
+        }
+      ],
+      "card": "Assigned warehouse stock",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Product",
+          "Fresh yogurt · P-001"
+        ],
+        [
+          "Batch",
+          "YOG-1023"
+        ],
+        [
+          "Location",
+          "Central warehouse / Cold room"
+        ],
+        [
+          "Saleable stock",
+          "48 units"
+        ],
+        [
+          "Expiry",
+          "23 Oct 2026"
+        ],
+        [
+          "Stock condition",
+          "Saleable"
+        ]
+      ],
+      "primary": {
+        "label": "Back to inventory",
+        "route": "f25.b-inventory-quiet"
+      }
+    },
+    "f25bReceiverProfile": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "Inventory",
+          "route": "f25.b-inventory-quiet"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "Account details",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Name",
+          "Nour Adel"
+        ],
+        [
+          "Business",
+          "Al Noor Markets"
+        ],
+        [
+          "Role",
+          "Warehouse receiver"
+        ],
+        [
+          "Location",
+          "Central warehouse"
+        ]
+      ],
+      "secondary": [
+        {
+          "label": "Back to inventory",
+          "route": "f25.b-inventory-quiet"
+        }
+      ],
+      "primary": {
+        "label": "Sign out",
+        "route": "f25.a-accept-member-signin"
+      }
+    },
+    "f25bEmployeeRana": {
+      "type": "detail",
+      "title": "Rana Adel",
+      "crumbs": [
+        {
+          "label": "Team",
+          "route": "f25.team-home"
+        },
+        {
+          "label": "Rana Adel"
+        }
+      ],
+      "card": "Employee overview",
+      "facts": [
+        [
+          "Employee",
+          "Rana Adel"
+        ],
+        [
+          "Employee ID",
+          "EMP-INV-001"
+        ],
+        [
+          "Role",
+          "Inventory approver"
+        ],
+        [
+          "Membership",
+          "Active"
+        ],
+        [
+          "Locations",
+          "Central warehouse and Al Olaya branch"
+        ],
+        [
+          "Authority",
+          "Approve scoped transfer, count, write-off and release requests"
+        ],
+        [
+          "Data scope",
+          "Assigned stock, condition and approval records with relevant loss costs"
+        ]
+      ],
+      "secondary": [
+        {
+          "label": "Back to team",
+          "route": "f25.team-home"
+        }
+      ],
+      "primary": {
+        "label": "View role access",
+        "route": "f26.a-inventory-approver"
+      }
+    },
+    "f25bEmployeeYoussefCountAccess": {
+      "type": "detail",
+      "title": "Youssef Samir · Count access",
+      "crumbs": [],
+      "card": "Individual count access",
+      "intro": "Individual WH-001 counting grant for Youssef Samir. Other warehouse receivers do not inherit this access.",
+      "facts": [
+        [
+          "Applies to locations",
+          "Central warehouse · WH-001"
+        ],
+        [
+          "Receive deliveries",
+          "Allowed"
+        ],
+        [
+          "Place stock",
+          "Allowed"
+        ],
+        [
+          "Record assigned warehouse counts",
+          "Allowed · Individual grant"
+        ],
+        [
+          "Count other locations",
+          "Denied"
+        ],
+        [
+          "Approve stock adjustments",
+          "Denied"
+        ],
+        [
+          "View purchase costs",
+          "Denied"
+        ],
+        [
+          "Manage employee access",
+          "Denied"
+        ],
+        [
+          "Assign counts to other staff",
+          "Denied"
+        ]
+      ],
+      "footnote": "This individual grant applies only to active membership and assigned WH-001 counts. It grants no adjustment approval.",
+      "primary": {
+        "label": "View grant history",
+        "route": "f27.activity-count-access"
+      }
+    }
+  }
+}

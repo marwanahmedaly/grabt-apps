@@ -1,0 +1,25 @@
+{
+  "_note": "Notifications inbox (flow 17, Figma 50:188898). It opens from the bell in the top bar. The alerts are read from the stores; only the page copy and the renewal reminder examples are here.",
+  "user": "Manager",
+  "branchName": "Al Olaya branch",
+  "title": "Notifications",
+  "sub": "Your alerts · Al Olaya · 18 Oct 2026",
+  "manage": "Manage notifications",
+  "back": "Back to notifications",
+  "empty": {
+    "title": "You are all caught up",
+    "text": "New alerts appear here when something needs you."
+  },
+  "loading": "Loading notifications…",
+  "failed": {
+    "title": "Notifications did not load",
+    "text": "Check the connection and try again."
+  },
+  "tryAgain": "Try again",
+  "prefsTitle": "Notification settings",
+  "prefsText": "Which alerts reach you. You change them in Settings.",
+  "openSettings": "Open settings",
+  "reminderChip": "Subscription",
+  "reminderAction": "Open plan and fees",
+  "reminderNote": "In this prototype, these reminders show when they would arrive; none is sent."
+}

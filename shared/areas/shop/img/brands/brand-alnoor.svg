@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- Al Noor Markets: a simple mark made for this prototype. Noor means light, so a rising sun. -->
+  <circle cx="60" cy="60" r="58" fill="#1f6f4a"/>
+  <path d="M34 72a26 26 0 0 1 52 0z" fill="#f5c542"/>
+  <g stroke="#f5c542" stroke-width="6" stroke-linecap="round">
+    <path d="M60 36V24"/><path d="M39 45l-8-9"/><path d="M81 45l8-9"/><path d="M26 63l-10-3"/><path d="M94 63l10-3"/>
+  </g>
+  <rect x="26" y="78" width="68" height="7" rx="3.5" fill="#ffffff"/>
+  <rect x="38" y="91" width="44" height="7" rx="3.5" fill="#ffffff"/>
+</svg>

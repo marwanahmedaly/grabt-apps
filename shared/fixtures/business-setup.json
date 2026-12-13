@@ -1,0 +1,137 @@
+{
+  "_note": "Business details (flow 22). The logo on file is placeholder artwork for the example business (business-logo-sample.png), not a real brand. A logo picked on the form is kept only for this draft in the browser, until the save. The shop prices (fixtures/shop-copy.json, money) are in SAR, the same currency as this reporting.",
+  "company": "Al Noor Markets",
+  "scope": "All assigned locations",
+  "user": "Manager",
+  "crumbRoot": "Settings",
+  "homeTitle": "Business setup",
+  "homeCrumb": "Business setup",
+  "cards": [
+    {
+      "id": "business",
+      "name": "Business details",
+      "meta": "Business setup",
+      "summary": "Trading name, time zone and reporting currency",
+      "action": "Review details"
+    },
+    {
+      "id": "locations",
+      "name": "Operating locations",
+      "meta": "Locations",
+      "summary": "Branches, warehouses and storage hierarchy",
+      "action": "Manage locations"
+    },
+    {
+      "id": "team",
+      "name": "Team access",
+      "meta": "Team",
+      "summary": "Employees, invitations and scoped permissions",
+      "action": "Manage team"
+    },
+    {
+      "id": "catalog",
+      "name": "Product catalog",
+      "meta": "Products",
+      "summary": "Add or import product identities before receiving stock",
+      "action": "Open products"
+    },
+    {
+      "id": "activity",
+      "name": "Activity history",
+      "meta": "Activity",
+      "summary": "Changes made to settings, with who made them and when",
+      "action": "View activity"
+    },
+    {
+      "id": "personal",
+      "name": "Personal settings",
+      "meta": "Your account",
+      "summary": "Personal settings are not built in this prototype yet."
+    },
+    {
+      "id": "integrations",
+      "name": "Integrations",
+      "meta": "Integrations",
+      "summary": "Connected apps and services",
+      "action": "Open integrations"
+    },
+    {
+      "id": "subscription",
+      "name": "Plan and fees",
+      "meta": "Plan",
+      "summary": "Your plan, its price and when it renews",
+      "action": "Open plan and fees"
+    }
+  ],
+  "denyNote": "Ask the owner to change this.",
+  "errors": {
+    "title": "Could not load settings.",
+    "text": "Check the connection, then try again.",
+    "retry": "Retry"
+  },
+  "toasts": {
+    "businessSaved": "Business details saved"
+  },
+  "details": {
+    "title": "Business details",
+    "crumb": "Business details",
+    "cardTitle": "Business information",
+    "fields": {
+      "name": "Trading name (required)",
+      "tz": "Business time zone",
+      "currency": "Reporting currency",
+      "email": "Contact email",
+      "logo": "Business logo"
+    },
+    "timezones": [
+      "Asia/Riyadh",
+      "Asia/Dubai",
+      "Asia/Bahrain"
+    ],
+    "currencies": [
+      "SAR",
+      "AED",
+      "USD"
+    ],
+    "defaults": {
+      "name": "Al Noor Markets",
+      "tz": "Asia/Riyadh",
+      "currency": "SAR",
+      "email": "owner@alnoor.example",
+      "logo": "sample"
+    },
+    "logoHelp": "PNG, JPG or SVG.",
+    "logoAdd": "Upload logo",
+    "logoReplace": "Replace logo",
+    "logoRemove": "Remove logo",
+    "logoAlt": "Business logo",
+    "logoEmpty": "No business logo added",
+    "logoFacts": {
+      "sample": "On file",
+      "upload": "Uploaded",
+      "none": "Not added"
+    },
+    "logoInvalid": "Choose a PNG, JPG or SVG file.",
+    "logoNotKept": "This logo could not be kept for this draft. Try again.",
+    "sampleLogo": "business-logo-sample.png",
+    "invalidField": "Enter the trading name.",
+    "invalidBox": "Enter the required business name.",
+    "errorBox": "The changes were not saved. Your details are still here.",
+    "cancel": "Cancel",
+    "review": "Review changes",
+    "back": "Back",
+    "save": "Save changes",
+    "saving": "Saving…",
+    "retry": "Retry review",
+    "reviewTitle": "Review business details",
+    "reviewCardTitle": "Business information",
+    "reviewText": "Confirm the business information before saving.",
+    "reviewFacts": {
+      "name": "Trading name",
+      "tz": "Time zone",
+      "currency": "Reporting currency",
+      "email": "Contact",
+      "logo": "Business logo"
+    }
+  }
+}

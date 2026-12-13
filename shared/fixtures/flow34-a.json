@@ -1,0 +1,305 @@
+{
+  "_note": "Putaway placements (flow 34, group A): Figma 293:529293 to 293:541929 at 1440, 21 frames, read as text. The frames use an old unit word; this page says units. Kept: the placement form (the Movement details card, scans, quantity, the destination menu open or closed), the storage change on the cold shelf, the wrong source scan, the Discard changes dialog, the Review placement facts, the stock and task lists with their toasts, the placement records and the complete record. Rules: only accepted stock is placed (108 units at the receiving bay); the source scan must be WH-001/receiving and the destination scan must match the selected destination; the quantity is whole units from 1 to the units still at receiving; a destination whose storage is now ambient cannot take chilled stock. Figures add up: receiving after = accepted - placed before - moved; destination after = placed before + moved. Not in these frames, so not written here: the quantity and destination-scan messages and the saving state. Routes live in flows.json (views and screens name route IDs).",
+  "branch": "Al Noor Markets · Central warehouse",
+  "crumb": "Central warehouse",
+  "user": {
+    "name": "Manager",
+    "who": "Manager"
+  },
+  "task": "PUT-024",
+  "product": "Fresh yogurt",
+  "productCode": "P-001",
+  "lot": "YOG-1023",
+  "expiry": "23 Oct 2026",
+  "accepted": 108,
+  "source": {
+    "name": "Receiving bay · WH-001/receiving",
+    "code": "WH-001/receiving"
+  },
+  "destinations": {
+    "cold": {
+      "name": "Cold room · WH-001/cold",
+      "code": "WH-001/cold"
+    },
+    "shelf": {
+      "name": "Cold shelf C-01 · WH-001/cold/C-01",
+      "code": "WH-001/cold/C-01",
+      "menuName": "Cold shelf C-01 (ambient)"
+    }
+  },
+  "screens": {
+    "form": {
+      "type": "form",
+      "title": "Place accepted stock",
+      "crumbs": [
+        "Putaway",
+        "Place accepted stock"
+      ],
+      "crumbRoute": "f34.putaway-queue",
+      "card": "Movement details",
+      "task": "Task",
+      "productLot": "Product / batch",
+      "source": "Source location",
+      "destination": "Destination location",
+      "qty": "Quantity (units)",
+      "scanSource": "Scanned source code",
+      "scanDest": "Scanned destination code",
+      "expiry": "Expiry",
+      "rules": {
+        "qty": "count",
+        "scanSource": "required",
+        "scanDest": "required"
+      },
+      "helpSource": "Scan the source first, then the selected destination.",
+      "helpDest": "Scan the selected destination before continuing.",
+      "wrongSource": "Scan the receiving-bay source WH-001/receiving.",
+      "storage": "This destination is now classified Ambient; the product requires Chilled.",
+      "storageBanner": "Destination storage settings changed. Choose a compatible location and rescan it.",
+      "cancel": "Cancel",
+      "review": "Review placement",
+      "discard": {
+        "title": "Discard changes?",
+        "text": "The unsaved changes in this task will be discarded.",
+        "keep": "Keep editing",
+        "leave": "Discard changes"
+      }
+    },
+    "review": {
+      "type": "review",
+      "title": "Review placement",
+      "crumbs": [
+        "Placement",
+        "Review placement"
+      ],
+      "card": "Movement to post",
+      "facts": [
+        [
+          "Product / batch",
+          "{productCode} · {lot}"
+        ],
+        [
+          "From",
+          "{source}"
+        ],
+        [
+          "To",
+          "{dest}"
+        ],
+        [
+          "Move quantity",
+          "{move} units"
+        ],
+        [
+          "Receiving quantity after placement",
+          "{after} units"
+        ],
+        [
+          "Destination lot quantity after placement",
+          "{destAfter} units"
+        ],
+        [
+          "Expiry",
+          "{expiry}"
+        ],
+        [
+          "Business stock",
+          "Unchanged by an internal placement"
+        ]
+      ],
+      "back": "Back to movement",
+      "confirm": "Confirm placement"
+    },
+    "shelfStock": {
+      "type": "list",
+      "title": "Warehouse stock",
+      "crumbs": [
+        "Inventory",
+        "Warehouse stock"
+      ],
+      "crumbRoute": "f34.inventory-home",
+      "row": {
+        "name": "Fresh yogurt",
+        "meta": "YOG-1023 · Cold shelf C-01",
+        "summary": "108 units · 12 free shelf places · Receiving balance 0",
+        "action": "Open putaway",
+        "route": "f34.a-shelf-record"
+      },
+      "toast": "108 units placed on cold shelf C-01"
+    },
+    "partialQueue": {
+      "type": "list",
+      "title": "Putaway tasks",
+      "crumbs": [
+        "Putaway",
+        "Putaway tasks"
+      ],
+      "crumbRoute": "f34.inventory-home",
+      "row": {
+        "name": "PUT-024",
+        "meta": "Partially placed · YOG-1023",
+        "summary": "60 in cold room · 48 remain in receiving",
+        "action": "Place remaining 48",
+        "route": "f34.a-remaining-ready"
+      },
+      "related": {
+        "title": "Related records",
+        "items": [
+          {
+            "label": "Current placement record",
+            "route": "f34.a-partial-record"
+          }
+        ]
+      },
+      "toast": "60 units placed; 48 still awaiting placement"
+    },
+    "shelfRecord": {
+      "type": "detail",
+      "title": "PUT-024 · Placement record",
+      "crumbs": [
+        "Putaway",
+        "PUT-024 · Placement record"
+      ],
+      "crumbRoute": "f34.putaway-queue",
+      "card": "Posted movement",
+      "facts": [
+        [
+          "Product / batch",
+          "P-001 · YOG-1023"
+        ],
+        [
+          "From",
+          "Receiving bay · WH-001/receiving"
+        ],
+        [
+          "To",
+          "Cold shelf C-01 · WH-001/cold/C-01"
+        ],
+        [
+          "Move quantity",
+          "108 units"
+        ],
+        [
+          "Receiving quantity after placement",
+          "0 units"
+        ],
+        [
+          "Destination lot quantity after placement",
+          "108 units"
+        ],
+        [
+          "Expiry",
+          "23 Oct 2026"
+        ],
+        [
+          "Business stock",
+          "Unchanged by an internal placement"
+        ]
+      ],
+      "buttons": [
+        {
+          "label": "Back to stock",
+          "route": "f34.a-shelf-saved",
+          "primary": true
+        }
+      ]
+    },
+    "partialRecord": {
+      "type": "detail",
+      "title": "PUT-024 · Partial placement",
+      "crumbs": [
+        "Putaway",
+        "PUT-024 · Partial placement"
+      ],
+      "crumbRoute": "f34.putaway-queue",
+      "card": "Posted movement",
+      "facts": [
+        [
+          "Product / batch",
+          "P-001 · YOG-1023"
+        ],
+        [
+          "From",
+          "Receiving bay · WH-001/receiving"
+        ],
+        [
+          "To",
+          "Cold room · WH-001/cold"
+        ],
+        [
+          "Move quantity",
+          "60 units"
+        ],
+        [
+          "Receiving quantity after placement",
+          "48 units"
+        ],
+        [
+          "Destination lot quantity after placement",
+          "60 units"
+        ],
+        [
+          "Expiry",
+          "23 Oct 2026"
+        ],
+        [
+          "Business stock",
+          "Unchanged by an internal placement"
+        ]
+      ],
+      "buttons": [
+        {
+          "label": "Back to task queue",
+          "route": "f34.a-partial-saved"
+        },
+        {
+          "label": "Continue remaining placement",
+          "route": "f34.a-remaining-ready",
+          "primary": true
+        }
+      ]
+    },
+    "complete": {
+      "type": "detail",
+      "title": "PUT-024 · Complete",
+      "crumbs": [
+        "Putaway",
+        "PUT-024 · Complete"
+      ],
+      "crumbRoute": "f34.putaway-queue",
+      "card": "Putaway record",
+      "facts": [
+        [
+          "Product / batch",
+          "P-001 · YOG-1023"
+        ],
+        [
+          "Placed in cold room",
+          "108 units"
+        ],
+        [
+          "Still in receiving",
+          "0 units"
+        ],
+        [
+          "Task",
+          "Complete"
+        ],
+        [
+          "Internal movement history",
+          "Lot and expiry retained"
+        ]
+      ],
+      "buttons": [
+        {
+          "label": "Back to stock",
+          "route": "f2.view-inventory"
+        },
+        {
+          "label": "View warehouse stock",
+          "route": "f2.view-inventory",
+          "primary": true
+        }
+      ]
+    }
+  }
+}

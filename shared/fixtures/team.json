@@ -1,0 +1,400 @@
+{
+  "_note": "Team (flow 25 Employees and invitations, flow 26 Roles and permissions). Figma 257:533545 to 257:563041 at 1440. The resent, expired, revoked and saving states are designed. A member or role with a record screen has View details; one without has no button.",
+  "user": "Manager",
+  "crumb": "All assigned locations",
+  "company": "Al Noor Markets",
+  "scope": "All assigned locations",
+  "title": "Team",
+  "searchLabel": "Search",
+  "searchPlaceholder": "Search team members",
+  "filterLabel": "All members",
+  "filterOptions": [
+    {
+      "value": "all",
+      "label": "All members"
+    },
+    {
+      "value": "pending",
+      "label": "Pending invitations"
+    }
+  ],
+  "invite": "Invite employee",
+  "viewDetails": "View details",
+  "members": [
+    {
+      "name": "Sara Ali",
+      "meta": "Business owner",
+      "summary": "Active · Business-wide access",
+      "route": "f25.a-sara"
+    },
+    {
+      "name": "Omar Khaled",
+      "meta": "Manager",
+      "summary": "Active · Assigned branches",
+      "route": "f25.a-omar"
+    },
+    {
+      "name": "Mona Hassan",
+      "meta": "Cashier · Al Olaya branch",
+      "summary": "Active · Refunds require approval",
+      "route": "f25.a-active"
+    },
+    {
+      "name": "Youssef Samir",
+      "meta": "Warehouse receiver · Central warehouse",
+      "summary": "Active · Receiving, putaway and individually granted warehouse counts",
+      "route": "f25.a-youssef"
+    },
+    {
+      "name": "Layla Mansour",
+      "meta": "Buyer · Central warehouse",
+      "summary": "Active · Assigned purchasing access"
+    },
+    {
+      "name": "Amina Saleh",
+      "meta": "Returns approver · WH-001 and BR-001",
+      "summary": "Active · Assigned purchasing access"
+    },
+    {
+      "name": "Rana Adel",
+      "meta": "Inventory approver · Warehouse and Al Olaya",
+      "summary": "Active · Independent transfer and stock-variance approval"
+    }
+  ],
+  "pending": {
+    "id": "nour",
+    "name": "Nour Adel",
+    "email": "nour@alnoor.example",
+    "role": "Warehouse receiver",
+    "locations": "Central warehouse",
+    "meta": "Warehouse receiver · Central warehouse",
+    "summary": "Invitation pending · nour@alnoor.example"
+  },
+  "noMatch": {
+    "title": "No members match.",
+    "text": "Clear the search or the filter to see every member.",
+    "clear": "Clear search"
+  },
+  "invitation": {
+    "title": "Invite employee",
+    "formTitle": "Employee invitation",
+    "fields": {
+      "name": "Full name (required)",
+      "email": "Email (required)",
+      "role": "Role",
+      "locations": "Assigned locations"
+    },
+    "roles": [
+      "Warehouse receiver",
+      "Cashier",
+      "Buyer",
+      "Returns approver",
+      "Inventory approver",
+      "Manager"
+    ],
+    "locations": [
+      "Central warehouse",
+      "Al Olaya branch",
+      "Al Malaz branch",
+      "Dammam branch"
+    ],
+    "emailError": "Enter a valid email address.",
+    "invalidBanner": "Check the employee email address.",
+    "errorBanner": "The invitation was not sent. The details are retained.",
+    "review": "Review invitation",
+    "retry": "Retry invitation",
+    "send": "Send invitation",
+    "sending": "Sending…",
+    "cancel": "Cancel",
+    "back": "Back",
+    "reviewTitle": "Employee overview",
+    "reviewText": "Review this record and its current status.",
+    "access": {
+      "Warehouse receiver": "Receive deliveries and complete putaway",
+      "Cashier": "Process sales; refunds require approval",
+      "Buyer": "Prepare purchasing requests",
+      "Returns approver": "Approve supplier returns",
+      "Inventory approver": "Approve stock adjustments",
+      "Manager": "Branch operations"
+    },
+    "restricted": "No payment or role-management access",
+    "reviewLabels": {
+      "access": "Access",
+      "restricted": "Restricted"
+    },
+    "needValid": "Enter a full name and a valid email address to continue."
+  },
+  "employee": {
+    "labels": {
+      "employee": "Employee",
+      "email": "Email",
+      "role": "Role",
+      "locations": "Locations",
+      "membership": "Membership",
+      "access": "Access granted"
+    },
+    "text": "Review this record and its current status.",
+    "status": {
+      "pending": {
+        "membership": "Invitation pending",
+        "access": "Only after invitation acceptance",
+        "primary": "Resend invitation",
+        "link": "Revoke invitation"
+      },
+      "resent": {
+        "membership": "Invitation pending",
+        "access": "Only after invitation acceptance",
+        "primary": "Revoke invitation"
+      },
+      "expired": {
+        "membership": "Invitation expired",
+        "access": "None",
+        "primary": "Send a new invitation"
+      },
+      "revoked": {
+        "membership": "Revoked invitation",
+        "access": "None",
+        "primary": "Invite again"
+      }
+    },
+    "back": "Back",
+    "backToTeam": "Back to team",
+    "dialog": {
+      "title": "Revoke invitation?",
+      "employee": "Employee: Nour Adel",
+      "email": "Email: nour@alnoor.example",
+      "effect": "Effect: The invitation link will no longer grant access",
+      "history": "History: Invitation activity will be retained",
+      "revoke": "Revoke invitation",
+      "keep": "Keep invitation"
+    },
+    "person": "Nour Adel",
+    "linkFor": "for {person}"
+  },
+  "roles": {
+    "title": "Roles and permissions",
+    "crumb": "Roles and permissions",
+    "viewCashier": "View cashier role",
+    "cards": [
+      {
+        "id": "cashier",
+        "name": "Cashier",
+        "scope": "Assigned branches",
+        "summary": "Sales allowed; refunds and custom discounts require approval",
+        "action": "View details",
+        "route": "f26.role-cashier-detail"
+      },
+      {
+        "id": "receiver",
+        "name": "Receiver",
+        "scope": "Assigned warehouses",
+        "summary": "Receiving, placement and assigned stock tasks",
+        "action": "View details",
+        "route": "f26.role-receiver"
+      },
+      {
+        "id": "manager",
+        "name": "Manager",
+        "scope": "Assigned branches",
+        "summary": "Branch operations and explicit approval capabilities",
+        "action": "View details",
+        "route": "f26.role-manager"
+      },
+      {
+        "id": "owner",
+        "name": "Owner",
+        "scope": "Business-wide",
+        "summary": "Protected ownership and administration"
+      },
+      {
+        "id": "buyer",
+        "name": "Buyer",
+        "scope": "Central warehouse",
+        "summary": "Prepare purchasing requests · No self-approval"
+      },
+      {
+        "id": "returns",
+        "name": "Returns approver",
+        "scope": "Central warehouse",
+        "summary": "Approve others and record authorized supplier-return logistics in WH-001 and BR-001"
+      },
+      {
+        "id": "inventory",
+        "name": "Inventory approver",
+        "scope": "Warehouse and Al Olaya",
+        "summary": "Exact requests · No self-approval"
+      }
+    ],
+    "searchPlaceholder": "Search roles"
+  },
+  "cashier": {
+    "crumbs": [
+      "Roles and permissions",
+      "Cashier role"
+    ],
+    "title": "Cashier role",
+    "cardTitle": "Cashier access",
+    "text": "Assigned branch: Al Olaya. Review action authority and approval requirements.",
+    "applies": "Applies to locations",
+    "appliesValue": "Al Olaya branch",
+    "rows": [
+      {
+        "label": "Process sales",
+        "value": "Allowed"
+      },
+      {
+        "label": "Apply custom discounts",
+        "value": "Approval required"
+      },
+      {
+        "label": "Issue refunds",
+        "refund": true
+      },
+      {
+        "label": "Record stock counts",
+        "value": "Denied"
+      },
+      {
+        "label": "View purchase costs",
+        "value": "Denied"
+      },
+      {
+        "label": "Manage staff access",
+        "value": "Denied"
+      },
+      {
+        "label": "View other branches",
+        "value": "Denied"
+      },
+      {
+        "label": "Approve own requests",
+        "value": "Denied"
+      }
+    ],
+    "notice": "Approval-required actions must be approved by an authorized manager. Below-cost discounts keep their separate exact-price approval.",
+    "backToRoles": "Back to roles",
+    "relatedTitle": "Related records",
+    "change": "Change refund permission",
+    "approval": {
+      "label": "Refund approval limit",
+      "route": "f26.a-approval-policy-100"
+    }
+  },
+  "refund": {
+    "label": "Issue refunds",
+    "options": [
+      {
+        "value": "allowed",
+        "label": "Allowed"
+      },
+      {
+        "value": "approval",
+        "label": "Approval required"
+      },
+      {
+        "value": "denied",
+        "label": "Denied"
+      }
+    ],
+    "current": "approval",
+    "crumbs": [
+      "Cashier role",
+      "Refund permission"
+    ],
+    "title": "Change refund permission",
+    "cardTitle": "Refund and related access",
+    "text": "Choose the cashier refund rule. Other role access stays as shown.",
+    "cancel": "Cancel",
+    "review": "Review permissions",
+    "save": "Save permissions",
+    "saving": "Saving…",
+    "reviewCrumbs": [
+      "Refund permission",
+      "Review change"
+    ],
+    "reviewTitle": "Review permission changes",
+    "reviewCard": "Access summary",
+    "reviewText": "Changes affect members assigned to this role. Historical approvals remain recorded.",
+    "reviewTextAllowed": "Confirm the increase in refund authority before saving.",
+    "allowedValue": "Allowed without manager approval",
+    "approvalValue": "Approval required",
+    "deniedValue": "Denied",
+    "back": "Back",
+    "needChange": "Choose a different rule to review."
+  },
+  "roleDetails": {
+    "receiver": {
+      "crumbs": [
+        "Roles and permissions",
+        "Warehouse receiver role"
+      ],
+      "title": "Warehouse receiver role",
+      "card": "Access summary",
+      "facts": [
+        {
+          "label": "Scope",
+          "value": "Assigned warehouses"
+        },
+        {
+          "label": "Receive deliveries",
+          "value": "Allowed"
+        },
+        {
+          "label": "Place stock",
+          "value": "Allowed"
+        },
+        {
+          "label": "Payments",
+          "value": "Denied"
+        },
+        {
+          "label": "Manage staff access",
+          "value": "Denied"
+        },
+        {
+          "label": "Assigned stock counts",
+          "value": "Explicit employee grant required"
+        },
+        {
+          "label": "Stock adjustment approval",
+          "value": "Denied"
+        }
+      ]
+    },
+    "manager": {
+      "crumbs": [
+        "Roles and permissions",
+        "Manager role"
+      ],
+      "title": "Manager role",
+      "card": "Access summary",
+      "text": "Review this record and its current status.",
+      "facts": [
+        {
+          "label": "Scope",
+          "value": "Assigned branches"
+        },
+        {
+          "label": "Branch operations",
+          "value": "Allowed"
+        },
+        {
+          "label": "Approvals",
+          "value": "Explicit capability and limits required"
+        },
+        {
+          "label": "Business ownership",
+          "value": "Denied"
+        }
+      ]
+    },
+    "back": "Back",
+    "view": "View roles"
+  },
+  "toasts": {
+    "sent": "Invitation sent",
+    "resent": "Invitation sent again.",
+    "revoked": "Invitation revoked. Its activity is kept.",
+    "saved": "Refund permission saved."
+  }
+}

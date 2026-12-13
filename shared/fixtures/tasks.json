@@ -1,0 +1,31 @@
+{
+  "_note": "Tasks (flow 50). No Figma frame: designed from the shared patterns. Ticking a task records it for the day; saving a new task returns to the list with a toast. 24 Nov 2026 (UX audit): the page is called Tasks (no checklist feature yet), a task has an assignee, and its due date is chosen with the shared date field.",
+  "user": "Manager",
+  "branchName": "Al Olaya branch",
+  "crumbs": [{"label": "Dashboard"}, {"label": "Tasks"}],
+  "title": "Tasks",
+  "sub": "Al Olaya branch · 18 Oct 2026",
+  "tasks": [
+    {"id": "t1", "title": "Count chiller shelves", "who": "Omar Khaled", "due": "Today"},
+    {"id": "t2", "title": "Check expiry labels on the yogurt shelf", "who": "Mona Hassan", "due": "Today"},
+    {"id": "t3", "title": "Confirm the banana delivery", "who": "Sara Ali", "due": "Tomorrow"}
+  ],
+  "doneLabel": "Done",
+  "progress": "{done} of {total} done",
+  "add": "Add task",
+  "empty": {"title": "No tasks yet", "text": "Add a task for the shift and tick it off here."},
+  "formTitle": "New task",
+  "nameLabel": "Task",
+  "nameHelp": "Required. Say what needs doing.",
+  "whoLabel": "Assigned to",
+  "assignees": [
+    {"value": "omar", "label": "Omar Khaled"},
+    {"value": "mona", "label": "Mona Hassan"},
+    {"value": "sara", "label": "Sara Ali"}
+  ],
+  "dueLabel": "Due date (optional)",
+  "save": "Save task",
+  "saving": "Saving…",
+  "cancel": "Cancel",
+  "toast": "Task added to the list."
+}

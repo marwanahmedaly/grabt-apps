@@ -1,0 +1,217 @@
+{
+  "_note": "Illustrative example data, fixed for the prototype. Rows and values are the ones shown in the Figma Products screens (read 6 Nov 2026).",
+  "branch": "Al Olaya branch",
+  "date": "18 Oct 2026",
+  "user": "Manager",
+  "pageSize": 6,
+  "categories": [
+    "Dairy",
+    "Produce",
+    "Bakery",
+    "Drinks",
+    "Pantry",
+    "Sweets"
+  ],
+  "products": [
+    {
+      "code": "P-001",
+      "name": "Fresh yogurt",
+      "barcode": "6281005566778",
+      "category": "Dairy",
+      "batches": 1,
+      "onHand": 40,
+      "price": "5.00",
+      "unit": "Cup",
+      "supplier": "Al Safi Dairy",
+      "image": "yogurt"
+    },
+    {
+      "code": "P-002",
+      "name": "Fresh milk",
+      "barcode": "6281009876543",
+      "category": "Dairy",
+      "batches": 1,
+      "onHand": 30,
+      "price": "6.50",
+      "unit": "Bottle",
+      "supplier": "Al Safi Dairy",
+      "image": "milk"
+    },
+    {
+      "code": "P-003",
+      "name": "Bananas",
+      "barcode": "6281001234567",
+      "category": "Produce",
+      "batches": 1,
+      "onHand": 50,
+      "price": "4.25",
+      "unit": "Kilogram",
+      "supplier": "Gulf Fresh Produce",
+      "image": "bananas"
+    },
+    {
+      "code": "P-004",
+      "name": "White bread",
+      "barcode": "6281009988776",
+      "category": "Bakery",
+      "batches": 1,
+      "onHand": 8,
+      "price": "3.50",
+      "unit": "Loaf",
+      "supplier": "Riyadh Bakeries",
+      "image": "bread"
+    },
+    {
+      "code": "P-005",
+      "name": "Oranges",
+      "barcode": "6281001122334",
+      "category": "Produce",
+      "batches": 1,
+      "onHand": 50,
+      "price": "5.00",
+      "unit": "Kilogram",
+      "supplier": "Gulf Fresh Produce",
+      "image": "oranges"
+    },
+    {
+      "code": "P-006",
+      "name": "Apples",
+      "barcode": null,
+      "category": "Produce",
+      "batches": 1,
+      "onHand": 42,
+      "price": "7.00",
+      "unit": "Kilogram",
+      "supplier": "Gulf Fresh Produce",
+      "image": "apples"
+    },
+    {
+      "code": "P-007",
+      "name": "Cheddar cheese",
+      "barcode": null,
+      "category": "Dairy",
+      "batches": 1,
+      "onHand": 18,
+      "price": "18.00",
+      "unit": "Kilogram",
+      "supplier": "Al Safi Dairy",
+      "image": "cheese"
+    },
+    {
+      "code": "P-008",
+      "name": "Eggs",
+      "barcode": null,
+      "category": "Dairy",
+      "batches": 1,
+      "onHand": 22,
+      "price": "14.00",
+      "unit": "Pack",
+      "supplier": "Sunrise Farms",
+      "image": "eggs"
+    },
+    {
+      "code": "P-009",
+      "name": "Pasta",
+      "barcode": null,
+      "category": "Pantry",
+      "batches": 1,
+      "onHand": 60,
+      "price": "8.50",
+      "unit": "Pack",
+      "supplier": "Najd Pantry Supply",
+      "image": "pasta"
+    },
+    {
+      "code": "P-010",
+      "name": "Chocolate",
+      "barcode": null,
+      "category": "Sweets",
+      "batches": 1,
+      "onHand": 75,
+      "price": "9.00",
+      "unit": "Piece",
+      "supplier": "Najd Pantry Supply",
+      "image": "chocolate"
+    },
+    {
+      "code": "P-012",
+      "name": "Orange juice",
+      "barcode": null,
+      "category": "Drinks",
+      "batches": 0,
+      "onHand": 0,
+      "price": "7.50",
+      "unit": "Bottle",
+      "supplier": "Gulf Fresh Produce",
+      "image": ""
+    },
+    {
+      "code": "P-013",
+      "name": "Sparkling water",
+      "barcode": null,
+      "category": "Drinks",
+      "batches": 0,
+      "onHand": 0,
+      "price": "3.00",
+      "unit": "Bottle",
+      "supplier": "Gulf Fresh Produce",
+      "image": "",
+      "archived": true
+    }
+  ],
+  "newProduct": {
+    "code": "P-011",
+    "name": "Greek yogurt",
+    "barcode": null,
+    "category": "Dairy",
+    "batches": 0,
+    "onHand": 0,
+    "price": null,
+    "unit": null,
+    "supplier": null,
+    "image": "yogurt"
+  },
+  "changedBarcode": "6281005566779",
+  "copy": {
+    "addTitle": "Add product",
+    "editTitle": "Edit product",
+    "invalidBanner": {
+      "title": "Complete the required fields",
+      "text": "Product name and category are required. Your entries are kept."
+    },
+    "nameError": "Enter a product name.",
+    "categoryError": "Choose a category.",
+    "duplicateBanner": {
+      "title": "Barcode already belongs to another product",
+      "text": "This barcode belongs to Fresh yogurt. Use a different barcode or open that product."
+    },
+    "duplicateError": "This barcode is already used by Fresh yogurt.",
+    "saveFailBanner": {
+      "title": "Product was not saved",
+      "text": "Your entries are kept. Try again or return to editing."
+    },
+    "editFailBanner": {
+      "title": "Product changes were not saved",
+      "text": "Your entries are kept. Existing batches have not changed."
+    },
+    "recoverBanner": {
+      "title": "Choose a category",
+      "text": "Greek yogurt is kept. Choose its category before saving."
+    },
+    "discard": {
+      "title": "Discard unsaved changes?",
+      "text": "Your product changes have not been saved."
+    },
+    "emptyTitle": "No products yet",
+    "emptyText": "Import products from CSV, or add them one at a time. Stock is received separately.",
+    "errorTitle": "Products could not be loaded",
+    "errorText": "Your records have not changed. Check your connection and try again.",
+    "noMatchTitle": "No products match “zzzz”",
+    "noMatchText": "Try another name or barcode, or clear your filters.",
+    "archive": {
+      "title": "Archive Fresh yogurt?",
+      "text": "It will no longer appear in the catalog or when you receive stock. Its batches, sales and history are kept, and you can restore it later.",
+      "toast": "Fresh yogurt archived."
+    }
+  }
+}

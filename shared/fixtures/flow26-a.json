@@ -1,0 +1,848 @@
+{
+  "_note": "Flow 26 Roles and permissions, group A: the designed screens (the Figma-copied roles core is in team.js). Simplified on 8 Nov 2026: the capability, location and data scope, effective access, authority, 50-limit and refund-menu screens were removed. The 14 screens left: the roles list after a save, the no-results and owner-protection screens, the access-revoked draft, and the approval limit at SAR 100.00 (policy, edit, review, save error, saved, invalid, no approver, above the grant). Rules kept: the approval limit is SAR money with a SAR 100.00 grant ceiling; self-approval is denied; Review change is off while the limit is invalid or above the ceiling; a save goes to the saved list with its toast; a disabled primary shows its reason on the screen. The notes say what is not drawn (refund dropdown, list search and toolbar control, which the engine does not have).",
+  "branch": "Al Noor Markets · Assigned branches",
+  "crumb": "All assigned locations",
+  "user": {
+    "name": "Manager",
+    "who": "Manager"
+  },
+  "screens": {
+    "f26aRefundError": {
+      "type": "detail",
+      "title": "Change refund permission",
+      "crumbs": [
+        {
+          "label": "Cashier role",
+          "route": "f26.role-cashier-detail"
+        },
+        {
+          "label": "Refund permission"
+        }
+      ],
+      "card": "Refund and related access",
+      "facts": [
+        [
+          "Applies to locations",
+          "Al Olaya branch"
+        ],
+        [
+          "Process sales",
+          "Allowed"
+        ],
+        [
+          "Apply custom discounts",
+          "Approval required"
+        ],
+        [
+          "Issue refunds",
+          "Denied"
+        ],
+        [
+          "Record stock counts",
+          "Denied"
+        ],
+        [
+          "View purchase costs",
+          "Denied"
+        ],
+        [
+          "Manage staff access",
+          "Denied"
+        ],
+        [
+          "View other branches",
+          "Denied"
+        ],
+        [
+          "Approve own requests",
+          "Denied"
+        ]
+      ],
+      "intro": "Choose the cashier refund rule. Other role access stays as shown.",
+      "banner": "The role was not updated. Your selection is retained.",
+      "footnote": "Approval-required actions must be approved by an authorized manager. Below-cost discounts keep their separate exact-price approval.",
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f26.role-cashier-detail"
+        }
+      ],
+      "primary": {
+        "label": "Retry review",
+        "route": "f26.refund-review"
+      }
+    },
+    "f26aOwnerForbidden": {
+      "type": "detail",
+      "title": "Owner role is protected",
+      "crumbs": [
+        {
+          "label": "Roles",
+          "route": "f26.roles-home"
+        },
+        {
+          "label": "Owner role is protected"
+        }
+      ],
+      "card": "Access summary",
+      "facts": [
+        [
+          "Role",
+          "Business owner"
+        ],
+        [
+          "Required authority",
+          "Business ownership"
+        ],
+        [
+          "Current access",
+          "Manager"
+        ],
+        [
+          "Protection",
+          "The last owner cannot be removed without ownership transfer"
+        ]
+      ],
+      "intro": "Your current access does not allow changing business ownership.",
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f26.roles-home"
+        }
+      ],
+      "primary": {
+        "label": "Back to roles",
+        "route": "f26.roles-home"
+      }
+    },
+    "f26aRolesList": {
+      "type": "list",
+      "title": "Roles and permissions",
+      "crumbs": [
+        {
+          "label": "Team",
+          "route": "f25.team-home"
+        },
+        {
+          "label": "Roles and permissions"
+        }
+      ],
+      "head": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "rows": [
+        {
+          "name": "Cashier",
+          "cells": [
+            "Cashier",
+            "Al Olaya branch",
+            "Sales allowed; refunds denied; custom discounts require approval",
+            "View details"
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f26.role-cashier-detail"
+          }
+        },
+        {
+          "name": "Warehouse receiver",
+          "cells": [
+            "Warehouse receiver",
+            "Assigned warehouses",
+            "Receiving, placement and assigned stock tasks",
+            "View details"
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f26.role-receiver"
+          }
+        },
+        {
+          "name": "Manager",
+          "cells": [
+            "Manager",
+            "Assigned branches",
+            "Branch operations and explicit approval capabilities",
+            "View details"
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f26.role-manager"
+          }
+        },
+        {
+          "name": "Business owner",
+          "cells": [
+            "Business owner",
+            "Business-wide",
+            "Protected ownership and administration",
+            ""
+          ]
+        },
+        {
+          "name": "Buyer",
+          "cells": [
+            "Buyer",
+            "Central warehouse",
+            "Prepare purchasing requests · No self-approval",
+            ""
+          ]
+        },
+        {
+          "name": "Returns approver",
+          "cells": [
+            "Returns approver",
+            "Central warehouse",
+            "Approve others and record authorized supplier-return logistics in WH-001 and BR-001",
+            ""
+          ]
+        },
+        {
+          "name": "Inventory approver",
+          "cells": [
+            "Inventory approver",
+            "Warehouse and Al Olaya",
+            "Exact requests · No self-approval",
+            ""
+          ]
+        }
+      ],
+      "sub": "Al Noor Markets · All assigned locations",
+      "toasts": {
+        "cashierUpdated": "Cashier permissions updated"
+      }
+    },
+    "f26aNoResultsHome": {
+      "type": "list",
+      "title": "Roles and permissions",
+      "crumbs": [
+        {
+          "label": "Roles",
+          "route": "f26.roles-home"
+        },
+        {
+          "label": "Search results"
+        }
+      ],
+      "head": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "rows": [],
+      "sub": "Al Noor Markets · All assigned locations",
+      "empty": {
+        "title": "No matching records",
+        "text": "Try another name or clear the search to return to your current list."
+      },
+      "links": [
+        {
+          "label": "Back",
+          "route": "f26.roles-home",
+          "role": "footer"
+        },
+        {
+          "label": "Clear search",
+          "route": "f26.roles-home",
+          "role": "recovery"
+        }
+      ]
+    },
+    "f26aPolicy100": {
+      "type": "detail",
+      "title": "Refund approval policy",
+      "crumbs": [
+        {
+          "label": "Cashier role",
+          "route": "f26.role-cashier-detail"
+        },
+        {
+          "label": "Refund approval"
+        }
+      ],
+      "card": "Approval authority",
+      "facts": [
+        [
+          "Policy",
+          "Refund approval · POL-REFUND-001"
+        ],
+        [
+          "Manager approval limit",
+          "SAR 100.00"
+        ],
+        [
+          "Above the manager limit",
+          "Escalate to the business owner"
+        ],
+        [
+          "When approval is required",
+          "An eligible approver must authorize the refund"
+        ],
+        [
+          "Approver scope",
+          "Assigned branch managers"
+        ],
+        [
+          "Self-approval",
+          "Denied"
+        ],
+        [
+          "Below-cost discounts",
+          "Separate exact-quote approval remains required"
+        ]
+      ],
+      "intro": "This policy sets branch-manager refund approval authority. The cashier’s role determines whether a refund request needs approval.",
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f26.role-cashier-detail"
+        }
+      ],
+      "primary": {
+        "label": "Edit approval limit",
+        "route": "f26.a-approval-edit-100"
+      }
+    },
+    "f26aEdit100": {
+      "type": "form",
+      "title": "Edit refund approval limit",
+      "crumbs": [
+        {
+          "label": "Refund policy",
+          "route": "f26.a-approval-policy-100"
+        },
+        {
+          "label": "Edit limit"
+        }
+      ],
+      "card": "Approval authority",
+      "fields": [
+        {
+          "id": "scope",
+          "kind": "readonly",
+          "label": "Applies to locations",
+          "value": "Assigned branches"
+        },
+        {
+          "id": "limit",
+          "label": "Manager refund approval limit (SAR)",
+          "rule": "money",
+          "money": true,
+          "value": "100",
+          "max": 100,
+          "maxError": "Your grant ceiling is SAR 100.00. Request additional authority before increasing this limit."
+        },
+        {
+          "id": "approvers",
+          "kind": "readonly",
+          "label": "Eligible approvers",
+          "value": "Assigned branch managers"
+        },
+        {
+          "id": "escalation",
+          "kind": "readonly",
+          "label": "Above-limit escalation",
+          "value": "Business owner"
+        },
+        {
+          "id": "self",
+          "kind": "readonly",
+          "label": "Self-approval",
+          "value": "Denied"
+        },
+        {
+          "id": "ceiling",
+          "kind": "readonly",
+          "label": "Your grant ceiling",
+          "value": "SAR 100.00"
+        }
+      ],
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f26.a-approval-policy-100"
+        }
+      ],
+      "primary": {
+        "label": "Review change",
+        "route": "f26.a-approval-review-100",
+        "needsValid": true
+      }
+    },
+    "f26aReview100": {
+      "type": "detail",
+      "title": "Review approval limit",
+      "crumbs": [
+        {
+          "label": "Edit limit",
+          "route": "f26.a-approval-edit-100"
+        },
+        {
+          "label": "Review change"
+        }
+      ],
+      "card": "Requested change",
+      "facts": [
+        [
+          "Policy",
+          "Refund approval · POL-REFUND-001"
+        ],
+        [
+          "Current manager limit",
+          "SAR 50.00"
+        ],
+        [
+          "Requested manager limit",
+          "SAR 100.00"
+        ],
+        [
+          "Above-limit escalation",
+          "Business owner"
+        ],
+        [
+          "Location scope",
+          "Assigned branches"
+        ],
+        [
+          "Self-approval",
+          "Denied"
+        ],
+        [
+          "Discount approval",
+          "Unchanged; exact-quote approval still required"
+        ],
+        [
+          "Your grant ceiling",
+          "SAR 100.00"
+        ]
+      ],
+      "intro": "Confirm the new manager authority and who receives above-limit requests.",
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f26.a-approval-edit-100"
+        }
+      ],
+      "primary": {
+        "label": "Save approval limit",
+        "route": "f26.a-approval-saved-100"
+      }
+    },
+    "f26aSaveError100": {
+      "type": "form",
+      "title": "Edit refund approval limit",
+      "crumbs": [
+        {
+          "label": "Refund policy",
+          "route": "f26.a-approval-policy-100"
+        },
+        {
+          "label": "Edit limit"
+        }
+      ],
+      "card": "Approval authority",
+      "fields": [
+        {
+          "id": "scope",
+          "kind": "readonly",
+          "label": "Applies to locations",
+          "value": "Assigned branches"
+        },
+        {
+          "id": "limit",
+          "label": "Manager refund approval limit (SAR)",
+          "rule": "money",
+          "money": true,
+          "value": "100",
+          "max": 100,
+          "maxError": "Your grant ceiling is SAR 100.00. Request additional authority before increasing this limit."
+        },
+        {
+          "id": "approvers",
+          "kind": "readonly",
+          "label": "Eligible approvers",
+          "value": "Assigned branch managers"
+        },
+        {
+          "id": "escalation",
+          "kind": "readonly",
+          "label": "Above-limit escalation",
+          "value": "Business owner"
+        },
+        {
+          "id": "self",
+          "kind": "readonly",
+          "label": "Self-approval",
+          "value": "Denied"
+        },
+        {
+          "id": "ceiling",
+          "kind": "readonly",
+          "label": "Your grant ceiling",
+          "value": "SAR 100.00"
+        }
+      ],
+      "error": "The approval policy was not saved. The requested amount is retained.",
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f26.a-approval-policy-100"
+        }
+      ],
+      "primary": {
+        "label": "Retry review",
+        "route": "f26.a-approval-review-100",
+        "needsValid": true
+      }
+    },
+    "f26aSaved100": {
+      "type": "list",
+      "title": "Approval rules",
+      "crumbs": [
+        {
+          "label": "Cashier role",
+          "route": "f26.role-cashier-detail"
+        },
+        {
+          "label": "Approval rules"
+        }
+      ],
+      "head": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "rows": [
+        {
+          "name": "Refund approval",
+          "cells": [
+            "Refund approval",
+            "POL-REFUND-001 · Assigned branches",
+            "Manager authority up to SAR 100.00; above-limit requests go to the owner",
+            "View policy"
+          ],
+          "action": {
+            "label": "View policy",
+            "route": "f26.a-approval-policy-100"
+          }
+        }
+      ],
+      "toasts": {
+        "approvalLimit": "Approval limit updated"
+      },
+      "links": [
+        {
+          "label": "Back to cashier role",
+          "route": "f26.role-cashier-detail",
+          "role": "footer"
+        }
+      ]
+    },
+    "f26aInvalid": {
+      "type": "form",
+      "title": "Edit refund approval limit",
+      "crumbs": [
+        {
+          "label": "Refund policy",
+          "route": "f26.a-approval-policy-100"
+        },
+        {
+          "label": "Edit limit"
+        }
+      ],
+      "card": "Approval authority",
+      "fields": [
+        {
+          "id": "scope",
+          "kind": "readonly",
+          "label": "Applies to locations",
+          "value": "Assigned branches"
+        },
+        {
+          "id": "limit",
+          "label": "Manager refund approval limit (SAR)",
+          "rule": "money",
+          "money": true,
+          "value": "-10",
+          "max": 100,
+          "maxError": "Your grant ceiling is SAR 100.00. Request additional authority before increasing this limit."
+        },
+        {
+          "id": "approvers",
+          "kind": "readonly",
+          "label": "Eligible approvers",
+          "value": "Assigned branch managers"
+        },
+        {
+          "id": "escalation",
+          "kind": "readonly",
+          "label": "Above-limit escalation",
+          "value": "Business owner"
+        },
+        {
+          "id": "self",
+          "kind": "readonly",
+          "label": "Self-approval",
+          "value": "Denied"
+        },
+        {
+          "id": "ceiling",
+          "kind": "readonly",
+          "label": "Your grant ceiling",
+          "value": "SAR 100.00"
+        }
+      ],
+      "text": "Correct the manager approval amount.",
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f26.a-approval-policy-100"
+        }
+      ],
+      "primary": {
+        "label": "Review change",
+        "route": "f26.a-approval-review-100",
+        "needsValid": true,
+        "help": "Enter a valid amount to review the change."
+      }
+    },
+    "f26aNoApprover": {
+      "type": "form",
+      "title": "Edit refund approval limit",
+      "crumbs": [
+        {
+          "label": "Refund policy",
+          "route": "f26.a-approval-policy-100"
+        },
+        {
+          "label": "Edit limit"
+        }
+      ],
+      "card": "Approval authority",
+      "fields": [
+        {
+          "id": "scope",
+          "kind": "readonly",
+          "label": "Applies to locations",
+          "value": "Assigned branches"
+        },
+        {
+          "id": "limit",
+          "label": "Manager refund approval limit (SAR)",
+          "rule": "money",
+          "money": true,
+          "value": "50",
+          "max": 100,
+          "maxError": "Your grant ceiling is SAR 100.00. Request additional authority before increasing this limit."
+        },
+        {
+          "id": "approvers",
+          "kind": "readonly",
+          "label": "Eligible approvers",
+          "value": "No eligible branch manager"
+        },
+        {
+          "id": "escalation",
+          "kind": "readonly",
+          "label": "Above-limit escalation",
+          "value": "No eligible business-owner approver"
+        },
+        {
+          "id": "self",
+          "kind": "readonly",
+          "label": "Self-approval",
+          "value": "Denied"
+        },
+        {
+          "id": "ceiling",
+          "kind": "readonly",
+          "label": "Your grant ceiling",
+          "value": "SAR 100.00"
+        }
+      ],
+      "text": "No eligible approver is available. Restore an authorized approver before saving this policy.",
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f26.a-approval-policy-100"
+        }
+      ],
+      "links": [
+        {
+          "label": "Manage team access",
+          "route": "f25.team-home",
+          "role": "footer"
+        }
+      ],
+      "primary": {
+        "label": "Review change",
+        "route": "f26.a-approval-review-100",
+        "disabled": true,
+        "reason": "No eligible approver is available",
+        "help": "No eligible approver is available for this amount."
+      }
+    },
+    "f26aAboveGrant": {
+      "type": "form",
+      "title": "Edit refund approval limit",
+      "crumbs": [
+        {
+          "label": "Refund policy",
+          "route": "f26.a-approval-policy-100"
+        },
+        {
+          "label": "Edit limit"
+        }
+      ],
+      "card": "Approval authority",
+      "fields": [
+        {
+          "id": "scope",
+          "kind": "readonly",
+          "label": "Applies to locations",
+          "value": "Assigned branches"
+        },
+        {
+          "id": "limit",
+          "label": "Manager refund approval limit (SAR)",
+          "rule": "money",
+          "money": true,
+          "value": "150",
+          "max": 100,
+          "maxError": "Your grant ceiling is SAR 100.00. Request additional authority before increasing this limit."
+        },
+        {
+          "id": "approvers",
+          "kind": "readonly",
+          "label": "Eligible approvers",
+          "value": "Assigned branch managers"
+        },
+        {
+          "id": "escalation",
+          "kind": "readonly",
+          "label": "Above-limit escalation",
+          "value": "Business owner"
+        },
+        {
+          "id": "self",
+          "kind": "readonly",
+          "label": "Self-approval",
+          "value": "Denied"
+        },
+        {
+          "id": "ceiling",
+          "kind": "readonly",
+          "label": "Your grant ceiling",
+          "value": "SAR 100.00"
+        }
+      ],
+      "text": "This amount exceeds the approval authority you may grant.",
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f26.a-approval-policy-100"
+        }
+      ],
+      "primary": {
+        "label": "Review change",
+        "route": "f26.a-approval-review-100",
+        "needsValid": true,
+        "help": "Enter an amount within your grant ceiling to review."
+      }
+    },
+    "f26aAccessRevoked": {
+      "type": "detail",
+      "title": "Your access changed",
+      "crumbs": [
+        {
+          "label": "Overview",
+          "route": "f11.dashboard"
+        },
+        {
+          "label": "Access changed"
+        }
+      ],
+      "card": "Submission blocked",
+      "facts": [
+        [
+          "Requested task",
+          "Change cashier permissions"
+        ],
+        [
+          "Result",
+          "Not submitted"
+        ],
+        [
+          "Reason",
+          "Your role-management access was revoked"
+        ],
+        [
+          "Retained draft",
+          "Cashier · Refunds denied"
+        ],
+        [
+          "Required next step",
+          "An authorized administrator must restore access"
+        ]
+      ],
+      "intro": "The draft cannot be submitted with your current access.",
+      "primary": {
+        "label": "Return to allowed work",
+        "disabled": true,
+        "help": "Ask an authorized administrator to restore your access."
+      }
+    },
+    "f26aOwnerLockout": {
+      "type": "detail",
+      "title": "Keep at least one business owner",
+      "crumbs": [
+        {
+          "label": "Roles",
+          "route": "f26.roles-home"
+        },
+        {
+          "label": "Owner protection"
+        }
+      ],
+      "card": "Ownership protection",
+      "facts": [
+        [
+          "Business",
+          "Al Noor Markets"
+        ],
+        [
+          "Current owners",
+          "1"
+        ],
+        [
+          "Requested removal",
+          "Sara Ali"
+        ],
+        [
+          "Result",
+          "Blocked"
+        ],
+        [
+          "Required next step",
+          "Complete an authorized ownership transfer first"
+        ],
+        [
+          "Historical records",
+          "Retained"
+        ]
+      ],
+      "intro": "The last owner cannot be removed or stripped of ownership before another owner is confirmed.",
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f26.roles-home"
+        }
+      ]
+    }
+  }
+}

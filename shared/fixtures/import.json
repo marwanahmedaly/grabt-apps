@@ -1,0 +1,63 @@
+{
+  "_note": "Illustrative example data for flow 14 (Import stock). Values are the ones shown in the Figma screens (read 6 Nov 2026). Row 2 status and expiry on the list are assumptions: the Figma list row for MIL-032 shows no expiry or status text.",
+  "branch": "Al Olaya branch",
+  "file": "stock-18-oct.csv · 2 batches",
+  "uploadDesc": "CSV with product, batch reference, quantity, expiry date, cost and selling price.",
+  "template": "Download CSV template",
+  "errors": {
+    "unreadable": "This file can't be read. Choose a CSV file with the expected columns.",
+    "empty": "This file has no stock rows. Choose a file with at least one row.",
+    "permission": {
+      "role": "Inventory staff",
+      "text": "You can view stock batches. Importing stock needs an inventory manager or manager."
+    }
+  },
+  "invalidBanner": {
+    "title": "1 row needs an expiry date",
+    "text": "No stock has been added. Correct row 2 before importing."
+  },
+  "rowOne": "Row 1 · Fresh yogurt · YOG-024 · 24 units · 22 Oct 2026",
+  "rowTwo": "Row 2 · Fresh milk · MIL-032 · 18 units",
+  "rowError": "Choose the expiry date printed on the batch.",
+  "readyDate": "2026-10-22",
+  "failBanner": {
+    "title": "No batches were imported",
+    "text": "The file and corrected dates are kept. Try again or return to review."
+  },
+  "toastText": "2 batches added to inventory",
+  "imported": [
+    {
+      "product": "Fresh yogurt",
+      "code": "YOG-024",
+      "category": "Dairy",
+      "onHand": 24,
+      "expiry": "22 Oct · 4 days",
+      "daysLeft": 4,
+      "status": "Not assessed",
+      "tone": "info",
+      "action": "Review batch",
+      "location": "Receiving bay"
+    },
+    {
+      "product": "Fresh milk",
+      "code": "MIL-032",
+      "category": "Dairy",
+      "onHand": 18,
+      "expiry": "22 Oct · 4 days",
+      "daysLeft": 4,
+      "status": "Not assessed",
+      "tone": "info",
+      "action": "Review batch",
+      "location": "Receiving bay"
+    }
+  ],
+  "saveOutcome": "saved",
+  "checking": "Checking the file. Stock rows appear here when the check finishes.",
+  "ready": {
+    "summary": "2 rows ready · Nothing has been imported yet",
+    "banner": {
+      "title": "2 batches ready to import",
+      "text": "Review quantities and dates before adding stock."
+    }
+  }
+}

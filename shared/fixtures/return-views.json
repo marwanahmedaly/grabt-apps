@@ -1,0 +1,2256 @@
+{
+  "_note": "Customer return for refund, flow 45 variants (the ret_ frames, 42 Figma frames read at 1440 from 363:1600 to 363:20206, recorded in the capture file): the prepare form and its errors and discard prompt, the discard, the register summary after the refund, pending and approved request details, goods receipt confirm and error, the unknown refund check, the refund receipt and its print error, the original sale, register cash, returned stock movement and history (open and closed), the duplicate guard, the register close family, and the store manager's refund review family. Rules kept: a refund needs independent approval (self approval denied); approval posts no stock, cash or goods; the cashier registers the goods into the returns hold only; a return cannot exceed the 2 eligible units (a maximum of 2 with the existing excess wording, not in the frames). Money is SAR; stock adds up (100.00 + 11.50 - 5.75 = 105.75; 34 + 22 + 1 = 57 units). Differences from the frames: cups are units; stray text and hidden table rows are dropped; the receipt, original and history tables are flattened into fact pairs; missing spaces are normalised (Version 1, Bought 2, Count 105.75, SAR 100); the Omar approved row status is Approved; the store crumb is Al Olaya · Refund reviews. Designed on the shared designed-page engine.",
+  "branch": "Al Olaya · BR-001",
+  "crumb": "Al Olaya · RG-001",
+  "user": {
+    "name": "Mona Hassan Ali",
+    "who": "Cashier"
+  },
+  "users": {
+    "store": {
+      "name": "Omar Khaled",
+      "who": "Store manager",
+      "crumb": "Al Olaya · Refund reviews"
+    }
+  },
+  "screens": {
+    "rtFindRequired": {
+      "type": "form",
+      "title": "Find original purchase",
+      "crumbs": [
+        {
+          "label": "Find original purchase"
+        }
+      ],
+      "card": "Receipt lookup",
+      "fields": [
+        {
+          "kind": "readonly",
+          "label": "Branch",
+          "value": "Al Olaya · BR-001"
+        },
+        {
+          "id": "rtReceipt",
+          "kind": "input",
+          "rule": "required",
+          "label": "Receipt reference",
+          "value": "",
+          "requiredError": "Enter a receipt reference."
+        }
+      ],
+      "primary": {
+        "label": "Find receipt",
+        "route": "f45.find-ready",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f42.sales-home"
+        }
+      ]
+    },
+    "rtLookupDiscard": {
+      "type": "form",
+      "title": "Find original purchase",
+      "crumbs": [
+        {
+          "label": "Find original purchase"
+        }
+      ],
+      "card": "Receipt lookup",
+      "fields": [
+        {
+          "kind": "readonly",
+          "label": "Branch",
+          "value": "Al Olaya · BR-001"
+        },
+        {
+          "id": "rtReceipt",
+          "kind": "input",
+          "rule": "required",
+          "label": "Receipt reference",
+          "value": "R-023",
+          "requiredError": "Enter a receipt reference."
+        }
+      ],
+      "primary": {
+        "label": "Find receipt",
+        "route": "f45.find-ready",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f45.ret-lookup-discard"
+        }
+      ],
+      "dialogs": {
+        "discard": {
+          "title": "Discard changes?",
+          "text": "Clear this receipt lookup and return to your register?",
+          "keep": {
+            "label": "Keep editing",
+            "route": "f45.ret-find-required",
+            "query": true
+          },
+          "discard": {
+            "label": "Discard changes",
+            "route": "f42.sales-home"
+          }
+        }
+      }
+    },
+    "rtReturnForm": {
+      "type": "form",
+      "title": "Prepare customer return",
+      "crumbs": [
+        {
+          "label": "Original purchase",
+          "route": "f45.eligible"
+        },
+        {
+          "label": "Prepare customer return"
+        }
+      ],
+      "card": "Returned item",
+      "fields": [
+        {
+          "kind": "readonly",
+          "label": "Original purchase",
+          "value": "R-023 · S-023"
+        },
+        {
+          "kind": "readonly",
+          "label": "Product / lot",
+          "value": "P-001 · YOG-1023 · unit"
+        },
+        {
+          "kind": "readonly",
+          "label": "Available to return",
+          "value": "2 units"
+        },
+        {
+          "id": "rtQty",
+          "kind": "input",
+          "rule": "whole",
+          "label": "Return quantity (units)",
+          "value": "1",
+          "requiredError": "Enter a return quantity.",
+          "error": "Enter a positive whole quantity of units.",
+          "whole": true,
+          "max": 2,
+          "maxError": "Only 2 units remain eligible for this purchase."
+        },
+        {
+          "kind": "readonly",
+          "label": "Reported condition",
+          "value": "Damaged packaging"
+        },
+        {
+          "kind": "readonly",
+          "label": "Stock destination",
+          "value": "Al Olaya · Returns hold"
+        },
+        {
+          "id": "rtReason",
+          "kind": "input",
+          "rule": "required",
+          "label": "Reason",
+          "value": "Customer reports damaged packaging.",
+          "requiredError": "Describe why the customer is returning the item."
+        }
+      ],
+      "primary": {
+        "label": "Review request",
+        "route": "f45.return-review",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f45.ret-discard"
+        }
+      ],
+      "dialogs": {
+        "discard": {
+          "title": "Discard changes?",
+          "text": "The return request will not be submitted. The original purchase stays unchanged.",
+          "keep": {
+            "label": "Keep editing",
+            "route": "f45.ret-reason-ready",
+            "query": true
+          },
+          "discard": {
+            "label": "Discard changes",
+            "route": "f45.eligible"
+          }
+        }
+      },
+      "error": "Request not saved. Your quantity and reason are retained. Try again."
+    },
+    "rtCloseForm": {
+      "type": "form",
+      "title": "Count closing cash",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f42.sales-home"
+        },
+        {
+          "label": "Count closing cash"
+        }
+      ],
+      "card": "Count the cash in the drawer",
+      "fields": [
+        {
+          "kind": "readonly",
+          "label": "Session",
+          "value": "RG-001 · SES-024"
+        },
+        {
+          "id": "rtCounted",
+          "kind": "input",
+          "rule": "money",
+          "label": "Counted cash (SAR)",
+          "value": "",
+          "requiredError": "Enter the counted cash amount.",
+          "money": true
+        }
+      ],
+      "primary": {
+        "label": "Review closing",
+        "route": "f45.ret-close-review",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f45.ret-close-discard"
+        }
+      ],
+      "dialogs": {
+        "discard": {
+          "title": "Discard changes?",
+          "text": "Discard this closing count? The refund and returned-goods receipt remain saved.",
+          "keep": {
+            "label": "Keep editing",
+            "route": "f45.ret-close-ready",
+            "query": true
+          },
+          "discard": {
+            "label": "Discard changes",
+            "route": "f45.ret-done"
+          }
+        }
+      }
+    },
+    "rtDone": {
+      "type": "detail",
+      "title": "My register",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f42.sales-home"
+        },
+        {
+          "label": "My register"
+        }
+      ],
+      "card": "My register",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Register session",
+          "RG-001 · SES-024"
+        ],
+        [
+          "Session status",
+          "Open"
+        ],
+        [
+          "Cash balance",
+          "SAR 105.75"
+        ],
+        [
+          "Customer return",
+          "RMA-024 · Version 1"
+        ],
+        [
+          "Return status",
+          "Refund recorded"
+        ],
+        [
+          "Refund",
+          "SAR 5.75 · Recorded as RFD-024"
+        ],
+        [
+          "Returned stock",
+          "1 unit in hold · RET-024"
+        ],
+        [
+          "Saleable shelf stock",
+          "22 units · Unchanged by the return"
+        ]
+      ],
+      "primary": {
+        "label": "Close register",
+        "route": "f45.ret-close-empty"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f42.sales-home"
+        }
+      ],
+      "links": [
+        {
+          "label": "Refund receipt",
+          "route": "f45.ret-refund-receipt",
+          "role": "related"
+        },
+        {
+          "label": "Refund activity / duplicate check",
+          "route": "f45.ret-duplicate-guard",
+          "role": "related"
+        },
+        {
+          "label": "Original purchase",
+          "route": "f45.ret-original",
+          "role": "related"
+        }
+      ],
+      "toasts": {
+        "recorded": "Cash refund RFD-024 recorded: SAR 5.75."
+      }
+    },
+    "rtPendingDetail": {
+      "type": "detail",
+      "title": "Return awaiting approval",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f42.sales-home"
+        },
+        {
+          "label": "Return awaiting approval"
+        }
+      ],
+      "card": "Return awaiting approval",
+      "intro": "Requested 17 Oct 2026, 10:04. No money or stock has been posted.",
+      "facts": [
+        [
+          "Return request",
+          "RMA-024 · Version 1"
+        ],
+        [
+          "Original purchase",
+          "R-023 · S-023"
+        ],
+        [
+          "Returned item",
+          "P-001 · YOG-1023 · 1 unit of 2 eligible"
+        ],
+        [
+          "Original saved price / tax",
+          "SAR 5.00 + SAR 0.75"
+        ],
+        [
+          "Cash refund",
+          "SAR 5.75"
+        ],
+        [
+          "Condition / disposition",
+          "Damaged packaging · Returns hold"
+        ],
+        [
+          "Reason",
+          "Customer reports damaged packaging."
+        ],
+        [
+          "Requester",
+          "Mona Hassan Ali · Al Olaya"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.return-pending"
+      }
+    },
+    "rtApprovedDetail": {
+      "type": "detail",
+      "title": "Approved return request",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f42.sales-home"
+        },
+        {
+          "label": "Approved return request"
+        }
+      ],
+      "card": "Approved return request",
+      "intro": "Omar approved this exact quote at 10:06. Approval does not receive goods or pay cash.",
+      "facts": [
+        [
+          "Return request",
+          "RMA-024 · Version 1"
+        ],
+        [
+          "Original purchase",
+          "R-023 · S-023"
+        ],
+        [
+          "Returned item",
+          "P-001 · YOG-1023 · 1 unit of 2 eligible"
+        ],
+        [
+          "Original saved price / tax",
+          "SAR 5.00 + SAR 0.75"
+        ],
+        [
+          "Cash refund",
+          "SAR 5.75"
+        ],
+        [
+          "Condition / disposition",
+          "Damaged packaging · Returns hold"
+        ],
+        [
+          "Reason",
+          "Customer reports damaged packaging."
+        ],
+        [
+          "Requester",
+          "Mona Hassan Ali · Al Olaya"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.return-approved"
+      }
+    },
+    "rtReceiveReview": {
+      "type": "detail",
+      "title": "Confirm returned goods",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f42.sales-home"
+        },
+        {
+          "label": "Confirm returned goods"
+        }
+      ],
+      "card": "Confirm returned goods",
+      "intro": "Confirm only after the returned unit is physically received. Hold it for inventory inspection; do not place it on sale.",
+      "facts": [
+        [
+          "Approved request",
+          "RMA-024 · Version 1 · Omar Khaled"
+        ],
+        [
+          "Original purchase",
+          "R-023 · S-023"
+        ],
+        [
+          "Received item",
+          "P-001 · YOG-1023 · 1 unit"
+        ],
+        [
+          "Condition",
+          "Damaged packaging"
+        ],
+        [
+          "Destination",
+          "Al Olaya · Returns hold"
+        ],
+        [
+          "Saleable shelf stock",
+          "22 units · Remains unchanged"
+        ],
+        [
+          "Refund",
+          "SAR 5.75 · Not paid"
+        ],
+        [
+          "Receipt reference",
+          "RET-024 · Register once"
+        ]
+      ],
+      "primary": {
+        "label": "Confirm goods received",
+        "route": "f45.return-received"
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f45.ret-approved-detail"
+        }
+      ]
+    },
+    "rtReceiveError": {
+      "type": "detail",
+      "title": "Confirm returned goods",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f42.sales-home"
+        },
+        {
+          "label": "Confirm returned goods"
+        }
+      ],
+      "card": "Confirm returned goods",
+      "intro": "Confirm only after the returned unit is physically received. Hold it for inventory inspection; do not place it on sale.",
+      "facts": [
+        [
+          "Approved request",
+          "RMA-024 · Version 1 · Omar Khaled"
+        ],
+        [
+          "Original purchase",
+          "R-023 · S-023"
+        ],
+        [
+          "Received item",
+          "P-001 · YOG-1023 · 1 unit"
+        ],
+        [
+          "Condition",
+          "Damaged packaging"
+        ],
+        [
+          "Destination",
+          "Al Olaya · Returns hold"
+        ],
+        [
+          "Saleable shelf stock",
+          "22 units · Remains unchanged"
+        ],
+        [
+          "Refund",
+          "SAR 5.75 · Not paid"
+        ],
+        [
+          "Receipt reference",
+          "RET-024 · Register once"
+        ]
+      ],
+      "primary": {
+        "label": "Retry goods receipt",
+        "route": "f45.return-received"
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f45.ret-approved-detail"
+        }
+      ],
+      "banner": "Goods receipt was not saved. Keep the unit aside and retry RET-024. No stock or cash was posted."
+    },
+    "rtUnknownDetail": {
+      "type": "detail",
+      "title": "Check refund RFD-024",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f42.sales-home"
+        },
+        {
+          "label": "Check refund RFD-024"
+        }
+      ],
+      "card": "Check refund RFD-024",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Refund reference",
+          "RFD-024"
+        ],
+        [
+          "Status",
+          "Confirmation unknown"
+        ],
+        [
+          "Amount",
+          "SAR 5.75 · Cash"
+        ],
+        [
+          "Goods receipt",
+          "RET-024 already recorded; do not receive again"
+        ],
+        [
+          "Customer handover",
+          "May already have happened; do not pay again"
+        ],
+        [
+          "Recovery",
+          "Check the same reference before any retry"
+        ]
+      ],
+      "primary": {
+        "label": "Check same refund",
+        "route": "f45.ret-duplicate-guard"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f45.ret-done"
+        }
+      ]
+    },
+    "rtRefundReceipt": {
+      "type": "detail",
+      "title": "Refund receipt RFD-024",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f42.sales-home"
+        },
+        {
+          "label": "Refund receipt RFD-024"
+        }
+      ],
+      "card": "Refund record",
+      "intro": "",
+      "facts": [
+        [
+          "Refund",
+          "RFD-024 · RMA-024 v1"
+        ],
+        [
+          "Original purchase",
+          "R-023 · S-023"
+        ],
+        [
+          "Refunded at",
+          "17 Oct 2026, 10:08"
+        ],
+        [
+          "Cashier / session",
+          "Mona Hassan Ali · SES-024"
+        ],
+        [
+          "Branch / register",
+          "Al Olaya · BR-001 · RG-001"
+        ],
+        [
+          "Method",
+          "Cash"
+        ],
+        [
+          "Goods receipt",
+          "RET-024 · Returns hold"
+        ],
+        [
+          "Original tax basis",
+          "Configured 15% · Saved sale values"
+        ],
+        [
+          "Product",
+          "Fresh yogurt · P-001 · YOG-1023"
+        ],
+        [
+          "Quantity",
+          "1"
+        ],
+        [
+          "Unit",
+          "unit"
+        ],
+        [
+          "Price / unit",
+          "SAR 5.00"
+        ],
+        [
+          "Line total",
+          "SAR 5.00"
+        ],
+        [
+          "Net amount",
+          "SAR 5.00"
+        ],
+        [
+          "Original tax reversed",
+          "SAR 0.75"
+        ],
+        [
+          "Paid to customer",
+          "SAR 5.75"
+        ],
+        [
+          "Original sale total",
+          "SAR 11.50"
+        ],
+        [
+          "Net purchase after refund",
+          "SAR 5.75"
+        ],
+        [
+          "Remaining eligible quantity",
+          "1 unit"
+        ]
+      ],
+      "primary": {
+        "label": "Print refund receipt",
+        "route": "f45.refund-printed"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f45.ret-done"
+        }
+      ],
+      "links": [
+        {
+          "label": "Original purchase",
+          "route": "f45.ret-original",
+          "role": "related"
+        },
+        {
+          "label": "Register cash",
+          "route": "f45.ret-cash",
+          "role": "related"
+        },
+        {
+          "label": "Stock movement",
+          "route": "f45.ret-movement",
+          "role": "related"
+        }
+      ]
+    },
+    "rtPrintError": {
+      "type": "detail",
+      "title": "Refund receipt RFD-024",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f42.sales-home"
+        },
+        {
+          "label": "Refund receipt RFD-024"
+        }
+      ],
+      "card": "Refund record",
+      "intro": "",
+      "facts": [
+        [
+          "Refund",
+          "RFD-024 · RMA-024 v1"
+        ],
+        [
+          "Original purchase",
+          "R-023 · S-023"
+        ],
+        [
+          "Refunded at",
+          "17 Oct 2026, 10:08"
+        ],
+        [
+          "Cashier / session",
+          "Mona Hassan Ali · SES-024"
+        ],
+        [
+          "Branch / register",
+          "Al Olaya · BR-001 · RG-001"
+        ],
+        [
+          "Method",
+          "Cash"
+        ],
+        [
+          "Goods receipt",
+          "RET-024 · Returns hold"
+        ],
+        [
+          "Original tax basis",
+          "Configured 15% · Saved sale values"
+        ],
+        [
+          "Product",
+          "Fresh yogurt · P-001 · YOG-1023"
+        ],
+        [
+          "Quantity",
+          "1"
+        ],
+        [
+          "Unit",
+          "unit"
+        ],
+        [
+          "Price / unit",
+          "SAR 5.00"
+        ],
+        [
+          "Line total",
+          "SAR 5.00"
+        ],
+        [
+          "Net amount",
+          "SAR 5.00"
+        ],
+        [
+          "Original tax reversed",
+          "SAR 0.75"
+        ],
+        [
+          "Paid to customer",
+          "SAR 5.75"
+        ],
+        [
+          "Original sale total",
+          "SAR 11.50"
+        ],
+        [
+          "Net purchase after refund",
+          "SAR 5.75"
+        ],
+        [
+          "Remaining eligible quantity",
+          "1 unit"
+        ]
+      ],
+      "primary": {
+        "label": "Retry print",
+        "route": "f45.refund-printed"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f45.ret-done"
+        }
+      ],
+      "banner": "Receipt could not be printed. The refund is already recorded; retry printing only.",
+      "links": [
+        {
+          "label": "Original purchase",
+          "route": "f45.ret-original",
+          "role": "related"
+        },
+        {
+          "label": "Register cash",
+          "route": "f45.ret-cash",
+          "role": "related"
+        },
+        {
+          "label": "Stock movement",
+          "route": "f45.ret-movement",
+          "role": "related"
+        }
+      ]
+    },
+    "rtOriginal": {
+      "type": "detail",
+      "title": "Original receipt R-023",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f42.sales-home"
+        },
+        {
+          "label": "Original receipt R-023"
+        }
+      ],
+      "card": "Sale details",
+      "intro": "",
+      "facts": [
+        [
+          "Receipt",
+          "R-023 · Sale S-023"
+        ],
+        [
+          "Paid at",
+          "17 Oct 2026, 10:00"
+        ],
+        [
+          "Branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Register",
+          "Front counter 01 · RG-001"
+        ],
+        [
+          "Payment",
+          "Cash · Original sale paid"
+        ],
+        [
+          "Stock location",
+          "Shelf A-01"
+        ],
+        [
+          "Price basis",
+          "Before tax · configured rate 15%"
+        ],
+        [
+          "Purchased items",
+          "Fresh yogurt · P-001"
+        ],
+        [
+          "Quantity",
+          "2"
+        ],
+        [
+          "Unit",
+          "unit"
+        ],
+        [
+          "Price / unit",
+          "SAR 5.00"
+        ],
+        [
+          "Line total",
+          "SAR 10.00"
+        ],
+        [
+          "Subtotal before tax",
+          "SAR 10.00"
+        ],
+        [
+          "Tax · 15%",
+          "SAR 1.50"
+        ],
+        [
+          "Customer total",
+          "SAR 11.50"
+        ],
+        [
+          "Cash tendered",
+          "SAR 20.00"
+        ],
+        [
+          "Change returned",
+          "SAR 8.50"
+        ],
+        [
+          "Cash retained",
+          "SAR 11.50"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.ret-done"
+      },
+      "links": [
+        {
+          "label": "Linked refund · SAR 5.75",
+          "route": "f45.ret-refund-receipt",
+          "role": "related"
+        },
+        {
+          "label": "Register cash",
+          "route": "f45.ret-cash",
+          "role": "related"
+        },
+        {
+          "label": "Stock movement",
+          "route": "f45.ret-movement",
+          "role": "related"
+        }
+      ]
+    },
+    "rtCash": {
+      "type": "detail",
+      "title": "Register cash after refund",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f42.sales-home"
+        },
+        {
+          "label": "Register cash after refund"
+        }
+      ],
+      "card": "Register cash after refund",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Opening float",
+          "SAR 100.00"
+        ],
+        [
+          "Sale S-023",
+          "+SAR 11.50"
+        ],
+        [
+          "Refund RFD-024",
+          "−SAR 5.75"
+        ],
+        [
+          "Expected cash",
+          "SAR 105.75"
+        ],
+        [
+          "Counted closing cash",
+          "Not yet counted"
+        ],
+        [
+          "Cash difference",
+          "Not yet calculated"
+        ],
+        [
+          "Original tender / change",
+          "SAR 20.00 / SAR 8.50 · Unchanged"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.ret-refund-receipt"
+      }
+    },
+    "rtMovement": {
+      "type": "detail",
+      "title": "Returned stock movement",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f42.sales-home"
+        },
+        {
+          "label": "Returned stock movement"
+        }
+      ],
+      "card": "Returned stock movement",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Return receipt",
+          "RET-024 · 17 Oct 2026, 10:07"
+        ],
+        [
+          "Original sale",
+          "S-023 · Sold 2 units"
+        ],
+        [
+          "Product / lot",
+          "P-001 · YOG-1023"
+        ],
+        [
+          "Destination / quantity",
+          "BR-001 · Returns hold · +1 unit"
+        ],
+        [
+          "Saleable shelf",
+          "22 units · No automatic restock"
+        ],
+        [
+          "Branch physical stock",
+          "57 units: 34 backroom +22 shelf +1 held"
+        ],
+        [
+          "Branch saleable stock",
+          "56 units · 34 backroom +22 shelf"
+        ],
+        [
+          "Next handling",
+          "Inventory inspection required; cashier cannot release"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.ret-refund-receipt"
+      }
+    },
+    "rtRefundReceiptClosed": {
+      "type": "detail",
+      "title": "Refund receipt RFD-024",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f42.sales-home"
+        },
+        {
+          "label": "Refund receipt RFD-024"
+        }
+      ],
+      "card": "Refund record",
+      "intro": "",
+      "facts": [
+        [
+          "Refund",
+          "RFD-024 · RMA-024 v1"
+        ],
+        [
+          "Original purchase",
+          "R-023 · S-023"
+        ],
+        [
+          "Refunded at",
+          "17 Oct 2026, 10:08"
+        ],
+        [
+          "Cashier / session",
+          "Mona Hassan Ali · SES-024"
+        ],
+        [
+          "Branch / register",
+          "Al Olaya · BR-001 · RG-001"
+        ],
+        [
+          "Method",
+          "Cash"
+        ],
+        [
+          "Goods receipt",
+          "RET-024 · Returns hold"
+        ],
+        [
+          "Original tax basis",
+          "Configured 15% · Saved sale values"
+        ],
+        [
+          "Product",
+          "Fresh yogurt · P-001 · YOG-1023"
+        ],
+        [
+          "Quantity",
+          "1"
+        ],
+        [
+          "Unit",
+          "unit"
+        ],
+        [
+          "Price / unit",
+          "SAR 5.00"
+        ],
+        [
+          "Line total",
+          "SAR 5.00"
+        ],
+        [
+          "Net amount",
+          "SAR 5.00"
+        ],
+        [
+          "Original tax reversed",
+          "SAR 0.75"
+        ],
+        [
+          "Paid to customer",
+          "SAR 5.75"
+        ],
+        [
+          "Original sale total",
+          "SAR 11.50"
+        ],
+        [
+          "Net purchase after refund",
+          "SAR 5.75"
+        ],
+        [
+          "Remaining eligible quantity",
+          "1 unit"
+        ]
+      ],
+      "primary": {
+        "label": "Print refund receipt",
+        "route": "f45.ret-printed-closed"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f45.ret-printed-closed"
+        }
+      ],
+      "links": [
+        {
+          "label": "Original purchase",
+          "route": "f45.ret-original-closed",
+          "role": "related"
+        },
+        {
+          "label": "Register cash",
+          "route": "f45.ret-cash-closed",
+          "role": "related"
+        },
+        {
+          "label": "Stock movement",
+          "route": "f45.ret-movement-closed",
+          "role": "related"
+        }
+      ]
+    },
+    "rtPrintedClosed": {
+      "type": "detail",
+      "title": "My register",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f42.sales-home"
+        },
+        {
+          "label": "My register"
+        }
+      ],
+      "card": "My register",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Register session",
+          "RG-001 · SES-024"
+        ],
+        [
+          "Session status",
+          "Closed"
+        ],
+        [
+          "Cash balance",
+          "SAR 105.75"
+        ],
+        [
+          "Customer return",
+          "RMA-024 · Version 1"
+        ],
+        [
+          "Return status",
+          "Session closed"
+        ],
+        [
+          "Refund",
+          "SAR 5.75 · Recorded as RFD-024"
+        ],
+        [
+          "Returned stock",
+          "1 unit in hold · RET-024"
+        ],
+        [
+          "Saleable shelf stock",
+          "22 units · Unchanged by the return"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f42.sales-home"
+      },
+      "links": [
+        {
+          "label": "Refund receipt",
+          "route": "f45.ret-refund-receipt-closed",
+          "role": "related"
+        },
+        {
+          "label": "Return activity",
+          "route": "f45.ret-history-closed",
+          "role": "related"
+        },
+        {
+          "label": "Original purchase",
+          "route": "f45.ret-original-closed",
+          "role": "related"
+        }
+      ],
+      "toasts": {
+        "printed": "Refund receipt sent to printer."
+      }
+    },
+    "rtPrintErrorClosed": {
+      "type": "detail",
+      "title": "Refund receipt RFD-024",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f42.sales-home"
+        },
+        {
+          "label": "Refund receipt RFD-024"
+        }
+      ],
+      "card": "Refund record",
+      "intro": "",
+      "facts": [
+        [
+          "Refund",
+          "RFD-024 · RMA-024 v1"
+        ],
+        [
+          "Original purchase",
+          "R-023 · S-023"
+        ],
+        [
+          "Refunded at",
+          "17 Oct 2026, 10:08"
+        ],
+        [
+          "Cashier / session",
+          "Mona Hassan Ali · SES-024"
+        ],
+        [
+          "Branch / register",
+          "Al Olaya · BR-001 · RG-001"
+        ],
+        [
+          "Method",
+          "Cash"
+        ],
+        [
+          "Goods receipt",
+          "RET-024 · Returns hold"
+        ],
+        [
+          "Original tax basis",
+          "Configured 15% · Saved sale values"
+        ],
+        [
+          "Product",
+          "Fresh yogurt · P-001 · YOG-1023"
+        ],
+        [
+          "Quantity",
+          "1"
+        ],
+        [
+          "Unit",
+          "unit"
+        ],
+        [
+          "Price / unit",
+          "SAR 5.00"
+        ],
+        [
+          "Line total",
+          "SAR 5.00"
+        ],
+        [
+          "Net amount",
+          "SAR 5.00"
+        ],
+        [
+          "Original tax reversed",
+          "SAR 0.75"
+        ],
+        [
+          "Paid to customer",
+          "SAR 5.75"
+        ],
+        [
+          "Original sale total",
+          "SAR 11.50"
+        ],
+        [
+          "Net purchase after refund",
+          "SAR 5.75"
+        ],
+        [
+          "Remaining eligible quantity",
+          "1 unit"
+        ]
+      ],
+      "primary": {
+        "label": "Retry print",
+        "route": "f45.ret-printed-closed"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f45.ret-printed-closed"
+        }
+      ],
+      "banner": "Receipt could not be printed. The refund is already recorded; retry printing only.",
+      "links": [
+        {
+          "label": "Original purchase",
+          "route": "f45.ret-original-closed",
+          "role": "related"
+        },
+        {
+          "label": "Register cash",
+          "route": "f45.ret-cash-closed",
+          "role": "related"
+        },
+        {
+          "label": "Stock movement",
+          "route": "f45.ret-movement-closed",
+          "role": "related"
+        }
+      ]
+    },
+    "rtOriginalClosed": {
+      "type": "detail",
+      "title": "Original receipt R-023",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f42.sales-home"
+        },
+        {
+          "label": "Original receipt R-023"
+        }
+      ],
+      "card": "Sale details",
+      "intro": "",
+      "facts": [
+        [
+          "Receipt",
+          "R-023 · Sale S-023"
+        ],
+        [
+          "Paid at",
+          "17 Oct 2026, 10:00"
+        ],
+        [
+          "Branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Register",
+          "Front counter 01 · RG-001"
+        ],
+        [
+          "Payment",
+          "Cash · Original sale paid"
+        ],
+        [
+          "Stock location",
+          "Shelf A-01"
+        ],
+        [
+          "Price basis",
+          "Before tax · configured rate 15%"
+        ],
+        [
+          "Purchased items",
+          "Fresh yogurt · P-001"
+        ],
+        [
+          "Quantity",
+          "2"
+        ],
+        [
+          "Unit",
+          "unit"
+        ],
+        [
+          "Price / unit",
+          "SAR 5.00"
+        ],
+        [
+          "Line total",
+          "SAR 10.00"
+        ],
+        [
+          "Subtotal before tax",
+          "SAR 10.00"
+        ],
+        [
+          "Tax · 15%",
+          "SAR 1.50"
+        ],
+        [
+          "Customer total",
+          "SAR 11.50"
+        ],
+        [
+          "Cash tendered",
+          "SAR 20.00"
+        ],
+        [
+          "Change returned",
+          "SAR 8.50"
+        ],
+        [
+          "Cash retained",
+          "SAR 11.50"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.ret-printed-closed"
+      },
+      "links": [
+        {
+          "label": "Linked refund · SAR 5.75",
+          "route": "f45.ret-refund-receipt-closed",
+          "role": "related"
+        },
+        {
+          "label": "Register cash",
+          "route": "f45.ret-cash-closed",
+          "role": "related"
+        },
+        {
+          "label": "Stock movement",
+          "route": "f45.ret-movement-closed",
+          "role": "related"
+        }
+      ]
+    },
+    "rtCashClosed": {
+      "type": "detail",
+      "title": "Register cash after refund",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f42.sales-home"
+        },
+        {
+          "label": "Register cash after refund"
+        }
+      ],
+      "card": "Register cash after refund",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Closed"
+        ],
+        [
+          "Opening float",
+          "SAR 100.00"
+        ],
+        [
+          "Sale S-023",
+          "+SAR 11.50"
+        ],
+        [
+          "Refund RFD-024",
+          "−SAR 5.75"
+        ],
+        [
+          "Expected cash",
+          "SAR 105.75"
+        ],
+        [
+          "Counted closing cash",
+          "SAR 105.75"
+        ],
+        [
+          "Cash difference",
+          "SAR 0.00"
+        ],
+        [
+          "Original tender / change",
+          "SAR 20.00 / SAR 8.50 · Unchanged"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.ret-refund-receipt-closed"
+      }
+    },
+    "rtMovementClosed": {
+      "type": "detail",
+      "title": "Returned stock movement",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f42.sales-home"
+        },
+        {
+          "label": "Returned stock movement"
+        }
+      ],
+      "card": "Returned stock movement",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Return receipt",
+          "RET-024 · 17 Oct 2026, 10:07"
+        ],
+        [
+          "Original sale",
+          "S-023 · Sold 2 units"
+        ],
+        [
+          "Product / lot",
+          "P-001 · YOG-1023"
+        ],
+        [
+          "Destination / quantity",
+          "BR-001 · Returns hold · +1 unit"
+        ],
+        [
+          "Saleable shelf",
+          "22 units · No automatic restock"
+        ],
+        [
+          "Branch physical stock",
+          "57 units: 34 backroom +22 shelf +1 held"
+        ],
+        [
+          "Branch saleable stock",
+          "56 units · 34 backroom +22 shelf"
+        ],
+        [
+          "Next handling",
+          "Inventory inspection required; cashier cannot release"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.ret-refund-receipt-closed"
+      }
+    },
+    "rtHistoryClosed": {
+      "type": "detail",
+      "title": "Customer return activity",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f42.sales-home"
+        },
+        {
+          "label": "Customer return activity"
+        }
+      ],
+      "card": "Customer return activity",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "10:00 · Original sale",
+          "Mona · S-023 · 2 units · Cash SAR 11.50"
+        ],
+        [
+          "10:04 · Requested",
+          "Mona · RMA-024 v1 · 1 unit · SAR 5.75"
+        ],
+        [
+          "10:06 · Approved",
+          "Omar · Exact quote · Al Olaya"
+        ],
+        [
+          "10:07 · Goods received",
+          "Mona · RET-024 · 1 unit into hold"
+        ],
+        [
+          "10:08 · Refund paid",
+          "Mona · RFD-024 · SAR 5.75 cash"
+        ],
+        [
+          "Original purchase",
+          "Bought 2 · Returned 1 · Eligible 1"
+        ],
+        [
+          "10:12 · Register closed",
+          "Mona · Count 105.75 · Difference 0.00"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.ret-printed-closed"
+      }
+    },
+    "rtDuplicateGuard": {
+      "type": "detail",
+      "title": "Refund already recorded",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f42.sales-home"
+        },
+        {
+          "label": "Refund already recorded"
+        }
+      ],
+      "card": "Refund already recorded",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Refund",
+          "RFD-024 · Recorded at 10:08"
+        ],
+        [
+          "Amount",
+          "SAR 5.75 cash"
+        ],
+        [
+          "Goods receipt",
+          "RET-024 · Already received"
+        ],
+        [
+          "Action",
+          "Do not pay or register the goods again"
+        ]
+      ],
+      "primary": {
+        "label": "Return to register",
+        "route": "f42.sales-home"
+      },
+      "secondary": [
+        {
+          "label": "View saved refund",
+          "route": "f45.ret-refund-receipt"
+        }
+      ]
+    },
+    "rtCloseReview": {
+      "type": "detail",
+      "title": "Review register closing",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f42.sales-home"
+        },
+        {
+          "label": "Review register closing"
+        }
+      ],
+      "card": "Review register closing",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024"
+        ],
+        [
+          "Opening float",
+          "SAR 100.00"
+        ],
+        [
+          "Cash sale S-023",
+          "+SAR 11.50"
+        ],
+        [
+          "Cash refund RFD-024",
+          "−SAR 5.75"
+        ],
+        [
+          "Other cash movements",
+          "SAR 0.00"
+        ],
+        [
+          "Expected cash",
+          "SAR 105.75"
+        ],
+        [
+          "Counted cash",
+          "SAR 105.75"
+        ],
+        [
+          "Difference",
+          "SAR 0.00"
+        ]
+      ],
+      "primary": {
+        "label": "Close register",
+        "route": "f45.refund-closed"
+      },
+      "secondary": [
+        {
+          "label": "Edit count",
+          "route": "f45.ret-close-ready"
+        }
+      ]
+    },
+    "rtCloseError": {
+      "type": "detail",
+      "title": "Review register closing",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f42.sales-home"
+        },
+        {
+          "label": "Review register closing"
+        }
+      ],
+      "card": "Review register closing",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024"
+        ],
+        [
+          "Opening float",
+          "SAR 100.00"
+        ],
+        [
+          "Cash sale S-023",
+          "+SAR 11.50"
+        ],
+        [
+          "Cash refund RFD-024",
+          "−SAR 5.75"
+        ],
+        [
+          "Other cash movements",
+          "SAR 0.00"
+        ],
+        [
+          "Expected cash",
+          "SAR 105.75"
+        ],
+        [
+          "Counted cash",
+          "SAR 105.75"
+        ],
+        [
+          "Difference",
+          "SAR 0.00"
+        ]
+      ],
+      "primary": {
+        "label": "Retry closing",
+        "route": "f45.refund-closed"
+      },
+      "secondary": [
+        {
+          "label": "Edit count",
+          "route": "f45.ret-close-ready"
+        }
+      ],
+      "banner": "Closing was not saved. The register remains open and the saved refund is retained. Try again."
+    },
+    "rtOmarPending": {
+      "type": "list",
+      "title": "Customer refund reviews",
+      "head": [
+        "Request",
+        "Requested by",
+        "Amount",
+        "Status",
+        "Action"
+      ],
+      "rows": [
+        {
+          "name": "RMA-024",
+          "cells": [
+            "RMA-024 · Version 1",
+            "Mona Hassan Ali · Al Olaya",
+            "SAR 5.75 · Awaiting review",
+            "Awaiting approval",
+            "Review request"
+          ],
+          "action": {
+            "label": "Review request",
+            "route": "f45.ret-omar-review"
+          }
+        }
+      ],
+      "as": "store"
+    },
+    "rtOmarApproved": {
+      "type": "list",
+      "title": "Customer refund reviews",
+      "head": [
+        "Request",
+        "Requested by",
+        "Amount",
+        "Status",
+        "Action"
+      ],
+      "rows": [
+        {
+          "name": "RMA-024",
+          "cells": [
+            "RMA-024 · Version 1",
+            "Mona Hassan Ali · Al Olaya",
+            "SAR 5.75 · Approved · Not yet paid",
+            "Approved",
+            "View decision"
+          ],
+          "action": {
+            "label": "View decision",
+            "route": "f45.ret-omar-decision"
+          }
+        }
+      ],
+      "as": "store",
+      "toasts": {
+        "approved": "Refund approved. No cash or stock has been posted."
+      }
+    },
+    "rtOmarProfilePending": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "Refund reviews",
+          "route": "f45.ret-omar-pending"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Omar Khaled · EMP-MGR-001"
+        ],
+        [
+          "Role",
+          "Manager"
+        ],
+        [
+          "Assigned review branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Refund approval limit",
+          "SAR 100.00 gross per request"
+        ],
+        [
+          "Your review authority",
+          "Assigned customer-refund approval"
+        ],
+        [
+          "Self approval",
+          "Denied"
+        ],
+        [
+          "Effect of approval",
+          "Authorizes exact quote; no payout or stock receipt"
+        ],
+        [
+          "Current request",
+          "RMA-024 v1 · Awaiting review"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.ret-omar-pending"
+      },
+      "as": "store"
+    },
+    "rtOmarProfileApproved": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "Refund reviews",
+          "route": "f45.ret-omar-approved"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Omar Khaled · EMP-MGR-001"
+        ],
+        [
+          "Role",
+          "Manager"
+        ],
+        [
+          "Assigned review branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Refund approval limit",
+          "SAR 100.00 gross per request"
+        ],
+        [
+          "Your review authority",
+          "Assigned customer-refund approval"
+        ],
+        [
+          "Self approval",
+          "Denied"
+        ],
+        [
+          "Effect of approval",
+          "Authorizes exact quote; no payout or stock receipt"
+        ],
+        [
+          "Current request",
+          "RMA-024 v1 · Approved"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.ret-omar-approved"
+      },
+      "as": "store"
+    },
+    "rtOmarReview": {
+      "type": "detail",
+      "title": "Review customer return",
+      "crumbs": [
+        {
+          "label": "Refund reviews",
+          "route": "f45.ret-omar-pending"
+        },
+        {
+          "label": "Review customer return"
+        }
+      ],
+      "card": "Review customer return",
+      "intro": "You are assigned refund reviews at Al Olaya up to SAR 100.00 gross. Verify the original purchase and exact returned quantity.",
+      "facts": [
+        [
+          "Return request",
+          "RMA-024 · Version 1"
+        ],
+        [
+          "Original purchase",
+          "R-023 · S-023"
+        ],
+        [
+          "Returned item",
+          "P-001 · YOG-1023 · 1 unit of 2 eligible"
+        ],
+        [
+          "Original saved price / tax",
+          "SAR 5.00 + SAR 0.75"
+        ],
+        [
+          "Cash refund",
+          "SAR 5.75"
+        ],
+        [
+          "Condition / disposition",
+          "Damaged packaging · Returns hold"
+        ],
+        [
+          "Reason",
+          "Customer reports damaged packaging."
+        ],
+        [
+          "Requester",
+          "Mona Hassan Ali · Al Olaya"
+        ]
+      ],
+      "primary": {
+        "label": "Review approval",
+        "route": "f45.ret-omar-confirm"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f45.ret-omar-pending"
+        }
+      ],
+      "as": "store"
+    },
+    "rtOmarConfirm": {
+      "type": "detail",
+      "title": "Approve exact refund",
+      "crumbs": [
+        {
+          "label": "Refund reviews",
+          "route": "f45.ret-omar-pending"
+        },
+        {
+          "label": "Approve exact refund"
+        }
+      ],
+      "card": "Approve exact refund",
+      "intro": "Approve RMA-024 v1: SAR 5.75 cash for 1 damaged unit into returns hold. Approval does not receive goods or pay cash.",
+      "facts": [
+        [
+          "Return request",
+          "RMA-024 · Version 1"
+        ],
+        [
+          "Original purchase",
+          "R-023 · S-023"
+        ],
+        [
+          "Returned item",
+          "P-001 · YOG-1023 · 1 unit of 2 eligible"
+        ],
+        [
+          "Original saved price / tax",
+          "SAR 5.00 + SAR 0.75"
+        ],
+        [
+          "Cash refund",
+          "SAR 5.75"
+        ],
+        [
+          "Condition / disposition",
+          "Damaged packaging · Returns hold"
+        ],
+        [
+          "Reason",
+          "Customer reports damaged packaging."
+        ],
+        [
+          "Requester",
+          "Mona Hassan Ali · Al Olaya"
+        ]
+      ],
+      "primary": {
+        "label": "Approve exact request",
+        "route": "f45.ret-omar-approved"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f45.ret-omar-review"
+        }
+      ],
+      "as": "store"
+    },
+    "rtOmarError": {
+      "type": "detail",
+      "title": "Approve exact refund",
+      "crumbs": [
+        {
+          "label": "Refund reviews",
+          "route": "f45.ret-omar-pending"
+        },
+        {
+          "label": "Approve exact refund"
+        }
+      ],
+      "card": "Approve exact refund",
+      "intro": "Approve RMA-024 v1: SAR 5.75 cash for 1 damaged unit into returns hold. Approval does not receive goods or pay cash.",
+      "facts": [
+        [
+          "Return request",
+          "RMA-024 · Version 1"
+        ],
+        [
+          "Original purchase",
+          "R-023 · S-023"
+        ],
+        [
+          "Returned item",
+          "P-001 · YOG-1023 · 1 unit of 2 eligible"
+        ],
+        [
+          "Original saved price / tax",
+          "SAR 5.00 + SAR 0.75"
+        ],
+        [
+          "Cash refund",
+          "SAR 5.75"
+        ],
+        [
+          "Condition / disposition",
+          "Damaged packaging · Returns hold"
+        ],
+        [
+          "Reason",
+          "Customer reports damaged packaging."
+        ],
+        [
+          "Requester",
+          "Mona Hassan Ali · Al Olaya"
+        ]
+      ],
+      "primary": {
+        "label": "Approve exact request",
+        "route": "f45.ret-omar-approved"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f45.ret-omar-review"
+        }
+      ],
+      "banner": "Approval was not saved. The request remains pending. Check the exact quote and retry.",
+      "as": "store"
+    },
+    "rtOmarDecision": {
+      "type": "detail",
+      "title": "Refund approval record",
+      "crumbs": [
+        {
+          "label": "Refund reviews",
+          "route": "f45.ret-omar-approved"
+        },
+        {
+          "label": "Refund approval record"
+        }
+      ],
+      "card": "Refund approval record",
+      "intro": "Approved for this version only. Quantity, method, amount or condition changes require a new review.",
+      "facts": [
+        [
+          "Return request",
+          "RMA-024 · Version 1"
+        ],
+        [
+          "Original purchase",
+          "R-023 · S-023"
+        ],
+        [
+          "Returned item",
+          "P-001 · YOG-1023 · 1 unit of 2 eligible"
+        ],
+        [
+          "Original saved price / tax",
+          "SAR 5.00 + SAR 0.75"
+        ],
+        [
+          "Cash refund",
+          "SAR 5.75"
+        ],
+        [
+          "Condition / disposition",
+          "Damaged packaging · Returns hold"
+        ],
+        [
+          "Reason",
+          "Customer reports damaged packaging."
+        ],
+        [
+          "Requester",
+          "Mona Hassan Ali · Al Olaya"
+        ],
+        [
+          "Approved by / time",
+          "Omar Khaled · 17 Oct 2026, 10:06"
+        ]
+      ],
+      "primary": {
+        "label": "Review activity",
+        "route": "f45.ret-omar-history"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f45.ret-omar-approved"
+        }
+      ],
+      "as": "store"
+    },
+    "rtOmarHistory": {
+      "type": "detail",
+      "title": "Refund review activity",
+      "crumbs": [
+        {
+          "label": "Refund reviews",
+          "route": "f45.ret-omar-approved"
+        },
+        {
+          "label": "Refund review activity"
+        }
+      ],
+      "card": "Refund review activity",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "10:04 · Request",
+          "Mona · RMA-024 v1 · SAR 5.75"
+        ],
+        [
+          "10:06 · Decision",
+          "Omar · Approved exact quote"
+        ],
+        [
+          "Authority reference",
+          "CAP-REFUND-001 · BR-001 · Gross limit SAR 100"
+        ],
+        [
+          "Stock receipt / refund",
+          "Not posted by approval"
+        ],
+        [
+          "Original purchase",
+          "R-023 · S-023 · Unchanged"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.ret-omar-decision"
+      },
+      "as": "store"
+    }
+  }
+}

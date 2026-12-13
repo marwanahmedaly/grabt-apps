@@ -1,0 +1,2121 @@
+{
+  "_note": "Employees and invitations, group A (flow 25): 50 Figma frames at 1440 read as text from the Figma file: employee records, team lists and their no-results views, the invite form and the invitation account pages. Rules kept: a primary with no Figma click is disabled with its reason; a Back with no click goes to the Team home; Clear search goes to the list it came from; a target in group B or not built is disabled with its node ID. Not built in the engine: the list search field and filter, show password, field hints, the success notice and the password masking. Frame text is kept as each frame shows it (for example the name Mona Hassan on a list and Mona Hassan Ali on a record). Third pass (8 Nov 2026): an inactive record's primary is Reactivate (saving, then the team list with its toast).",
+  "branch": "",
+  "crumb": "Al Noor Markets · All assigned locations",
+  "user": {
+    "name": "Manager",
+    "who": "Manager"
+  },
+  "screens": {
+    "f25aEmployeeActive": {
+      "type": "detail",
+      "title": "Mona Hassan",
+      "crumbs": [
+        {
+          "label": "Team",
+          "route": "f25.team-home"
+        },
+        {
+          "label": "Mona Hassan"
+        }
+      ],
+      "card": "Employee overview",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali"
+        ],
+        [
+          "Email",
+          "mona@alnoor.example"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya"
+        ],
+        [
+          "Membership",
+          "Active"
+        ],
+        [
+          "Open register sessions",
+          "0"
+        ]
+      ],
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f25.team-home"
+        }
+      ],
+      "primary": {
+        "label": "Edit access",
+        "route": "f25.a-edit"
+      }
+    },
+    "f25aEmployeeSara": {
+      "type": "detail",
+      "title": "Sara Ali",
+      "crumbs": [
+        {
+          "label": "Team",
+          "route": "f25.team-home"
+        },
+        {
+          "label": "Sara Ali"
+        }
+      ],
+      "card": "Employee overview",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Sara Ali"
+        ],
+        [
+          "Role",
+          "Business owner"
+        ],
+        [
+          "Scope",
+          "Business-wide"
+        ],
+        [
+          "Membership",
+          "Active"
+        ]
+      ],
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f25.team-home"
+        }
+      ],
+      "primary": {
+        "label": "View roles",
+        "route": "f26.roles-home"
+      }
+    },
+    "f25aEmployeeOmar": {
+      "type": "detail",
+      "title": "Omar Khaled",
+      "crumbs": [
+        {
+          "label": "Team",
+          "route": "f25.team-home"
+        },
+        {
+          "label": "Omar Khaled"
+        }
+      ],
+      "card": "Employee overview",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Omar Khaled"
+        ],
+        [
+          "Role",
+          "Manager"
+        ],
+        [
+          "Scope",
+          "Assigned branches"
+        ],
+        [
+          "Membership",
+          "Active"
+        ]
+      ],
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f25.team-home"
+        }
+      ],
+      "primary": {
+        "label": "View roles",
+        "route": "f26.roles-home"
+      }
+    },
+    "f25aEmployeeYoussef": {
+      "type": "detail",
+      "title": "Youssef Samir",
+      "crumbs": [
+        {
+          "label": "Team",
+          "route": "f25.team-home"
+        },
+        {
+          "label": "Youssef Samir"
+        }
+      ],
+      "card": "Employee overview",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Youssef Samir"
+        ],
+        [
+          "Employee ID",
+          "EMP-WH-001"
+        ],
+        [
+          "Role",
+          "Warehouse receiver"
+        ],
+        [
+          "Scope",
+          "Central warehouse · WH-001"
+        ],
+        [
+          "Membership",
+          "Active"
+        ],
+        [
+          "Assigned counts",
+          "Allowed by individual WH-001 grant"
+        ],
+        [
+          "Restrictions",
+          "No adjustment approval, costs or staff administration"
+        ]
+      ],
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f25.team-home"
+        }
+      ],
+      "primary": {
+        "label": "View count access",
+        "route": "f25.b-youssef-count-access"
+      }
+    },
+    "f25aEmployeeSaved": {
+      "type": "detail",
+      "title": "Mona Hassan Ali",
+      "crumbs": [
+        {
+          "label": "Team",
+          "route": "f25.team-home"
+        },
+        {
+          "label": "Mona Hassan Ali"
+        }
+      ],
+      "card": "Employee overview",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali"
+        ],
+        [
+          "Email",
+          "mona@alnoor.example"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya"
+        ],
+        [
+          "Membership",
+          "Active"
+        ],
+        [
+          "Open register sessions",
+          "0"
+        ]
+      ],
+      "secondary": [
+        {
+          "label": "Back to team",
+          "route": "f25.a-access-saved"
+        }
+      ],
+      "primary": {
+        "label": "Deactivate employee",
+        "route": "f25.a-deactivate"
+      }
+    },
+    "f25aEmployeeInactive": {
+      "type": "detail",
+      "title": "Mona Hassan Ali",
+      "crumbs": [
+        {
+          "label": "Team",
+          "route": "f25.team-home"
+        },
+        {
+          "label": "Mona Hassan Ali"
+        }
+      ],
+      "card": "Employee overview",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Membership",
+          "Inactive"
+        ],
+        [
+          "Role history",
+          "Cashier"
+        ],
+        [
+          "Assigned branch history",
+          "Al Olaya"
+        ],
+        [
+          "Historical activity",
+          "Retained"
+        ]
+      ],
+      "secondary": [
+        {
+          "label": "Back to team",
+          "route": "f25.a-deactivated"
+        }
+      ],
+      "primary": {
+        "label": "Reactivate",
+        "route": "f25.a-employee-reactivating",
+        "run": true,
+        "saving": "Reactivating…"
+      },
+      "saving": {
+        "next": "f25.a-team-reactivated",
+        "toast": "reactivated"
+      }
+    },
+    "f25aEmployeeDeactivate": {
+      "type": "form",
+      "title": "Mona Hassan Ali",
+      "crumbs": [
+        {
+          "label": "Team",
+          "route": "f25.team-home"
+        },
+        {
+          "label": "Mona Hassan Ali"
+        }
+      ],
+      "card": "Employee overview",
+      "text": "Review this record and its current status.",
+      "fields": [
+        {
+          "id": "ro0",
+          "kind": "readonly",
+          "label": "Employee",
+          "value": "Mona Hassan Ali"
+        },
+        {
+          "id": "ro1",
+          "kind": "readonly",
+          "label": "Email",
+          "value": "mona@alnoor.example"
+        },
+        {
+          "id": "ro2",
+          "kind": "readonly",
+          "label": "Role",
+          "value": "Cashier"
+        },
+        {
+          "id": "ro3",
+          "kind": "readonly",
+          "label": "Assigned branch",
+          "value": "Al Olaya"
+        },
+        {
+          "id": "ro4",
+          "kind": "readonly",
+          "label": "Membership",
+          "value": "Active"
+        },
+        {
+          "id": "ro5",
+          "kind": "readonly",
+          "label": "Open register sessions",
+          "value": "1 · SES-024"
+        }
+      ],
+      "primary": {
+        "label": "Edit details",
+        "disabled": true,
+        "reason": "no click route in Figma; the frame shows this button disabled or without a target"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f25.a-access-saved"
+        }
+      ],
+      "dialogs": {
+        "deactivate": {
+          "title": "Deactivate Mona Hassan Ali?",
+          "text": "Access: Sign-in and register access will be revoked\nOpen sessions: 1 · SES-024\nUnfinished assigned work: 0\nHistorical records: Sales and activity remain attributed to Mona",
+          "keep": {
+            "label": "Cancel",
+            "route": "f25.a-saved"
+          },
+          "discard": {
+            "label": "Deactivate employee",
+            "route": "f25.a-deactivated"
+          }
+        }
+      }
+    },
+    "f25aEmployeeEdit": {
+      "type": "form",
+      "title": "Edit employee access",
+      "crumbs": [
+        {
+          "label": "Team",
+          "route": "f25.team-home"
+        },
+        {
+          "label": "Edit employee access"
+        }
+      ],
+      "card": "Access assignments",
+      "fields": [
+        {
+          "id": "f-name",
+          "kind": "input",
+          "rule": "required",
+          "label": "Full name",
+          "value": "Mona Hassan"
+        },
+        {
+          "id": "f-email",
+          "kind": "input",
+          "rule": "required",
+          "label": "Email",
+          "value": "mona@alnoor.example"
+        },
+        {
+          "id": "f-role",
+          "kind": "input",
+          "rule": "required",
+          "label": "Role",
+          "value": "Cashier"
+        },
+        {
+          "id": "f-locations",
+          "kind": "input",
+          "rule": "required",
+          "label": "Assigned locations",
+          "value": "Al Olaya branch"
+        }
+      ],
+      "primary": {
+        "label": "Save access",
+        "disabled": true,
+        "reason": "no route in Figma: the frame shows Save access disabled",
+        "help": "Change the access to save."
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f25.a-active"
+        }
+      ]
+    },
+    "f25aEmployeeEditReady": {
+      "type": "form",
+      "title": "Edit employee access",
+      "crumbs": [
+        {
+          "label": "Team",
+          "route": "f25.team-home"
+        },
+        {
+          "label": "Edit employee access"
+        }
+      ],
+      "card": "Access assignments",
+      "fields": [
+        {
+          "id": "f-name",
+          "kind": "input",
+          "rule": "required",
+          "label": "Full name",
+          "value": "Mona Hassan Ali"
+        },
+        {
+          "id": "f-email",
+          "kind": "input",
+          "rule": "required",
+          "label": "Email",
+          "value": "mona@alnoor.example"
+        },
+        {
+          "id": "f-role",
+          "kind": "input",
+          "rule": "required",
+          "label": "Role",
+          "value": "Cashier"
+        },
+        {
+          "id": "f-locations",
+          "kind": "input",
+          "rule": "required",
+          "label": "Assigned locations",
+          "value": "Al Olaya branch"
+        }
+      ],
+      "primary": {
+        "label": "Save employee",
+        "route": "f25.a-access-saved",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f25.a-active"
+        }
+      ]
+    },
+    "f25aTeamFilter": {
+      "type": "list",
+      "title": "Team",
+      "head": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "rows": [
+        {
+          "name": "Sara Ali",
+          "cells": [
+            "Sara Ali",
+            "Business owner",
+            "Active · Business-wide access",
+            ""
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f25.a-sara"
+          }
+        },
+        {
+          "name": "Omar Khaled",
+          "cells": [
+            "Omar Khaled",
+            "Manager",
+            "Active · Assigned branches",
+            ""
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f25.a-omar"
+          }
+        },
+        {
+          "name": "Mona Hassan",
+          "cells": [
+            "Mona Hassan",
+            "Cashier · Al Olaya branch",
+            "Active · Refunds require approval",
+            ""
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f25.a-active"
+          }
+        },
+        {
+          "name": "Youssef Samir",
+          "cells": [
+            "Youssef Samir",
+            "Warehouse receiver · Central warehouse",
+            "Active · Receiving, putaway and individually granted warehouse counts",
+            ""
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f25.a-youssef"
+          }
+        },
+        {
+          "name": "Layla Mansour",
+          "cells": [
+            "Layla Mansour",
+            "Buyer · Central warehouse",
+            "Active · Assigned purchasing access",
+            ""
+          ],
+          "action": null
+        },
+        {
+          "name": "Amina Saleh",
+          "cells": [
+            "Amina Saleh",
+            "Returns approver · WH-001 and BR-001",
+            "Active · Assigned purchasing access",
+            ""
+          ],
+          "action": null
+        },
+        {
+          "name": "Rana Adel",
+          "cells": [
+            "Rana Adel",
+            "Inventory approver · Warehouse and Al Olaya",
+            "Active · Independent transfer and stock-variance approval",
+            ""
+          ],
+          "action": null
+        }
+      ],
+      "primary": {
+        "label": "Invite employee",
+        "route": "f25.invite-empty"
+      },
+      "links": [
+        {
+          "label": "All members",
+          "route": "f25.team-home",
+          "role": "nav",
+          "filter": "all"
+        },
+        {
+          "label": "Pending invitations",
+          "route": "f25.a-pending",
+          "role": "nav",
+          "filter": "pending"
+        },
+        {
+          "label": "Inactive",
+          "route": "f25.a-team-inactive",
+          "role": "nav",
+          "filter": "inactive"
+        }
+      ],
+      "toasts": {
+        "reactivated": "Employee reactivated."
+      },
+      "sectionNav": "team",
+      "sectionActive": "members",
+      "linksLabel": "Member status"
+    },
+    "f25aTeamPending": {
+      "type": "list",
+      "title": "Pending invitations",
+      "crumbs": [
+        {
+          "label": "Team",
+          "route": "f25.team-home"
+        },
+        {
+          "label": "Pending invitations"
+        }
+      ],
+      "head": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "rows": [
+        {
+          "name": "Nour Adel",
+          "cells": [
+            "Nour Adel",
+            "Warehouse receiver · Central warehouse",
+            "Invitation pending · nour@alnoor.example",
+            ""
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f25.employee-pending"
+          }
+        }
+      ],
+      "primary": {
+        "label": "Add new",
+        "route": "f25.invite-empty"
+      }
+    },
+    "f25aTeamInactive": {
+      "type": "list",
+      "title": "Inactive employees",
+      "crumbs": [
+        {
+          "label": "Team",
+          "route": "f25.team-home"
+        },
+        {
+          "label": "Inactive employees"
+        }
+      ],
+      "head": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "rows": [
+        {
+          "name": "Mona Hassan",
+          "cells": [
+            "Mona Hassan",
+            "Cashier · Al Olaya branch",
+            "Inactive · Historical activity retained",
+            ""
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f25.a-employee-inactive"
+          }
+        }
+      ],
+      "primary": {
+        "label": "Add new",
+        "route": "f25.team-home"
+      }
+    },
+    "f25aTeamInviteResent": {
+      "type": "list",
+      "title": "Team",
+      "head": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "rows": [
+        {
+          "name": "Sara Ali",
+          "cells": [
+            "Sara Ali",
+            "Business owner",
+            "Active · Business-wide access",
+            ""
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f25.a-sara"
+          }
+        },
+        {
+          "name": "Omar Khaled",
+          "cells": [
+            "Omar Khaled",
+            "Manager",
+            "Active · Assigned branches",
+            ""
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f25.a-omar"
+          }
+        },
+        {
+          "name": "Mona Hassan",
+          "cells": [
+            "Mona Hassan",
+            "Cashier · Al Olaya branch",
+            "Active · Refunds require approval",
+            ""
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f25.a-active"
+          }
+        },
+        {
+          "name": "Youssef Samir",
+          "cells": [
+            "Youssef Samir",
+            "Warehouse receiver · Central warehouse",
+            "Active · Receiving, putaway and individually granted warehouse counts",
+            ""
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f25.a-youssef"
+          }
+        },
+        {
+          "name": "Nour Adel",
+          "cells": [
+            "Nour Adel",
+            "Warehouse receiver · Central warehouse",
+            "Invitation pending · nour@alnoor.example",
+            ""
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f25.employee-pending"
+          }
+        },
+        {
+          "name": "Layla Mansour",
+          "cells": [
+            "Layla Mansour",
+            "Buyer · Central warehouse",
+            "Active · Assigned purchasing access",
+            ""
+          ],
+          "action": null
+        },
+        {
+          "name": "Amina Saleh",
+          "cells": [
+            "Amina Saleh",
+            "Returns approver · WH-001 and BR-001",
+            "Active · Assigned purchasing access",
+            ""
+          ],
+          "action": null
+        },
+        {
+          "name": "Rana Adel",
+          "cells": [
+            "Rana Adel",
+            "Inventory approver · Warehouse and Al Olaya",
+            "Active · Independent transfer and stock-variance approval",
+            ""
+          ],
+          "action": null
+        }
+      ],
+      "primary": {
+        "label": "Invite employee",
+        "route": "f25.invite-empty"
+      },
+      "toasts": {
+        "resent": "Invitation resent"
+      }
+    },
+    "f25aTeamInviteRevoked": {
+      "type": "list",
+      "title": "Team",
+      "head": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "rows": [
+        {
+          "name": "Sara Ali",
+          "cells": [
+            "Sara Ali",
+            "Business owner",
+            "Active · Business-wide access",
+            ""
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f25.a-sara"
+          }
+        },
+        {
+          "name": "Omar Khaled",
+          "cells": [
+            "Omar Khaled",
+            "Manager",
+            "Active · Assigned branches",
+            ""
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f25.a-omar"
+          }
+        },
+        {
+          "name": "Mona Hassan",
+          "cells": [
+            "Mona Hassan",
+            "Cashier · Al Olaya branch",
+            "Active · Refunds require approval",
+            ""
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f25.a-active"
+          }
+        },
+        {
+          "name": "Youssef Samir",
+          "cells": [
+            "Youssef Samir",
+            "Warehouse receiver · Central warehouse",
+            "Active · Receiving, putaway and individually granted warehouse counts",
+            ""
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f25.a-youssef"
+          }
+        },
+        {
+          "name": "Nour Adel",
+          "cells": [
+            "Nour Adel",
+            "Warehouse receiver · Central warehouse",
+            "Invitation revoked · No access granted",
+            ""
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f25.employee-revoked"
+          }
+        },
+        {
+          "name": "Layla Mansour",
+          "cells": [
+            "Layla Mansour",
+            "Buyer · Central warehouse",
+            "Active · Assigned purchasing access",
+            ""
+          ],
+          "action": null
+        },
+        {
+          "name": "Amina Saleh",
+          "cells": [
+            "Amina Saleh",
+            "Returns approver · WH-001 and BR-001",
+            "Active · Assigned purchasing access",
+            ""
+          ],
+          "action": null
+        },
+        {
+          "name": "Rana Adel",
+          "cells": [
+            "Rana Adel",
+            "Inventory approver · Warehouse and Al Olaya",
+            "Active · Independent transfer and stock-variance approval",
+            ""
+          ],
+          "action": null
+        }
+      ],
+      "primary": {
+        "label": "Invite employee",
+        "route": "f25.invite-empty"
+      },
+      "toasts": {
+        "revoked": "Invitation revoked"
+      }
+    },
+    "f25aTeamAccessSaved": {
+      "type": "list",
+      "title": "Team",
+      "head": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "rows": [
+        {
+          "name": "Sara Ali",
+          "cells": [
+            "Sara Ali",
+            "Business owner",
+            "Active · Business-wide access",
+            ""
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f25.a-sara"
+          }
+        },
+        {
+          "name": "Omar Khaled",
+          "cells": [
+            "Omar Khaled",
+            "Manager",
+            "Active · Assigned branches",
+            ""
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f25.a-omar"
+          }
+        },
+        {
+          "name": "Mona Hassan Ali",
+          "cells": [
+            "Mona Hassan Ali",
+            "Cashier · Al Olaya branch",
+            "Active · Refunds require approval",
+            ""
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f25.a-saved"
+          }
+        },
+        {
+          "name": "Youssef Samir",
+          "cells": [
+            "Youssef Samir",
+            "Warehouse receiver · Central warehouse",
+            "Active · Receiving, putaway and individually granted warehouse counts",
+            ""
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f25.a-youssef"
+          }
+        },
+        {
+          "name": "Layla Mansour",
+          "cells": [
+            "Layla Mansour",
+            "Buyer · Central warehouse",
+            "Active · Assigned purchasing access",
+            ""
+          ],
+          "action": null
+        },
+        {
+          "name": "Amina Saleh",
+          "cells": [
+            "Amina Saleh",
+            "Returns approver · WH-001 and BR-001",
+            "Active · Assigned purchasing access",
+            ""
+          ],
+          "action": null
+        },
+        {
+          "name": "Rana Adel",
+          "cells": [
+            "Rana Adel",
+            "Inventory approver · Warehouse and Al Olaya",
+            "Active · Independent transfer and stock-variance approval",
+            ""
+          ],
+          "action": null
+        }
+      ],
+      "primary": {
+        "label": "Invite employee",
+        "route": "f25.invite-empty"
+      },
+      "toasts": {
+        "updated": "Employee updated"
+      }
+    },
+    "f25aTeamDeactivated": {
+      "type": "list",
+      "title": "Team",
+      "head": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "rows": [
+        {
+          "name": "Sara Ali",
+          "cells": [
+            "Sara Ali",
+            "Business owner",
+            "Active · Business-wide access",
+            ""
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f25.a-sara"
+          }
+        },
+        {
+          "name": "Omar Khaled",
+          "cells": [
+            "Omar Khaled",
+            "Manager",
+            "Active · Assigned branches",
+            ""
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f25.a-omar"
+          }
+        },
+        {
+          "name": "Mona Hassan Ali",
+          "cells": [
+            "Mona Hassan Ali",
+            "Cashier · Al Olaya branch",
+            "Inactive · Historical activity retained",
+            ""
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f25.a-employee-inactive"
+          }
+        },
+        {
+          "name": "Youssef Samir",
+          "cells": [
+            "Youssef Samir",
+            "Warehouse receiver · Central warehouse",
+            "Active · Receiving, putaway and individually granted warehouse counts",
+            ""
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f25.a-youssef"
+          }
+        },
+        {
+          "name": "Layla Mansour",
+          "cells": [
+            "Layla Mansour",
+            "Buyer · Central warehouse",
+            "Active · Assigned purchasing access",
+            ""
+          ],
+          "action": null
+        },
+        {
+          "name": "Amina Saleh",
+          "cells": [
+            "Amina Saleh",
+            "Returns approver · WH-001 and BR-001",
+            "Active · Assigned purchasing access",
+            ""
+          ],
+          "action": null
+        },
+        {
+          "name": "Rana Adel",
+          "cells": [
+            "Rana Adel",
+            "Inventory approver · Warehouse and Al Olaya",
+            "Active · Independent transfer and stock-variance approval",
+            ""
+          ],
+          "action": null
+        }
+      ],
+      "primary": {
+        "label": "Invite employee",
+        "route": "f25.invite-empty"
+      },
+      "toasts": {
+        "deactivated": "Employee deactivated"
+      }
+    },
+    "f25aTeamHomeNoResults": {
+      "type": "detail",
+      "title": "Team",
+      "crumbs": [],
+      "card": "No matching records",
+      "intro": "Try another name or clear the search to return to your current list.",
+      "facts": [
+        [
+          "Search",
+          "Unknown reference"
+        ],
+        [
+          "Matches",
+          "0"
+        ]
+      ],
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f25.team-home"
+        }
+      ],
+      "primary": {
+        "label": "Clear search",
+        "route": "f25.team-home"
+      },
+      "sectionNav": "team",
+      "sectionActive": "members"
+    },
+    "f25aTeamSavedNoResults": {
+      "type": "detail",
+      "title": "Team",
+      "crumbs": [],
+      "card": "No matching records",
+      "intro": "Try another name or clear the search to return to your current list.",
+      "facts": [
+        [
+          "Search",
+          "Unknown reference"
+        ],
+        [
+          "Matches",
+          "0"
+        ]
+      ],
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f25.team-home"
+        }
+      ],
+      "primary": {
+        "label": "Clear search",
+        "route": "f25.team-saved"
+      }
+    },
+    "f25aTeamPendingNoResults": {
+      "type": "detail",
+      "title": "Pending invitations",
+      "crumbs": [
+        {
+          "label": "Team",
+          "route": "f25.team-home"
+        },
+        {
+          "label": "Pending invitations"
+        }
+      ],
+      "card": "No matching records",
+      "intro": "Try another name or clear the search to return to your current list.",
+      "facts": [
+        [
+          "Search",
+          "Unknown reference"
+        ],
+        [
+          "Matches",
+          "0"
+        ]
+      ],
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f25.team-home"
+        }
+      ],
+      "primary": {
+        "label": "Clear search",
+        "route": "f25.a-pending"
+      }
+    },
+    "f25aTeamInactiveNoResults": {
+      "type": "detail",
+      "title": "Inactive employees",
+      "crumbs": [
+        {
+          "label": "Team",
+          "route": "f25.team-home"
+        },
+        {
+          "label": "Inactive employees"
+        }
+      ],
+      "card": "No matching records",
+      "intro": "Try another name or clear the search to return to your current list.",
+      "facts": [
+        [
+          "Search",
+          "Unknown reference"
+        ],
+        [
+          "Matches",
+          "0"
+        ]
+      ],
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f25.team-home"
+        }
+      ],
+      "primary": {
+        "label": "Clear search",
+        "route": "f25.a-team-inactive"
+      }
+    },
+    "f25aTeamInviteResentNoResults": {
+      "type": "detail",
+      "title": "Team",
+      "crumbs": [],
+      "card": "No matching records",
+      "intro": "Try another name or clear the search to return to your current list.",
+      "facts": [
+        [
+          "Search",
+          "Unknown reference"
+        ],
+        [
+          "Matches",
+          "0"
+        ]
+      ],
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f25.team-home"
+        }
+      ],
+      "primary": {
+        "label": "Clear search",
+        "route": "f25.a-invite-resent"
+      }
+    },
+    "f25aTeamInviteRevokedNoResults": {
+      "type": "detail",
+      "title": "Team",
+      "crumbs": [],
+      "card": "No matching records",
+      "intro": "Try another name or clear the search to return to your current list.",
+      "facts": [
+        [
+          "Search",
+          "Unknown reference"
+        ],
+        [
+          "Matches",
+          "0"
+        ]
+      ],
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f25.team-home"
+        }
+      ],
+      "primary": {
+        "label": "Clear search",
+        "route": "f25.a-invite-revoked"
+      }
+    },
+    "f25aTeamAccessSavedNoResults": {
+      "type": "detail",
+      "title": "Team",
+      "crumbs": [],
+      "card": "No matching records",
+      "intro": "Try another name or clear the search to return to your current list.",
+      "facts": [
+        [
+          "Search",
+          "Unknown reference"
+        ],
+        [
+          "Matches",
+          "0"
+        ]
+      ],
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f25.team-home"
+        }
+      ],
+      "primary": {
+        "label": "Clear search",
+        "route": "f25.a-access-saved"
+      }
+    },
+    "f25aTeamDeactivatedNoResults": {
+      "type": "detail",
+      "title": "Team",
+      "crumbs": [],
+      "card": "No matching records",
+      "intro": "Try another name or clear the search to return to your current list.",
+      "facts": [
+        [
+          "Search",
+          "Unknown reference"
+        ],
+        [
+          "Matches",
+          "0"
+        ]
+      ],
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f25.team-home"
+        }
+      ],
+      "primary": {
+        "label": "Clear search",
+        "route": "f25.a-deactivated"
+      }
+    },
+    "f25aInviteRequired": {
+      "type": "form",
+      "title": "Invite employee",
+      "crumbs": [
+        {
+          "label": "Team",
+          "route": "f25.team-home"
+        },
+        {
+          "label": "Invite employee"
+        }
+      ],
+      "card": "Employee invitation",
+      "fields": [
+        {
+          "id": "f-name",
+          "kind": "input",
+          "rule": "required",
+          "label": "Full name (required)",
+          "value": "",
+          "requiredError": "Enter the employee name."
+        },
+        {
+          "id": "f-email",
+          "kind": "input",
+          "rule": "required",
+          "label": "Email (required)",
+          "value": "",
+          "requiredError": "Enter the employee email."
+        },
+        {
+          "id": "f-role",
+          "kind": "input",
+          "rule": "required",
+          "label": "Role",
+          "value": "Warehouse receiver"
+        },
+        {
+          "id": "f-locations",
+          "kind": "input",
+          "rule": "required",
+          "label": "Assigned locations",
+          "value": "Central warehouse"
+        }
+      ],
+      "text": "Complete the required employee information.",
+      "primary": {
+        "label": "Review invitation",
+        "route": "f25.invite-review",
+        "needsValid": true,
+        "help": "Enter a full name and a valid email address to continue."
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f25.team-home"
+        }
+      ]
+    },
+    "f25aInviteAcceptOpen": {
+      "type": "form",
+      "title": "Join Al Noor Markets",
+      "crumbs": [],
+      "card": "",
+      "text": "Nour Adel · nour@alnoor.example\nWarehouse receiver · Central warehouse. Sign in or create your personal account to review this invitation.",
+      "fields": [],
+      "primary": {
+        "label": "Sign in",
+        "route": "f25.a-accept-signin"
+      },
+      "secondary": [
+        {
+          "label": "Create personal account",
+          "route": "f25.a-accept-signup"
+        }
+      ]
+    },
+    "f25aInviteAcceptSignin": {
+      "type": "form",
+      "title": "Sign in to accept invitation",
+      "crumbs": [],
+      "card": "",
+      "text": "Use nour@alnoor.example. After sign-in, review your invitation before joining Al Noor Markets.",
+      "fields": [
+        {
+          "id": "f-email",
+          "kind": "input",
+          "rule": "required",
+          "label": "Email",
+          "value": "",
+          "requiredError": "Enter your email address."
+        },
+        {
+          "id": "f-password",
+          "kind": "input",
+          "rule": "required",
+          "label": "Password",
+          "value": "",
+          "requiredError": "Enter your password."
+        }
+      ],
+      "primary": {
+        "label": "Sign in",
+        "route": "f25.a-accept-review",
+        "needsValid": true,
+        "help": "Fill in the required fields to continue."
+      },
+      "secondary": [
+        {
+          "label": "Back to invitation",
+          "route": "f25.a-accept-open"
+        },
+        {
+          "label": "Forgot password?",
+          "route": "f25.a-accept-forgot"
+        }
+      ]
+    },
+    "f25aInviteAcceptSigninReady": {
+      "type": "form",
+      "title": "Sign in to accept invitation",
+      "crumbs": [],
+      "card": "",
+      "text": "Use nour@alnoor.example. After sign-in, review your invitation before joining Al Noor Markets.",
+      "fields": [
+        {
+          "id": "f-email",
+          "kind": "input",
+          "rule": "required",
+          "label": "Email",
+          "value": "nour@alnoor.example",
+          "requiredError": "Enter your email address."
+        },
+        {
+          "id": "f-password",
+          "kind": "input",
+          "rule": "required",
+          "label": "Password",
+          "value": "••••••••••••",
+          "requiredError": "Enter your password."
+        }
+      ],
+      "primary": {
+        "label": "Sign in",
+        "route": "f25.a-accept-review",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Back to invitation",
+          "route": "f25.a-accept-open"
+        },
+        {
+          "label": "Forgot password?",
+          "route": "f25.a-accept-forgot"
+        }
+      ]
+    },
+    "f25aInviteAcceptSigninRequired": {
+      "type": "form",
+      "title": "Sign in to accept invitation",
+      "crumbs": [],
+      "card": "",
+      "text": "Use nour@alnoor.example. After sign-in, review your invitation before joining Al Noor Markets.",
+      "error": "Enter your email and password.",
+      "fields": [
+        {
+          "id": "f-email",
+          "kind": "input",
+          "rule": "required",
+          "label": "Email",
+          "value": "",
+          "requiredError": "Enter your email address."
+        },
+        {
+          "id": "f-password",
+          "kind": "input",
+          "rule": "required",
+          "label": "Password",
+          "value": "",
+          "requiredError": "Enter your password."
+        }
+      ],
+      "primary": {
+        "label": "Sign in",
+        "route": "f25.a-accept-review",
+        "needsValid": true,
+        "help": "Fill in the required fields to continue."
+      },
+      "secondary": [
+        {
+          "label": "Back to invitation",
+          "route": "f25.a-accept-open"
+        },
+        {
+          "label": "Forgot password?",
+          "route": "f25.a-accept-forgot"
+        }
+      ]
+    },
+    "f25aInviteAcceptSigninError": {
+      "type": "form",
+      "title": "Sign in to accept invitation",
+      "crumbs": [],
+      "card": "",
+      "text": "Use nour@alnoor.example. After sign-in, review your invitation before joining Al Noor Markets.",
+      "error": "Sign-in failed. Check your details and try again. Your invitation has not been accepted.",
+      "fields": [
+        {
+          "id": "f-email",
+          "kind": "input",
+          "rule": "required",
+          "label": "Email",
+          "value": "nour@alnoor.example",
+          "requiredError": "Enter your email address."
+        },
+        {
+          "id": "f-password",
+          "kind": "input",
+          "rule": "required",
+          "label": "Password",
+          "value": "••••••••••••",
+          "requiredError": "Enter your password."
+        }
+      ],
+      "primary": {
+        "label": "Sign in",
+        "route": "f25.a-accept-review",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Back to invitation",
+          "route": "f25.a-accept-open"
+        },
+        {
+          "label": "Forgot password?",
+          "route": "f25.a-accept-forgot"
+        }
+      ]
+    },
+    "f25aInviteAcceptMemberSignin": {
+      "type": "form",
+      "title": "Sign in to Al Noor Markets",
+      "crumbs": [],
+      "card": "",
+      "text": "Sign in as nour@alnoor.example to open your existing Al Noor Markets workspace.",
+      "fields": [
+        {
+          "id": "f-email",
+          "kind": "input",
+          "rule": "required",
+          "label": "Email",
+          "value": "nour@alnoor.example"
+        },
+        {
+          "id": "f-password",
+          "kind": "input",
+          "rule": "required",
+          "label": "Password",
+          "value": "••••••••••••"
+        }
+      ],
+      "primary": {
+        "label": "Sign in",
+        "route": "f25.b-inventory-quiet"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f25.a-accept-used"
+        },
+        {
+          "label": "Forgot password?",
+          "route": "f25.a-member-forgot"
+        }
+      ]
+    },
+    "f25aInviteAcceptSignup": {
+      "type": "form",
+      "title": "Create your personal account",
+      "crumbs": [],
+      "card": "",
+      "text": "Join Al Noor Markets as Nour Adel. You are joining an existing business; no new retailer account will be created.",
+      "fields": [
+        {
+          "id": "f-yourname",
+          "kind": "input",
+          "rule": "required",
+          "label": "Your name",
+          "value": ""
+        },
+        {
+          "id": "f-email",
+          "kind": "input",
+          "rule": "required",
+          "label": "Email",
+          "value": ""
+        },
+        {
+          "id": "f-password",
+          "kind": "input",
+          "rule": "required",
+          "label": "Password",
+          "value": ""
+        }
+      ],
+      "primary": {
+        "label": "Create account and continue",
+        "route": "f25.a-accept-verify",
+        "needsValid": true,
+        "help": "Fill in the required fields to continue."
+      },
+      "secondary": [
+        {
+          "label": "Already have an account? Sign in",
+          "route": "f25.a-accept-signin"
+        }
+      ]
+    },
+    "f25aInviteAcceptSignupReady": {
+      "type": "form",
+      "title": "Create your personal account",
+      "crumbs": [],
+      "card": "",
+      "text": "Join Al Noor Markets as Nour Adel. You are joining an existing business; no new retailer account will be created.",
+      "fields": [
+        {
+          "id": "f-yourname",
+          "kind": "input",
+          "rule": "required",
+          "label": "Your name",
+          "value": "Nour Adel"
+        },
+        {
+          "id": "f-email",
+          "kind": "input",
+          "rule": "required",
+          "label": "Email",
+          "value": "nour@alnoor.example"
+        },
+        {
+          "id": "f-password",
+          "kind": "input",
+          "rule": "required",
+          "label": "Password",
+          "value": "••••••••••••"
+        }
+      ],
+      "primary": {
+        "label": "Create account and continue",
+        "route": "f25.a-accept-verify",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Already have an account? Sign in",
+          "route": "f25.a-accept-signin"
+        }
+      ]
+    },
+    "f25aInviteAcceptVerify": {
+      "type": "form",
+      "title": "Verify your email",
+      "crumbs": [],
+      "card": "",
+      "text": "A verification link was sent to nour@alnoor.example. After verification, continue reviewing your Al Noor Markets invitation.",
+      "fields": [],
+      "primary": {
+        "label": "Continue after verification",
+        "route": "f25.a-accept-review"
+      },
+      "secondary": [
+        {
+          "label": "Change account",
+          "route": "f25.a-accept-wrong-account"
+        }
+      ]
+    },
+    "f25aInviteAcceptReview": {
+      "type": "detail",
+      "title": "Review your invitation",
+      "crumbs": [],
+      "card": "",
+      "facts": [
+        [
+          "Business",
+          "Al Noor Markets"
+        ],
+        [
+          "Member",
+          "Nour Adel · nour@alnoor.example"
+        ],
+        [
+          "Role",
+          "Warehouse receiver"
+        ],
+        [
+          "Location",
+          "Central warehouse"
+        ],
+        [
+          "Access",
+          "assigned receiving and stock tasks. No finance, cost or team-management access."
+        ]
+      ],
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f25.a-accept-open"
+        }
+      ],
+      "primary": {
+        "label": "Join Al Noor Markets",
+        "route": "f25.b-inventory"
+      }
+    },
+    "f25aInviteAcceptJoinError": {
+      "type": "detail",
+      "title": "Review your invitation",
+      "crumbs": [],
+      "card": "",
+      "banner": "Membership was not activated. Your invitation is retained; try again.",
+      "facts": [
+        [
+          "Business",
+          "Al Noor Markets"
+        ],
+        [
+          "Member",
+          "Nour Adel · nour@alnoor.example"
+        ],
+        [
+          "Role",
+          "Warehouse receiver"
+        ],
+        [
+          "Location",
+          "Central warehouse"
+        ],
+        [
+          "Access",
+          "assigned receiving and stock tasks. No finance, cost or team-management access."
+        ]
+      ],
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f25.a-accept-open"
+        }
+      ],
+      "primary": {
+        "label": "Retry joining",
+        "route": "f25.b-inventory"
+      }
+    },
+    "f25aInviteAcceptWrongAccount": {
+      "type": "form",
+      "title": "This invitation is for another account",
+      "crumbs": [],
+      "card": "",
+      "text": "The invitation belongs to nour@alnoor.example. You are signed in with another email. Switch accounts before joining.",
+      "fields": [],
+      "primary": {
+        "label": "Switch account",
+        "route": "f25.a-accept-signin"
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f25.a-accept-open"
+        }
+      ]
+    },
+    "f25aInviteAcceptExpired": {
+      "type": "form",
+      "title": "Invitation expired",
+      "crumbs": [],
+      "card": "",
+      "text": "Ask your business administrator for a new invitation. This link cannot grant access.",
+      "fields": [],
+      "primary": {
+        "label": "Back to sign in",
+        "route": "f19.sign-in"
+      }
+    },
+    "f25aInviteAcceptRevoked": {
+      "type": "form",
+      "title": "Invitation no longer available",
+      "crumbs": [],
+      "card": "",
+      "text": "This invitation was revoked. Contact your business administrator if you still need access.",
+      "fields": [],
+      "primary": {
+        "label": "Back to sign in",
+        "route": "f19.sign-in"
+      }
+    },
+    "f25aInviteAcceptUsed": {
+      "type": "form",
+      "title": "You already joined Al Noor Markets",
+      "crumbs": [],
+      "card": "",
+      "text": "Nour Adel already has a membership. Sign in to your existing account; this invitation will not create another membership.",
+      "fields": [],
+      "primary": {
+        "label": "Sign in to your membership",
+        "route": "f25.a-accept-member-signin"
+      }
+    },
+    "f25aInviteAcceptForgot": {
+      "type": "form",
+      "title": "Reset your password",
+      "crumbs": [],
+      "card": "",
+      "text": "Reset the password for nour@alnoor.example. Your invitation will be available after sign-in.",
+      "fields": [
+        {
+          "id": "f-email",
+          "kind": "input",
+          "rule": "required",
+          "label": "Email",
+          "value": "nour@alnoor.example"
+        }
+      ],
+      "primary": {
+        "label": "Send reset link",
+        "route": "f25.a-accept-reset-sent",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Back to sign in",
+          "route": "f25.a-accept-signin"
+        }
+      ]
+    },
+    "f25aInviteAcceptResetSent": {
+      "type": "form",
+      "title": "Check your email",
+      "crumbs": [],
+      "card": "",
+      "text": "If an account matches nour@alnoor.example, a password reset link will be sent. Follow that link to choose a new password.",
+      "fields": [],
+      "primary": {
+        "label": "Continue from reset link",
+        "route": "f25.a-accept-reset"
+      },
+      "secondary": [
+        {
+          "label": "Back to sign in",
+          "route": "f25.a-accept-signin"
+        }
+      ]
+    },
+    "f25aInviteAcceptReset": {
+      "type": "form",
+      "title": "Choose a new password",
+      "crumbs": [],
+      "card": "",
+      "text": "Use at least 8 characters. Your Al Noor Markets invitation stays pending until you join.",
+      "fields": [
+        {
+          "id": "f-newpassword",
+          "kind": "input",
+          "rule": "required",
+          "label": "New password",
+          "value": ""
+        }
+      ],
+      "primary": {
+        "label": "Update password",
+        "route": "f25.a-accept-reset-done",
+        "needsValid": true,
+        "help": "Fill in the required fields to continue."
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f25.a-accept-signin"
+        }
+      ]
+    },
+    "f25aInviteAcceptResetReady": {
+      "type": "form",
+      "title": "Choose a new password",
+      "crumbs": [],
+      "card": "",
+      "text": "Use at least 8 characters. Your Al Noor Markets invitation stays pending until you join.",
+      "fields": [
+        {
+          "id": "f-newpassword",
+          "kind": "input",
+          "rule": "required",
+          "label": "New password",
+          "value": "••••••••••••"
+        }
+      ],
+      "primary": {
+        "label": "Update password",
+        "route": "f25.a-accept-reset-done",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f25.a-accept-signin"
+        }
+      ]
+    },
+    "f25aInviteAcceptResetExpired": {
+      "type": "form",
+      "title": "Reset link expired",
+      "crumbs": [],
+      "card": "",
+      "text": "Request a new password reset link. Your pending business invitation has not been accepted or removed.",
+      "fields": [],
+      "primary": {
+        "label": "Request another reset link",
+        "route": "f25.a-accept-forgot"
+      },
+      "secondary": [
+        {
+          "label": "Back to sign in",
+          "route": "f25.a-accept-signin"
+        }
+      ]
+    },
+    "f25aInviteMemberForgot": {
+      "type": "form",
+      "title": "Reset your password",
+      "crumbs": [],
+      "card": "",
+      "text": "Recover nour@alnoor.example to sign in to your existing Al Noor Markets membership.",
+      "fields": [
+        {
+          "id": "f-email",
+          "kind": "input",
+          "rule": "required",
+          "label": "Email",
+          "value": "nour@alnoor.example"
+        }
+      ],
+      "primary": {
+        "label": "Send reset link",
+        "route": "f25.a-member-reset-sent",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Back to sign in",
+          "route": "f25.a-accept-member-signin"
+        }
+      ]
+    },
+    "f25aInviteMemberResetSent": {
+      "type": "form",
+      "title": "Check your email",
+      "crumbs": [],
+      "card": "",
+      "text": "Recover nour@alnoor.example to sign in to your existing Al Noor Markets membership.",
+      "fields": [],
+      "primary": {
+        "label": "Continue from reset link",
+        "route": "f25.a-member-reset"
+      },
+      "secondary": [
+        {
+          "label": "Back to sign in",
+          "route": "f25.a-accept-member-signin"
+        }
+      ]
+    },
+    "f25aInviteMemberReset": {
+      "type": "form",
+      "title": "Choose a new password",
+      "crumbs": [],
+      "card": "",
+      "text": "Recover nour@alnoor.example to sign in to your existing Al Noor Markets membership.",
+      "fields": [
+        {
+          "id": "f-newpassword",
+          "kind": "input",
+          "rule": "required",
+          "label": "New password",
+          "value": ""
+        }
+      ],
+      "primary": {
+        "label": "Update password",
+        "route": "f25.b-member-reset-done"
+      },
+      "secondary": [
+        {
+          "label": "Back to sign in",
+          "route": "f25.a-accept-member-signin"
+        }
+      ]
+    },
+    "f25aInviteMemberResetReady": {
+      "type": "form",
+      "title": "Choose a new password",
+      "crumbs": [],
+      "card": "",
+      "text": "Recover nour@alnoor.example to sign in to your existing Al Noor Markets membership.",
+      "fields": [
+        {
+          "id": "f-newpassword",
+          "kind": "input",
+          "rule": "required",
+          "label": "New password",
+          "value": "••••••••••••"
+        }
+      ],
+      "primary": {
+        "label": "Update password",
+        "route": "f25.b-member-reset-done"
+      },
+      "secondary": [
+        {
+          "label": "Back to sign in",
+          "route": "f25.a-accept-member-signin"
+        }
+      ]
+    },
+    "f25aInviteAcceptResetDone": {
+      "type": "form",
+      "title": "Sign in to accept invitation",
+      "crumbs": [],
+      "card": "",
+      "text": "Use nour@alnoor.example. After sign-in, review your invitation before joining Al Noor Markets.",
+      "fields": [
+        {
+          "id": "f-email",
+          "kind": "input",
+          "rule": "required",
+          "label": "Email",
+          "value": "nour@alnoor.example",
+          "requiredError": "Enter your email address."
+        },
+        {
+          "id": "f-password",
+          "kind": "input",
+          "rule": "required",
+          "label": "Password",
+          "value": "••••••••••••",
+          "requiredError": "Enter your password."
+        }
+      ],
+      "primary": {
+        "label": "Sign in",
+        "route": "f25.a-accept-review",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Back to invitation",
+          "route": "f25.a-accept-open"
+        },
+        {
+          "label": "Forgot password?",
+          "route": "f25.a-accept-forgot"
+        }
+      ]
+    }
+  }
+}

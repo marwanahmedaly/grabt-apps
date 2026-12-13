@@ -1,0 +1,196 @@
+{
+  "_note": "Supplier returns (flow 33, Figma 282:424115 to 282:430680 at 1440). Stock is counted in units (the frames say cups). Business rules: a return is at most the held quantity; the reason is required; the expected credit is the returned units times the unit cost (SAR 2.50, the same price as the order in deliveries.json); a request moves no stock until the dispatch is confirmed; the requester cannot approve their own return; the dispatched quantity must match the approved quantity; a dispatch is recorded once. Placeholders in braces are filled by supplier-returns.js.",
+  "company": "Al Noor Markets",
+  "scope": "Central warehouse",
+  "crumb": "Central warehouse",
+  "manager": {"name": "Manager", "who": "Manager"},
+  "approver": {"name": "Amina", "who": "Returns approver"},
+  "supplier": "Fresh Dairy Supply",
+  "supplierCode": "SUP-001",
+  "receipt": "REC-025",
+  "order": "PO-024",
+  "product": "Fresh yogurt",
+  "productCode": "P-001",
+  "lot": "YOG-1023",
+  "return": "RTN-024",
+  "dispatchRef": "RET-DN-024",
+  "remedy": "Supplier credit",
+  "reasonDefault": "Packaging damage confirmed during receiving.",
+  "held": 12,
+  "accepted": 108,
+  "orderedUnits": 120,
+  "unitCost": 2.5,
+  "lists": {
+    "title": "Supplier returns",
+    "crumbs": ["Supplier returns", "Return"],
+    "cards": {
+      "held": {"name": "YOG-1023", "meta": "12 units held · Fresh Dairy Supply", "summary": "Packaging damage · Return not yet requested", "action": "Review held stock"},
+      "requested": {"name": "RTN-024", "meta": "Awaiting approval · Fresh Dairy Supply", "summary": "12 held units · Expected credit SAR 30.00", "action": "View details"},
+      "awaiting": {"name": "RTN-024", "meta": "Awaiting approval · Requested by store manager", "summary": "12 held units · Expected credit SAR 30.00", "action": "View details"},
+      "approved": {"name": "RTN-024", "meta": "Approved · Fresh Dairy Supply", "summary": "12 held units · Awaiting physical dispatch", "action": "View details"},
+      "dispatched": {"name": "RTN-024", "meta": "Dispatched · Fresh Dairy Supply", "summary": "12 units returned · Supplier credit pending", "action": "View details"}
+    }
+  },
+  "prepare": {
+    "title": "Prepare supplier return",
+    "crumbs": ["Inspection hold", "Return"],
+    "supplier": "Supplier",
+    "receipt": "Original receipt",
+    "product": "Product / lot",
+    "eligible": "Eligible held quantity",
+    "qty": "Return quantity (units)",
+    "reason": "Reason (required)",
+    "remedy": "Requested remedy",
+    "cancel": "Cancel",
+    "review": "Review return",
+    "retry": "Retry review",
+    "qtyRequired": "Enter the quantity to return.",
+    "qtyInvalid": "Enter a whole number of units.",
+    "qtyExcess": "Only {held} held units are eligible for this return.",
+    "reasonRequired": "Enter a return reason.",
+    "requiredBanner": "Quantity and reason are required.",
+    "excessBanner": "Return quantity exceeds the eligible stock.",
+    "errorBanner": "The return was not submitted. Quantity and reason are retained."
+  },
+  "review": {
+    "title": "Review supplier return",
+    "crumbs": ["Inspection hold", "Return"],
+    "card": "Return request",
+    "supplier": "Supplier",
+    "receipt": "Receipt / order",
+    "product": "Product / lot",
+    "qty": "Return quantity",
+    "reason": "Reason",
+    "remedy": "Requested remedy",
+    "credit": "Expected credit before tax",
+    "stock": "Stock movement",
+    "stockValue": "None until dispatch is confirmed",
+    "back": "Back to editing",
+    "submit": "Submit return request",
+    "submitting": "Submitting…"
+  },
+  "discard": {
+    "title": "Discard changes?",
+    "text": "The unsaved changes in this task will be discarded.",
+    "keep": "Keep editing",
+    "discard": "Discard changes"
+  },
+  "dispatch": {
+    "title": "Dispatch supplier return",
+    "crumbs": ["Supplier returns", "Return"],
+    "card": "Dispatch confirmation",
+    "return": "Return",
+    "supplierReceipt": "Supplier / receipt",
+    "approved": "Approved quantity",
+    "dispatched": "Dispatched quantity (units)",
+    "ref": "Dispatch reference",
+    "collection": "Supplier collection",
+    "collectionValue": "Confirmed",
+    "cancel": "Cancel",
+    "confirm": "Confirm physical dispatch",
+    "dispatching": "Dispatching…",
+    "emptyError": "Enter the dispatched quantity.",
+    "mismatchError": "Dispatched quantity must match the approved {qty} units."
+  },
+  "profile": {
+    "title": "My account",
+    "card": "Personal account",
+    "back": "Back to returns",
+    "facts": [
+      ["Employee", "Amina Saleh · EMP-APR-001"],
+      ["Role", "Returns approver"],
+      ["Assigned locations", "Central warehouse WH-001 and Al Olaya BR-001"],
+      ["Allowed actions", "Review, approve and dispatch assigned supplier returns"],
+      ["Separation", "Cannot approve own requests"],
+      ["Data access", "Assigned return and original cost reference"]
+    ]
+  },
+  "records": {
+    "pending": {
+      "title": "RTN-024 · Awaiting approval",
+      "card": "Return record",
+      "facts": [
+        ["Requested by", "Manager"],
+        ["Return quantity", "{qty} held units"],
+        ["Supplier", "Fresh Dairy Supply"],
+        ["Stock", "Still in inspection hold"],
+        ["Approval", "A different authorized approver is required"],
+        ["Credit", "Not posted"]
+      ],
+      "primary": "Back to supplier returns",
+      "toast": "Supplier return requested"
+    },
+    "approval": {
+      "title": "Review RTN-024",
+      "card": "Return approval",
+      "facts": [
+        ["Requested by", "Manager"],
+        ["Supplier", "Fresh Dairy Supply"],
+        ["Receipt / lot", "REC-025 · YOG-1023"],
+        ["Eligible / requested", "{held} / {qty} units"],
+        ["Reason", "{reason}"],
+        ["Expected credit before tax", "{credit}"],
+        ["Stock", "Remains held until physical dispatch"]
+      ],
+      "back": "Back to returns",
+      "primary": "Approve return",
+      "approving": "Approving…"
+    },
+    "approved": {
+      "title": "RTN-024 · Approved",
+      "card": "Return record",
+      "facts": [
+        ["Supplier", "Fresh Dairy Supply"],
+        ["Approved return", "{qty} units · YOG-1023"],
+        ["Reason", "{reason}"],
+        ["Stock", "{qty} units still held"],
+        ["Expected credit", "{credit} · Not posted"]
+      ],
+      "back": "Back to returns",
+      "primary": "Record return dispatch",
+      "toast": "Supplier return approved"
+    },
+    "dispatched": {
+      "title": "RTN-024 · Dispatched",
+      "card": "Return record",
+      "facts": [
+        ["Supplier", "Fresh Dairy Supply"],
+        ["Physical return", "{qty} units · YOG-1023"],
+        ["Dispatch reference", "RET-DN-024"],
+        ["Held stock remaining", "{remaining} units"],
+        ["Accepted stock from order", "{accepted} units unchanged"],
+        ["Expected credit before tax", "{credit}"],
+        ["Credit status", "Awaiting supplier credit; not yet applied"]
+      ],
+      "back": "Back to returns",
+      "primary": "Track expected credit",
+      "toast": "Supplier return dispatched"
+    },
+    "credit": {
+      "title": "RTN-024 · Credit pending",
+      "card": "Expected supplier credit",
+      "facts": [
+        ["Original order value before tax", "{orderValue}"],
+        ["Expected supplier credit", "{credit}"],
+        ["Credit applied", "Not yet confirmed"],
+        ["Expected balance after matched credit", "{balance} before tax"],
+        ["Physical stock", "{qty} units returned; {accepted} units accepted"],
+        ["Finance handoff", "Match the actual supplier credit before reducing the payable"]
+      ],
+      "back": "Back to returns",
+      "primary": "View return record"
+    },
+    "duplicate": {
+      "title": "Return already dispatched",
+      "card": "Duplicate dispatch protected",
+      "facts": [
+        ["Return", "RTN-024"],
+        ["Dispatch reference", "RET-DN-024"],
+        ["Posted quantity", "{qty} units"],
+        ["Retry result", "No second stock deduction"]
+      ],
+      "back": "Back to returns",
+      "primary": "Open return record"
+    }
+  }
+}

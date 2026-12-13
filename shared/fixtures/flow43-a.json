@@ -1,0 +1,386 @@
+{
+  "_note": "Flow 43 group a (Sales, Registers): add register, edit register, the register list and the register detail, from Figma frames 343:785139 to 343:794706 (11 frames, 7 screens). Rules kept: the register name is required, so Review register and Review changes stay off while it is empty; the device stays locked while a session is open; Keep editing keeps the draft and Discard changes returns to the list; a register with no device is Setup required and opens no session. Differences: the frames put 'Al Olaya branch' under every title and the engine shows 'Al Olaya · BR-001' on forms and details (the list keeps 'Al Olaya branch'); the register row has no second line 'Al Olaya · BR-001' under the name; the save and create errors sit at the foot of the card in the frames and above the card in the engine; the setup notice is a banner above the card in the engine and below it in the frames.",
+  "branch": "Al Olaya · BR-001",
+  "crumb": "Al Olaya · RG-001",
+  "user": {
+    "name": "Mona Hassan Ali",
+    "who": "Cashier"
+  },
+  "users": {
+    "store": {
+      "name": "Omar Khaled",
+      "who": "Store manager",
+      "crumb": "Al Olaya branch"
+    }
+  },
+  "screens": {
+    "f43aRegisterList": {
+      "type": "list",
+      "title": "Registers",
+      "sub": "Al Olaya branch",
+      "crumbs": [
+        {
+          "label": "Sales",
+          "route": "f42.sales-home"
+        },
+        {
+          "label": "Registers"
+        }
+      ],
+      "primary": {
+        "label": "Add register",
+        "route": "f43.register-new"
+      },
+      "head": [
+        "Register",
+        "Branch",
+        "Device",
+        "Session",
+        "Status",
+        "Action"
+      ],
+      "rows": [
+        {
+          "name": "Main checkout · RG-001",
+          "cells": [
+            "Main checkout · RG-001",
+            "Al Olaya",
+            "POS-001",
+            "SES-024",
+            "Active",
+            "View register"
+          ],
+          "action": {
+            "label": "View register",
+            "route": "f43.a-renamed-detail"
+          }
+        }
+      ],
+      "toasts": {
+        "renamed": "Register name updated."
+      },
+      "sectionNav": "sales",
+      "sectionActive": "registers"
+    },
+    "f43aRegisterNew": {
+      "type": "form",
+      "title": "Add register",
+      "crumbs": [
+        {
+          "label": "Registers",
+          "route": "f43.registers-home"
+        },
+        {
+          "label": "Add register"
+        }
+      ],
+      "card": "Register details",
+      "fields": [
+        {
+          "id": "registerName",
+          "kind": "input",
+          "rule": "required",
+          "label": "Register name",
+          "value": "",
+          "requiredError": "Enter a register name."
+        },
+        {
+          "id": "branch",
+          "kind": "readonly",
+          "label": "Branch",
+          "value": "Al Olaya · BR-001"
+        },
+        {
+          "id": "device",
+          "kind": "readonly",
+          "label": "Device",
+          "value": "Unassigned"
+        }
+      ],
+      "primary": {
+        "label": "Review register",
+        "route": "f43.a-new-review",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f43.registers-home"
+        }
+      ]
+    },
+    "f43aRegisterNewDraft": {
+      "type": "form",
+      "title": "Add register",
+      "crumbs": [
+        {
+          "label": "Registers",
+          "route": "f43.registers-home"
+        },
+        {
+          "label": "Add register"
+        }
+      ],
+      "card": "Register details",
+      "fields": [
+        {
+          "id": "registerName",
+          "kind": "input",
+          "rule": "required",
+          "label": "Register name",
+          "value": "",
+          "requiredError": "Enter a register name."
+        },
+        {
+          "id": "branch",
+          "kind": "readonly",
+          "label": "Branch",
+          "value": "Al Olaya · BR-001"
+        },
+        {
+          "id": "device",
+          "kind": "readonly",
+          "label": "Device",
+          "value": "Unassigned"
+        }
+      ],
+      "error": "The register could not be created. Your details are retained.",
+      "primary": {
+        "label": "Review register",
+        "route": "f43.a-new-review",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f43.register-new-discard"
+        }
+      ]
+    },
+    "f43aRegisterNewReview": {
+      "type": "detail",
+      "title": "Review new register",
+      "crumbs": [
+        {
+          "label": "Registers",
+          "route": "f43.registers-home"
+        },
+        {
+          "label": "Review new register"
+        }
+      ],
+      "card": "New register",
+      "facts": [
+        [
+          "Name",
+          "Front counter 02"
+        ],
+        [
+          "Branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Device",
+          "Unassigned"
+        ],
+        [
+          "Initial status",
+          "Setup required"
+        ],
+        [
+          "Before checkout",
+          "Assign and connect a compatible device"
+        ],
+        [
+          "Stock or cash effect",
+          "None"
+        ]
+      ],
+      "primary": {
+        "label": "Create register",
+        "route": "f43.register-created"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f43.a-new-ready"
+        }
+      ]
+    },
+    "f43aRegisterNewDetail": {
+      "type": "detail",
+      "title": "Front counter 02",
+      "crumbs": [
+        {
+          "label": "Registers",
+          "route": "f43.registers-home"
+        },
+        {
+          "label": "Front counter 02"
+        }
+      ],
+      "card": "Register setup",
+      "banner": "Assign a compatible device before opening a register session.",
+      "facts": [
+        [
+          "Register",
+          "RG-002"
+        ],
+        [
+          "Branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Status",
+          "Setup required"
+        ],
+        [
+          "Device",
+          "Unassigned"
+        ],
+        [
+          "Open session",
+          "None"
+        ],
+        [
+          "Cash balance",
+          "No session opened"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f43.registers-home"
+      }
+    },
+    "f43aRegisterEdit": {
+      "type": "form",
+      "title": "Edit register",
+      "crumbs": [
+        {
+          "label": "Registers",
+          "route": "f43.registers-home"
+        },
+        {
+          "label": "Front counter 01"
+        }
+      ],
+      "card": "Register details",
+      "fields": [
+        {
+          "id": "registerName",
+          "kind": "input",
+          "rule": "required",
+          "label": "Register name",
+          "value": "Main checkout",
+          "requiredError": "Enter a register name."
+        },
+        {
+          "id": "branch",
+          "kind": "readonly",
+          "label": "Branch",
+          "value": "Al Olaya · BR-001"
+        },
+        {
+          "id": "device",
+          "kind": "readonly",
+          "label": "Device",
+          "value": "POS-001 · Assignment locked during open session"
+        },
+        {
+          "id": "status",
+          "kind": "readonly",
+          "label": "Status",
+          "value": "Active · SES-024 open"
+        }
+      ],
+      "error": "The register name could not be saved. Your changes are retained.",
+      "primary": {
+        "label": "Review changes",
+        "route": "f43.register-edit-review",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f43.a-discard"
+        }
+      ],
+      "dialogs": {
+        "discard": {
+          "title": "Discard changes?",
+          "text": "Your unsaved register details will be lost.",
+          "keep": {
+            "label": "Keep editing",
+            "route": "f43.a-edit-ready",
+            "query": true
+          },
+          "discard": {
+            "label": "Discard changes",
+            "route": "f43.registers-home"
+          }
+        }
+      }
+    },
+    "f43aRegisterRenamedDetail": {
+      "type": "detail",
+      "title": "Main checkout",
+      "crumbs": [
+        {
+          "label": "Registers",
+          "route": "f43.registers-home"
+        },
+        {
+          "label": "Main checkout"
+        }
+      ],
+      "card": "Register details",
+      "facts": [
+        [
+          "Register",
+          "Main checkout · RG-001"
+        ],
+        [
+          "Branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Device",
+          "POS-001 · Connected"
+        ],
+        [
+          "Status",
+          "Active"
+        ],
+        [
+          "Open session",
+          "SES-024"
+        ],
+        [
+          "Cashier",
+          "Mona Hassan Ali"
+        ],
+        [
+          "Opening float",
+          "SAR 100.00"
+        ],
+        [
+          "Session activity",
+          "Register cash only; not attendance"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f43.registers-home"
+      },
+      "links": [
+        {
+          "label": "Device",
+          "route": "f43.register-device",
+          "role": "related"
+        }
+      ],
+      "sectionNav": "sales",
+      "sectionActive": "registers"
+    }
+  }
+}

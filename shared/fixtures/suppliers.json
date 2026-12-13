@@ -1,0 +1,145 @@
+{
+  "_note": "Suppliers (flow 29, Figma 277:431774 to 277:434858 at 1440). The deactivate dialog and the saving states are designed. Amounts are SAR. The existing supplier code is SUP-001 and cannot be used again.",
+  "user": "Manager",
+  "crumb": "All assigned locations",
+  "company": "Al Noor Markets",
+  "scope": "Assigned locations",
+  "title": "Suppliers",
+  "crumbs": [
+    "Purchasing",
+    "Suppliers"
+  ],
+  "searchLabel": "Search",
+  "searchPlaceholder": "Search suppliers",
+  "filterLabel": "Active",
+  "filterOptions": [
+    {
+      "value": "active",
+      "label": "Active"
+    },
+    {
+      "value": "inactive",
+      "label": "Inactive"
+    }
+  ],
+  "add": "Add supplier",
+  "viewDetails": "View details",
+  "suppliers": [
+    {
+      "id": "fresh",
+      "name": "Fresh Dairy Supply",
+      "code": "SUP-001",
+      "status": "Active",
+      "lead": "2",
+      "terms": "14",
+      "currency": "SAR",
+      "contact": "Purchasing desk",
+      "email": "orders@freshdairy.example",
+      "summary": "Lead time 2 days · SAR · Product references available"
+    },
+    {
+      "id": "amal",
+      "name": "Al Amal Wholesale",
+      "code": "SUP-002",
+      "status": "Active",
+      "lead": "3",
+      "terms": "14",
+      "currency": "SAR",
+      "contact": "Salma Hassan",
+      "email": "orders@alamal.example",
+      "summary": "Lead time 3 days · SAR · No linked products yet"
+    }
+  ],
+  "detailLabels": {
+    "code": "Supplier code",
+    "status": "Status",
+    "contact": "Contact",
+    "email": "Email",
+    "lead": "Lead time",
+    "currency": "Currency",
+    "terms": "Terms"
+  },
+  "detailTitle": "Supplier details",
+  "detailText": "Review this record and its current status.",
+  "back": "Back to suppliers",
+  "viewRefs": "View product references",
+  "linkProduct": "Link a product",
+  "editDetails": "Edit details",
+  "deactivate": "Deactivate supplier",
+  "notBuilt": "Not built yet",
+  "form": {
+    "newTitle": "Add supplier",
+    "newCrumbs": [
+      "Suppliers",
+      "Add supplier"
+    ],
+    "editTitle": "Edit supplier",
+    "editCrumbs": [
+      "Fresh Dairy",
+      "Edit supplier"
+    ],
+    "cardTitle": "Supplier information",
+    "fields": {
+      "name": "Supplier name (required)",
+      "code": "Supplier code (required)",
+      "contact": "Contact person",
+      "email": "Contact email",
+      "lead": "Lead time (days)",
+      "terms": "Payment terms (days)"
+    },
+    "currency": "Currency",
+    "supplier": "Supplier",
+    "nameError": "Enter the supplier name.",
+    "codeError": "Enter a supplier code.",
+    "duplicateError": "This supplier code already belongs to Fresh Dairy Supply.",
+    "duplicateBanner": "Use a unique code within this business.",
+    "requiredBanner": "Complete the required supplier information.",
+    "emailError": "Enter a valid email address.",
+    "numberError": "Enter a whole number of days.",
+    "errorBanner": "The supplier was not created. Your entries are retained.",
+    "cancel": "Cancel",
+    "review": "Review supplier",
+    "retry": "Retry review",
+    "reviewChange": "Review change",
+    "back": "Back to editing",
+    "add": "Add supplier",
+    "adding": "Adding…",
+    "saveChange": "Save change",
+    "saving": "Saving…"
+  },
+  "review": {
+    "title": "Review supplier",
+    "crumbs": [
+      "Suppliers",
+      "Add supplier",
+      "Review supplier"
+    ],
+    "cardTitle": "New supplier",
+    "labels": {
+      "name": "Name",
+      "code": "Code",
+      "contact": "Contact",
+      "email": "Email",
+      "lead": "Lead time",
+      "terms": "Terms",
+      "currency": "Currency"
+    }
+  },
+  "discard": {
+    "title": "Discard changes?",
+    "text": "The unsaved changes in this task will be discarded.",
+    "keep": "Keep editing",
+    "discard": "Discard changes"
+  },
+  "deactivateDialog": {
+    "title": "Deactivate supplier?",
+    "text": "New purchase orders can no longer be sent to this supplier. Its history is kept.",
+    "keep": "Keep supplier",
+    "confirm": "Deactivate"
+  },
+  "toasts": {
+    "added": "Supplier added",
+    "updated": "Supplier updated.",
+    "deactivated": "Supplier deactivated. Its history is kept."
+  }
+}

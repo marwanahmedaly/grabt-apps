@@ -1,0 +1,96 @@
+{
+  "_note": "Replenishment planning (flow 30, Figma 282:408957 to 282:410008 at 1440). Stock is counted in units (the frames say cups; units are used and recorded). The sums add up: net need = target minus saleable, reserved and confirmed inbound; cases = need divided by the conversion, rounded up.",
+  "user": "Layla",
+  "crumb": "Central warehouse",
+  "company": "Al Noor Markets",
+  "scope": "Central warehouse",
+  "crumbs": [
+    "Purchasing",
+    "Planning"
+  ],
+  "title": "Replenishment planning",
+  "reviewNeed": "Review need",
+  "items": [
+    {
+      "id": "yogurt",
+      "name": "Fresh yogurt",
+      "location": "Central warehouse",
+      "code": "P-001",
+      "target": 120,
+      "saleable": 0,
+      "reserved": 0,
+      "inbound": 0,
+      "conversion": 12,
+      "summary": "Target 120 units · No available or incoming stock"
+    }
+  ],
+  "need": {
+    "title": "Purchase need",
+    "labels": {
+      "location": "Location",
+      "saleable": "Saleable quantity",
+      "reserved": "Reserved quantity",
+      "inbound": "Confirmed inbound",
+      "target": "Target stock",
+      "net": "Net purchase need",
+      "conversion": "Purchase conversion",
+      "proposed": "Proposed purchase"
+    },
+    "back": "Back to planning",
+    "primary": "Prepare purchase order",
+    "heading": "Fresh yogurt · Replenishment"
+  },
+  "inbound": {
+    "title": "Incoming stock covers the need",
+    "card": "Inbound coverage",
+    "labels": {
+      "product": "Product",
+      "target": "Target stock",
+      "stock": "Saleable / reserved",
+      "inbound": "Confirmed inbound",
+      "additional": "Additional purchase need",
+      "decision": "Decision"
+    },
+    "decision": "Do not create a duplicate order",
+    "back": "Back to planning",
+    "primary": "Back to purchasing"
+  },
+  "unavailable": {
+    "title": "Stock data needs attention",
+    "card": "Check source data",
+    "text": "Refresh or reconcile the source records before using a purchase recommendation.",
+    "labels": {
+      "product": "Product",
+      "freshness": "Stock freshness",
+      "incoming": "Incoming orders",
+      "recommendation": "Purchase recommendation"
+    },
+    "freshness": "Current quantity unavailable",
+    "incoming": "Not confirmed",
+    "recommendation": "Unavailable",
+    "back": "Back to planning",
+    "primary": "Retry stock check",
+    "checking": "Checking…"
+  },
+  "transfer": {
+    "title": "Check a transfer before buying",
+    "card": "Existing stock option",
+    "labels": {
+      "source": "Source",
+      "saleable": "Saleable quantity",
+      "need": "Branch shelf need",
+      "alternative": "Alternative",
+      "purchase": "Purchase quantity"
+    },
+    "source": "Central warehouse · Cold room",
+    "alternative": "Review an internal transfer",
+    "purchase": "Not created by this review",
+    "back": "Back to purchasing",
+    "primary": "View warehouse stock",
+    "saleableQty": "48 units",
+    "needQty": "24 units"
+  },
+  "toasts": {
+    "checked": "Stock check complete. The recommendation is available."
+  }
+}

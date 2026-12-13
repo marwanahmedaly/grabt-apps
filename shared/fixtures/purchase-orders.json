@@ -1,0 +1,181 @@
+{
+  "_note": "Purchase orders (flow 31, Figma 281:407453 to 282:412380 at 1440). Stock is counted in units (the frames say cups). Pack: a case of 12 units at SAR 30.00 before tax, so a unit costs SAR 2.50. Base quantity = cases times 12; value before tax = cases times SAR 30.00. A purchase pack needs whole cases. Submitting asks for approval; nothing is ordered until it is approved.",
+  "user": "Manager",
+  "buyerUser": "Layla",
+  "crumb": "Central warehouse",
+  "company": "Al Noor Markets",
+  "scope": "Central warehouse",
+  "hub": {
+    "title": "Purchase orders"
+  },
+  "buyer": {
+    "title": "Purchasing",
+    "newOrder": "New purchase order",
+    "cards": [
+      {
+        "name": "Replenishment planning",
+        "meta": "Assigned warehouse",
+        "summary": "Check available, reserved and incoming quantities",
+        "action": "View details",
+        "route": "f30.reorder-home"
+      },
+      {
+        "name": "Supplier reference",
+        "meta": "Fresh Dairy Supply · P-001",
+        "summary": "Case of 12 units · SAR 30.00 per case",
+        "action": "View details",
+        "route": "f31.buyer-supplier-reference"
+      }
+    ]
+  },
+  "account": {
+    "title": "My account",
+    "card": "Personal account",
+    "facts": [
+      {
+        "label": "Employee",
+        "value": "Layla Mansour · EMP-BUY-001"
+      },
+      {
+        "label": "Role",
+        "value": "Buyer"
+      },
+      {
+        "label": "Assigned location",
+        "value": "Central warehouse · WH-001"
+      },
+      {
+        "label": "Purchasing",
+        "value": "Prepare and submit purchase requests"
+      },
+      {
+        "label": "Approval",
+        "value": "Cannot approve own requests"
+      },
+      {
+        "label": "Data access",
+        "value": "Supplier prices and assigned purchasing records"
+      }
+    ],
+    "back": "Back to purchasing"
+  },
+  "supplierRef": {
+    "crumbs": [
+      "Purchasing",
+      "Order"
+    ],
+    "title": "Fresh Dairy Supply",
+    "card": "Supplier reference",
+    "facts": [
+      {
+        "label": "Supplier",
+        "value": "SUP-001 · Active"
+      },
+      {
+        "label": "Product reference",
+        "value": "Fresh yogurt · P-001 · FDS-YOG-12"
+      },
+      {
+        "label": "Purchase unit",
+        "value": "Case of 12 units"
+      },
+      {
+        "label": "Pack price",
+        "value": "SAR 30.00 before tax"
+      },
+      {
+        "label": "Derived cost",
+        "value": "SAR 2.50 per unit"
+      },
+      {
+        "label": "Lead time",
+        "value": "2 days"
+      }
+    ],
+    "back": "Back to purchasing",
+    "primary": "Prepare an order"
+  },
+  "order": {
+    "newTitle": "New purchase order",
+    "reviewTitle": "Review purchase request",
+    "crumbs": [
+      "Purchase orders",
+      "Order"
+    ],
+    "details": {
+      "supplier": "Supplier",
+      "receive": "Receive at",
+      "product": "Product",
+      "pack": "Purchase pack",
+      "qty": "Quantity (cases)",
+      "price": "Pack price before tax",
+      "delivery": "Expected delivery",
+      "reference": "Supplier reference"
+    },
+    "supplierValue": "Fresh Dairy Supply · SUP-001",
+    "receiveValue": "Central warehouse · WH-001",
+    "productValue": "Fresh yogurt · P-001",
+    "packValue": "Case of 12 units",
+    "priceValue": "SAR 30.00",
+    "deliveryValue": "25 Oct 2026",
+    "referenceValue": "FDS-YOG-12",
+    "linesTitle": "Order lines",
+    "lineHead": [
+      "Product",
+      "Quantity",
+      "Unit",
+      "Price / unit",
+      "Line total"
+    ],
+    "summaryTitle": "Order summary",
+    "summary": {
+      "base": "Base quantity",
+      "value": "Value before tax",
+      "tax": "Tax basis",
+      "requester": "Requester",
+      "quote": "Quote version",
+      "approval": "Approval",
+      "stock": "Stock effect"
+    },
+    "taxValue": "Excludes tax",
+    "requesterValue": "Layla Mansour · EMP-BUY-001",
+    "quoteValue": "PO-024 v1",
+    "approvalValue": "Required before ordering",
+    "stockValue": "No receipt or stock increase",
+    "requestedTitle": "Requested order",
+    "qtyError": "Enter a positive whole number of cases.",
+    "fractionError": "Order whole cases for this purchase pack.",
+    "requiredBanner": "Complete the order quantity before submitting.",
+    "fractionBanner": "The selected purchase pack requires whole cases.",
+    "errorBanner": "The request was not submitted. Your order lines are retained.",
+    "cancel": "Cancel",
+    "review": "Review order",
+    "back": "Back to editing",
+    "submit": "Submit for approval",
+    "retry": "Retry review",
+    "submitting": "Submitting…",
+    "unavailable": "Unavailable",
+    "notEntered": "Not entered"
+  },
+  "discard": {
+    "title": "Discard changes?",
+    "text": "The unsaved changes in this task will be discarded.",
+    "keep": "Keep editing",
+    "discard": "Discard changes"
+  },
+  "pending": {
+    "title": "Purchase orders",
+    "crumbs": [
+      "Purchasing",
+      "Order"
+    ],
+    "name": "PO-024",
+    "meta": "Awaiting approval · Fresh Dairy Supply",
+    "summary": "10 cases · 120 units · SAR 300.00 before tax",
+    "action": "View details",
+    "notBuilt": "Not built yet"
+  },
+  "toasts": {
+    "submitted": "Purchase request submitted"
+  }
+}

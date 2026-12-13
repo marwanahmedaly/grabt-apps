@@ -1,0 +1,101 @@
+{
+  "_note": "Subscription (flow 65, 23 Nov 2026): example plans and prices for the SaaS. The prices, countries and dates are examples; the prototype charges no one. Dates follow the example clock (18 Oct 2026).",
+  "user": "Owner",
+  "scope": "Settings",
+  "crumbRoot": "Settings",
+  "title": "Subscription",
+  "sub": "Your plan, its price and when it renews",
+  "countryLabel": "Country",
+  "plansTitle": "Plans",
+  "currentTitle": "Your plan",
+  "renewalTitle": "Renewal",
+  "autoLabel": "Renew automatically",
+  "autoOn": "On",
+  "autoOff": "Off",
+  "autoHelpOn": "We will renew this plan on the date below and remind you first.",
+  "autoHelpOff": "This plan ends on the date below. You will get a reminder first.",
+  "remindersTitle": "Renewal notifications",
+  "remindersNote": "In this prototype, nothing is charged and no reminder is sent; the reminders show when they would arrive.",
+  "currentTag": "Current plan",
+  "change": "Change plan",
+  "changeReason": "Choose a different plan to change.",
+  "perMonthNote": "{price} a month, billed every {months} months",
+  "saves": "Saves {amount} against 12 monthly payments",
+  "toastChanged": "Plan changed to {plan}",
+  "renews": "Renews on {date}",
+  "countries": [
+    {
+      "id": "sa",
+      "name": "Saudi Arabia",
+      "currency": "SAR"
+    },
+    {
+      "id": "ae",
+      "name": "United Arab Emirates",
+      "currency": "AED"
+    },
+    {
+      "id": "eg",
+      "name": "Egypt",
+      "currency": "EGP"
+    }
+  ],
+  "plans": [
+    {
+      "id": "monthly",
+      "name": "Monthly",
+      "months": 1,
+      "price": {
+        "sa": 199,
+        "ae": 199,
+        "eg": 1990
+      }
+    },
+    {
+      "id": "quarterly",
+      "name": "Every 3 months",
+      "months": 3,
+      "price": {
+        "sa": 549,
+        "ae": 549,
+        "eg": 5490
+      }
+    },
+    {
+      "id": "yearly",
+      "name": "Yearly",
+      "months": 12,
+      "price": {
+        "sa": 1990,
+        "ae": 1990,
+        "eg": 19900
+      }
+    }
+  ],
+  "current": {
+    "plan": "quarterly",
+    "renews": {
+      "quarterly": "15 Nov 2026",
+      "yearly": "18 Oct 2027",
+      "monthly": "18 Nov 2026"
+    },
+    "reminders": {
+      "quarterly": [
+        "8 Nov 2026 · 7 days before",
+        "14 Nov 2026 · 1 day before"
+      ],
+      "yearly": [
+        "11 Oct 2027 · 7 days before",
+        "17 Oct 2027 · 1 day before"
+      ],
+      "monthly": [
+        "11 Nov 2026 · 7 days before",
+        "17 Nov 2026 · 1 day before"
+      ]
+    }
+  },
+  "reminderTitleText": "Your {plan} plan renews soon",
+  "reminderBody": "{when}. {auto}",
+  "reminderAutoOn": "It renews automatically.",
+  "reminderAutoOff": "Turn renewal on to keep your plan."
+}

@@ -1,0 +1,63 @@
+{
+  "_note": "Storage hierarchy, flow 24 group A (Figma frames 257:584688, 257:584933 and 257:598885, at 1440). Copy is the frames'. Stock is shown in units. The line 'Al Noor Markets · All assigned locations' under the title is kept as the branch line. Frames 257:584688 and 257:584933 have the same text and positions, but their Clear search buttons go to different places (the storage list, and the saved list), so they are two screens. Back is a browser Back in Figma. Here the first frame's Back goes to the storage locations list, and the second frame's Back goes to the saved list, the 'current list' its text names (both Back and Clear search go there, and that list shows its own 'added' toast). The cold room Back goes to the storage locations list, which does not show the child shelf (difference). No frame shows toast text, so no toast is set on these screens.",
+  "branch": "Al Noor Markets · All assigned locations",
+  "crumb": "All assigned locations",
+  "user": {
+    "name": "Manager",
+    "who": "Manager"
+  },
+  "screens": {
+    "f24aHierarchyHomeNoResults": {
+      "type": "detail",
+      "title": "Storage locations",
+      "crumbs": [
+        {"label": "Storage locations", "route": "f24.hierarchy-home"},
+        {"label": "Storage locations"}
+      ],
+      "card": "No matching records",
+      "intro": "Try another name or clear the search to return to your current list.",
+      "facts": [
+        ["Search", "Unknown reference"],
+        ["Matches", "0"]
+      ],
+      "secondary": [{"label": "Back", "route": "f24.hierarchy-home"}],
+      "primary": {"label": "Clear search", "route": "f24.hierarchy-home"}
+    },
+    "f24aHierarchySavedNoResults": {
+      "type": "detail",
+      "title": "Storage locations",
+      "crumbs": [
+        {"label": "Storage locations", "route": "f24.hierarchy-home"},
+        {"label": "Storage locations"}
+      ],
+      "card": "No matching records",
+      "intro": "Try another name or clear the search to return to your current list.",
+      "facts": [
+        ["Search", "Unknown reference"],
+        ["Matches", "0"]
+      ],
+      "secondary": [{"label": "Back", "route": "f24.hierarchy-saved"}],
+      "primary": {"label": "Clear search", "route": "f24.hierarchy-saved"}
+    },
+    "f24aStorageDetailSaved": {
+      "type": "detail",
+      "title": "Cold room",
+      "crumbs": [
+        {"label": "Storage locations", "route": "f24.hierarchy-home"},
+        {"label": "Cold room"}
+      ],
+      "card": "Location overview",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        ["Parent", "Central warehouse · WH-001"],
+        ["Type", "Storage zone"],
+        ["Storage requirement", "Chilled"],
+        ["Saleable stock", "48 units"],
+        ["Held stock", "0 units"],
+        ["Child shelf", "Cold shelf C-01"]
+      ],
+      "secondary": [{"label": "Back", "route": "f24.hierarchy-home"}],
+      "primary": {"label": "View shelf", "route": "f24.shelf-detail"}
+    }
+  }
+}

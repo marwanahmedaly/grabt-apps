@@ -1,0 +1,491 @@
+{
+  "_note": "Damage, expiry and write-offs (flow 40, Figma 314:500931 to 315:509564 at 1440; 13 frames copied). Stock is counted in units (the frames say cups). Business rules: a write-off takes only eligible stock (not held for another reason, not sold); the quantity is at most the eligible stock and a whole number; a reason and inspection evidence are required; the loss is valued at SAR 2.50 per unit; a write-off is approved by a different person; the stock is removed only when the physical disposal is recorded after approval, and the loss posts once.",
+  "company": "Al Noor Markets",
+  "scope": "Al Olaya branch",
+  "crumb": "Al Olaya branch",
+  "approverCrumb": "WH-001 and BR-001",
+  "user": "Manager",
+  "approverUser": "Rana Adel",
+  "approverWho": "Inventory approver",
+  "product": "Fresh yogurt",
+  "productCode": "P-001",
+  "lot": "YOG-1023",
+  "unitCost": 2.5,
+  "home": {
+    "title": "Stock losses",
+    "cards": [
+      {
+        "name": "Damaged customer returns",
+        "meta": "You inspect the goods, then request a write-off",
+        "summary": "Review held returned goods and request disposition",
+        "action": "Review damage",
+        "route": "damage"
+      },
+      {
+        "name": "Near-expiry stock",
+        "meta": "A manager decides whether to remove the stock",
+        "summary": "Review a short-dated allocation before recording any loss",
+        "action": "Review near-expiry stock",
+        "reason": "Not built yet"
+      },
+      {
+        "name": "Expired stock",
+        "meta": "You check the stock and request disposal",
+        "summary": "Keep expired stock blocked and review physical disposition",
+        "action": "Review expired stock",
+        "reason": "Not built yet"
+      },
+      {
+        "name": "Held stock with failed inspection",
+        "meta": "HOL-024 · 4 units",
+        "summary": "Review the exact held allocation and request disposition",
+        "action": "Review disposal request",
+        "route": "queue"
+      }
+    ],
+    "table": {
+      "heads": [
+        "Request",
+        "Stock",
+        "Quantity",
+        "Status",
+        "Action"
+      ],
+      "options": [
+        {
+          "value": "open",
+          "label": "Open"
+        },
+        {
+          "value": "posted",
+          "label": "Posted"
+        },
+        {
+          "value": "all",
+          "label": "All"
+        }
+      ],
+      "empty": {
+        "title": "No write-offs in this view",
+        "text": "Choose Request write-off to start one."
+      },
+      "primary": "Request write-off",
+      "rows": [
+        {
+          "status": "open",
+          "id": "HOL-024",
+          "sub": "Failed inspection",
+          "stock": "Fresh yogurt",
+          "stockSub": "YOG-1023",
+          "qty": "4 units",
+          "chip": [
+            "warning",
+            "Needs disposal request"
+          ],
+          "action": "Review disposal request",
+          "route": "queue",
+          "reason": "Failed inspection"
+        },
+        {
+          "status": "posted",
+          "id": "WO-D023",
+          "sub": "Damaged return",
+          "stock": "Fresh milk",
+          "stockSub": "MIL-1019",
+          "qty": "2 units",
+          "chip": [
+            "success",
+            "Posted"
+          ],
+          "note": "Posted on 15 Oct",
+          "reason": "Damaged return",
+          "rec": {
+            "id": "WO-D023",
+            "reason": "Damaged return",
+            "stock": "Fresh milk",
+            "batch": "MIL-1019",
+            "qty": "2 units",
+            "when": "15 Oct 2026"
+          }
+        },
+        {
+          "status": "posted",
+          "id": "WO-D022",
+          "sub": "Expired stock",
+          "stock": "Fresh yogurt",
+          "stockSub": "YOG-1001",
+          "qty": "12 units",
+          "chip": [
+            "success",
+            "Posted"
+          ],
+          "note": "Posted on 12 Oct",
+          "reason": "Expired stock",
+          "rec": {
+            "id": "WO-D022",
+            "reason": "Expired stock",
+            "stock": "Fresh yogurt",
+            "batch": "YOG-1001",
+            "qty": "12 units",
+            "when": "12 Oct 2026"
+          }
+        }
+      ],
+      "filters": [
+        {
+          "id": "reason",
+          "label": "Reason",
+          "param": "reason",
+          "field": "reason",
+          "options": [
+            [
+              "all",
+              "All reasons"
+            ],
+            [
+              "Failed inspection",
+              "Failed inspection"
+            ],
+            [
+              "Damaged return",
+              "Damaged return"
+            ],
+            [
+              "Expired stock",
+              "Expired stock"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "detail": {
+    "title": "Inspect damaged customer return",
+    "crumbs": [
+      "Stock losses",
+      "Damaged return"
+    ],
+    "card": "Stock condition record",
+    "intro": "Record the eligible quantity, reason and inspection evidence before requesting approval.",
+    "facts": [
+      [
+        "Product / batch",
+        "Fresh yogurt · YOG-1023"
+      ],
+      [
+        "Source",
+        "Returns hold · BR-001/hold"
+      ],
+      [
+        "Condition",
+        "Damaged customer return"
+      ],
+      [
+        "Observed / expiry",
+        "17 Oct 2026 / 23 Oct 2026"
+      ],
+      [
+        "Eligible at source",
+        "1 unit"
+      ],
+      [
+        "Came from",
+        "RFN-024 · 2 refunded; 1 saleable / 1 held"
+      ],
+      [
+        "Physical / saleable business stock",
+        "100 / 99 units"
+      ],
+      [
+        "Loss posting",
+        "Only after approved physical disposal"
+      ]
+    ],
+    "back": "Back to losses",
+    "primary": "Prepare write-off"
+  },
+  "form": {
+    "title": "Request write-off",
+    "crumbs": [
+      "Stock losses",
+      "Request write-off"
+    ],
+    "card": "Write-off details",
+    "writeOff": "Write-off",
+    "writeOffValue": "WO-D024",
+    "source": "Source location",
+    "sourceValue": "Returns hold · BR-001/hold",
+    "condition": "Condition / inspection date",
+    "conditionValue": "Damaged customer return · 17 Oct 2026",
+    "unit": "Unit cost",
+    "unitValue": "SAR 2.50 per unit",
+    "qty": "Quantity (units)",
+    "reason": "Reason",
+    "evidence": "Inspection evidence",
+    "qtyError": "Enter a whole number of units, up to the eligible 1 unit.",
+    "errorBanner": "Request was not submitted. Quantity, reason and evidence are retained.",
+    "cancel": "Cancel",
+    "review": "Review request",
+    "retry": "Retry request review",
+    "reasonDefault": "Returned unit has a broken seal and is not eligible for resale.",
+    "evidenceDefault": "RFN-024 inspection: one returned unit has a broken seal."
+  },
+  "review": {
+    "title": "Review write-off request",
+    "crumbs": [
+      "Stock losses",
+      "Review write-off request"
+    ],
+    "card": "Exact write-off request",
+    "facts": [
+      [
+        "Request",
+        "WO-D024 · Manager"
+      ],
+      [
+        "Product / batch",
+        "Fresh yogurt · YOG-1023"
+      ],
+      [
+        "Quantity / cost",
+        "{qty} unit · SAR 2.50"
+      ],
+      [
+        "Condition / date",
+        "Damaged customer return · 17 Oct 2026"
+      ],
+      [
+        "Reason",
+        "{reason}"
+      ],
+      [
+        "Inspection evidence",
+        "{evidence}"
+      ],
+      [
+        "Pending approval effect",
+        "1 selected unit blocked; physical stock unchanged"
+      ],
+      [
+        "After confirmed disposal",
+        "99 physical / 99 saleable units"
+      ]
+    ],
+    "back": "Back to request",
+    "primary": "Submit write-off request",
+    "saving": "Submitting…"
+  },
+  "pending": {
+    "title": "WO-D024 · Approval pending",
+    "crumbs": [
+      "Stock losses",
+      "WO-D024 · Approval pending"
+    ],
+    "card": "Stock condition record",
+    "intro": "Physical stock has not been deducted. The selected allocation cannot be sold or released while disposition is pending.",
+    "facts": [
+      [
+        "Request",
+        "WO-D024 · Manager"
+      ],
+      [
+        "Product / batch",
+        "Fresh yogurt · YOG-1023"
+      ],
+      [
+        "Quantity / cost",
+        "1 unit · SAR 2.50"
+      ],
+      [
+        "Condition / date",
+        "Damaged customer return · 17 Oct 2026"
+      ],
+      [
+        "Reason",
+        "Returned unit has a broken seal and is not eligible for resale."
+      ],
+      [
+        "Inspection evidence",
+        "RFN-024 inspection: one returned unit has a broken seal."
+      ],
+      [
+        "Pending approval effect",
+        "1 selected unit blocked; physical stock unchanged"
+      ],
+      [
+        "After confirmed disposal",
+        "99 physical / 99 saleable units"
+      ]
+    ],
+    "back": "Back to losses"
+  },
+  "approval": {
+    "title": "Approve physical disposition",
+    "crumbs": [
+      "Inventory approvals",
+      "Approve physical disposition"
+    ],
+    "card": "Exact write-off quote",
+    "facts": [
+      [
+        "Request",
+        "WO-D024 · Manager"
+      ],
+      [
+        "Product / batch",
+        "Fresh yogurt · YOG-1023"
+      ],
+      [
+        "Quantity / cost",
+        "1 unit · SAR 2.50"
+      ],
+      [
+        "Condition / date",
+        "Damaged customer return · 17 Oct 2026"
+      ],
+      [
+        "Reason",
+        "Returned unit has a broken seal and is not eligible for resale."
+      ],
+      [
+        "Inspection evidence",
+        "RFN-024 inspection: one returned unit has a broken seal."
+      ],
+      [
+        "Pending approval effect",
+        "1 selected unit blocked; physical stock unchanged"
+      ],
+      [
+        "After confirmed disposal",
+        "99 physical / 99 saleable units"
+      ]
+    ],
+    "back": "Back to approvals",
+    "return": "Return for changes",
+    "reject": "Reject request",
+    "primary": "Approve 1-unit disposal",
+    "saving": "Approving…"
+  },
+  "queue": {
+    "title": "Stock losses",
+    "crumbs": [
+      "Stock losses",
+      "Approved disposition"
+    ],
+    "card": {
+      "name": "WO-D024",
+      "meta": "Approved · Awaiting physical disposal",
+      "summary": "1 blocked unit · Physical stock still 100",
+      "action": "Record disposition"
+    }
+  },
+  "disposal": {
+    "title": "Review recorded disposition",
+    "crumbs": [
+      "Stock losses",
+      "Review recorded disposition"
+    ],
+    "card": "Stock condition record",
+    "intro": "Confirm only after the approved allocation has been physically removed. This posts the stock deduction and loss once.",
+    "facts": [
+      [
+        "Write-off",
+        "WO-D024"
+      ],
+      [
+        "Product / batch",
+        "Fresh yogurt · YOG-1023"
+      ],
+      [
+        "Disposed quantity",
+        "1 unit"
+      ],
+      [
+        "Recorded loss value",
+        "SAR 2.50"
+      ],
+      [
+        "Source quantity before / after",
+        "1 / 0 units"
+      ],
+      [
+        "Location result",
+        "Held return 1 → 0; backroom 35 / shelf 16 / warehouse 48"
+      ],
+      [
+        "Business physical / saleable after",
+        "99 / 99 units"
+      ],
+      [
+        "Condition / date",
+        "Damaged customer return · 17 Oct 2026"
+      ]
+    ],
+    "back": "Back to disposition",
+    "primary": "Confirm physical disposal"
+  },
+  "posted": {
+    "title": "Stock losses",
+    "crumbs": [
+      "Stock losses",
+      "Posted write-offs"
+    ],
+    "card": {
+      "name": "WO-D024",
+      "meta": "Posted · 17 Oct 2026",
+      "summary": "99 physical / 99 saleable units",
+      "action": "View details"
+    },
+    "toast": "1 unit disposed; SAR 2.50 loss recorded"
+  },
+  "record": {
+    "title": "WO-D024 · Posted",
+    "crumbs": [
+      "Stock losses",
+      "WO-D024 · Posted"
+    ],
+    "card": "Disposition and stock history",
+    "intro": "Approved by Rana Adel; disposition recorded by Manager on 17 Oct 2026.",
+    "facts": [
+      [
+        "Write-off",
+        "WO-D024"
+      ],
+      [
+        "Product / batch",
+        "Fresh yogurt · YOG-1023"
+      ],
+      [
+        "Disposed quantity",
+        "1 unit"
+      ],
+      [
+        "Recorded loss value",
+        "SAR 2.50"
+      ],
+      [
+        "Source quantity before / after",
+        "1 / 0 units"
+      ],
+      [
+        "Location result",
+        "Held return 1 → 0; backroom 35 / shelf 16 / warehouse 48"
+      ],
+      [
+        "Business physical / saleable after",
+        "99 / 99 units"
+      ],
+      [
+        "Condition / date",
+        "Damaged customer return · 17 Oct 2026"
+      ]
+    ],
+    "back": "Back to losses"
+  },
+  "discard": {
+    "title": "Discard changes?",
+    "text": "Only the unsent draft is discarded. Existing holds, approvals and stock movements remain recorded.",
+    "keep": "Keep editing",
+    "discard": "Discard draft"
+  }
+}

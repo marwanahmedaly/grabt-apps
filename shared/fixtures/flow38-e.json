@@ -1,0 +1,690 @@
+{
+  "_note": "Stock counts (flow 38, group E): the worker's My stock counts and My account screens at 2, 3 and 4 of 4 locations, the FULL-025 count record, its submitted list and record, the manager's Stock counts list, the compare screen, and the closed list and record. Built from 13 Figma frames (see the capture file). Toast-free return points sit beside the toast states, so Back does not repeat a toast. Rules kept: stock adds up (48 units counted, 48 expected, difference 0 units; 48 + 58 = 106 units business stock; recorded locations 48 + 0 + 0 + 0 = 48 units). Differences: the shelf row's Review scope button has no target and is left out, as in flow38-d; the sub line is the branch line on every screen, as in flow38-d; Continue count goes to flow38-d's route lists, which carry their 'Location N of 4 recorded' toast; the manager name and role are the store persona of flow38-d (Omar Khaled, Store manager), not shown in these frames; the 'Assigned count' crumb is kept; list rows are table rows with blank header labels.",
+  "branch": "Al Olaya · BR-001",
+  "crumb": "Al Olaya · RG-001",
+  "user": {
+    "name": "Mona Hassan Ali",
+    "who": "Cashier"
+  },
+  "users": {
+    "worker": {
+      "name": "Youssef Samir",
+      "who": "Warehouse receiver",
+      "crumb": "Al Noor Markets · Central warehouse"
+    },
+    "store": {
+      "name": "Omar Khaled",
+      "who": "Store manager",
+      "crumb": "Al Noor Markets · Central warehouse"
+    }
+  },
+  "screens": {
+    "f38eWorkerFullProfile2": {
+      "type": "detail",
+      "as": "worker",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My stock counts",
+          "route": "f38.d-full-home-2"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "Account details",
+      "facts": [
+        [
+          "Employee",
+          "Youssef Samir · EMP-WH-001"
+        ],
+        [
+          "Role",
+          "Warehouse receiver"
+        ],
+        [
+          "Membership",
+          "Active"
+        ],
+        [
+          "Assigned location",
+          "Central warehouse · WH-001"
+        ],
+        [
+          "Assigned counts",
+          "Record and submit own counts"
+        ],
+        [
+          "Adjustment approval",
+          "Denied"
+        ],
+        [
+          "Purchase costs",
+          "Denied"
+        ],
+        [
+          "Employee administration",
+          "Denied"
+        ]
+      ],
+      "primary": {
+        "label": "Back to counts",
+        "route": "f38.d-full-home-2"
+      }
+    },
+    "f38eWorkerFullHome3": {
+      "type": "list",
+      "as": "worker",
+      "title": "My stock counts",
+      "head": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "rows": [
+        {
+          "name": "FULL-025",
+          "cells": [
+            "FULL-025",
+            "Counting · 3 of 4 locations recorded",
+            "Central warehouse · Your assigned full count",
+            ""
+          ],
+          "action": {
+            "label": "Continue count",
+            "route": "f38.d-full-route-3"
+          }
+        }
+      ]
+    },
+    "f38eWorkerFullProfile3": {
+      "type": "detail",
+      "as": "worker",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My stock counts",
+          "route": "f38.e-worker-full-home-3"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "Account details",
+      "facts": [
+        [
+          "Employee",
+          "Youssef Samir · EMP-WH-001"
+        ],
+        [
+          "Role",
+          "Warehouse receiver"
+        ],
+        [
+          "Membership",
+          "Active"
+        ],
+        [
+          "Assigned location",
+          "Central warehouse · WH-001"
+        ],
+        [
+          "Assigned counts",
+          "Record and submit own counts"
+        ],
+        [
+          "Adjustment approval",
+          "Denied"
+        ],
+        [
+          "Purchase costs",
+          "Denied"
+        ],
+        [
+          "Employee administration",
+          "Denied"
+        ]
+      ],
+      "primary": {
+        "label": "Back to counts",
+        "route": "f38.e-worker-full-home-3"
+      }
+    },
+    "f38eWorkerFullHome4": {
+      "type": "list",
+      "as": "worker",
+      "title": "My stock counts",
+      "head": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "rows": [
+        {
+          "name": "FULL-025",
+          "cells": [
+            "FULL-025",
+            "Counting · 4 of 4 locations recorded",
+            "Central warehouse · Your assigned full count",
+            ""
+          ],
+          "action": {
+            "label": "Continue count",
+            "route": "f38.d-full-route-4"
+          }
+        }
+      ]
+    },
+    "f38eWorkerFullProfile4": {
+      "type": "detail",
+      "as": "worker",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My stock counts",
+          "route": "f38.e-worker-full-home-4"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "Account details",
+      "facts": [
+        [
+          "Employee",
+          "Youssef Samir · EMP-WH-001"
+        ],
+        [
+          "Role",
+          "Warehouse receiver"
+        ],
+        [
+          "Membership",
+          "Active"
+        ],
+        [
+          "Assigned location",
+          "Central warehouse · WH-001"
+        ],
+        [
+          "Assigned counts",
+          "Record and submit own counts"
+        ],
+        [
+          "Adjustment approval",
+          "Denied"
+        ],
+        [
+          "Purchase costs",
+          "Denied"
+        ],
+        [
+          "Employee administration",
+          "Denied"
+        ]
+      ],
+      "primary": {
+        "label": "Back to counts",
+        "route": "f38.e-worker-full-home-4"
+      }
+    },
+    "f38eWorkerFullRecord": {
+      "type": "detail",
+      "as": "worker",
+      "title": "FULL-025 · Your assigned warehouse count",
+      "crumbs": [
+        {
+          "label": "My stock counts",
+          "route": "f38.d-full-home-0"
+        },
+        {
+          "label": "Assigned count"
+        }
+      ],
+      "card": "Count details",
+      "facts": [
+        [
+          "Count reference",
+          "FULL-025"
+        ],
+        [
+          "Counter",
+          "Youssef Samir · EMP-WH-001"
+        ],
+        [
+          "Scope",
+          "Central warehouse · All four storage locations"
+        ],
+        [
+          "Products / lots",
+          "All products/lots · 1 product / 1 lot in this snapshot"
+        ],
+        [
+          "Count route",
+          "Cold room, receiving, cold shelf and inspection hold"
+        ],
+        [
+          "Coverage",
+          "All four locations require a physical count, including zero"
+        ],
+        [
+          "Cutoff",
+          "Captured when counting starts"
+        ],
+        [
+          "Stock effect",
+          "Submission does not change stock"
+        ]
+      ],
+      "secondary": [
+        {
+          "label": "Back to counts",
+          "route": "f38.d-full-home-0"
+        }
+      ],
+      "primary": {
+        "label": "Start warehouse count",
+        "route": "f38.d-full-route-0"
+      }
+    },
+    "f38eWorkerFullSubmitted": {
+      "type": "list",
+      "as": "worker",
+      "title": "My stock counts",
+      "head": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "rows": [
+        {
+          "name": "FULL-025",
+          "cells": [
+            "FULL-025",
+            "Submitted · Awaiting manager review",
+            "4 of 4 locations recorded · Physical total 48 units",
+            ""
+          ],
+          "action": {
+            "label": "View submission",
+            "route": "f38.e-worker-full-submitted-record"
+          }
+        }
+      ],
+      "toasts": {
+        "submitted": "FULL-025 submitted for manager review"
+      }
+    },
+    "f38eWorkerFullSubmittedRecord": {
+      "type": "detail",
+      "as": "worker",
+      "title": "FULL-025 · Submitted",
+      "crumbs": [
+        {
+          "label": "My stock counts",
+          "route": "f38.e-worker-full-submitted-return"
+        },
+        {
+          "label": "FULL-025 · Submitted"
+        }
+      ],
+      "card": "Count details",
+      "facts": [
+        [
+          "Count reference",
+          "FULL-025"
+        ],
+        [
+          "Counter",
+          "Youssef Samir · EMP-WH-001"
+        ],
+        [
+          "Coverage",
+          "4 of 4 warehouse locations"
+        ],
+        [
+          "Physical total",
+          "48 units"
+        ],
+        [
+          "Recorded quantities",
+          "Cold room 48 · Receiving 0 · Cold shelf 0 · Hold 0"
+        ],
+        [
+          "Cutoff",
+          "17 Oct 2026, 09:00 · STK-106"
+        ],
+        [
+          "Status",
+          "Awaiting manager review"
+        ],
+        [
+          "Stock effect",
+          "No stock adjustment"
+        ]
+      ],
+      "primary": {
+        "label": "Back to counts",
+        "route": "f38.e-worker-full-submitted-return"
+      }
+    },
+    "f38eWorkerFullProfileSubmitted": {
+      "type": "detail",
+      "as": "worker",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My stock counts",
+          "route": "f38.e-worker-full-submitted-return"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "Account details",
+      "facts": [
+        [
+          "Employee",
+          "Youssef Samir · EMP-WH-001"
+        ],
+        [
+          "Role",
+          "Warehouse receiver"
+        ],
+        [
+          "Membership",
+          "Active"
+        ],
+        [
+          "Assigned location",
+          "Central warehouse · WH-001"
+        ],
+        [
+          "Assigned counts",
+          "Record and submit own counts"
+        ],
+        [
+          "Adjustment approval",
+          "Denied"
+        ],
+        [
+          "Purchase costs",
+          "Denied"
+        ],
+        [
+          "Employee administration",
+          "Denied"
+        ]
+      ],
+      "primary": {
+        "label": "Back to counts",
+        "route": "f38.e-worker-full-submitted-return"
+      }
+    },
+    "f38eAssignedFullSubmitted": {
+      "type": "list",
+      "as": "store",
+      "title": "Stock counts",
+      "head": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "rows": [
+        {
+          "name": "CNT-024 · Cold room",
+          "cells": [
+            "Cycle count",
+            "CNT-024 · Cold room",
+            "Count the assigned product and location",
+            ""
+          ],
+          "action": {
+            "label": "Start count",
+            "route": "f38.count-cycle"
+          }
+        },
+        {
+          "name": "FULL-024 · Central warehouse",
+          "cells": [
+            "Full warehouse count",
+            "FULL-024 · Central warehouse",
+            "Receiving, cold room, cold shelf and inspection hold",
+            ""
+          ],
+          "action": {
+            "label": "Start count",
+            "route": "f38.full-start"
+          }
+        },
+        {
+          "name": "SHELF-024 · Al Olaya",
+          "cells": [
+            "Shelf count",
+            "SHELF-024 · Al Olaya",
+            "Count shelf A-01 separately from backroom stock",
+            ""
+          ]
+        },
+        {
+          "name": "FULL-025",
+          "cells": [
+            "FULL-025",
+            "Youssef Samir · Submitted · 48 units",
+            "Physical quantities recorded; stock unchanged",
+            ""
+          ],
+          "action": {
+            "label": "View count",
+            "route": "f38.e-assigned-full-comparison"
+          }
+        }
+      ],
+      "links": [
+        {
+          "label": "Inventory",
+          "route": "f2.view-inventory",
+          "sr": "stock list",
+          "role": "footer"
+        }
+      ],
+      "toasts": {
+        "submitted": "FULL-025 submitted; stock unchanged"
+      }
+    },
+    "f38eAssignedFullComparison": {
+      "type": "detail",
+      "as": "store",
+      "title": "FULL-025 · Compare count",
+      "crumbs": [
+        {
+          "label": "Stock counts",
+          "route": "f38.e-assigned-full-submitted-return"
+        },
+        {
+          "label": "FULL-025 · Compare count"
+        }
+      ],
+      "card": "Count record",
+      "facts": [
+        [
+          "Count reference",
+          "FULL-025"
+        ],
+        [
+          "Scope / counter",
+          "All four WH-001 locations · Youssef Samir · EMP-WH-001"
+        ],
+        [
+          "Counted / expected",
+          "48 / 48 units"
+        ],
+        [
+          "Difference",
+          "0 units"
+        ],
+        [
+          "Location coverage",
+          "4 of 4 locations"
+        ],
+        [
+          "Cutoff",
+          "17 Oct 2026, 09:00 · STK-106"
+        ],
+        [
+          "Stock movement check",
+          "No scoped movements since this cutoff"
+        ],
+        [
+          "Stock effect",
+          "No adjustment needed"
+        ]
+      ],
+      "secondary": [
+        {
+          "label": "Back to counts",
+          "route": "f38.e-assigned-full-submitted-return"
+        }
+      ],
+      "primary": {
+        "label": "Close without adjustment",
+        "route": "f38.e-assigned-full-close-saving",
+        "run": true,
+        "saving": "Close without adjustment"
+      },
+      "saving": {
+        "next": "f38.e-assigned-full-closed",
+        "toast": "closed"
+      }
+    },
+    "f38eAssignedFullClosed": {
+      "type": "list",
+      "as": "store",
+      "title": "Stock counts",
+      "head": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "rows": [
+        {
+          "name": "CNT-024 · Cold room",
+          "cells": [
+            "Cycle count",
+            "CNT-024 · Cold room",
+            "Count the assigned product and location",
+            ""
+          ],
+          "action": {
+            "label": "Start count",
+            "route": "f38.count-cycle"
+          }
+        },
+        {
+          "name": "FULL-024 · Central warehouse",
+          "cells": [
+            "Full warehouse count",
+            "FULL-024 · Central warehouse",
+            "Receiving, cold room, cold shelf and inspection hold",
+            ""
+          ],
+          "action": {
+            "label": "Start count",
+            "route": "f38.full-start"
+          }
+        },
+        {
+          "name": "SHELF-024 · Al Olaya",
+          "cells": [
+            "Shelf count",
+            "SHELF-024 · Al Olaya",
+            "Count shelf A-01 separately from backroom stock",
+            ""
+          ]
+        },
+        {
+          "name": "FULL-025",
+          "cells": [
+            "FULL-025",
+            "Youssef Samir · Closed · Quantities matched",
+            "No stock adjustment; warehouse 48 + branch 58 = business 106 units",
+            ""
+          ],
+          "action": {
+            "label": "View count",
+            "route": "f38.e-assigned-full-closed-record"
+          }
+        }
+      ],
+      "links": [
+        {
+          "label": "Inventory",
+          "route": "f2.view-inventory",
+          "sr": "stock list",
+          "role": "footer"
+        }
+      ],
+      "toasts": {
+        "closed": "FULL-025 closed without stock adjustment"
+      }
+    },
+    "f38eAssignedFullClosedRecord": {
+      "type": "detail",
+      "as": "store",
+      "title": "FULL-025 · Closed",
+      "crumbs": [
+        {
+          "label": "Stock counts",
+          "route": "f38.e-assigned-full-closed-return"
+        },
+        {
+          "label": "FULL-025 · Closed"
+        }
+      ],
+      "card": "Count record",
+      "facts": [
+        [
+          "Count reference",
+          "FULL-025"
+        ],
+        [
+          "Physical count",
+          "48 units"
+        ],
+        [
+          "Coverage / counter",
+          "4 of 4 locations · Youssef Samir · EMP-WH-001"
+        ],
+        [
+          "Difference / adjustment",
+          "0 units / None"
+        ],
+        [
+          "Warehouse stock",
+          "48 units"
+        ],
+        [
+          "Branch stock",
+          "58 units"
+        ],
+        [
+          "Business stock",
+          "106 units"
+        ],
+        [
+          "Cutoff",
+          "17 Oct 2026, 09:00 · STK-106"
+        ]
+      ],
+      "primary": {
+        "label": "Back to counts",
+        "route": "f38.e-assigned-full-closed-return"
+      }
+    }
+  }
+}

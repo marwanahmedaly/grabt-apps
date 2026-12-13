@@ -1,0 +1,1269 @@
+{
+  "_note": "Sales history, flow 42 group A: 17 frames (343:786847 to 346:867811 at 1440): the store manager list, filter and print error, stock and cash screens, and the cashier receipt chain (open and closed register). Money in SAR; the stock counts are units (the frame count word is written as units; the unit column reads unit, as in sales-history.json). The branch line is the frame subtitle, Al Olaya branch. Kept differences: the engine has no search or payment filter control, so the filter menus and the Search field are not shown; the list row has no meta line; the Purchased items and Payment sections are one card with the Sale details; the loading frame is the empty block; the printer message is a banner.",
+  "branch": "Al Olaya branch",
+  "crumb": "Al Olaya · RG-001",
+  "user": {
+    "name": "Mona Hassan Ali",
+    "who": "Cashier"
+  },
+  "users": {
+    "store": {
+      "name": "Manager",
+      "who": "Manager",
+      "crumb": "Al Olaya branch"
+    }
+  },
+  "screens": {
+    "f42aSalesFilter": {
+      "type": "list",
+      "title": "Sales",
+      "head": [
+        "Sale",
+        "Register",
+        "Cashier",
+        "Total",
+        "Payment",
+        "Action"
+      ],
+      "rows": [
+        {
+          "name": "S-023 · Receipt R-023",
+          "cells": [
+            "S-023 · Receipt R-023",
+            "RG-001",
+            "Mona Hassan Ali",
+            "SAR 11.50",
+            "Paid · Cash",
+            "View receipt"
+          ],
+          "action": {
+            "label": "View receipt",
+            "route": "f42.sale-receipt"
+          }
+        }
+      ],
+      "as": "store",
+      "sectionNav": "sales",
+      "sectionActive": "history"
+    },
+    "f42aSalesPaidFilter": {
+      "type": "list",
+      "title": "Sales",
+      "head": [
+        "Sale",
+        "Register",
+        "Cashier",
+        "Total",
+        "Payment",
+        "Action"
+      ],
+      "rows": [
+        {
+          "name": "S-023 · Receipt R-023",
+          "cells": [
+            "S-023 · Receipt R-023",
+            "RG-001",
+            "Mona Hassan Ali",
+            "SAR 11.50",
+            "Paid · Cash",
+            "View receipt"
+          ],
+          "action": {
+            "label": "View receipt",
+            "route": "f42.sale-receipt"
+          }
+        }
+      ],
+      "as": "store",
+      "sectionNav": "sales",
+      "sectionActive": "history"
+    },
+    "f42aSalesRefundedFilter": {
+      "type": "list",
+      "title": "Sales",
+      "head": [
+        "Sale",
+        "Register",
+        "Cashier",
+        "Total",
+        "Payment",
+        "Action"
+      ],
+      "rows": [],
+      "empty": {
+        "title": "No refunded sales",
+        "text": "No sales match this payment status."
+      },
+      "links": [
+        {
+          "label": "Clear filters",
+          "route": "f42.sales-home",
+          "role": "recovery"
+        }
+      ],
+      "as": "store",
+      "sectionNav": "sales",
+      "sectionActive": "history"
+    },
+    "f42aSalesLoading": {
+      "type": "list",
+      "title": "Sales",
+      "head": [
+        "Sale",
+        "Register",
+        "Cashier",
+        "Total",
+        "Payment",
+        "Action"
+      ],
+      "rows": [],
+      "empty": {
+        "title": "Loading sales",
+        "text": "Retrieving transactions for Al Olaya."
+      },
+      "links": [
+        {
+          "label": "Refresh sales",
+          "route": "f42.sales-home",
+          "role": "recovery"
+        }
+      ],
+      "as": "store"
+    },
+    "f42aSalePrintError": {
+      "type": "detail",
+      "title": "Receipt R-023",
+      "crumbs": [
+        {
+          "label": "Sales",
+          "route": "f42.sales-home"
+        },
+        {
+          "label": "Receipt R-023"
+        }
+      ],
+      "card": "Sale details",
+      "facts": [
+        [
+          "Receipt",
+          "R-023 · Sale S-023"
+        ],
+        [
+          "Paid at",
+          "17 Oct 2026, 10:00"
+        ],
+        [
+          "Branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Register",
+          "Front counter 01 · RG-001"
+        ],
+        [
+          "Cashier",
+          "Mona Hassan Ali"
+        ],
+        [
+          "Payment",
+          "Cash · Paid"
+        ],
+        [
+          "Stock location",
+          "Shelf A-01"
+        ],
+        [
+          "Price basis",
+          "Before tax · configured rate 15%"
+        ],
+        [
+          "Product",
+          "Fresh yogurt · P-001"
+        ],
+        [
+          "Quantity",
+          "2"
+        ],
+        [
+          "Unit",
+          "unit"
+        ],
+        [
+          "Price / unit",
+          "SAR 5.00"
+        ],
+        [
+          "Line total",
+          "SAR 10.00"
+        ],
+        [
+          "Subtotal before tax",
+          "SAR 10.00"
+        ],
+        [
+          "Tax · 15%",
+          "SAR 1.50"
+        ],
+        [
+          "Customer total",
+          "SAR 11.50"
+        ],
+        [
+          "Cash tendered",
+          "SAR 20.00"
+        ],
+        [
+          "Change returned",
+          "SAR 8.50"
+        ],
+        [
+          "Cash retained",
+          "SAR 11.50"
+        ]
+      ],
+      "primary": {
+        "label": "Retry print",
+        "route": "f42.sale-printed"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f42.sales-home"
+        }
+      ],
+      "links": [
+        {
+          "label": "Stock movement",
+          "route": "f42.a-sale-stock",
+          "role": "related"
+        },
+        {
+          "label": "Register cash",
+          "route": "f42.a-sale-cash",
+          "role": "related"
+        },
+        {
+          "label": "Activity",
+          "route": "f42.sale-activity",
+          "role": "related"
+        }
+      ],
+      "banner": "The printer could not be reached. This sale is paid. Retrying prints a copy without taking another payment.",
+      "as": "store"
+    },
+    "f42aSaleStock": {
+      "type": "detail",
+      "title": "Stock movement for S-023",
+      "crumbs": [
+        {
+          "label": "Sales",
+          "route": "f42.sales-home"
+        },
+        {
+          "label": "Stock movement for S-023"
+        }
+      ],
+      "card": "Sale stock movement",
+      "facts": [
+        [
+          "Product",
+          "Fresh yogurt · P-001"
+        ],
+        [
+          "Lot",
+          "YOG-1023"
+        ],
+        [
+          "Batch attribution",
+          "Recorded lot barcode"
+        ],
+        [
+          "Location",
+          "BR-001 · Shelf A-01"
+        ],
+        [
+          "Posted at",
+          "17 Oct 2026, 10:00"
+        ],
+        [
+          "Movement",
+          "Sale · −2 units"
+        ],
+        [
+          "Shelf balance",
+          "24 → 22 units"
+        ],
+        [
+          "Business balance",
+          "106 → 104 units"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f42.a-sale-print-error"
+      },
+      "as": "store"
+    },
+    "f42aSaleCash": {
+      "type": "detail",
+      "title": "Cash for S-023",
+      "crumbs": [
+        {
+          "label": "Sales",
+          "route": "f42.sales-home"
+        },
+        {
+          "label": "Cash for S-023"
+        }
+      ],
+      "card": "Register cash",
+      "facts": [
+        [
+          "Register",
+          "RG-001 · Al Olaya"
+        ],
+        [
+          "Session",
+          "SES-024 · Open"
+        ],
+        [
+          "Opening float",
+          "SAR 100.00"
+        ],
+        [
+          "Sale cash received",
+          "SAR 20.00"
+        ],
+        [
+          "Change returned",
+          "SAR 8.50"
+        ],
+        [
+          "Net sale cash",
+          "SAR 11.50"
+        ],
+        [
+          "Other cash movements",
+          "SAR 0.00"
+        ],
+        [
+          "Expected drawer",
+          "SAR 111.50"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f42.a-sale-print-error"
+      },
+      "intro": "Opening float is separate from sales revenue.",
+      "as": "store"
+    },
+    "f42aMonaReceipt": {
+      "type": "detail",
+      "title": "Receipt R-023",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Receipt R-023"
+        }
+      ],
+      "card": "Sale details",
+      "facts": [
+        [
+          "Receipt",
+          "R-023 · Sale S-023"
+        ],
+        [
+          "Paid at",
+          "17 Oct 2026, 10:00"
+        ],
+        [
+          "Branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Register",
+          "Front counter 01 · RG-001"
+        ],
+        [
+          "Cashier",
+          "Mona Hassan Ali"
+        ],
+        [
+          "Payment",
+          "Cash · Paid"
+        ],
+        [
+          "Stock location",
+          "Shelf A-01"
+        ],
+        [
+          "Price basis",
+          "Before tax · configured rate 15%"
+        ],
+        [
+          "Product",
+          "Fresh yogurt · P-001"
+        ],
+        [
+          "Quantity",
+          "2"
+        ],
+        [
+          "Unit",
+          "unit"
+        ],
+        [
+          "Price / unit",
+          "SAR 5.00"
+        ],
+        [
+          "Line total",
+          "SAR 10.00"
+        ],
+        [
+          "Subtotal before tax",
+          "SAR 10.00"
+        ],
+        [
+          "Tax · 15%",
+          "SAR 1.50"
+        ],
+        [
+          "Customer total",
+          "SAR 11.50"
+        ],
+        [
+          "Cash tendered",
+          "SAR 20.00"
+        ],
+        [
+          "Change returned",
+          "SAR 8.50"
+        ],
+        [
+          "Cash retained",
+          "SAR 11.50"
+        ]
+      ],
+      "primary": {
+        "label": "Print receipt",
+        "route": "f42.a-mona-printed"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.checkout-two"
+        }
+      ],
+      "links": [
+        {
+          "label": "Stock movement",
+          "route": "f42.a-mona-sale-stock",
+          "role": "related"
+        },
+        {
+          "label": "Register cash",
+          "route": "f42.a-mona-sale-cash",
+          "role": "related"
+        },
+        {
+          "label": "Return purchase",
+          "route": "f45.find-original",
+          "role": "related"
+        }
+      ]
+    },
+    "f42aMonaPrinted": {
+      "type": "detail",
+      "title": "Receipt R-023",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Receipt R-023"
+        }
+      ],
+      "card": "Sale details",
+      "facts": [
+        [
+          "Receipt",
+          "R-023 · Sale S-023"
+        ],
+        [
+          "Paid at",
+          "17 Oct 2026, 10:00"
+        ],
+        [
+          "Branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Register",
+          "Front counter 01 · RG-001"
+        ],
+        [
+          "Cashier",
+          "Mona Hassan Ali"
+        ],
+        [
+          "Payment",
+          "Cash · Paid"
+        ],
+        [
+          "Stock location",
+          "Shelf A-01"
+        ],
+        [
+          "Price basis",
+          "Before tax · configured rate 15%"
+        ],
+        [
+          "Product",
+          "Fresh yogurt · P-001"
+        ],
+        [
+          "Quantity",
+          "2"
+        ],
+        [
+          "Unit",
+          "unit"
+        ],
+        [
+          "Price / unit",
+          "SAR 5.00"
+        ],
+        [
+          "Line total",
+          "SAR 10.00"
+        ],
+        [
+          "Subtotal before tax",
+          "SAR 10.00"
+        ],
+        [
+          "Tax · 15%",
+          "SAR 1.50"
+        ],
+        [
+          "Customer total",
+          "SAR 11.50"
+        ],
+        [
+          "Cash tendered",
+          "SAR 20.00"
+        ],
+        [
+          "Change returned",
+          "SAR 8.50"
+        ],
+        [
+          "Cash retained",
+          "SAR 11.50"
+        ]
+      ],
+      "primary": {
+        "label": "Print another copy",
+        "route": "f42.a-mona-printed"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.checkout-two"
+        }
+      ],
+      "links": [
+        {
+          "label": "Stock movement",
+          "route": "f42.a-mona-sale-stock",
+          "role": "related"
+        },
+        {
+          "label": "Register cash",
+          "route": "f42.a-mona-sale-cash",
+          "role": "related"
+        }
+      ],
+      "toasts": {
+        "printed": "Receipt sent to printer."
+      }
+    },
+    "f42aMonaPrintError": {
+      "type": "detail",
+      "title": "Receipt R-023",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Receipt R-023"
+        }
+      ],
+      "card": "Sale details",
+      "facts": [
+        [
+          "Receipt",
+          "R-023 · Sale S-023"
+        ],
+        [
+          "Paid at",
+          "17 Oct 2026, 10:00"
+        ],
+        [
+          "Branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Register",
+          "Front counter 01 · RG-001"
+        ],
+        [
+          "Cashier",
+          "Mona Hassan Ali"
+        ],
+        [
+          "Payment",
+          "Cash · Paid"
+        ],
+        [
+          "Stock location",
+          "Shelf A-01"
+        ],
+        [
+          "Price basis",
+          "Before tax · configured rate 15%"
+        ],
+        [
+          "Product",
+          "Fresh yogurt · P-001"
+        ],
+        [
+          "Quantity",
+          "2"
+        ],
+        [
+          "Unit",
+          "unit"
+        ],
+        [
+          "Price / unit",
+          "SAR 5.00"
+        ],
+        [
+          "Line total",
+          "SAR 10.00"
+        ],
+        [
+          "Subtotal before tax",
+          "SAR 10.00"
+        ],
+        [
+          "Tax · 15%",
+          "SAR 1.50"
+        ],
+        [
+          "Customer total",
+          "SAR 11.50"
+        ],
+        [
+          "Cash tendered",
+          "SAR 20.00"
+        ],
+        [
+          "Change returned",
+          "SAR 8.50"
+        ],
+        [
+          "Cash retained",
+          "SAR 11.50"
+        ]
+      ],
+      "primary": {
+        "label": "Retry print",
+        "route": "f42.a-mona-printed"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.checkout-two"
+        }
+      ],
+      "links": [
+        {
+          "label": "Stock movement",
+          "route": "f42.a-mona-sale-stock",
+          "role": "related"
+        },
+        {
+          "label": "Register cash",
+          "route": "f42.a-mona-sale-cash",
+          "role": "related"
+        }
+      ],
+      "banner": "The printer could not be reached. This sale is paid. Retrying prints a copy without taking another payment."
+    },
+    "f42aMonaSaleStock": {
+      "type": "detail",
+      "title": "Stock movement for S-023",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Stock movement for S-023"
+        }
+      ],
+      "card": "Sale stock movement",
+      "facts": [
+        [
+          "Product",
+          "Fresh yogurt · P-001"
+        ],
+        [
+          "Lot",
+          "YOG-1023"
+        ],
+        [
+          "Batch attribution",
+          "Recorded lot barcode"
+        ],
+        [
+          "Location",
+          "BR-001 · Shelf A-01"
+        ],
+        [
+          "Posted at",
+          "17 Oct 2026, 10:00"
+        ],
+        [
+          "Movement",
+          "Sale · −2 units"
+        ],
+        [
+          "Shelf balance",
+          "24 → 22 units"
+        ],
+        [
+          "Assigned branch balance",
+          "58 → 56 units"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f42.a-mona-receipt"
+      }
+    },
+    "f42aMonaSaleCash": {
+      "type": "detail",
+      "title": "Cash for S-023",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Cash for S-023"
+        }
+      ],
+      "card": "Register cash",
+      "facts": [
+        [
+          "Register",
+          "RG-001 · Al Olaya"
+        ],
+        [
+          "Session",
+          "SES-024 · Open"
+        ],
+        [
+          "Opening float",
+          "SAR 100.00"
+        ],
+        [
+          "Sale cash received",
+          "SAR 20.00"
+        ],
+        [
+          "Change returned",
+          "SAR 8.50"
+        ],
+        [
+          "Net sale cash",
+          "SAR 11.50"
+        ],
+        [
+          "Other cash movements",
+          "SAR 0.00"
+        ],
+        [
+          "Expected drawer",
+          "SAR 111.50"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f42.a-mona-receipt"
+      },
+      "intro": "Opening float is separate from sales revenue."
+    },
+    "f42aMonaReceiptClosed": {
+      "type": "detail",
+      "title": "Receipt R-023",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Receipt R-023"
+        }
+      ],
+      "card": "Sale details",
+      "facts": [
+        [
+          "Receipt",
+          "R-023 · Sale S-023"
+        ],
+        [
+          "Paid at",
+          "17 Oct 2026, 10:00"
+        ],
+        [
+          "Branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Register",
+          "Front counter 01 · RG-001"
+        ],
+        [
+          "Cashier",
+          "Mona Hassan Ali"
+        ],
+        [
+          "Payment",
+          "Cash · Paid"
+        ],
+        [
+          "Stock location",
+          "Shelf A-01"
+        ],
+        [
+          "Price basis",
+          "Before tax · configured rate 15%"
+        ],
+        [
+          "Product",
+          "Fresh yogurt · P-001"
+        ],
+        [
+          "Quantity",
+          "2"
+        ],
+        [
+          "Unit",
+          "unit"
+        ],
+        [
+          "Price / unit",
+          "SAR 5.00"
+        ],
+        [
+          "Line total",
+          "SAR 10.00"
+        ],
+        [
+          "Subtotal before tax",
+          "SAR 10.00"
+        ],
+        [
+          "Tax · 15%",
+          "SAR 1.50"
+        ],
+        [
+          "Customer total",
+          "SAR 11.50"
+        ],
+        [
+          "Cash tendered",
+          "SAR 20.00"
+        ],
+        [
+          "Change returned",
+          "SAR 8.50"
+        ],
+        [
+          "Cash retained",
+          "SAR 11.50"
+        ]
+      ],
+      "primary": {
+        "label": "Print receipt",
+        "route": "f42.a-mona-printed-closed"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.checkout-two"
+        }
+      ],
+      "links": [
+        {
+          "label": "Stock movement",
+          "route": "f42.a-mona-sale-stock-closed",
+          "role": "related"
+        },
+        {
+          "label": "Register cash",
+          "route": "f42.a-mona-sale-cash-closed",
+          "role": "related"
+        }
+      ]
+    },
+    "f42aMonaPrintedClosed": {
+      "type": "detail",
+      "title": "Receipt R-023",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Receipt R-023"
+        }
+      ],
+      "card": "Sale details",
+      "facts": [
+        [
+          "Receipt",
+          "R-023 · Sale S-023"
+        ],
+        [
+          "Paid at",
+          "17 Oct 2026, 10:00"
+        ],
+        [
+          "Branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Register",
+          "Front counter 01 · RG-001"
+        ],
+        [
+          "Cashier",
+          "Mona Hassan Ali"
+        ],
+        [
+          "Payment",
+          "Cash · Paid"
+        ],
+        [
+          "Stock location",
+          "Shelf A-01"
+        ],
+        [
+          "Price basis",
+          "Before tax · configured rate 15%"
+        ],
+        [
+          "Product",
+          "Fresh yogurt · P-001"
+        ],
+        [
+          "Quantity",
+          "2"
+        ],
+        [
+          "Unit",
+          "unit"
+        ],
+        [
+          "Price / unit",
+          "SAR 5.00"
+        ],
+        [
+          "Line total",
+          "SAR 10.00"
+        ],
+        [
+          "Subtotal before tax",
+          "SAR 10.00"
+        ],
+        [
+          "Tax · 15%",
+          "SAR 1.50"
+        ],
+        [
+          "Customer total",
+          "SAR 11.50"
+        ],
+        [
+          "Cash tendered",
+          "SAR 20.00"
+        ],
+        [
+          "Change returned",
+          "SAR 8.50"
+        ],
+        [
+          "Cash retained",
+          "SAR 11.50"
+        ]
+      ],
+      "primary": {
+        "label": "Print another copy",
+        "route": "f42.a-mona-printed-closed"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.checkout-two"
+        }
+      ],
+      "links": [
+        {
+          "label": "Stock movement",
+          "route": "f42.a-mona-sale-stock-closed",
+          "role": "related"
+        },
+        {
+          "label": "Register cash",
+          "route": "f42.a-mona-sale-cash-closed",
+          "role": "related"
+        }
+      ],
+      "toasts": {
+        "printed": "Receipt sent to printer."
+      }
+    },
+    "f42aMonaPrintErrorClosed": {
+      "type": "detail",
+      "title": "Receipt R-023",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Receipt R-023"
+        }
+      ],
+      "card": "Sale details",
+      "facts": [
+        [
+          "Receipt",
+          "R-023 · Sale S-023"
+        ],
+        [
+          "Paid at",
+          "17 Oct 2026, 10:00"
+        ],
+        [
+          "Branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Register",
+          "Front counter 01 · RG-001"
+        ],
+        [
+          "Cashier",
+          "Mona Hassan Ali"
+        ],
+        [
+          "Payment",
+          "Cash · Paid"
+        ],
+        [
+          "Stock location",
+          "Shelf A-01"
+        ],
+        [
+          "Price basis",
+          "Before tax · configured rate 15%"
+        ],
+        [
+          "Product",
+          "Fresh yogurt · P-001"
+        ],
+        [
+          "Quantity",
+          "2"
+        ],
+        [
+          "Unit",
+          "unit"
+        ],
+        [
+          "Price / unit",
+          "SAR 5.00"
+        ],
+        [
+          "Line total",
+          "SAR 10.00"
+        ],
+        [
+          "Subtotal before tax",
+          "SAR 10.00"
+        ],
+        [
+          "Tax · 15%",
+          "SAR 1.50"
+        ],
+        [
+          "Customer total",
+          "SAR 11.50"
+        ],
+        [
+          "Cash tendered",
+          "SAR 20.00"
+        ],
+        [
+          "Change returned",
+          "SAR 8.50"
+        ],
+        [
+          "Cash retained",
+          "SAR 11.50"
+        ]
+      ],
+      "primary": {
+        "label": "Retry print",
+        "route": "f42.a-mona-printed-closed"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.checkout-two"
+        }
+      ],
+      "links": [
+        {
+          "label": "Stock movement",
+          "route": "f42.a-mona-sale-stock-closed",
+          "role": "related"
+        },
+        {
+          "label": "Register cash",
+          "route": "f42.a-mona-sale-cash-closed",
+          "role": "related"
+        }
+      ],
+      "banner": "The printer could not be reached. This sale is paid. Retrying prints a copy without taking another payment."
+    },
+    "f42aMonaSaleStockClosed": {
+      "type": "detail",
+      "title": "Stock movement for S-023",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Stock movement for S-023"
+        }
+      ],
+      "card": "Sale stock movement",
+      "facts": [
+        [
+          "Product",
+          "Fresh yogurt · P-001"
+        ],
+        [
+          "Lot",
+          "YOG-1023"
+        ],
+        [
+          "Batch attribution",
+          "Recorded lot barcode"
+        ],
+        [
+          "Location",
+          "BR-001 · Shelf A-01"
+        ],
+        [
+          "Posted at",
+          "17 Oct 2026, 10:00"
+        ],
+        [
+          "Movement",
+          "Sale · −2 units"
+        ],
+        [
+          "Shelf balance",
+          "24 → 22 units"
+        ],
+        [
+          "Assigned branch balance",
+          "58 → 56 units"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f42.a-mona-receipt-closed"
+      }
+    },
+    "f42aMonaSaleCashClosed": {
+      "type": "detail",
+      "title": "Cash for S-023",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Cash for S-023"
+        }
+      ],
+      "card": "Register cash",
+      "facts": [
+        [
+          "Register",
+          "RG-001 · Al Olaya"
+        ],
+        [
+          "Session",
+          "SES-024 · Closed"
+        ],
+        [
+          "Opening float",
+          "SAR 100.00"
+        ],
+        [
+          "Sale cash received",
+          "SAR 20.00"
+        ],
+        [
+          "Change returned",
+          "SAR 8.50"
+        ],
+        [
+          "Net sale cash",
+          "SAR 11.50"
+        ],
+        [
+          "Other cash movements",
+          "SAR 0.00"
+        ],
+        [
+          "Counted closing cash",
+          "SAR 111.50"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f42.a-mona-receipt-closed"
+      },
+      "intro": "Opening float is separate from sales revenue."
+    }
+  }
+}

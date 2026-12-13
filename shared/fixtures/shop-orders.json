@@ -1,0 +1,447 @@
+{
+  "_note": "Example orders for the shop prototype (not real orders). Order numbers start with EX. Dates are the prototype date, 18 Oct 2026. owner: \"customer\" is the example customer's own order (the Orders tab, the order screens, the rating, the Profile dot and the first-order rule read these). \"store\" is another customer's order at the branch: it takes stock and makes the top sellers, and the example customer never sees it. The example customer's orders are at Malaz (EX-1006 to EX-1009), which does not deliver, so Al Olaya (the delivering branch) is their first order there.",
+  "today": "18 Oct 2026",
+  "orders": [
+    {
+      "id": "EX-1001",
+      "owner": "store",
+      "code": "YOG-018",
+      "qty": 2,
+      "rate": 10,
+      "window": "morning",
+      "date": "18 Oct 2026",
+      "status": "ready",
+      "pickupCode": "4821",
+      "method": "card"
+    },
+    {
+      "id": "EX-1002",
+      "owner": "store",
+      "code": "BAN-009",
+      "qty": 1,
+      "rate": 20,
+      "window": "afternoon",
+      "date": "16 Oct 2026",
+      "status": "collected",
+      "pickupCode": "1190",
+      "method": "cash"
+    },
+    {
+      "id": "EX-1003",
+      "owner": "store",
+      "code": "BAN-009",
+      "qty": 2,
+      "rate": 20,
+      "window": "afternoon",
+      "date": "15 Oct 2026",
+      "status": "cancelled",
+      "pickupCode": "7305",
+      "method": "card"
+    },
+    {
+      "id": "EX-0991",
+      "owner": "store",
+      "code": "MLK-021",
+      "qty": 2,
+      "rate": 10,
+      "window": "morning",
+      "date": "6 Oct 2026",
+      "status": "collected",
+      "pickupCode": "3317",
+      "method": "card"
+    },
+    {
+      "id": "EX-0992",
+      "owner": "store",
+      "code": "APL-004",
+      "qty": 1,
+      "rate": 10,
+      "window": "afternoon",
+      "date": "8 Oct 2026",
+      "status": "collected",
+      "pickupCode": "6042",
+      "method": "card"
+    },
+    {
+      "id": "EX-0993",
+      "owner": "store",
+      "code": "LAB-005",
+      "qty": 2,
+      "rate": 20,
+      "window": "morning",
+      "date": "9 Oct 2026",
+      "status": "collected",
+      "pickupCode": "5509",
+      "method": "cash"
+    },
+    {
+      "id": "EX-0994",
+      "owner": "store",
+      "code": "CHE-002",
+      "qty": 1,
+      "rate": 10,
+      "window": "afternoon",
+      "date": "12 Oct 2026",
+      "status": "collected",
+      "pickupCode": "2861",
+      "method": "card"
+    },
+    {
+      "id": "EX-0995",
+      "owner": "store",
+      "code": "GRA-011",
+      "qty": 2,
+      "rate": 20,
+      "window": "afternoon",
+      "date": "14 Oct 2026",
+      "status": "collected",
+      "pickupCode": "7734",
+      "method": "card"
+    },
+    {
+      "id": "EX-1006",
+      "owner": "customer",
+      "code": "LAB-005",
+      "qty": 1,
+      "rate": 20,
+      "window": "evening",
+      "date": "18 Oct 2026",
+      "status": "ready",
+      "pickupCode": "5204",
+      "method": "card",
+      "history": [
+        {
+          "status": "ready",
+          "date": "18 Oct 2026",
+          "time": "09:40"
+        }
+      ]
+    },
+    {
+      "id": "EX-1007",
+      "owner": "customer",
+      "code": "GRA-011",
+      "qty": 1,
+      "rate": 20,
+      "window": "afternoon",
+      "date": "16 Oct 2026",
+      "status": "collected",
+      "pickupCode": "6613",
+      "method": "cash",
+      "history": [
+        {
+          "status": "ready",
+          "date": "15 Oct 2026",
+          "time": "16:20",
+          "read": true
+        },
+        {
+          "status": "collected",
+          "date": "16 Oct 2026",
+          "time": "10:05",
+          "read": true
+        }
+      ]
+    },
+    {
+      "id": "EX-1008",
+      "owner": "customer",
+      "code": "CHE-002",
+      "qty": 1,
+      "rate": 10,
+      "window": "evening",
+      "date": "15 Oct 2026",
+      "status": "cancelled",
+      "pickupCode": "8146",
+      "method": "card",
+      "history": [
+        {
+          "status": "ready",
+          "date": "14 Oct 2026",
+          "time": "12:10",
+          "read": true
+        },
+        {
+          "status": "cancelled",
+          "date": "15 Oct 2026",
+          "time": "08:30",
+          "read": true
+        }
+      ]
+    },
+    {
+      "id": "EX-1009",
+      "owner": "customer",
+      "code": "GRA-011",
+      "qty": 1,
+      "rate": 20,
+      "window": "afternoon",
+      "date": "11 Oct 2026",
+      "status": "collected",
+      "pickupCode": "3390",
+      "method": "card",
+      "history": [
+        {
+          "status": "ready",
+          "date": "10 Oct 2026",
+          "time": "14:05",
+          "read": true
+        },
+        {
+          "status": "collected",
+          "date": "11 Oct 2026",
+          "time": "11:15",
+          "read": true
+        }
+      ]
+    },
+    {
+      "id": "EX-1010",
+      "owner": "store",
+      "code": "MLK-021",
+      "qty": 2,
+      "rate": 20,
+      "window": "midday",
+      "date": "18 Oct 2026",
+      "status": "ready",
+      "pickupCode": "2370",
+      "method": "card"
+    },
+    {
+      "id": "EX-1011",
+      "owner": "store",
+      "code": "APL-004",
+      "qty": 2,
+      "rate": 10,
+      "window": "afternoon",
+      "date": "18 Oct 2026",
+      "status": "ready",
+      "pickupCode": "2407",
+      "method": "card"
+    },
+    {
+      "id": "EX-1012",
+      "owner": "store",
+      "code": "YOG-018",
+      "qty": 1,
+      "rate": 30,
+      "window": "afternoon",
+      "date": "18 Oct 2026",
+      "status": "ready",
+      "pickupCode": "2444",
+      "method": "card"
+    },
+    {
+      "id": "EX-1013",
+      "owner": "store",
+      "code": "YOG-018",
+      "qty": 3,
+      "rate": 30,
+      "window": "morning",
+      "date": "17 Oct 2026",
+      "status": "collected",
+      "pickupCode": "2481",
+      "method": "card"
+    },
+    {
+      "id": "EX-1014",
+      "owner": "store",
+      "code": "MLK-021",
+      "qty": 1,
+      "rate": 20,
+      "window": "midday",
+      "date": "17 Oct 2026",
+      "status": "cancelled",
+      "pickupCode": "2518",
+      "method": "card"
+    },
+    {
+      "id": "EX-1015",
+      "owner": "store",
+      "code": "MLK-021",
+      "qty": 4,
+      "rate": 20,
+      "window": "midday",
+      "date": "18 Oct 2026",
+      "status": "ready",
+      "pickupCode": "2555",
+      "method": "card"
+    },
+    {
+      "id": "EX-1016",
+      "owner": "store",
+      "code": "MLK-021",
+      "qty": 1,
+      "rate": 20,
+      "window": "morning",
+      "date": "17 Oct 2026",
+      "status": "ready",
+      "pickupCode": "2592",
+      "method": "card"
+    },
+    {
+      "id": "EX-0971",
+      "owner": "customer",
+      "code": "CHE-002",
+      "qty": 3,
+      "rate": 10,
+      "window": "",
+      "date": "18 Oct 2026",
+      "status": "preparing",
+      "pickupCode": "2927",
+      "method": "card",
+      "mode": "delivery",
+      "address": "Example address 2, Malaz",
+      "phone": "0550000000",
+      "fee": 6,
+      "before": true,
+      "history": [
+        {
+          "status": "preparing",
+          "date": "18 Oct 2026",
+          "time": "10:20",
+          "read": true
+        }
+      ]
+    },
+    {
+      "id": "EX-0972",
+      "owner": "customer",
+      "code": "LAB-005",
+      "qty": 4,
+      "rate": 20,
+      "window": "",
+      "date": "18 Oct 2026",
+      "status": "out",
+      "pickupCode": "2964",
+      "method": "cash",
+      "mode": "delivery",
+      "address": "Example address 2, Malaz",
+      "phone": "0550000000",
+      "fee": 6,
+      "before": true,
+      "history": [
+        {
+          "status": "preparing",
+          "date": "18 Oct 2026",
+          "time": "09:15",
+          "read": true
+        },
+        {
+          "status": "out",
+          "date": "18 Oct 2026",
+          "time": "10:05",
+          "read": true
+        }
+      ]
+    },
+    {
+      "id": "EX-0973",
+      "owner": "customer",
+      "code": "GRA-011",
+      "qty": 4,
+      "rate": 20,
+      "window": "",
+      "date": "17 Oct 2026",
+      "status": "failed",
+      "pickupCode": "3001",
+      "method": "card",
+      "mode": "delivery",
+      "address": "Example address 2, Malaz",
+      "phone": "0550000000",
+      "fee": 6,
+      "before": true,
+      "note": "Customer not available. The store will arrange a new time or cancel the order.",
+      "history": [
+        {
+          "status": "preparing",
+          "date": "17 Oct 2026",
+          "time": "16:40",
+          "read": true
+        },
+        {
+          "status": "out",
+          "date": "17 Oct 2026",
+          "time": "17:20",
+          "read": true
+        },
+        {
+          "status": "failed",
+          "date": "17 Oct 2026",
+          "time": "17:55",
+          "read": true,
+          "reason": "Customer not available. The store will arrange a new time or cancel the order."
+        }
+      ]
+    },
+    {
+      "id": "EX-0974",
+      "owner": "customer",
+      "code": "LAB-005",
+      "qty": 4,
+      "rate": 20,
+      "window": "",
+      "date": "13 Oct 2026",
+      "status": "collected",
+      "pickupCode": "3038",
+      "method": "card",
+      "mode": "delivery",
+      "address": "Example address 2, Malaz",
+      "phone": "0550000000",
+      "fee": 6,
+      "before": true,
+      "history": [
+        {
+          "status": "preparing",
+          "date": "13 Oct 2026",
+          "time": "11:30",
+          "read": true
+        },
+        {
+          "status": "out",
+          "date": "13 Oct 2026",
+          "time": "12:05",
+          "read": true
+        },
+        {
+          "status": "collected",
+          "date": "13 Oct 2026",
+          "time": "12:40",
+          "read": true
+        }
+      ]
+    },
+    {
+      "id": "EX-0975",
+      "owner": "customer",
+      "code": "CHE-002",
+      "qty": 3,
+      "rate": 10,
+      "window": "",
+      "date": "12 Oct 2026",
+      "status": "cancelled",
+      "pickupCode": "3075",
+      "method": "wallet",
+      "mode": "delivery",
+      "address": "Example address 2, Malaz",
+      "phone": "0550000000",
+      "fee": 6,
+      "before": true,
+      "note": "The store cancelled your order: the items did not pass the freshness check.",
+      "history": [
+        {
+          "status": "preparing",
+          "date": "12 Oct 2026",
+          "time": "14:10",
+          "read": true
+        },
+        {
+          "status": "cancelled",
+          "date": "12 Oct 2026",
+          "time": "14:45",
+          "read": true
+        }
+      ]
+    }
+  ]
+}

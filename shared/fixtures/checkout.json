@@ -1,0 +1,185 @@
+{
+  "_note": "Checkout (flow 44, Sales). Copied from Figma for 9 of the 16 checkout frames read (345:849733 checkout_two, 345:855329 add_ready, 345:855884 product_menu, 346:865973 edit_invalid, 345:856684 stock_conflict, 345:856435 blocked, 345:856961 offline, 345:857303 session_guard, 345:857552 discard); the empty basket is designed. Money is in SAR; the sale total is the sum of its lines plus 15% tax, so the totals add up. Stock is counted in units (the frames say cups). Business rules: a recalled lot cannot be sold; the quantity is more than zero and at most the saleable stock on the shelf; a basket cannot be paid while the connection is down (stock and price must be refreshed); a sale needs an open register session; leaving a basket with items asks before it is discarded, and a discard posts no payment or stock movement.",
+  "company": "Al Noor Markets",
+  "branch": "Al Olaya · BR-001",
+  "crumb": "Al Olaya · RG-001",
+  "user": {
+    "name": "Mona Hassan Ali",
+    "who": "Cashier"
+  },
+  "register": "Front counter 01 · RG-001",
+  "session": "RG-001 · SES-024",
+  "taxRate": 15,
+  "basket": {
+    "title": "Checkout",
+    "crumbs": [
+      "Register session",
+      "Checkout"
+    ],
+    "card": "Current sale",
+    "cardText": "Review the record and related activity.",
+    "head": [
+      "Product",
+      "Quantity",
+      "Unit",
+      "Price / unit",
+      "Line total"
+    ],
+    "lines": [
+      {
+        "product": "Fresh yogurt · P-001",
+        "qty": 2,
+        "unit": "Unit",
+        "price": "5.00"
+      }
+    ],
+    "lot": "YOG-1023 · Recorded label",
+    "saleable": "24 units · Shelf A-01",
+    "payment": "Not taken",
+    "cancelSale": "Cancel sale",
+    "pay": "Take payment",
+    "payReason": "Payment is not built yet."
+  },
+  "empty": {
+    "title": "Checkout",
+    "card": "Current sale",
+    "text": "No items in the basket. Add a product to start the sale.",
+    "add": "Add product",
+    "back": "Back"
+  },
+  "addProduct": {
+    "title": "Add product",
+    "crumbs": [
+      "Register session",
+      "Add product"
+    ],
+    "card": "Product and quantity",
+    "productLabel": "Product / lot",
+    "qtyLabel": "Quantity (units)",
+    "products": [
+      [
+        "yogurt",
+        "Fresh yogurt · YOG-1023"
+      ],
+      [
+        "recall",
+        "Fresh yogurt · YOG-RECALL"
+      ]
+    ],
+    "placeholder": "Choose an option",
+    "cancel": "Cancel",
+    "update": "Update basket",
+    "invalid": "Enter a quantity greater than zero.",
+    "conflict": "Only 24 units are saleable on this shelf.",
+    "conflictText": "The requested quantity exceeds the last confirmed saleable stock. Refresh availability and reduce the quantity."
+  },
+  "blocked": {
+    "title": "This lot cannot be sold",
+    "crumbs": [
+      "Register session",
+      "This lot cannot be sold"
+    ],
+    "card": "Recalled stock",
+    "intro": "Review this record and its current status.",
+    "facts": [
+      [
+        "Product",
+        "Fresh yogurt · P-001"
+      ],
+      [
+        "Scanned lot",
+        "YOG-RECALL"
+      ],
+      [
+        "Condition",
+        "Recalled"
+      ],
+      [
+        "Saleable quantity",
+        "0 units"
+      ],
+      [
+        "Sale or payment posted",
+        "None"
+      ]
+    ],
+    "text": "Remove this lot from the sale. Choose a saleable lot before taking payment.",
+    "back": "Back",
+    "primary": "Remove blocked lot"
+  },
+  "offline": {
+    "notice": "Connection unavailable. Your basket is retained. Stock and price must be refreshed before payment.",
+    "reconnect": "Reconnect and refresh"
+  },
+  "guard": {
+    "title": "Open a register first",
+    "crumbs": [
+      "Register session",
+      "Open a register first"
+    ],
+    "card": "No active register session",
+    "intro": "Review this record and its current status.",
+    "facts": [
+      [
+        "Assigned branch",
+        "Al Olaya"
+      ],
+      [
+        "Register",
+        "RG-001"
+      ],
+      [
+        "Session",
+        "Not open"
+      ]
+    ],
+    "back": "Back",
+    "primary": "Open register"
+  },
+  "discard": {
+    "title": "Discard changes?",
+    "text": "The unpaid basket will be discarded. No payment or stock movement has been posted.",
+    "keep": "Keep editing",
+    "discard": "Discard changes"
+  },
+  "openSales": {
+    "title": "Checkout",
+    "card": "Open sales",
+    "text": "Sales on this branch that are not paid yet. Open one to continue it.",
+    "head": [
+      "Sale",
+      "Register",
+      "Items",
+      "Total",
+      "Status",
+      "Action"
+    ],
+    "action": "Open",
+    "rows": [
+      {
+        "ref": "S-031",
+        "register": "Front counter 01 · RG-001",
+        "items": "2 items",
+        "total": "SAR 11.50",
+        "status": "Not paid",
+        "tone": "info",
+        "route": "f44.checkout-two"
+      },
+      {
+        "ref": "S-032",
+        "register": "Front counter 02 · RG-002",
+        "items": "1 item",
+        "total": "SAR 5.75",
+        "status": "Payment started",
+        "tone": "warning",
+        "route": "f44.checkout-two"
+      }
+    ],
+    "empty": {
+      "title": "No open sales",
+      "text": "Nothing is waiting to be paid on this branch. Start a sale to add one here.",
+      "add": "Start a sale"
+    },
+    "crumb": "Open sales"
+  }
+}

@@ -1,0 +1,3120 @@
+{
+  "_note": "Cancellation withdrawal and authority views (flow 44, Checkout): the cashier's withdrawal of a pending cancellation (review, not saved, unknown result, confirmed, the record, and the cash remainder after withdrawal with its review, by SAR 10.00 and SAR 20.00 entries), and the store manager's decline of a payment cancellation (form, draft, discard, review, the decline list, the record and activity, the authority views and the blocked views). Copied from 60 Figma frames (458:1068473 to 458:1075604, 459:1091923 to 459:1093355, 457:1044894 to 458:1066624); text from read-only figma_execute calls, layout checked on screenshots. Rules kept: money adds up (SAR 11.50 = card 5.75 + cash 5.75; change = tendered less 5.75; drawer 100.00 + 5.75 = 105.75); a withdrawn request cannot authorize a reversal; a decline needs a reason, self-approval is denied, and a decline moves no money or stock. Stock is shown in units. Frame typos are kept (reserved 2, paid 5.75, configuration; not). Designed on the shared designed-page engine.",
+  "branch": "Al Olaya · BR-001",
+  "crumb": "Al Olaya · RG-001",
+  "user": {
+    "name": "Mona Hassan Ali",
+    "who": "Cashier"
+  },
+  "users": {
+    "store": {
+      "name": "Omar Khaled",
+      "who": "Store manager",
+      "crumb": "Al Olaya · Payment cancellation reviews"
+    }
+  },
+  "screens": {
+    "wdrReview": {
+      "type": "detail",
+      "title": "Withdraw pending cancellation",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Withdraw request",
+          "route": "f44.pay-cancel-pending"
+        }
+      ],
+      "card": "Withdraw pending cancellation",
+      "facts": [
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 · Version 1 · Pending"
+        ],
+        [
+          "Basket / split",
+          "S-023 · SPLIT-023 · Keep purchase open"
+        ],
+        [
+          "Original card",
+          "CARD-SP023 · TX-SP023 · SAR 5.75 paid"
+        ],
+        [
+          "Cash entry",
+          "Not entered · Not collected"
+        ],
+        [
+          "Current execution check",
+          "REV-SP023 not started · No reversal recorded"
+        ],
+        [
+          "Stock",
+          "RES-SP023 · 2 units reserved; no issue"
+        ],
+        [
+          "Withdrawal effect",
+          "Close this request; no money or stock movement"
+        ],
+        [
+          "After confirmed withdrawal",
+          "Resume only the original cash remainder; no second card charge"
+        ]
+      ],
+      "intro": "Withdraw the pending cancellation request only. The basket and paid card portion remain.",
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.pay-cancel-pending"
+        }
+      ],
+      "primary": {
+        "label": "Confirm withdrawal",
+        "route": "f44.wd-done",
+        "extraQuery": {
+          "toast": "withdrawn"
+        }
+      }
+    },
+    "wdrError": {
+      "type": "detail",
+      "title": "Withdraw pending cancellation",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Withdraw request",
+          "route": "f44.pay-cancel-pending"
+        }
+      ],
+      "card": "Withdraw pending cancellation",
+      "facts": [
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 · Version 1 · Pending"
+        ],
+        [
+          "Basket / split",
+          "S-023 · SPLIT-023 · Keep purchase open"
+        ],
+        [
+          "Original card",
+          "CARD-SP023 · TX-SP023 · SAR 5.75 paid"
+        ],
+        [
+          "Cash entry",
+          "Not entered · Not collected"
+        ],
+        [
+          "Current execution check",
+          "REV-SP023 not started · No reversal recorded"
+        ],
+        [
+          "Stock",
+          "RES-SP023 · 2 units reserved; no issue"
+        ],
+        [
+          "Withdrawal effect",
+          "Close this request; no money or stock movement"
+        ],
+        [
+          "After confirmed withdrawal",
+          "Resume only the original cash remainder; no second card charge"
+        ]
+      ],
+      "intro": "Withdraw the pending cancellation request only. The basket and paid card portion remain.",
+      "banner": "Withdrawal was not saved. The request is still pending; no money or stock moved.",
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.pay-cancel-pending"
+        }
+      ],
+      "primary": {
+        "label": "Review withdrawal",
+        "route": "f44.wd-review"
+      }
+    },
+    "wdrUnknown": {
+      "type": "detail",
+      "title": "My register",
+      "crumbs": [],
+      "card": "My register",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 v1 · Withdrawal result unconfirmed"
+        ],
+        [
+          "Withdrawal reference",
+          "WD-PC023-v1 · Check the existing record"
+        ],
+        [
+          "Original card",
+          "TX-SP023 · SAR 5.75 paid; no confirmed reversal"
+        ],
+        [
+          "Cash entry",
+          "Not entered · Not collected"
+        ],
+        [
+          "Drawer / stock",
+          "SAR 100.00 · RES-SP023 reserved 2; no issue"
+        ],
+        [
+          "Customer handover",
+          "Blocked; do not resume collection or execution"
+        ],
+        [
+          "Recovery",
+          "Check request, withdrawal and reversal references; do not resubmit blindly"
+        ]
+      ],
+      "intro": "The response was lost. A timeout does not prove whether withdrawal was saved.",
+      "primary": {
+        "label": "Check withdrawal record",
+        "route": "f44.wd-record"
+      }
+    },
+    "wdrUnknownProfile": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Branch / session",
+          "BR-001 · RG-001 · SES-024"
+        ],
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 · Version 1"
+        ],
+        [
+          "Withdrawal state",
+          "Unconfirmed · No resume"
+        ],
+        [
+          "Card paid / reversal",
+          "SAR 5.75 paid / Reversal not confirmed"
+        ],
+        [
+          "Cash entry",
+          "Not entered · Not collected"
+        ],
+        [
+          "Allowed here",
+          "View this register and assigned stock; no independent approval"
+        ],
+        [
+          "Resume rule",
+          "Only after withdrawal is confirmed and original payment/reservation are unchanged"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.wd-unknown"
+      }
+    },
+    "wdrUnknownStock": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Assigned stock"
+        }
+      ],
+      "card": "Assigned stock",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026 · Shelf A-01"
+        ],
+        [
+          "Physical shelf quantity",
+          "24 units"
+        ],
+        [
+          "Reserved for this sale",
+          "2 units · RES-SP023"
+        ],
+        [
+          "Available shelf quantity",
+          "22 units"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Branch physical stock",
+          "58 units"
+        ],
+        [
+          "Withdrawal effect",
+          "Last known quantities; verify current records before resuming"
+        ],
+        [
+          "Stock authority",
+          "View only; no general inventory adjustment"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.wd-unknown"
+      }
+    },
+    "wdrDone": {
+      "type": "detail",
+      "title": "My register",
+      "crumbs": [],
+      "card": "My register",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 v1 · Withdrawn; cannot execute"
+        ],
+        [
+          "Withdrawal reference",
+          "WD-PC023-v1 · Confirmed"
+        ],
+        [
+          "Original card",
+          "TX-SP023 · SAR 5.75 remains paid; reversed SAR 0.00"
+        ],
+        [
+          "Cash entry",
+          "Not entered · Not collected"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00 · No cash collected or paid out"
+        ],
+        [
+          "Stock",
+          "RES-SP023 · 2 reserved; no physical issue or release"
+        ],
+        [
+          "Current eligibility check",
+          "Same original payment and reservation; no compensation started"
+        ]
+      ],
+      "primary": {
+        "label": "Resume cash remainder",
+        "route": "f44.wd-cash"
+      },
+      "links": [
+        {
+          "label": "Withdrawal record",
+          "route": "f44.wd-record",
+          "role": "related"
+        }
+      ],
+      "toasts": {
+        "withdrawn": "Cancellation request withdrawn. The purchase remains open."
+      }
+    },
+    "wdrDoneProfile": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Branch / session",
+          "BR-001 · RG-001 · SES-024"
+        ],
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 · Version 1"
+        ],
+        [
+          "Withdrawal state",
+          "Confirmed · Original purchase remains open"
+        ],
+        [
+          "Card paid / reversal",
+          "SAR 5.75 / SAR 0.00"
+        ],
+        [
+          "Cash entry",
+          "Not entered · Not collected"
+        ],
+        [
+          "Allowed here",
+          "View this register and assigned stock; no independent approval"
+        ],
+        [
+          "Resume rule",
+          "Only after withdrawal is confirmed and original payment/reservation are unchanged"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.wd-done"
+      }
+    },
+    "wdrDoneStock": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Assigned stock"
+        }
+      ],
+      "card": "Assigned stock",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026 · Shelf A-01"
+        ],
+        [
+          "Physical shelf quantity",
+          "24 units"
+        ],
+        [
+          "Reserved for this sale",
+          "2 units · RES-SP023"
+        ],
+        [
+          "Available shelf quantity",
+          "22 units"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Branch physical stock",
+          "58 units"
+        ],
+        [
+          "Withdrawal effect",
+          "No release or issue; basket stays open"
+        ],
+        [
+          "Stock authority",
+          "View only; no general inventory adjustment"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.wd-done"
+      }
+    },
+    "wdrRecord": {
+      "type": "detail",
+      "title": "Cancellation withdrawal record",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Withdrawal record"
+        }
+      ],
+      "card": "Cancellation withdrawal record",
+      "facts": [
+        [
+          "Withdrawal",
+          "WD-PC023-v1 · Confirmed"
+        ],
+        [
+          "Cancellation",
+          "SP-CANCEL-023 v1 · Withdrawn"
+        ],
+        [
+          "Requester",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Reason",
+          "Requester withdrew the pending cancellation before reversal"
+        ],
+        [
+          "Original payment",
+          "CARD-SP023 · TX-SP023 · SAR 5.75 paid; reversed SAR 0.00"
+        ],
+        [
+          "Cash entry",
+          "Not entered · Not collected"
+        ],
+        [
+          "Stock / purchase",
+          "RES-SP023 reserved 2; no issue; basket S-023 stays open"
+        ],
+        [
+          "Execution eligibility",
+          "Withdrawn request cannot authorize a reversal; no sale receipt or tax credit"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.wd-done"
+      }
+    },
+    "wdrReview10": {
+      "type": "detail",
+      "title": "Withdraw pending cancellation",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Withdraw request",
+          "route": "f44.pay-cancel-pending"
+        }
+      ],
+      "card": "Withdraw pending cancellation",
+      "facts": [
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 · Version 1 · Pending"
+        ],
+        [
+          "Basket / split",
+          "S-023 · SPLIT-023 · Keep purchase open"
+        ],
+        [
+          "Original card",
+          "CARD-SP023 · TX-SP023 · SAR 5.75 paid"
+        ],
+        [
+          "Cash entry",
+          "SAR 10.00 · Not collected"
+        ],
+        [
+          "Current execution check",
+          "REV-SP023 not started · No reversal recorded"
+        ],
+        [
+          "Stock",
+          "RES-SP023 · 2 units reserved; no issue"
+        ],
+        [
+          "Withdrawal effect",
+          "Close this request; no money or stock movement"
+        ],
+        [
+          "After confirmed withdrawal",
+          "Resume only the original cash remainder; no second card charge"
+        ]
+      ],
+      "intro": "Withdraw the pending cancellation request only. The basket and paid card portion remain.",
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.pay-cancel-pending"
+        }
+      ],
+      "primary": {
+        "label": "Confirm withdrawal",
+        "route": "f44.wd-done-10",
+        "extraQuery": {
+          "toast": "withdrawn"
+        }
+      }
+    },
+    "wdrError10": {
+      "type": "detail",
+      "title": "Withdraw pending cancellation",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Withdraw request",
+          "route": "f44.pay-cancel-pending"
+        }
+      ],
+      "card": "Withdraw pending cancellation",
+      "facts": [
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 · Version 1 · Pending"
+        ],
+        [
+          "Basket / split",
+          "S-023 · SPLIT-023 · Keep purchase open"
+        ],
+        [
+          "Original card",
+          "CARD-SP023 · TX-SP023 · SAR 5.75 paid"
+        ],
+        [
+          "Cash entry",
+          "SAR 10.00 · Not collected"
+        ],
+        [
+          "Current execution check",
+          "REV-SP023 not started · No reversal recorded"
+        ],
+        [
+          "Stock",
+          "RES-SP023 · 2 units reserved; no issue"
+        ],
+        [
+          "Withdrawal effect",
+          "Close this request; no money or stock movement"
+        ],
+        [
+          "After confirmed withdrawal",
+          "Resume only the original cash remainder; no second card charge"
+        ]
+      ],
+      "intro": "Withdraw the pending cancellation request only. The basket and paid card portion remain.",
+      "banner": "Withdrawal was not saved. The request is still pending; no money or stock moved.",
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.pay-cancel-pending"
+        }
+      ],
+      "primary": {
+        "label": "Review withdrawal",
+        "route": "f44.wd-review-10"
+      }
+    },
+    "wdrUnknown10": {
+      "type": "detail",
+      "title": "My register",
+      "crumbs": [],
+      "card": "My register",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 v1 · Withdrawal result unconfirmed"
+        ],
+        [
+          "Withdrawal reference",
+          "WD-PC023-v1 · Check the existing record"
+        ],
+        [
+          "Original card",
+          "TX-SP023 · SAR 5.75 paid; no confirmed reversal"
+        ],
+        [
+          "Cash entry",
+          "SAR 10.00 · Not collected"
+        ],
+        [
+          "Drawer / stock",
+          "SAR 100.00 · RES-SP023 reserved 2; no issue"
+        ],
+        [
+          "Customer handover",
+          "Blocked; do not resume collection or execution"
+        ],
+        [
+          "Recovery",
+          "Check request, withdrawal and reversal references; do not resubmit blindly"
+        ]
+      ],
+      "intro": "The response was lost. A timeout does not prove whether withdrawal was saved.",
+      "primary": {
+        "label": "Check withdrawal record",
+        "route": "f44.wd-record-10"
+      }
+    },
+    "wdrUnknown10Profile": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Branch / session",
+          "BR-001 · RG-001 · SES-024"
+        ],
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 · Version 1"
+        ],
+        [
+          "Withdrawal state",
+          "Unconfirmed · No resume"
+        ],
+        [
+          "Card paid / reversal",
+          "SAR 5.75 paid / Reversal not confirmed"
+        ],
+        [
+          "Cash entry",
+          "SAR 10.00 · Not collected"
+        ],
+        [
+          "Allowed here",
+          "View this register and assigned stock; no independent approval"
+        ],
+        [
+          "Resume rule",
+          "Only after withdrawal is confirmed and original payment/reservation are unchanged"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.wd-unknown-10"
+      }
+    },
+    "wdrUnknown10Stock": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Assigned stock"
+        }
+      ],
+      "card": "Assigned stock",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026 · Shelf A-01"
+        ],
+        [
+          "Physical shelf quantity",
+          "24 units"
+        ],
+        [
+          "Reserved for this sale",
+          "2 units · RES-SP023"
+        ],
+        [
+          "Available shelf quantity",
+          "22 units"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Branch physical stock",
+          "58 units"
+        ],
+        [
+          "Withdrawal effect",
+          "Last known quantities; verify current records before resuming"
+        ],
+        [
+          "Stock authority",
+          "View only; no general inventory adjustment"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.wd-unknown-10"
+      }
+    },
+    "wdrDone10": {
+      "type": "detail",
+      "title": "My register",
+      "crumbs": [],
+      "card": "My register",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 v1 · Withdrawn; cannot execute"
+        ],
+        [
+          "Withdrawal reference",
+          "WD-PC023-v1 · Confirmed"
+        ],
+        [
+          "Original card",
+          "TX-SP023 · SAR 5.75 remains paid; reversed SAR 0.00"
+        ],
+        [
+          "Cash entry",
+          "SAR 10.00 · Not collected"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00 · No cash collected or paid out"
+        ],
+        [
+          "Stock",
+          "RES-SP023 · 2 reserved; no physical issue or release"
+        ],
+        [
+          "Current eligibility check",
+          "Same original payment and reservation; no compensation started"
+        ]
+      ],
+      "primary": {
+        "label": "Resume cash remainder",
+        "route": "f44.wd-cash-10"
+      },
+      "links": [
+        {
+          "label": "Withdrawal record",
+          "route": "f44.wd-record-10",
+          "role": "related"
+        }
+      ],
+      "toasts": {
+        "withdrawn": "Cancellation request withdrawn. The purchase remains open."
+      }
+    },
+    "wdrDone10Profile": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Branch / session",
+          "BR-001 · RG-001 · SES-024"
+        ],
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 · Version 1"
+        ],
+        [
+          "Withdrawal state",
+          "Confirmed · Original purchase remains open"
+        ],
+        [
+          "Card paid / reversal",
+          "SAR 5.75 / SAR 0.00"
+        ],
+        [
+          "Cash entry",
+          "SAR 10.00 · Not collected"
+        ],
+        [
+          "Allowed here",
+          "View this register and assigned stock; no independent approval"
+        ],
+        [
+          "Resume rule",
+          "Only after withdrawal is confirmed and original payment/reservation are unchanged"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.wd-done-10"
+      }
+    },
+    "wdrDone10Stock": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Assigned stock"
+        }
+      ],
+      "card": "Assigned stock",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026 · Shelf A-01"
+        ],
+        [
+          "Physical shelf quantity",
+          "24 units"
+        ],
+        [
+          "Reserved for this sale",
+          "2 units · RES-SP023"
+        ],
+        [
+          "Available shelf quantity",
+          "22 units"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Branch physical stock",
+          "58 units"
+        ],
+        [
+          "Withdrawal effect",
+          "No release or issue; basket stays open"
+        ],
+        [
+          "Stock authority",
+          "View only; no general inventory adjustment"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.wd-done-10"
+      }
+    },
+    "wdrRecord10": {
+      "type": "detail",
+      "title": "Cancellation withdrawal record",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Withdrawal record"
+        }
+      ],
+      "card": "Cancellation withdrawal record",
+      "facts": [
+        [
+          "Withdrawal",
+          "WD-PC023-v1 · Confirmed"
+        ],
+        [
+          "Cancellation",
+          "SP-CANCEL-023 v1 · Withdrawn"
+        ],
+        [
+          "Requester",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Reason",
+          "Requester withdrew the pending cancellation before reversal"
+        ],
+        [
+          "Original payment",
+          "CARD-SP023 · TX-SP023 · SAR 5.75 paid; reversed SAR 0.00"
+        ],
+        [
+          "Cash entry",
+          "SAR 10.00 · Not collected"
+        ],
+        [
+          "Stock / purchase",
+          "RES-SP023 reserved 2; no issue; basket S-023 stays open"
+        ],
+        [
+          "Execution eligibility",
+          "Withdrawn request cannot authorize a reversal; no sale receipt or tax credit"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.wd-done-10"
+      }
+    },
+    "wdrReview20": {
+      "type": "detail",
+      "title": "Withdraw pending cancellation",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Withdraw request",
+          "route": "f44.pay-cancel-pending"
+        }
+      ],
+      "card": "Withdraw pending cancellation",
+      "facts": [
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 · Version 1 · Pending"
+        ],
+        [
+          "Basket / split",
+          "S-023 · SPLIT-023 · Keep purchase open"
+        ],
+        [
+          "Original card",
+          "CARD-SP023 · TX-SP023 · SAR 5.75 paid"
+        ],
+        [
+          "Cash entry",
+          "SAR 20.00 · Not collected"
+        ],
+        [
+          "Current execution check",
+          "REV-SP023 not started · No reversal recorded"
+        ],
+        [
+          "Stock",
+          "RES-SP023 · 2 units reserved; no issue"
+        ],
+        [
+          "Withdrawal effect",
+          "Close this request; no money or stock movement"
+        ],
+        [
+          "After confirmed withdrawal",
+          "Resume only the original cash remainder; no second card charge"
+        ]
+      ],
+      "intro": "Withdraw the pending cancellation request only. The basket and paid card portion remain.",
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.pay-cancel-pending"
+        }
+      ],
+      "primary": {
+        "label": "Confirm withdrawal",
+        "route": "f44.wd-done-20",
+        "extraQuery": {
+          "toast": "withdrawn"
+        }
+      }
+    },
+    "wdrError20": {
+      "type": "detail",
+      "title": "Withdraw pending cancellation",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Withdraw request",
+          "route": "f44.pay-cancel-pending"
+        }
+      ],
+      "card": "Withdraw pending cancellation",
+      "facts": [
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 · Version 1 · Pending"
+        ],
+        [
+          "Basket / split",
+          "S-023 · SPLIT-023 · Keep purchase open"
+        ],
+        [
+          "Original card",
+          "CARD-SP023 · TX-SP023 · SAR 5.75 paid"
+        ],
+        [
+          "Cash entry",
+          "SAR 20.00 · Not collected"
+        ],
+        [
+          "Current execution check",
+          "REV-SP023 not started · No reversal recorded"
+        ],
+        [
+          "Stock",
+          "RES-SP023 · 2 units reserved; no issue"
+        ],
+        [
+          "Withdrawal effect",
+          "Close this request; no money or stock movement"
+        ],
+        [
+          "After confirmed withdrawal",
+          "Resume only the original cash remainder; no second card charge"
+        ]
+      ],
+      "intro": "Withdraw the pending cancellation request only. The basket and paid card portion remain.",
+      "banner": "Withdrawal was not saved. The request is still pending; no money or stock moved.",
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.pay-cancel-pending"
+        }
+      ],
+      "primary": {
+        "label": "Review withdrawal",
+        "route": "f44.wd-review-20"
+      }
+    },
+    "wdrUnknown20": {
+      "type": "detail",
+      "title": "My register",
+      "crumbs": [],
+      "card": "My register",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 v1 · Withdrawal result unconfirmed"
+        ],
+        [
+          "Withdrawal reference",
+          "WD-PC023-v1 · Check the existing record"
+        ],
+        [
+          "Original card",
+          "TX-SP023 · SAR 5.75 paid; no confirmed reversal"
+        ],
+        [
+          "Cash entry",
+          "SAR 20.00 · Not collected"
+        ],
+        [
+          "Drawer / stock",
+          "SAR 100.00 · RES-SP023 reserved 2; no issue"
+        ],
+        [
+          "Customer handover",
+          "Blocked; do not resume collection or execution"
+        ],
+        [
+          "Recovery",
+          "Check request, withdrawal and reversal references; do not resubmit blindly"
+        ]
+      ],
+      "intro": "The response was lost. A timeout does not prove whether withdrawal was saved.",
+      "primary": {
+        "label": "Check withdrawal record",
+        "route": "f44.wd-record-20"
+      }
+    },
+    "wdrUnknown20Profile": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Branch / session",
+          "BR-001 · RG-001 · SES-024"
+        ],
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 · Version 1"
+        ],
+        [
+          "Withdrawal state",
+          "Unconfirmed · No resume"
+        ],
+        [
+          "Card paid / reversal",
+          "SAR 5.75 paid / Reversal not confirmed"
+        ],
+        [
+          "Cash entry",
+          "SAR 20.00 · Not collected"
+        ],
+        [
+          "Allowed here",
+          "View this register and assigned stock; no independent approval"
+        ],
+        [
+          "Resume rule",
+          "Only after withdrawal is confirmed and original payment/reservation are unchanged"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.wd-unknown-20"
+      }
+    },
+    "wdrUnknown20Stock": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Assigned stock"
+        }
+      ],
+      "card": "Assigned stock",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026 · Shelf A-01"
+        ],
+        [
+          "Physical shelf quantity",
+          "24 units"
+        ],
+        [
+          "Reserved for this sale",
+          "2 units · RES-SP023"
+        ],
+        [
+          "Available shelf quantity",
+          "22 units"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Branch physical stock",
+          "58 units"
+        ],
+        [
+          "Withdrawal effect",
+          "Last known quantities; verify current records before resuming"
+        ],
+        [
+          "Stock authority",
+          "View only; no general inventory adjustment"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.wd-unknown-20"
+      }
+    },
+    "wdrDone20": {
+      "type": "detail",
+      "title": "My register",
+      "crumbs": [],
+      "card": "My register",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 v1 · Withdrawn; cannot execute"
+        ],
+        [
+          "Withdrawal reference",
+          "WD-PC023-v1 · Confirmed"
+        ],
+        [
+          "Original card",
+          "TX-SP023 · SAR 5.75 remains paid; reversed SAR 0.00"
+        ],
+        [
+          "Cash entry",
+          "SAR 20.00 · Not collected"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00 · No cash collected or paid out"
+        ],
+        [
+          "Stock",
+          "RES-SP023 · 2 reserved; no physical issue or release"
+        ],
+        [
+          "Current eligibility check",
+          "Same original payment and reservation; no compensation started"
+        ]
+      ],
+      "primary": {
+        "label": "Resume cash remainder",
+        "route": "f44.wd-cash-20"
+      },
+      "links": [
+        {
+          "label": "Withdrawal record",
+          "route": "f44.wd-record-20",
+          "role": "related"
+        }
+      ],
+      "toasts": {
+        "withdrawn": "Cancellation request withdrawn. The purchase remains open."
+      }
+    },
+    "wdrDone20Profile": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Branch / session",
+          "BR-001 · RG-001 · SES-024"
+        ],
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 · Version 1"
+        ],
+        [
+          "Withdrawal state",
+          "Confirmed · Original purchase remains open"
+        ],
+        [
+          "Card paid / reversal",
+          "SAR 5.75 / SAR 0.00"
+        ],
+        [
+          "Cash entry",
+          "SAR 20.00 · Not collected"
+        ],
+        [
+          "Allowed here",
+          "View this register and assigned stock; no independent approval"
+        ],
+        [
+          "Resume rule",
+          "Only after withdrawal is confirmed and original payment/reservation are unchanged"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.wd-done-20"
+      }
+    },
+    "wdrDone20Stock": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Assigned stock"
+        }
+      ],
+      "card": "Assigned stock",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026 · Shelf A-01"
+        ],
+        [
+          "Physical shelf quantity",
+          "24 units"
+        ],
+        [
+          "Reserved for this sale",
+          "2 units · RES-SP023"
+        ],
+        [
+          "Available shelf quantity",
+          "22 units"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Branch physical stock",
+          "58 units"
+        ],
+        [
+          "Withdrawal effect",
+          "No release or issue; basket stays open"
+        ],
+        [
+          "Stock authority",
+          "View only; no general inventory adjustment"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.wd-done-20"
+      }
+    },
+    "wdrRecord20": {
+      "type": "detail",
+      "title": "Cancellation withdrawal record",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Withdrawal record"
+        }
+      ],
+      "card": "Cancellation withdrawal record",
+      "facts": [
+        [
+          "Withdrawal",
+          "WD-PC023-v1 · Confirmed"
+        ],
+        [
+          "Cancellation",
+          "SP-CANCEL-023 v1 · Withdrawn"
+        ],
+        [
+          "Requester",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Reason",
+          "Requester withdrew the pending cancellation before reversal"
+        ],
+        [
+          "Original payment",
+          "CARD-SP023 · TX-SP023 · SAR 5.75 paid; reversed SAR 0.00"
+        ],
+        [
+          "Cash entry",
+          "SAR 20.00 · Not collected"
+        ],
+        [
+          "Stock / purchase",
+          "RES-SP023 reserved 2; no issue; basket S-023 stays open"
+        ],
+        [
+          "Execution eligibility",
+          "Withdrawn request cannot authorize a reversal; no sale receipt or tax credit"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.wd-done-20"
+      }
+    },
+    "wdrExecutionStarted": {
+      "type": "detail",
+      "title": "Withdrawal unavailable",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Withdrawal blocked"
+        }
+      ],
+      "card": "Withdrawal unavailable",
+      "facts": [
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 · Version 1"
+        ],
+        [
+          "Current decision",
+          "Exact independent approval recorded"
+        ],
+        [
+          "Current execution",
+          "REV-SP023 has started; monetary result not yet confirmed"
+        ],
+        [
+          "Withdrawal result",
+          "Blocked · Do not resume the original payment"
+        ],
+        [
+          "Paid card / cash",
+          "SAR 5.75 paid; no cash collected"
+        ],
+        [
+          "Stock",
+          "RES-SP023 stays reserved 2; no handover"
+        ],
+        [
+          "Next step",
+          "Check the active cancellation and its original reversal reference"
+        ]
+      ],
+      "primary": {
+        "label": "View active cancellation",
+        "route": "f44.pay-cancel-reversal-unknown"
+      }
+    },
+    "wdrCash": {
+      "type": "form",
+      "title": "Complete split payment",
+      "crumbs": [],
+      "card": "Collect the cash remainder",
+      "fields": [
+        {
+          "id": "split",
+          "kind": "readonly",
+          "label": "Sale / split / cancellation",
+          "value": "S-023 · SPLIT-023 · SP-CANCEL-023 v1 withdrawn"
+        },
+        {
+          "id": "total",
+          "kind": "readonly",
+          "label": "Customer total",
+          "value": "SAR 11.50"
+        },
+        {
+          "id": "card",
+          "kind": "readonly",
+          "label": "Confirmed card portion",
+          "value": "SAR 5.75 · CARD-SP023 · TX-SP023"
+        },
+        {
+          "id": "remaining",
+          "kind": "readonly",
+          "label": "Cash remaining",
+          "value": "SAR 5.75"
+        },
+        {
+          "id": "tendered",
+          "kind": "input",
+          "label": "Cash tendered (SAR)",
+          "rule": "money",
+          "value": "",
+          "min": 5.75,
+          "minError": "Cash must cover the remaining SAR 5.75.",
+          "requiredError": "Enter the cash received before reviewing payment."
+        },
+        {
+          "id": "drawer",
+          "kind": "readonly",
+          "label": "Drawer before collection",
+          "value": "SAR 100.00"
+        },
+        {
+          "id": "reference",
+          "kind": "readonly",
+          "label": "Cash reference",
+          "value": "CASH-SP023 · Not collected"
+        }
+      ],
+      "primary": {
+        "label": "Review cash portion",
+        "route": "f44.wd-cash-review-10",
+        "needsValid": true
+      },
+      "links": [
+        {
+          "label": "Withdrawn request",
+          "route": "f44.wd-record",
+          "role": "related"
+        }
+      ],
+      "change": {
+        "label": "Change due",
+        "from": "tendered",
+        "due": 5.75,
+        "unavailable": "Unavailable until cash entry is valid"
+      }
+    },
+    "wdrCash10": {
+      "type": "form",
+      "title": "Complete split payment",
+      "crumbs": [],
+      "card": "Collect the cash remainder",
+      "fields": [
+        {
+          "id": "split",
+          "kind": "readonly",
+          "label": "Sale / split / cancellation",
+          "value": "S-023 · SPLIT-023 · SP-CANCEL-023 v1 withdrawn"
+        },
+        {
+          "id": "total",
+          "kind": "readonly",
+          "label": "Customer total",
+          "value": "SAR 11.50"
+        },
+        {
+          "id": "card",
+          "kind": "readonly",
+          "label": "Confirmed card portion",
+          "value": "SAR 5.75 · CARD-SP023 · TX-SP023"
+        },
+        {
+          "id": "remaining",
+          "kind": "readonly",
+          "label": "Cash remaining",
+          "value": "SAR 5.75"
+        },
+        {
+          "id": "tendered",
+          "kind": "input",
+          "label": "Cash tendered (SAR)",
+          "rule": "money",
+          "value": "10.00",
+          "min": 5.75,
+          "minError": "Cash must cover the remaining SAR 5.75.",
+          "requiredError": "Enter the cash received before reviewing payment."
+        },
+        {
+          "id": "drawer",
+          "kind": "readonly",
+          "label": "Drawer before collection",
+          "value": "SAR 100.00"
+        },
+        {
+          "id": "reference",
+          "kind": "readonly",
+          "label": "Cash reference",
+          "value": "CASH-SP023 · Not collected"
+        }
+      ],
+      "primary": {
+        "label": "Review cash portion",
+        "route": "f44.wd-cash-review-10",
+        "needsValid": true
+      },
+      "links": [
+        {
+          "label": "Withdrawn request",
+          "route": "f44.wd-record-10",
+          "role": "related"
+        }
+      ],
+      "change": {
+        "label": "Change due",
+        "from": "tendered",
+        "due": 5.75,
+        "unavailable": "Unavailable until cash entry is valid"
+      }
+    },
+    "wdrCash20": {
+      "type": "form",
+      "title": "Complete split payment",
+      "crumbs": [],
+      "card": "Collect the cash remainder",
+      "fields": [
+        {
+          "id": "split",
+          "kind": "readonly",
+          "label": "Sale / split / cancellation",
+          "value": "S-023 · SPLIT-023 · SP-CANCEL-023 v1 withdrawn"
+        },
+        {
+          "id": "total",
+          "kind": "readonly",
+          "label": "Customer total",
+          "value": "SAR 11.50"
+        },
+        {
+          "id": "card",
+          "kind": "readonly",
+          "label": "Confirmed card portion",
+          "value": "SAR 5.75 · CARD-SP023 · TX-SP023"
+        },
+        {
+          "id": "remaining",
+          "kind": "readonly",
+          "label": "Cash remaining",
+          "value": "SAR 5.75"
+        },
+        {
+          "id": "tendered",
+          "kind": "input",
+          "label": "Cash tendered (SAR)",
+          "rule": "money",
+          "value": "20.00",
+          "min": 5.75,
+          "minError": "Cash must cover the remaining SAR 5.75.",
+          "requiredError": "Enter the cash received before reviewing payment."
+        },
+        {
+          "id": "drawer",
+          "kind": "readonly",
+          "label": "Drawer before collection",
+          "value": "SAR 100.00"
+        },
+        {
+          "id": "reference",
+          "kind": "readonly",
+          "label": "Cash reference",
+          "value": "CASH-SP023 · Not collected"
+        }
+      ],
+      "primary": {
+        "label": "Review cash portion",
+        "route": "f44.wd-cash-review-20",
+        "needsValid": true
+      },
+      "links": [
+        {
+          "label": "Withdrawn request",
+          "route": "f44.wd-record-20",
+          "role": "related"
+        }
+      ],
+      "change": {
+        "label": "Change due",
+        "from": "tendered",
+        "due": 5.75,
+        "unavailable": "Unavailable until cash entry is valid"
+      }
+    },
+    "wdrCashRequired": {
+      "type": "form",
+      "title": "Complete split payment",
+      "crumbs": [],
+      "card": "Collect the cash remainder",
+      "fields": [
+        {
+          "id": "split",
+          "kind": "readonly",
+          "label": "Sale / split / cancellation",
+          "value": "S-023 · SPLIT-023 · SP-CANCEL-023 v1 withdrawn"
+        },
+        {
+          "id": "total",
+          "kind": "readonly",
+          "label": "Customer total",
+          "value": "SAR 11.50"
+        },
+        {
+          "id": "card",
+          "kind": "readonly",
+          "label": "Confirmed card portion",
+          "value": "SAR 5.75 · CARD-SP023 · TX-SP023"
+        },
+        {
+          "id": "remaining",
+          "kind": "readonly",
+          "label": "Cash remaining",
+          "value": "SAR 5.75"
+        },
+        {
+          "id": "tendered",
+          "kind": "input",
+          "label": "Cash tendered (SAR)",
+          "rule": "money",
+          "value": "",
+          "min": 5.75,
+          "minError": "Cash must cover the remaining SAR 5.75.",
+          "requiredError": "Enter the cash received before reviewing payment."
+        },
+        {
+          "id": "drawer",
+          "kind": "readonly",
+          "label": "Drawer before collection",
+          "value": "SAR 100.00"
+        },
+        {
+          "id": "reference",
+          "kind": "readonly",
+          "label": "Cash reference",
+          "value": "CASH-SP023 · Not collected"
+        }
+      ],
+      "primary": {
+        "label": "Review cash portion",
+        "route": "f44.wd-cash-review-10",
+        "needsValid": true
+      },
+      "links": [
+        {
+          "label": "Withdrawn request",
+          "route": "f44.wd-record",
+          "role": "related"
+        }
+      ],
+      "change": {
+        "label": "Change due",
+        "from": "tendered",
+        "due": 5.75,
+        "unavailable": "Unavailable until cash entry is valid"
+      }
+    },
+    "wdrCashReview10": {
+      "type": "detail",
+      "title": "Review remaining cash",
+      "crumbs": [
+        {
+          "label": "Cash remainder",
+          "route": "f44.wd-cash-10"
+        },
+        {
+          "label": "Review cash"
+        }
+      ],
+      "card": "Review remaining cash",
+      "facts": [
+        [
+          "Sale / split reference",
+          "S-023 · SPLIT-023"
+        ],
+        [
+          "Already paid by card",
+          "SAR 5.75 · TX-SP023"
+        ],
+        [
+          "Cash remaining",
+          "SAR 5.75"
+        ],
+        [
+          "Cash tendered",
+          "SAR 10.00"
+        ],
+        [
+          "Change to return",
+          "SAR 4.25"
+        ],
+        [
+          "Cash retained",
+          "SAR 5.75"
+        ],
+        [
+          "Drawer after collection",
+          "SAR 105.75"
+        ],
+        [
+          "Posting",
+          "Record remaining cash and final sale once; issue 2 units"
+        ]
+      ],
+      "intro": "Cancellation SP-CANCEL-023 v1 remains withdrawn. Confirm the existing CASH-SP023 once; this does not charge the card again.",
+      "secondary": [
+        {
+          "label": "Edit cash entry",
+          "route": "f44.wd-cash-10"
+        }
+      ],
+      "primary": {
+        "label": "Confirm cash received",
+        "route": "f44.pay-split-receipt"
+      },
+      "links": [
+        {
+          "label": "Withdrawn request",
+          "route": "f44.wd-record-10",
+          "role": "related"
+        }
+      ]
+    },
+    "wdrCashReview20": {
+      "type": "detail",
+      "title": "Review remaining cash",
+      "crumbs": [
+        {
+          "label": "Cash remainder",
+          "route": "f44.wd-cash-20"
+        },
+        {
+          "label": "Review cash"
+        }
+      ],
+      "card": "Review remaining cash",
+      "facts": [
+        [
+          "Sale / split reference",
+          "S-023 · SPLIT-023"
+        ],
+        [
+          "Already paid by card",
+          "SAR 5.75 · TX-SP023"
+        ],
+        [
+          "Cash remaining",
+          "SAR 5.75"
+        ],
+        [
+          "Cash tendered",
+          "SAR 20.00"
+        ],
+        [
+          "Change to return",
+          "SAR 14.25"
+        ],
+        [
+          "Cash retained",
+          "SAR 5.75"
+        ],
+        [
+          "Drawer after collection",
+          "SAR 105.75"
+        ],
+        [
+          "Posting",
+          "Record remaining cash and final sale once; issue 2 units"
+        ]
+      ],
+      "intro": "Cancellation SP-CANCEL-023 v1 remains withdrawn. Confirm the existing CASH-SP023 once; this does not charge the card again.",
+      "secondary": [
+        {
+          "label": "Edit cash entry",
+          "route": "f44.wd-cash-20"
+        }
+      ],
+      "primary": {
+        "label": "Confirm cash received",
+        "route": "f44.pay-split-receipt-20"
+      },
+      "links": [
+        {
+          "label": "Withdrawn request",
+          "route": "f44.wd-record-20",
+          "role": "related"
+        }
+      ]
+    },
+    "padDenyEmpty": {
+      "type": "form",
+      "title": "Decline payment cancellation",
+      "crumbs": [
+        {
+          "label": "Cancellation request",
+          "route": "f44.pay-omar-review"
+        },
+        {
+          "label": "Decline request"
+        }
+      ],
+      "card": "Explain your decision",
+      "fields": [
+        {
+          "id": "request",
+          "kind": "readonly",
+          "label": "Request / version",
+          "value": "SP-CANCEL-023 · Version 1"
+        },
+        {
+          "id": "split",
+          "kind": "readonly",
+          "label": "Sale / split",
+          "value": "S-023 · SPLIT-023"
+        },
+        {
+          "id": "paid",
+          "kind": "readonly",
+          "label": "Paid card / reversal requested",
+          "value": "SAR 5.75 · TX-SP023"
+        },
+        {
+          "id": "cash",
+          "kind": "readonly",
+          "label": "Cash collected",
+          "value": "SAR 0.00"
+        },
+        {
+          "id": "stock",
+          "kind": "readonly",
+          "label": "Stock / handover",
+          "value": "RES-SP023 · 2 reserved · No handover"
+        },
+        {
+          "id": "effect",
+          "kind": "readonly",
+          "label": "Decision effect",
+          "value": "Decline cancellation; no reversal or stock release"
+        },
+        {
+          "id": "reason",
+          "kind": "input",
+          "label": "Decision reason",
+          "rule": "required",
+          "value": "",
+          "requiredError": "Enter a reason for declining this request."
+        }
+      ],
+      "primary": {
+        "label": "Review decision",
+        "route": "f44.pa-deny-review",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f44.pay-omar-review"
+        }
+      ],
+      "as": "store"
+    },
+    "padDenyRequired": {
+      "type": "form",
+      "title": "Decline payment cancellation",
+      "crumbs": [
+        {
+          "label": "Cancellation request",
+          "route": "f44.pay-omar-review"
+        },
+        {
+          "label": "Decline request"
+        }
+      ],
+      "card": "Explain your decision",
+      "fields": [
+        {
+          "id": "request",
+          "kind": "readonly",
+          "label": "Request / version",
+          "value": "SP-CANCEL-023 · Version 1"
+        },
+        {
+          "id": "split",
+          "kind": "readonly",
+          "label": "Sale / split",
+          "value": "S-023 · SPLIT-023"
+        },
+        {
+          "id": "paid",
+          "kind": "readonly",
+          "label": "Paid card / reversal requested",
+          "value": "SAR 5.75 · TX-SP023"
+        },
+        {
+          "id": "cash",
+          "kind": "readonly",
+          "label": "Cash collected",
+          "value": "SAR 0.00"
+        },
+        {
+          "id": "stock",
+          "kind": "readonly",
+          "label": "Stock / handover",
+          "value": "RES-SP023 · 2 reserved · No handover"
+        },
+        {
+          "id": "effect",
+          "kind": "readonly",
+          "label": "Decision effect",
+          "value": "Decline cancellation; no reversal or stock release"
+        },
+        {
+          "id": "reason",
+          "kind": "input",
+          "label": "Decision reason",
+          "rule": "required",
+          "value": "",
+          "requiredError": "Enter a reason for declining this request."
+        }
+      ],
+      "primary": {
+        "label": "Review decision",
+        "route": "f44.pa-deny-review",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f44.pay-omar-review"
+        }
+      ],
+      "as": "store"
+    },
+    "padDenyReady": {
+      "type": "form",
+      "title": "Decline payment cancellation",
+      "crumbs": [
+        {
+          "label": "Cancellation request",
+          "route": "f44.pay-omar-review"
+        },
+        {
+          "label": "Decline request"
+        }
+      ],
+      "card": "Explain your decision",
+      "fields": [
+        {
+          "id": "request",
+          "kind": "readonly",
+          "label": "Request / version",
+          "value": "SP-CANCEL-023 · Version 1"
+        },
+        {
+          "id": "split",
+          "kind": "readonly",
+          "label": "Sale / split",
+          "value": "S-023 · SPLIT-023"
+        },
+        {
+          "id": "paid",
+          "kind": "readonly",
+          "label": "Paid card / reversal requested",
+          "value": "SAR 5.75 · TX-SP023"
+        },
+        {
+          "id": "cash",
+          "kind": "readonly",
+          "label": "Cash collected",
+          "value": "SAR 0.00"
+        },
+        {
+          "id": "stock",
+          "kind": "readonly",
+          "label": "Stock / handover",
+          "value": "RES-SP023 · 2 reserved · No handover"
+        },
+        {
+          "id": "effect",
+          "kind": "readonly",
+          "label": "Decision effect",
+          "value": "Decline cancellation; no reversal or stock release"
+        },
+        {
+          "id": "reason",
+          "kind": "input",
+          "label": "Decision reason",
+          "rule": "required",
+          "value": "The customer chose to continue with the purchase.",
+          "requiredError": "Enter a reason for declining this request."
+        }
+      ],
+      "primary": {
+        "label": "Review decision",
+        "route": "f44.pa-deny-review",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f44.pa-deny-discard"
+        }
+      ],
+      "as": "store"
+    },
+    "padDenyError": {
+      "type": "form",
+      "title": "Decline payment cancellation",
+      "crumbs": [
+        {
+          "label": "Cancellation request",
+          "route": "f44.pay-omar-review"
+        },
+        {
+          "label": "Decline request"
+        }
+      ],
+      "card": "Explain your decision",
+      "fields": [
+        {
+          "id": "request",
+          "kind": "readonly",
+          "label": "Request / version",
+          "value": "SP-CANCEL-023 · Version 1"
+        },
+        {
+          "id": "split",
+          "kind": "readonly",
+          "label": "Sale / split",
+          "value": "S-023 · SPLIT-023"
+        },
+        {
+          "id": "paid",
+          "kind": "readonly",
+          "label": "Paid card / reversal requested",
+          "value": "SAR 5.75 · TX-SP023"
+        },
+        {
+          "id": "cash",
+          "kind": "readonly",
+          "label": "Cash collected",
+          "value": "SAR 0.00"
+        },
+        {
+          "id": "stock",
+          "kind": "readonly",
+          "label": "Stock / handover",
+          "value": "RES-SP023 · 2 reserved · No handover"
+        },
+        {
+          "id": "effect",
+          "kind": "readonly",
+          "label": "Decision effect",
+          "value": "Decline cancellation; no reversal or stock release"
+        },
+        {
+          "id": "reason",
+          "kind": "input",
+          "label": "Decision reason",
+          "rule": "required",
+          "value": "The customer chose to continue with the purchase.",
+          "requiredError": "Enter a reason for declining this request."
+        }
+      ],
+      "primary": {
+        "label": "Review decision",
+        "route": "f44.pa-deny-review",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f44.pa-deny-discard"
+        }
+      ],
+      "error": "The decision was not saved. Your reason is retained; review and retry this same request.",
+      "as": "store"
+    },
+    "padDenyDiscard": {
+      "type": "form",
+      "title": "Decline payment cancellation",
+      "crumbs": [
+        {
+          "label": "Cancellation request",
+          "route": "f44.pay-omar-review"
+        },
+        {
+          "label": "Decline request"
+        }
+      ],
+      "card": "Explain your decision",
+      "fields": [
+        {
+          "id": "request",
+          "kind": "readonly",
+          "label": "Request / version",
+          "value": "SP-CANCEL-023 · Version 1"
+        },
+        {
+          "id": "split",
+          "kind": "readonly",
+          "label": "Sale / split",
+          "value": "S-023 · SPLIT-023"
+        },
+        {
+          "id": "paid",
+          "kind": "readonly",
+          "label": "Paid card / reversal requested",
+          "value": "SAR 5.75 · TX-SP023"
+        },
+        {
+          "id": "cash",
+          "kind": "readonly",
+          "label": "Cash collected",
+          "value": "SAR 0.00"
+        },
+        {
+          "id": "stock",
+          "kind": "readonly",
+          "label": "Stock / handover",
+          "value": "RES-SP023 · 2 reserved · No handover"
+        },
+        {
+          "id": "effect",
+          "kind": "readonly",
+          "label": "Decision effect",
+          "value": "Decline cancellation; no reversal or stock release"
+        },
+        {
+          "id": "reason",
+          "kind": "input",
+          "label": "Decision reason",
+          "rule": "required",
+          "value": "The customer chose to continue with the purchase.",
+          "requiredError": "Enter a reason for declining this request."
+        }
+      ],
+      "primary": {
+        "label": "Review decision",
+        "route": "f44.pa-deny-review",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f44.pa-deny-discard"
+        }
+      ],
+      "dialogs": {
+        "discard": {
+          "title": "Discard changes?",
+          "text": "Discard this decision draft? The cancellation request will stay pending.",
+          "keep": {
+            "label": "Keep editing",
+            "route": "f44.pa-deny-ready",
+            "query": true
+          },
+          "discard": {
+            "label": "Discard changes",
+            "route": "f44.pay-omar-review"
+          }
+        }
+      },
+      "as": "store"
+    },
+    "padDenyReview": {
+      "type": "detail",
+      "title": "Review decline decision",
+      "crumbs": [
+        {
+          "label": "Cancellation request",
+          "route": "f44.pay-omar-review"
+        },
+        {
+          "label": "Review decision"
+        }
+      ],
+      "card": "Review decline decision",
+      "facts": [
+        [
+          "Cancellation",
+          "SP-CANCEL-023 · Version 1"
+        ],
+        [
+          "Sale / split",
+          "S-023 · SPLIT-023"
+        ],
+        [
+          "Decision",
+          "Decline cancellation · No reversal"
+        ],
+        [
+          "Decision reason",
+          "The customer chose to continue with the purchase."
+        ],
+        [
+          "Reviewer / scope",
+          "Omar Khaled · EMP-MGR-001 · BR-001"
+        ],
+        [
+          "Card / cash",
+          "SAR 5.75 remains paid · Cash SAR 0.00"
+        ],
+        [
+          "Stock",
+          "RES-SP023 stays reserved 2; no physical issue"
+        ],
+        [
+          "Cashier next step",
+          "May resume only the unchanged cash remainder after checking current state"
+        ]
+      ],
+      "intro": "This decision applies only to the exact v1 request. No compensation has started.",
+      "secondary": [
+        {
+          "label": "Edit reason",
+          "route": "f44.pa-deny-ready"
+        }
+      ],
+      "primary": {
+        "label": "Confirm decline",
+        "route": "f44.pa-omar-denied",
+        "extraQuery": {
+          "toast": "declined"
+        }
+      },
+      "as": "store"
+    },
+    "padOmarDenied": {
+      "type": "list",
+      "title": "Payment cancellation reviews",
+      "head": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "rows": [
+        {
+          "name": "SP-CANCEL-023",
+          "cells": [
+            "SP-CANCEL-023 · Version 1",
+            "Mona Hassan Ali · Al Olaya",
+            "Declined · No reversal started",
+            "View decision"
+          ],
+          "action": {
+            "label": "View decision",
+            "route": "f44.pa-denial-record"
+          }
+        }
+      ],
+      "toasts": {
+        "declined": "Cancellation declined. No money or stock was moved."
+      },
+      "as": "store"
+    },
+    "padOmarDeniedProfile": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "Cancellation reviews",
+          "route": "f44.pa-omar-denied"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Omar Khaled · EMP-MGR-001"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Approval capability",
+          "CAP-PAYREV-001 · Active"
+        ],
+        [
+          "Gross reversal limit",
+          "SAR 100.00"
+        ],
+        [
+          "Reviewed request",
+          "SP-CANCEL-023 v1 · Declined"
+        ],
+        [
+          "Effect",
+          "No card reversal, cash collection or stock issue"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.pa-omar-denied"
+      },
+      "links": [
+        {
+          "label": "Authority record",
+          "route": "f44.pa-denied-authority",
+          "role": "related"
+        }
+      ],
+      "as": "store"
+    },
+    "padDeniedAuthority": {
+      "type": "detail",
+      "title": "Cancellation authority",
+      "crumbs": [
+        {
+          "label": "Cancellation reviews",
+          "route": "f44.pa-omar-denied"
+        },
+        {
+          "label": "Cancellation authority"
+        }
+      ],
+      "card": "Cancellation authority",
+      "facts": [
+        [
+          "Capability / policy",
+          "CAP-PAYREV-001 · POL-PAYREV-001"
+        ],
+        [
+          "Assigned reviewer",
+          "Omar Khaled · EMP-MGR-001"
+        ],
+        [
+          "Scope / gross limit",
+          "BR-001 · Pre-sale payment reversal · SAR 100.00"
+        ],
+        [
+          "Exact approval binds",
+          "Request/version, actor, branch/session, reason, method, amount and provider reference"
+        ],
+        [
+          "Independence",
+          "Self approval denied; current scope and grant required"
+        ],
+        [
+          "Cashier execution",
+          "Only exact approved reversal; restricted unused-reservation release after confirmed money outcome"
+        ],
+        [
+          "Separate capabilities",
+          "Not customer refund CAP-REFUND-001 or cash difference CAP-DIFF-001"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.pa-omar-denied-profile"
+      },
+      "as": "store"
+    },
+    "padDenialRecord": {
+      "type": "detail",
+      "title": "Cancellation decline record",
+      "crumbs": [
+        {
+          "label": "Cancellation reviews",
+          "route": "f44.pa-omar-denied"
+        },
+        {
+          "label": "Decision record"
+        }
+      ],
+      "card": "Cancellation decline record",
+      "facts": [
+        [
+          "Request",
+          "SP-CANCEL-023 · Version 1 · Declined"
+        ],
+        [
+          "Reviewer",
+          "Omar Khaled · EMP-MGR-001"
+        ],
+        [
+          "Requester",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Decision reason",
+          "The customer chose to continue with the purchase."
+        ],
+        [
+          "Original card",
+          "TX-SP023 · SAR 5.75 remains paid"
+        ],
+        [
+          "Cash / stock",
+          "No cash collected · RES-SP023 remains reserved 2"
+        ],
+        [
+          "Decision scope",
+          "Only cancellation denied; no sale, reversal or handover"
+        ],
+        [
+          "Decision reference",
+          "DEC-PC023-DENY · Recorded"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.pa-omar-denied"
+      },
+      "links": [
+        {
+          "label": "Decision activity",
+          "route": "f44.pa-denial-history",
+          "role": "related"
+        }
+      ],
+      "as": "store"
+    },
+    "padDenialHistory": {
+      "type": "detail",
+      "title": "Cancellation decision activity",
+      "crumbs": [
+        {
+          "label": "Cancellation reviews",
+          "route": "f44.pa-omar-denied"
+        },
+        {
+          "label": "Activity"
+        }
+      ],
+      "card": "Cancellation decision activity",
+      "facts": [
+        [
+          "Request received",
+          "SP-CANCEL-023 v1 · Mona Hassan Ali"
+        ],
+        [
+          "Independent review",
+          "Omar Khaled · BR-001 · CAP-PAYREV-001"
+        ],
+        [
+          "Saved decision",
+          "DEC-PC023-DENY · Declined"
+        ],
+        [
+          "Reason",
+          "The customer chose to continue with the purchase."
+        ],
+        [
+          "Payment effect",
+          "TX-SP023 still paid SAR 5.75 · Reversed SAR 0.00"
+        ],
+        [
+          "Stock effect",
+          "No release or issue · 2 units still reserved"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.pa-denial-record"
+      },
+      "as": "store"
+    },
+    "padDeniedRequest": {
+      "type": "detail",
+      "title": "Cancellation request",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Cancellation request"
+        }
+      ],
+      "card": "Cancellation request",
+      "facts": [
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 · Version 1 · Declined"
+        ],
+        [
+          "Sale / split",
+          "S-023 · SPLIT-023 · No final sale"
+        ],
+        [
+          "Branch / session",
+          "Al Olaya · BR-001 · RG-001 · SES-024"
+        ],
+        [
+          "Requested reversal / cash",
+          "SAR 5.75 to original card CARD-SP023 · TX-SP023; cash SAR 0.00"
+        ],
+        [
+          "Request reason",
+          "Customer cancelled before paying the cash remainder."
+        ],
+        [
+          "Reviewer decision",
+          "Omar Khaled declined: The customer chose to continue with the purchase."
+        ],
+        [
+          "Requester",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Stock outcome",
+          "RES-SP023 · 2 reserved; no issue or release. Resume only the unchanged original sale."
+        ]
+      ],
+      "intro": "No reversal has started. Independent reviewer declined the exact request.",
+      "primary": {
+        "label": "Back",
+        "route": "f44.pay-cancel-denied"
+      }
+    },
+    "padApprovedRequest": {
+      "type": "detail",
+      "title": "Cancellation request",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Cancellation request"
+        }
+      ],
+      "card": "Cancellation request",
+      "facts": [
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 · Version 1 · Approved; not executed"
+        ],
+        [
+          "Sale / split",
+          "S-023 · SPLIT-023 · No final sale"
+        ],
+        [
+          "Branch / session",
+          "Al Olaya · BR-001 · RG-001 · SES-024"
+        ],
+        [
+          "Reverse to original card",
+          "SAR 5.75 · CARD-SP023 · TX-SP023"
+        ],
+        [
+          "Cash collected / to return",
+          "SAR 0.00 / SAR 0.00"
+        ],
+        [
+          "Reason",
+          "Customer cancelled before paying the cash remainder."
+        ],
+        [
+          "Requester",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Stock outcome",
+          "2 units reserved; release only after confirmed reversal"
+        ]
+      ],
+      "intro": "No reversal has started. Approval alone does not reverse money or release stock.",
+      "primary": {
+        "label": "Back",
+        "route": "f44.pay-cancel-approved"
+      }
+    },
+    "padSelfBlocked": {
+      "type": "detail",
+      "title": "Independent reviewer required",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Review blocked"
+        }
+      ],
+      "card": "Independent reviewer required",
+      "facts": [
+        [
+          "Request",
+          "SP-CANCEL-023 · Version 1"
+        ],
+        [
+          "Requester / current employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Approval result",
+          "Blocked · Self approval is not allowed"
+        ],
+        [
+          "Required authority",
+          "Independent current CAP-PAYREV-001 in BR-001"
+        ],
+        [
+          "Payment / stock",
+          "Card paid 5.75; reversed 0; RES-SP023 reserved 2"
+        ],
+        [
+          "Next step",
+          "Keep request pending for an assigned independent reviewer"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.pay-cancel-request"
+      }
+    },
+    "padBranchBlocked": {
+      "type": "detail",
+      "title": "Request outside assigned branch",
+      "crumbs": [
+        {
+          "label": "Cancellation reviews",
+          "route": "f44.pay-omar-pending"
+        },
+        {
+          "label": "Access blocked"
+        }
+      ],
+      "card": "Request outside assigned branch",
+      "facts": [
+        [
+          "Assigned approval scope",
+          "BR-001 · Al Olaya"
+        ],
+        [
+          "Requested branch",
+          "BR-002 · Outside assigned scope"
+        ],
+        [
+          "Approval result",
+          "Blocked · Current grant does not cover this branch"
+        ],
+        [
+          "Request details",
+          "Restricted; no payment or customer details displayed"
+        ],
+        [
+          "Next step",
+          "Return to assigned cancellation reviews"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.pay-omar-pending"
+      },
+      "as": "store"
+    },
+    "padLimitBlocked": {
+      "type": "detail",
+      "title": "Reversal exceeds approval limit",
+      "crumbs": [
+        {
+          "label": "Cancellation reviews",
+          "route": "f44.pay-omar-pending"
+        },
+        {
+          "label": "Limit exceeded"
+        }
+      ],
+      "card": "Reversal exceeds approval limit",
+      "facts": [
+        [
+          "Request",
+          "SP-CANCEL-024 · Version 1"
+        ],
+        [
+          "Sale / original payment",
+          "S-024 · TX-SP024 · Pre-sale paid portion"
+        ],
+        [
+          "Gross compensation requested",
+          "SAR 100.01 · Original card"
+        ],
+        [
+          "Current gross approval limit",
+          "SAR 100.00 · BR-001"
+        ],
+        [
+          "Approval result",
+          "Blocked · Above assigned limit"
+        ],
+        [
+          "Payment / stock effect",
+          "No reversal, cash payout or stock movement"
+        ],
+        [
+          "Next step",
+          "Leave pending for a currently authorized reviewer with sufficient limit"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.pay-omar-pending"
+      },
+      "as": "store"
+    },
+    "padStaleBlocked": {
+      "type": "detail",
+      "title": "Request changed since review",
+      "crumbs": [
+        {
+          "label": "Cancellation reviews",
+          "route": "f44.pay-omar-pending"
+        },
+        {
+          "label": "Request changed"
+        }
+      ],
+      "card": "Request changed since review",
+      "facts": [
+        [
+          "Request",
+          "SP-CANCEL-023"
+        ],
+        [
+          "Displayed version",
+          "Version 0 · Superseded"
+        ],
+        [
+          "Current version",
+          "Version 1 · Independent review required"
+        ],
+        [
+          "Previous acknowledgement",
+          "Invalidated; cannot approve or execute the old quote"
+        ],
+        [
+          "Payment / stock effect",
+          "No reversal or stock release"
+        ],
+        [
+          "Next step",
+          "Reload current request and review its exact values"
+        ]
+      ],
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.pay-omar-pending"
+        }
+      ],
+      "primary": {
+        "label": "Reload current request",
+        "route": "f44.pay-omar-review"
+      },
+      "as": "store"
+    },
+    "padRevokedHome": {
+      "type": "list",
+      "title": "Payment cancellation reviews",
+      "head": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "rows": [
+        {
+          "name": "SP-CANCEL-023",
+          "cells": [
+            "SP-CANCEL-023 · Version 1",
+            "Al Olaya · BR-001",
+            "Read-only · Approval capability revoked",
+            "View restriction"
+          ],
+          "action": {
+            "label": "View restriction",
+            "route": "f44.pa-revoked-authority"
+          }
+        }
+      ],
+      "as": "store"
+    },
+    "padRevokedHomeProfile": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "Cancellation reviews",
+          "route": "f44.pa-revoked-home"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Omar Khaled · EMP-MGR-001"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Approval capability",
+          "CAP-PAYREV-001 · Revoked"
+        ],
+        [
+          "Role title",
+          "Manager; title alone grants no approval"
+        ],
+        [
+          "Allowed here",
+          "Read assigned review status and authority restriction"
+        ],
+        [
+          "Approval / reversal",
+          "Denied; no automatic role-based grant"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.pa-revoked-home"
+      },
+      "links": [
+        {
+          "label": "Authority record",
+          "route": "f44.pa-revoked-authority",
+          "role": "related"
+        }
+      ],
+      "as": "store"
+    },
+    "padRevokedAuthority": {
+      "type": "detail",
+      "title": "Revoked cancellation authority",
+      "crumbs": [
+        {
+          "label": "Cancellation reviews",
+          "route": "f44.pa-revoked-home"
+        },
+        {
+          "label": "Authority"
+        }
+      ],
+      "card": "Revoked cancellation authority",
+      "facts": [
+        [
+          "Capability / policy",
+          "CAP-PAYREV-001 · POL-PAYREV-001"
+        ],
+        [
+          "Employee",
+          "Omar Khaled · EMP-MGR-001"
+        ],
+        [
+          "Grant status",
+          "Revoked · Not authorized to approve"
+        ],
+        [
+          "Previous scope / limit",
+          "BR-001 · SAR 100.00; no longer usable"
+        ],
+        [
+          "Current decision",
+          "Do not approve or execute using this grant"
+        ],
+        [
+          "Request effect",
+          "SP-CANCEL-023 remains pending; no compensation or stock movement"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.pa-revoked-home-profile"
+      },
+      "as": "store"
+    },
+    "padRevokedBlocked": {
+      "type": "detail",
+      "title": "Approval authority was revoked",
+      "crumbs": [
+        {
+          "label": "Cancellation reviews",
+          "route": "f44.pa-revoked-home"
+        },
+        {
+          "label": "Approval blocked"
+        }
+      ],
+      "card": "Approval authority was revoked",
+      "facts": [
+        [
+          "Request",
+          "SP-CANCEL-023 · Version 1"
+        ],
+        [
+          "Current reviewer",
+          "Omar Khaled · EMP-MGR-001"
+        ],
+        [
+          "Current capability",
+          "CAP-PAYREV-001 · Revoked"
+        ],
+        [
+          "Approval result",
+          "Blocked · A previous grant or role title is insufficient"
+        ],
+        [
+          "Payment / stock effect",
+          "No card reversal or stock release"
+        ],
+        [
+          "Next step",
+          "Leave pending for another currently authorized independent reviewer"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.pa-revoked-home"
+      },
+      "links": [
+        {
+          "label": "Authority record",
+          "route": "f44.pa-revoked-authority",
+          "role": "related"
+        }
+      ],
+      "as": "store"
+    },
+    "padDenyReadyProfile": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "Decline request",
+          "route": "f44.pa-deny-ready"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Omar Khaled · EMP-MGR-001"
+        ],
+        [
+          "Branch / grant",
+          "BR-001 · CAP-PAYREV-001 active"
+        ],
+        [
+          "Current request",
+          "SP-CANCEL-023 v1 · Still pending"
+        ],
+        [
+          "Unsaved decision",
+          "Decline draft; not submitted"
+        ],
+        [
+          "Retained reason",
+          "The customer chose to continue with the purchase."
+        ],
+        [
+          "Payment / stock",
+          "No reversal, collection or stock movement"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.pa-deny-ready"
+      },
+      "as": "store"
+    }
+  }
+}

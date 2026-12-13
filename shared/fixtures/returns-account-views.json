@@ -1,0 +1,3202 @@
+{
+  "_note": "Cashier account and assigned-stock views during a customer return (flow 45): before approval, after approval, after the goods are held, while the refund is unknown, after the refund is recorded, and after closing. Copied from 12 Figma frames (363:5564 to 363:9526; see the scratchpad capture). Refunds need independent approval; the cashier can register only the exact approved item into hold; stock is view only. Designed on the shared designed-page engine.",
+  "branch": "Al Olaya · BR-001",
+  "crumb": "Al Olaya · RG-001",
+  "user": {
+    "name": "Mona Hassan Ali",
+    "who": "Cashier"
+  },
+  "screens": {
+    "profile_pending": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.refund-review"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "SES-024 · Open"
+        ],
+        [
+          "Refunds",
+          "Independent approval required"
+        ],
+        [
+          "Return registration",
+          "Exact approved item into hold only"
+        ],
+        [
+          "Stock release / other employees",
+          "Not permitted"
+        ],
+        [
+          "Current return",
+          "Awaiting refund approval"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.return-pending"
+      }
+    },
+    "stock_pending": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.refund-review"
+        },
+        {
+          "label": "Assigned stock"
+        }
+      ],
+      "card": "Assigned stock",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Location",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Product / lot",
+          "Fresh yogurt · P-001 · YOG-1023"
+        ],
+        [
+          "Saleable shelf",
+          "22 units"
+        ],
+        [
+          "Backroom",
+          "34 units"
+        ],
+        [
+          "Held returns",
+          "0 units"
+        ],
+        [
+          "Branch physical stock",
+          "56 units"
+        ],
+        [
+          "Expiry",
+          "24 Oct 2026"
+        ],
+        [
+          "Inventory authority",
+          "View only; no move, count or release"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.return-pending"
+      }
+    },
+    "profile_approved": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.refund-review"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "SES-024 · Open"
+        ],
+        [
+          "Refunds",
+          "Independent approval required"
+        ],
+        [
+          "Return registration",
+          "Exact approved item into hold only"
+        ],
+        [
+          "Stock release / other employees",
+          "Not permitted"
+        ],
+        [
+          "Current return",
+          "Refund approved · Goods not registered"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.return-approved"
+      }
+    },
+    "stock_approved": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.refund-review"
+        },
+        {
+          "label": "Assigned stock"
+        }
+      ],
+      "card": "Assigned stock",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Location",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Product / lot",
+          "Fresh yogurt · P-001 · YOG-1023"
+        ],
+        [
+          "Saleable shelf",
+          "22 units"
+        ],
+        [
+          "Backroom",
+          "34 units"
+        ],
+        [
+          "Held returns",
+          "0 units"
+        ],
+        [
+          "Branch physical stock",
+          "56 units"
+        ],
+        [
+          "Expiry",
+          "24 Oct 2026"
+        ],
+        [
+          "Inventory authority",
+          "View only; no move, count or release"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.return-approved"
+      }
+    },
+    "profile_received": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.refund-review"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "SES-024 · Open"
+        ],
+        [
+          "Refunds",
+          "Independent approval required"
+        ],
+        [
+          "Return registration",
+          "Exact approved item into hold only"
+        ],
+        [
+          "Stock release / other employees",
+          "Not permitted"
+        ],
+        [
+          "Current return",
+          "Goods in hold · Refund not paid"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.return-received"
+      }
+    },
+    "stock_received": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.refund-review"
+        },
+        {
+          "label": "Assigned stock"
+        }
+      ],
+      "card": "Assigned stock",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Location",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Product / lot",
+          "Fresh yogurt · P-001 · YOG-1023"
+        ],
+        [
+          "Saleable shelf",
+          "22 units"
+        ],
+        [
+          "Backroom",
+          "34 units"
+        ],
+        [
+          "Held returns",
+          "1 unit · RET-024"
+        ],
+        [
+          "Branch physical stock",
+          "57 units"
+        ],
+        [
+          "Expiry",
+          "24 Oct 2026"
+        ],
+        [
+          "Inventory authority",
+          "View only; no move, count or release"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.return-received"
+      }
+    },
+    "profile_unknown": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.refund-review"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "SES-024 · Open"
+        ],
+        [
+          "Refunds",
+          "Independent approval required"
+        ],
+        [
+          "Return registration",
+          "Exact approved item into hold only"
+        ],
+        [
+          "Stock release / other employees",
+          "Not permitted"
+        ],
+        [
+          "Current return",
+          "Refund confirmation unknown"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.refund-unknown"
+      }
+    },
+    "stock_unknown": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.refund-review"
+        },
+        {
+          "label": "Assigned stock"
+        }
+      ],
+      "card": "Assigned stock",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Location",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Product / lot",
+          "Fresh yogurt · P-001 · YOG-1023"
+        ],
+        [
+          "Saleable shelf",
+          "22 units"
+        ],
+        [
+          "Backroom",
+          "34 units"
+        ],
+        [
+          "Held returns",
+          "1 unit · RET-024"
+        ],
+        [
+          "Branch physical stock",
+          "57 units"
+        ],
+        [
+          "Expiry",
+          "24 Oct 2026"
+        ],
+        [
+          "Inventory authority",
+          "View only; no move, count or release"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.refund-unknown"
+      }
+    },
+    "profile_done": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.refund-review"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "SES-024 · Open"
+        ],
+        [
+          "Refunds",
+          "Independent approval required"
+        ],
+        [
+          "Return registration",
+          "Exact approved item into hold only"
+        ],
+        [
+          "Stock release / other employees",
+          "Not permitted"
+        ],
+        [
+          "Current return",
+          "Refund recorded"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.refund-printed"
+      }
+    },
+    "stock_done": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.refund-review"
+        },
+        {
+          "label": "Assigned stock"
+        }
+      ],
+      "card": "Assigned stock",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Location",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Product / lot",
+          "Fresh yogurt · P-001 · YOG-1023"
+        ],
+        [
+          "Saleable shelf",
+          "22 units"
+        ],
+        [
+          "Backroom",
+          "34 units"
+        ],
+        [
+          "Held returns",
+          "1 unit · RET-024"
+        ],
+        [
+          "Branch physical stock",
+          "57 units"
+        ],
+        [
+          "Expiry",
+          "24 Oct 2026"
+        ],
+        [
+          "Inventory authority",
+          "View only; no move, count or release"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.refund-printed"
+      }
+    },
+    "profile_closed": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.refund-review"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "SES-024 · Closed"
+        ],
+        [
+          "Refunds",
+          "Independent approval required"
+        ],
+        [
+          "Return registration",
+          "Exact approved item into hold only"
+        ],
+        [
+          "Stock release / other employees",
+          "Not permitted"
+        ],
+        [
+          "Current return",
+          "Session closed"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.refund-closed"
+      }
+    },
+    "stock_closed": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.refund-review"
+        },
+        {
+          "label": "Assigned stock"
+        }
+      ],
+      "card": "Assigned stock",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Location",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Product / lot",
+          "Fresh yogurt · P-001 · YOG-1023"
+        ],
+        [
+          "Saleable shelf",
+          "22 units"
+        ],
+        [
+          "Backroom",
+          "34 units"
+        ],
+        [
+          "Held returns",
+          "1 unit · RET-024"
+        ],
+        [
+          "Branch physical stock",
+          "57 units"
+        ],
+        [
+          "Expiry",
+          "24 Oct 2026"
+        ],
+        [
+          "Inventory authority",
+          "View only; no move, count or release"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.refund-closed"
+      }
+    },
+    "xpProfile_pending": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xp-pending"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "SES-024 · Open"
+        ],
+        [
+          "Return / exchange credit",
+          "Independent exact-quote approval required"
+        ],
+        [
+          "Returned stock",
+          "Register approved goods into hold only"
+        ],
+        [
+          "General move / release / disposal",
+          "Not permitted"
+        ],
+        [
+          "Current exchange",
+          "Awaiting exchange approval"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xp-pending"
+      }
+    },
+    "xpStock_pending": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xp-pending"
+        },
+        {
+          "label": "Assigned stock"
+        }
+      ],
+      "card": "Assigned stock",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026 · BR-001"
+        ],
+        [
+          "Physical shelf quantity",
+          "22 units"
+        ],
+        [
+          "Reserved for this exchange",
+          "0 units"
+        ],
+        [
+          "Available shelf quantity",
+          "22 units"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Returned hold",
+          "0 units"
+        ],
+        [
+          "Branch physical stock",
+          "56 units"
+        ],
+        [
+          "Inventory authority",
+          "View only; no general move, count or release"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xp-pending"
+      }
+    },
+    "xpProfile_approved": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xp-pending"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "SES-024 · Open"
+        ],
+        [
+          "Return / exchange credit",
+          "Independent exact-quote approval required"
+        ],
+        [
+          "Returned stock",
+          "Register approved goods into hold only"
+        ],
+        [
+          "General move / release / disposal",
+          "Not permitted"
+        ],
+        [
+          "Current exchange",
+          "Approved · Goods not registered"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xp-approved"
+      }
+    },
+    "xpStock_approved": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xp-pending"
+        },
+        {
+          "label": "Assigned stock"
+        }
+      ],
+      "card": "Assigned stock",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026 · BR-001"
+        ],
+        [
+          "Physical shelf quantity",
+          "22 units"
+        ],
+        [
+          "Reserved for this exchange",
+          "0 units"
+        ],
+        [
+          "Available shelf quantity",
+          "22 units"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Returned hold",
+          "0 units"
+        ],
+        [
+          "Branch physical stock",
+          "56 units"
+        ],
+        [
+          "Inventory authority",
+          "View only; no general move, count or release"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xp-approved"
+      }
+    },
+    "xpProfile_received": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xp-pending"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "SES-024 · Open"
+        ],
+        [
+          "Return / exchange credit",
+          "Independent exact-quote approval required"
+        ],
+        [
+          "Returned stock",
+          "Register approved goods into hold only"
+        ],
+        [
+          "General move / release / disposal",
+          "Not permitted"
+        ],
+        [
+          "Current exchange",
+          "Returned goods held · Reservation pending"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xp-received"
+      }
+    },
+    "xpStock_received": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xp-pending"
+        },
+        {
+          "label": "Assigned stock"
+        }
+      ],
+      "card": "Assigned stock",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026 · BR-001"
+        ],
+        [
+          "Physical shelf quantity",
+          "22 units"
+        ],
+        [
+          "Reserved for this exchange",
+          "0 units"
+        ],
+        [
+          "Available shelf quantity",
+          "22 units"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Returned hold",
+          "1 unit · XRET-025"
+        ],
+        [
+          "Branch physical stock",
+          "57 units"
+        ],
+        [
+          "Inventory authority",
+          "View only; no general move, count or release"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xp-received"
+      }
+    },
+    "xpProfile_reserved": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xp-pending"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "SES-024 · Open"
+        ],
+        [
+          "Return / exchange credit",
+          "Independent exact-quote approval required"
+        ],
+        [
+          "Returned stock",
+          "Register approved goods into hold only"
+        ],
+        [
+          "General move / release / disposal",
+          "Not permitted"
+        ],
+        [
+          "Current exchange",
+          "Replacement reserved · Cash not collected"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xp-reserved"
+      }
+    },
+    "xpStock_reserved": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xp-pending"
+        },
+        {
+          "label": "Assigned stock"
+        }
+      ],
+      "card": "Assigned stock",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026 · BR-001"
+        ],
+        [
+          "Physical shelf quantity",
+          "22 units"
+        ],
+        [
+          "Reserved for this exchange",
+          "2 units · XRES-025"
+        ],
+        [
+          "Available shelf quantity",
+          "20 units"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Returned hold",
+          "1 unit · XRET-025"
+        ],
+        [
+          "Branch physical stock",
+          "57 units"
+        ],
+        [
+          "Inventory authority",
+          "View only; no general move, count or release"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xp-reserved"
+      }
+    },
+    "xpProfile_payment_unknown": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xp-pending"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "SES-024 · Open"
+        ],
+        [
+          "Return / exchange credit",
+          "Independent exact-quote approval required"
+        ],
+        [
+          "Returned stock",
+          "Register approved goods into hold only"
+        ],
+        [
+          "General move / release / disposal",
+          "Not permitted"
+        ],
+        [
+          "Current exchange",
+          "Payment confirmation unknown"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.exchange-payment-unknown"
+      }
+    },
+    "xpStock_payment_unknown": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xp-pending"
+        },
+        {
+          "label": "Assigned stock"
+        }
+      ],
+      "card": "Assigned stock",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026 · BR-001"
+        ],
+        [
+          "Physical shelf quantity",
+          "22 units"
+        ],
+        [
+          "Reserved for this exchange",
+          "2 units · XRES-025"
+        ],
+        [
+          "Available shelf quantity",
+          "20 units"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Returned hold",
+          "1 unit · XRET-025"
+        ],
+        [
+          "Branch physical stock",
+          "57 units"
+        ],
+        [
+          "Inventory authority",
+          "View only; no general move, count or release"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.exchange-payment-unknown"
+      }
+    },
+    "xpProfile_recorded": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xp-pending"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "SES-024 · Open"
+        ],
+        [
+          "Return / exchange credit",
+          "Independent exact-quote approval required"
+        ],
+        [
+          "Returned stock",
+          "Register approved goods into hold only"
+        ],
+        [
+          "General move / release / disposal",
+          "Not permitted"
+        ],
+        [
+          "Current exchange",
+          "Paid · Replacement awaits handover"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xp-recorded"
+      }
+    },
+    "xpStock_recorded": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xp-pending"
+        },
+        {
+          "label": "Assigned stock"
+        }
+      ],
+      "card": "Assigned stock",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026 · BR-001"
+        ],
+        [
+          "Physical shelf quantity",
+          "22 units"
+        ],
+        [
+          "Reserved for this exchange",
+          "2 units · XRES-025"
+        ],
+        [
+          "Available shelf quantity",
+          "20 units"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Returned hold",
+          "1 unit · XRET-025"
+        ],
+        [
+          "Branch physical stock",
+          "57 units"
+        ],
+        [
+          "Inventory authority",
+          "View only; no general move, count or release"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xp-recorded"
+      }
+    },
+    "xpProfile_handover_unknown": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xp-pending"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "SES-024 · Open"
+        ],
+        [
+          "Return / exchange credit",
+          "Independent exact-quote approval required"
+        ],
+        [
+          "Returned stock",
+          "Register approved goods into hold only"
+        ],
+        [
+          "General move / release / disposal",
+          "Not permitted"
+        ],
+        [
+          "Current exchange",
+          "Handover confirmation unknown"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xp-handover-unknown"
+      }
+    },
+    "xpStock_handover_unknown": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xp-pending"
+        },
+        {
+          "label": "Assigned stock"
+        }
+      ],
+      "card": "Assigned stock",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026 · BR-001"
+        ],
+        [
+          "Physical shelf quantity",
+          "Last confirmed 22 units · Handover unresolved"
+        ],
+        [
+          "Reserved for this exchange",
+          "Last confirmed 2 units · Handover unresolved"
+        ],
+        [
+          "Available shelf quantity",
+          "20 units"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Returned hold",
+          "1 unit · XRET-025"
+        ],
+        [
+          "Branch physical stock",
+          "Last confirmed 57 units · Handover unresolved"
+        ],
+        [
+          "Inventory authority",
+          "View only; no general move, count or release"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xp-handover-unknown"
+      }
+    },
+    "xpProfile_done": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xp-pending"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "SES-024 · Open"
+        ],
+        [
+          "Return / exchange credit",
+          "Independent exact-quote approval required"
+        ],
+        [
+          "Returned stock",
+          "Register approved goods into hold only"
+        ],
+        [
+          "General move / release / disposal",
+          "Not permitted"
+        ],
+        [
+          "Current exchange",
+          "Replacement handed over"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xp-done"
+      }
+    },
+    "xpStock_done": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xp-pending"
+        },
+        {
+          "label": "Assigned stock"
+        }
+      ],
+      "card": "Assigned stock",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026 · BR-001"
+        ],
+        [
+          "Physical shelf quantity",
+          "20 units"
+        ],
+        [
+          "Reserved for this exchange",
+          "0 units"
+        ],
+        [
+          "Available shelf quantity",
+          "20 units"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Returned hold",
+          "1 unit · XRET-025"
+        ],
+        [
+          "Branch physical stock",
+          "55 units"
+        ],
+        [
+          "Inventory authority",
+          "View only; no general move, count or release"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xp-done"
+      }
+    },
+    "xpProfile_closed": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xp-pending"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "SES-024 · Closed"
+        ],
+        [
+          "Return / exchange credit",
+          "Independent exact-quote approval required"
+        ],
+        [
+          "Returned stock",
+          "Register approved goods into hold only"
+        ],
+        [
+          "General move / release / disposal",
+          "Not permitted"
+        ],
+        [
+          "Current exchange",
+          "Session closed"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xp-closed"
+      }
+    },
+    "xpStock_closed": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xp-pending"
+        },
+        {
+          "label": "Assigned stock"
+        }
+      ],
+      "card": "Assigned stock",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026 · BR-001"
+        ],
+        [
+          "Physical shelf quantity",
+          "20 units"
+        ],
+        [
+          "Reserved for this exchange",
+          "0 units"
+        ],
+        [
+          "Available shelf quantity",
+          "20 units"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Returned hold",
+          "1 unit · XRET-025"
+        ],
+        [
+          "Branch physical stock",
+          "55 units"
+        ],
+        [
+          "Inventory authority",
+          "View only; no general move, count or release"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xp-closed"
+      }
+    },
+    "xpOmarProfile_pending": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "Exchange reviews",
+          "route": "f45.xp-omar-pending"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Omar Khaled · EMP-MGR-001"
+        ],
+        [
+          "Role",
+          "Manager"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Assigned authority",
+          "Customer refund and exchange-credit approval"
+        ],
+        [
+          "Gross credit limit",
+          "SAR 100.00 per request before netting"
+        ],
+        [
+          "Self approval",
+          "Denied"
+        ],
+        [
+          "Current quote",
+          "XCH-025 v1 · Credit 5.75 / replacement 11.50"
+        ],
+        [
+          "Approval effect",
+          "No stock, credit, charge or cash posting"
+        ]
+      ],
+      "as": "store",
+      "primary": {
+        "label": "Back",
+        "route": "f45.xp-omar-pending"
+      }
+    },
+    "xpOmarProfile_approved": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "Exchange reviews",
+          "route": "f45.xp-omar-pending"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Omar Khaled · EMP-MGR-001"
+        ],
+        [
+          "Role",
+          "Manager"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Assigned authority",
+          "Customer refund and exchange-credit approval"
+        ],
+        [
+          "Gross credit limit",
+          "SAR 100.00 per request before netting"
+        ],
+        [
+          "Self approval",
+          "Denied"
+        ],
+        [
+          "Current quote",
+          "XCH-025 v1 · Credit 5.75 / replacement 11.50"
+        ],
+        [
+          "Approval effect",
+          "No stock, credit, charge or cash posting"
+        ]
+      ],
+      "as": "store",
+      "primary": {
+        "label": "Back",
+        "route": "f45.xp-omar-approved"
+      }
+    },
+    "xpProfile_payment_escalated": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xp-pending"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "SES-024 · Open"
+        ],
+        [
+          "Return / exchange credit",
+          "Independent exact-quote approval required"
+        ],
+        [
+          "Returned stock",
+          "Register approved goods into hold only"
+        ],
+        [
+          "General move / release / disposal",
+          "Not permitted"
+        ],
+        [
+          "Current exchange",
+          "Payment reconciliation requested · REC-025"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xp-payment-escalated"
+      }
+    },
+    "xpStock_payment_escalated": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xp-pending"
+        },
+        {
+          "label": "Assigned stock"
+        }
+      ],
+      "card": "Assigned stock",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026 · BR-001"
+        ],
+        [
+          "Physical shelf quantity",
+          "22 units"
+        ],
+        [
+          "Reserved for this exchange",
+          "2 units · XRES-025"
+        ],
+        [
+          "Available shelf quantity",
+          "20 units"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Returned hold",
+          "1 unit · XRET-025"
+        ],
+        [
+          "Branch physical stock",
+          "57 units"
+        ],
+        [
+          "Inventory authority",
+          "View only; no general move, count or release"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xp-payment-escalated"
+      }
+    },
+    "xpProfile_handover_escalated": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xp-pending"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "SES-024 · Open"
+        ],
+        [
+          "Return / exchange credit",
+          "Independent exact-quote approval required"
+        ],
+        [
+          "Returned stock",
+          "Register approved goods into hold only"
+        ],
+        [
+          "General move / release / disposal",
+          "Not permitted"
+        ],
+        [
+          "Current exchange",
+          "Handover reconciliation requested · REC-026"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xp-handover-escalated"
+      }
+    },
+    "xpStock_handover_escalated": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xp-pending"
+        },
+        {
+          "label": "Assigned stock"
+        }
+      ],
+      "card": "Assigned stock",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026 · BR-001"
+        ],
+        [
+          "Physical shelf quantity",
+          "Last confirmed 22 units · Handover unresolved"
+        ],
+        [
+          "Reserved for this exchange",
+          "Last confirmed 2 units · Handover unresolved"
+        ],
+        [
+          "Available shelf quantity",
+          "20 units"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Returned hold",
+          "1 unit · XRET-025"
+        ],
+        [
+          "Branch physical stock",
+          "Last confirmed 57 units · Handover unresolved"
+        ],
+        [
+          "Inventory authority",
+          "View only; no general move, count or release"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xp-handover-escalated"
+      }
+    },
+    "xrProfile_pending": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xr-pending"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "SES-024 · Open"
+        ],
+        [
+          "Return / exchange credit",
+          "Independent exact-quote approval required"
+        ],
+        [
+          "Returned stock",
+          "Register approved goods into hold only"
+        ],
+        [
+          "General move / release / disposal",
+          "Not permitted"
+        ],
+        [
+          "Current exchange",
+          "Awaiting exchange approval"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xr-pending"
+      }
+    },
+    "xrStock_pending": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xr-pending"
+        },
+        {
+          "label": "Assigned stock"
+        }
+      ],
+      "card": "Assigned stock",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026 · BR-001"
+        ],
+        [
+          "Physical shelf quantity",
+          "22 units"
+        ],
+        [
+          "Reserved for this exchange",
+          "0 units"
+        ],
+        [
+          "Available shelf quantity",
+          "22 units"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Returned hold",
+          "0 units"
+        ],
+        [
+          "Branch physical stock",
+          "56 units"
+        ],
+        [
+          "Inventory authority",
+          "View only; no general move, count or release"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xr-pending"
+      }
+    },
+    "xrProfile_approved": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xr-pending"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "SES-024 · Open"
+        ],
+        [
+          "Return / exchange credit",
+          "Independent exact-quote approval required"
+        ],
+        [
+          "Returned stock",
+          "Register approved goods into hold only"
+        ],
+        [
+          "General move / release / disposal",
+          "Not permitted"
+        ],
+        [
+          "Current exchange",
+          "Approved · Goods not registered"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xr-approved"
+      }
+    },
+    "xrStock_approved": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xr-pending"
+        },
+        {
+          "label": "Assigned stock"
+        }
+      ],
+      "card": "Assigned stock",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026 · BR-001"
+        ],
+        [
+          "Physical shelf quantity",
+          "22 units"
+        ],
+        [
+          "Reserved for this exchange",
+          "0 units"
+        ],
+        [
+          "Available shelf quantity",
+          "22 units"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Returned hold",
+          "0 units"
+        ],
+        [
+          "Branch physical stock",
+          "56 units"
+        ],
+        [
+          "Inventory authority",
+          "View only; no general move, count or release"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xr-approved"
+      }
+    },
+    "xrProfile_received": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xr-pending"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "SES-024 · Open"
+        ],
+        [
+          "Return / exchange credit",
+          "Independent exact-quote approval required"
+        ],
+        [
+          "Returned stock",
+          "Register approved goods into hold only"
+        ],
+        [
+          "General move / release / disposal",
+          "Not permitted"
+        ],
+        [
+          "Current exchange",
+          "Returned goods held · Reservation pending"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xr-received"
+      }
+    },
+    "xrStock_received": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xr-pending"
+        },
+        {
+          "label": "Assigned stock"
+        }
+      ],
+      "card": "Assigned stock",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026 · BR-001"
+        ],
+        [
+          "Physical shelf quantity",
+          "22 units"
+        ],
+        [
+          "Reserved for this exchange",
+          "0 units"
+        ],
+        [
+          "Available shelf quantity",
+          "22 units"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Returned hold",
+          "2 units · XRET-026"
+        ],
+        [
+          "Branch physical stock",
+          "58 units"
+        ],
+        [
+          "Inventory authority",
+          "View only; no general move, count or release"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xr-received"
+      }
+    },
+    "xrProfile_refund_unknown": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xr-pending"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "SES-024 · Open"
+        ],
+        [
+          "Return / exchange credit",
+          "Independent exact-quote approval required"
+        ],
+        [
+          "Returned stock",
+          "Register approved goods into hold only"
+        ],
+        [
+          "General move / release / disposal",
+          "Not permitted"
+        ],
+        [
+          "Current exchange",
+          "Refund confirmation unknown"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xr-refund-check"
+      }
+    },
+    "xrStock_refund_unknown": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xr-pending"
+        },
+        {
+          "label": "Assigned stock"
+        }
+      ],
+      "card": "Assigned stock",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026 · BR-001"
+        ],
+        [
+          "Physical shelf quantity",
+          "22 units"
+        ],
+        [
+          "Reserved for this exchange",
+          "1 unit · XRES-026"
+        ],
+        [
+          "Available shelf quantity",
+          "21 units"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Returned hold",
+          "2 units · XRET-026"
+        ],
+        [
+          "Branch physical stock",
+          "58 units"
+        ],
+        [
+          "Inventory authority",
+          "View only; no general move, count or release"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xr-refund-check"
+      }
+    },
+    "xrProfile_recorded": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xr-pending"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "SES-024 · Open"
+        ],
+        [
+          "Return / exchange credit",
+          "Independent exact-quote approval required"
+        ],
+        [
+          "Returned stock",
+          "Register approved goods into hold only"
+        ],
+        [
+          "General move / release / disposal",
+          "Not permitted"
+        ],
+        [
+          "Current exchange",
+          "Refund paid · Replacement awaits handover"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xr-recorded"
+      }
+    },
+    "xrStock_recorded": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xr-pending"
+        },
+        {
+          "label": "Assigned stock"
+        }
+      ],
+      "card": "Assigned stock",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026 · BR-001"
+        ],
+        [
+          "Physical shelf quantity",
+          "22 units"
+        ],
+        [
+          "Reserved for this exchange",
+          "1 unit · XRES-026"
+        ],
+        [
+          "Available shelf quantity",
+          "21 units"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Returned hold",
+          "2 units · XRET-026"
+        ],
+        [
+          "Branch physical stock",
+          "58 units"
+        ],
+        [
+          "Inventory authority",
+          "View only; no general move, count or release"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xr-recorded"
+      }
+    },
+    "xrProfile_handover_unknown": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xr-pending"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "SES-024 · Open"
+        ],
+        [
+          "Return / exchange credit",
+          "Independent exact-quote approval required"
+        ],
+        [
+          "Returned stock",
+          "Register approved goods into hold only"
+        ],
+        [
+          "General move / release / disposal",
+          "Not permitted"
+        ],
+        [
+          "Current exchange",
+          "Handover confirmation unknown"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xr-handover-unknown"
+      }
+    },
+    "xrStock_handover_unknown": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xr-pending"
+        },
+        {
+          "label": "Assigned stock"
+        }
+      ],
+      "card": "Assigned stock",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026 · BR-001"
+        ],
+        [
+          "Physical shelf quantity",
+          "Last confirmed 22 units · Handover unresolved"
+        ],
+        [
+          "Reserved for this exchange",
+          "Last confirmed 1 unit · Handover unresolved"
+        ],
+        [
+          "Available shelf quantity",
+          "21 units"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Returned hold",
+          "2 units · XRET-026"
+        ],
+        [
+          "Branch physical stock",
+          "Last confirmed 58 units · Handover unresolved"
+        ],
+        [
+          "Inventory authority",
+          "View only; no general move, count or release"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xr-handover-unknown"
+      }
+    },
+    "xrProfile_done": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xr-pending"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "SES-024 · Open"
+        ],
+        [
+          "Return / exchange credit",
+          "Independent exact-quote approval required"
+        ],
+        [
+          "Returned stock",
+          "Register approved goods into hold only"
+        ],
+        [
+          "General move / release / disposal",
+          "Not permitted"
+        ],
+        [
+          "Current exchange",
+          "Replacement handed over"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xr-done"
+      }
+    },
+    "xrStock_done": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xr-pending"
+        },
+        {
+          "label": "Assigned stock"
+        }
+      ],
+      "card": "Assigned stock",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026 · BR-001"
+        ],
+        [
+          "Physical shelf quantity",
+          "21 units"
+        ],
+        [
+          "Reserved for this exchange",
+          "0 units"
+        ],
+        [
+          "Available shelf quantity",
+          "21 units"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Returned hold",
+          "2 units · XRET-026"
+        ],
+        [
+          "Branch physical stock",
+          "57 units"
+        ],
+        [
+          "Inventory authority",
+          "View only; no general move, count or release"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xr-done"
+      }
+    },
+    "xrProfile_closed": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xr-pending"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "SES-024 · Closed"
+        ],
+        [
+          "Return / exchange credit",
+          "Independent exact-quote approval required"
+        ],
+        [
+          "Returned stock",
+          "Register approved goods into hold only"
+        ],
+        [
+          "General move / release / disposal",
+          "Not permitted"
+        ],
+        [
+          "Current exchange",
+          "Session closed"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xr-closed"
+      }
+    },
+    "xrStock_closed": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xr-pending"
+        },
+        {
+          "label": "Assigned stock"
+        }
+      ],
+      "card": "Assigned stock",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026 · BR-001"
+        ],
+        [
+          "Physical shelf quantity",
+          "21 units"
+        ],
+        [
+          "Reserved for this exchange",
+          "0 units"
+        ],
+        [
+          "Available shelf quantity",
+          "21 units"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Returned hold",
+          "2 units · XRET-026"
+        ],
+        [
+          "Branch physical stock",
+          "57 units"
+        ],
+        [
+          "Inventory authority",
+          "View only; no general move, count or release"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xr-closed"
+      }
+    },
+    "xrOmarProfile_pending": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "Exchange reviews",
+          "route": "f45.xr-omar-pending"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Omar Khaled · EMP-MGR-001"
+        ],
+        [
+          "Role",
+          "Manager"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Assigned authority",
+          "Customer refund and exchange-credit approval"
+        ],
+        [
+          "Gross credit limit",
+          "SAR 100.00 per request before netting"
+        ],
+        [
+          "Self approval",
+          "Denied"
+        ],
+        [
+          "Current quote",
+          "XCH-026 v1 · Credit 11.50 / replacement 5.75"
+        ],
+        [
+          "Approval effect",
+          "No stock, credit, charge or cash posting"
+        ]
+      ],
+      "as": "store",
+      "primary": {
+        "label": "Back",
+        "route": "f45.xr-omar-pending"
+      }
+    },
+    "xrOmarProfile_approved": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "Exchange reviews",
+          "route": "f45.xr-omar-pending"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Omar Khaled · EMP-MGR-001"
+        ],
+        [
+          "Role",
+          "Manager"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Assigned authority",
+          "Customer refund and exchange-credit approval"
+        ],
+        [
+          "Gross credit limit",
+          "SAR 100.00 per request before netting"
+        ],
+        [
+          "Self approval",
+          "Denied"
+        ],
+        [
+          "Current quote",
+          "XCH-026 v1 · Credit 11.50 / replacement 5.75"
+        ],
+        [
+          "Approval effect",
+          "No stock, credit, charge or cash posting"
+        ]
+      ],
+      "as": "store",
+      "primary": {
+        "label": "Back",
+        "route": "f45.xr-omar-approved"
+      }
+    },
+    "xrProfile_reserved": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xr-pending"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "SES-024 · Open"
+        ],
+        [
+          "Return / exchange credit",
+          "Independent exact-quote approval required"
+        ],
+        [
+          "Returned stock",
+          "Register approved goods into hold only"
+        ],
+        [
+          "General move / release / disposal",
+          "Not permitted"
+        ],
+        [
+          "Current exchange",
+          "Replacement reserved · Refund not paid"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xr-reserved"
+      }
+    },
+    "xrStock_reserved": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xr-pending"
+        },
+        {
+          "label": "Assigned stock"
+        }
+      ],
+      "card": "Assigned stock",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026 · BR-001"
+        ],
+        [
+          "Physical shelf quantity",
+          "22 units"
+        ],
+        [
+          "Reserved for this exchange",
+          "1 unit · XRES-026"
+        ],
+        [
+          "Available shelf quantity",
+          "21 units"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Returned hold",
+          "2 units · XRET-026"
+        ],
+        [
+          "Branch physical stock",
+          "58 units"
+        ],
+        [
+          "Inventory authority",
+          "View only; no general move, count or release"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xr-reserved"
+      }
+    },
+    "xrProfile_refund_escalated": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xr-pending"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "SES-024 · Open"
+        ],
+        [
+          "Return / exchange credit",
+          "Independent exact-quote approval required"
+        ],
+        [
+          "Returned stock",
+          "Register approved goods into hold only"
+        ],
+        [
+          "General move / release / disposal",
+          "Not permitted"
+        ],
+        [
+          "Current exchange",
+          "Refund reconciliation requested · REC-027"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xr-refund-escalated"
+      }
+    },
+    "xrStock_refund_escalated": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xr-pending"
+        },
+        {
+          "label": "Assigned stock"
+        }
+      ],
+      "card": "Assigned stock",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026 · BR-001"
+        ],
+        [
+          "Physical shelf quantity",
+          "22 units"
+        ],
+        [
+          "Reserved for this exchange",
+          "1 unit · XRES-026"
+        ],
+        [
+          "Available shelf quantity",
+          "21 units"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Returned hold",
+          "2 units · XRET-026"
+        ],
+        [
+          "Branch physical stock",
+          "58 units"
+        ],
+        [
+          "Inventory authority",
+          "View only; no general move, count or release"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xr-refund-escalated"
+      }
+    },
+    "xrProfile_handover_escalated": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xr-pending"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "SES-024 · Open"
+        ],
+        [
+          "Return / exchange credit",
+          "Independent exact-quote approval required"
+        ],
+        [
+          "Returned stock",
+          "Register approved goods into hold only"
+        ],
+        [
+          "General move / release / disposal",
+          "Not permitted"
+        ],
+        [
+          "Current exchange",
+          "Handover reconciliation requested · REC-028"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xr-handover-escalated"
+      }
+    },
+    "xrStock_handover_escalated": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xr-pending"
+        },
+        {
+          "label": "Assigned stock"
+        }
+      ],
+      "card": "Assigned stock",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026 · BR-001"
+        ],
+        [
+          "Physical shelf quantity",
+          "Last confirmed 22 units · Handover unresolved"
+        ],
+        [
+          "Reserved for this exchange",
+          "Last confirmed 1 unit · Handover unresolved"
+        ],
+        [
+          "Available shelf quantity",
+          "21 units"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Returned hold",
+          "2 units · XRET-026"
+        ],
+        [
+          "Branch physical stock",
+          "Last confirmed 58 units · Handover unresolved"
+        ],
+        [
+          "Inventory authority",
+          "View only; no general move, count or release"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xr-handover-escalated"
+      }
+    }
+  },
+  "users": {
+    "store": {
+      "name": "Omar Khaled",
+      "who": "Store manager",
+      "crumb": "Al Olaya · Exchange reviews"
+    }
+  }
+}

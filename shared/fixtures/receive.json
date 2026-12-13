@@ -1,0 +1,65 @@
+{
+  "_note": "Illustrative example data for flow 1 (Receive stock). Values are the ones shown in the Figma screens.",
+  "branch": "Al Olaya branch",
+  "subtitle": "Receive a new batch",
+  "defaults": {
+    "product": "P-002",
+    "ref": "MIL-NEW",
+    "qty": "24",
+    "expiry": "",
+    "cost": "2.50",
+    "price": "5.00"
+  },
+  "ready": {
+    "product": "P-002",
+    "ref": "MIL-NEW",
+    "qty": "24",
+    "expiry": "2026-10-22",
+    "cost": "2.50",
+    "price": "5.00"
+  },
+  "receiveAnother": {
+    "product": "P-002",
+    "ref": "MIL-NEW",
+    "qty": "24",
+    "expiry": "2026-10-22",
+    "cost": "2.50",
+    "price": "5.00"
+  },
+  "missingExpiry": {
+    "product": "P-002",
+    "ref": "MIL-NEW",
+    "qty": "24",
+    "expiry": "",
+    "cost": "2.50",
+    "price": "5.00"
+  },
+  "errorBanner": {
+    "title": "Choose an expiry date",
+    "text": "The stock has not been saved. Complete the highlighted field."
+  },
+  "expiryError": "Choose the expiry date printed on the batch.",
+  "saveFailBanner": {
+    "title": "Stock was not saved",
+    "text": "Your Fresh milk batch details are kept. Try again."
+  },
+  "discard": {
+    "title": "Discard unsaved changes?",
+    "text": "Your new batch has not been saved."
+  },
+  "toast": "Stock received · MIL-NEW",
+  "receivedBatch": {
+    "product": "Fresh milk",
+    "code": "MIL-NEW",
+    "category": "Dairy",
+    "onHand": 24,
+    "expiry": "22 Oct · 4 days",
+    "daysLeft": 4,
+    "status": "Not assessed",
+    "tone": "info",
+    "action": "Review batch",
+    "productCode": "P-002",
+    "location": "Receiving bay"
+  },
+  "saveOutcome": "saved"
+}

@@ -1,0 +1,20 @@
+{
+  "_note": "Discount request (flow 5, Figma 43:144682 for the YOG-018 request). The batch, its reason and its dates are in discount-shared.json. A request sent from Expiry insights (from=expiry) returns to that queue.",
+  "branch": "Al Olaya branch",
+  "user": "Omar Khaled",
+  "crumbs": [
+    {
+      "label": "Inventory"
+    },
+    {
+      "label": "Request discount"
+    }
+  ],
+  "crumbExpiry": "Expiry insights",
+  "title": "Request discount",
+  "sub": "Choose a discount for this batch and send it for review.",
+  "submit": "Submit request",
+  "cancel": "Cancel",
+  "back": "Back to inventory",
+  "submitting": "Submitting…"
+}

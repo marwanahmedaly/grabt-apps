@@ -1,0 +1,41 @@
+{
+  "_note": "Market baskets (example data). A market publishes a basket: 3 to 5 approved items from one of its branches, with a collection window of its own. The basket is priced like an item: its rate is an approved preset applied to the items' original prices, so the basket price is a rate, never a typed price. The loader (components/shop-data.js) checks each basket: its items are at its branch, its rate is an approved preset, its price is at or above the items' cost and below the items bought one by one at their approved prices, and its window is a pickup window. The end date is the earliest use-by date of its items (derived, not typed).",
+  "baskets": [
+    {
+      "code": "BSK-01",
+      "branch": "OLY",
+      "title": "Weekend pantry basket",
+      "rate": 20,
+      "pickup": "midday",
+      "items": ["MLK-021", "APL-004", "PAS-016", "EGG-012"],
+      "groupSteps": [{"buyers": 1, "rate": 20}, {"buyers": 4, "rate": 30}]
+    },
+    {
+      "code": "BSK-02",
+      "branch": "MLZ",
+      "title": "Labneh and cheese basket",
+      "rate": 20,
+      "pickup": "evening",
+      "items": ["LAB-005", "CHE-002", "GRA-011"],
+      "groupSteps": [{"buyers": 1, "rate": 20}, {"buyers": 4, "rate": 30}]
+    },
+    {
+      "code": "BSK-03",
+      "branch": "RWD",
+      "title": "Breakfast and fruit basket",
+      "rate": 20,
+      "pickup": "midday",
+      "items": ["MLK-121", "APL-104", "ORA-107", "EGG-112"],
+      "groupSteps": [{"buyers": 1, "rate": 20}, {"buyers": 4, "rate": 30}]
+    },
+    {
+      "code": "BSK-04",
+      "branch": "ALC",
+      "title": "Frozen family basket",
+      "rate": 20,
+      "pickup": "morning",
+      "items": ["ALC-01", "ALC-03", "PAS-116", "ALC-04"],
+      "groupSteps": [{"buyers": 1, "rate": 20}, {"buyers": 4, "rate": 30}]
+    }
+  ]
+}

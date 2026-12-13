@@ -1,0 +1,360 @@
+{
+  "_note": "Putaway (flow 34, Figma 292:527571 to 293:541335 at 1440). Stock is counted in units (the frames say cups). Business rules: a placement moves accepted stock only (108 units accepted at the receiving bay); the source and the destination are scanned, and the destination scan must match the selected destination; the quantity is whole units, at most the accepted stock and at most the free places of the destination; a product that needs chilled storage cannot go to an ambient location; a placement is posted once it is confirmed. Placeholders in braces are filled by putaway.js.",
+  "company": "Al Noor Markets",
+  "scope": "Central warehouse",
+  "crumb": "Central warehouse",
+  "user": "Manager",
+  "task": "PUT-024",
+  "product": "Fresh yogurt",
+  "productCode": "P-001",
+  "lot": "YOG-1023",
+  "origin": "PO-024 · REC-024 / REC-025",
+  "expiry": "23 Oct 2026",
+  "accepted": 108,
+  "source": {
+    "name": "Receiving bay · WH-001/receiving",
+    "code": "WH-001/receiving"
+  },
+  "destinations": {
+    "cold": {
+      "name": "Cold room · WH-001/cold",
+      "short": "cold room",
+      "code": "WH-001/cold",
+      "free": 999,
+      "title": "Cold room"
+    },
+    "shelf": {
+      "name": "Cold shelf C-01 · WH-001/cold/C-01",
+      "short": "cold shelf C-01",
+      "code": "WH-001/cold/C-01",
+      "free": 8,
+      "title": "Cold shelf C-01"
+    }
+  },
+  "requiredStorage": "Chilled",
+  "storageClassNow": "Ambient",
+  "hub": {
+    "title": "Inventory",
+    "crumbs": [
+      "Inventory"
+    ],
+    "cards": {
+      "batches": {
+        "name": "Stock batches",
+        "meta": "Products and expiry",
+        "summary": "Review existing stock batches and records",
+        "action": "Open stock list",
+        "route": "f2.view-inventory"
+      },
+      "putaway": {
+        "name": "Putaway",
+        "meta": "Accepted receiving stock",
+        "summary": "Place accepted stock into a verified storage location",
+        "action": "Open putaway",
+        "route": "f34.putaway-queue"
+      },
+      "movements": {
+        "name": "Internal movements",
+        "meta": "Within a warehouse or branch",
+        "summary": "Move eligible stock while preserving its batch",
+        "action": "Start a move",
+        "route": "f35.move-stock"
+      },
+      "transfers": {
+        "name": "Transfers",
+        "meta": "Warehouse and branch stock",
+        "summary": "Request, dispatch and receive stock with discrepancy review",
+        "action": "Open transfers",
+        "route": "f36.transfer-home"
+      },
+      "shelf": {
+        "name": "Shelf replenishment",
+        "meta": "Al Olaya branch",
+        "summary": "Refill shelves from eligible backroom stock",
+        "action": "Open refill tasks",
+        "route": "f37.refill-home"
+      },
+      "counts": {
+        "name": "Stock counts",
+        "meta": "Warehouse and shelf checks",
+        "summary": "Record counts, review differences and request adjustments",
+        "action": "Open stock counts",
+        "route": "f38.count-home"
+      },
+      "losses": {
+        "name": "Stock losses",
+        "meta": "Damage and expiry-related disposition",
+        "summary": "Inspect affected stock, request approval and record physical disposal",
+        "action": "Open stock losses",
+        "route": "f40.loss-home"
+      },
+      "holds": {
+        "name": "Holds and recalls",
+        "meta": "Condition blocks and lot traceability",
+        "summary": "Block affected stock, verify locations and manage authorized release",
+        "action": "Open holds and recalls",
+        "route": "f41.condition-home"
+      }
+    }
+  },
+  "queue": {
+    "title": "Put away",
+    "crumbs": [
+      "Inventory",
+      "Put away"
+    ],
+    "card": {
+      "name": "PUT-024",
+      "meta": "Fresh yogurt · YOG-1023",
+      "summary": "108 accepted units · Receiving bay · Expires 23 Oct",
+      "action": "Review task"
+    },
+    "table": {
+      "heads": [
+        "Task",
+        "Product / batch",
+        "Accepted",
+        "Expires",
+        "Status",
+        "Action"
+      ],
+      "rows": [
+        {
+          "task": "PUT-024",
+          "product": "Fresh yogurt",
+          "batch": "YOG-1023",
+          "accepted": "108 units",
+          "expires": "23 Oct",
+          "status": "Open",
+          "tone": "warning",
+          "action": "Place stock",
+          "cat": "Dairy"
+        },
+        {
+          "task": "PUT-023",
+          "product": "Fresh milk",
+          "batch": "MIL-1019",
+          "accepted": "60 units",
+          "expires": "25 Oct",
+          "status": "Done",
+          "tone": "success",
+          "action": "",
+          "note": "Placed in Cold room on 17 Oct",
+          "cat": "Dairy",
+          "rec": {
+            "task": "PUT-023",
+            "product": "Fresh milk",
+            "batch": "MIL-1019",
+            "qty": "60 units",
+            "from": "Receiving bay",
+            "to": "Cold room",
+            "when": "17 Oct 2026"
+          }
+        },
+        {
+          "task": "PUT-022",
+          "product": "Bananas",
+          "batch": "BAN-1011",
+          "accepted": "80 units",
+          "expires": "20 Oct",
+          "status": "Done",
+          "tone": "success",
+          "action": "",
+          "note": "Placed in Shelf A-01 on 16 Oct",
+          "cat": "Produce",
+          "rec": {
+            "task": "PUT-022",
+            "product": "Bananas",
+            "batch": "BAN-1011",
+            "qty": "80 units",
+            "from": "Receiving bay",
+            "to": "Shelf A-01",
+            "when": "16 Oct 2026"
+          }
+        }
+      ],
+      "filter": {
+        "label": "Status",
+        "options": [
+          {
+            "value": "open",
+            "label": "Open"
+          },
+          {
+            "value": "done",
+            "label": "Done"
+          },
+          {
+            "value": "all",
+            "label": "All"
+          }
+        ]
+      },
+      "empty": "No tasks in this view",
+      "filters": [
+        {
+          "id": "cat",
+          "label": "Category",
+          "param": "cat",
+          "field": "cat",
+          "options": [
+            [
+              "all",
+              "All categories"
+            ],
+            [
+              "Dairy",
+              "Dairy"
+            ],
+            [
+              "Produce",
+              "Produce"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "detail": {
+    "title": "PUT-024 · Putaway",
+    "crumbs": [
+      "Putaway",
+      "PUT-024 · Putaway"
+    ],
+    "card": "Putaway task",
+    "facts": [
+      [
+        "Product / batch",
+        "Fresh yogurt · YOG-1023"
+      ],
+      [
+        "Came from",
+        "PO-024 · REC-024 / REC-025"
+      ],
+      [
+        "Accepted awaiting placement",
+        "108 units"
+      ],
+      [
+        "Current location",
+        "Receiving bay · WH-001/receiving"
+      ],
+      [
+        "Suggested destination",
+        "Cold room · WH-001/cold"
+      ],
+      [
+        "Storage requirement",
+        "Chilled"
+      ],
+      [
+        "Expiry",
+        "23 Oct 2026"
+      ],
+      [
+        "Not included",
+        "0 units. Stock on hold or sent back to the supplier is not placed here"
+      ]
+    ],
+    "back": "Back to putaway",
+    "primary": "Place accepted stock"
+  },
+  "form": {
+    "title": "Place accepted stock",
+    "crumbs": [
+      "Putaway",
+      "Place accepted stock"
+    ],
+    "task": "Task",
+    "productLot": "Product / batch",
+    "source": "Source location",
+    "destination": "Destination location",
+    "qty": "Quantity (units)",
+    "scanSource": "Scanned source code",
+    "scanDest": "Scanned destination code",
+    "expiry": "Expiry",
+    "sourceHelp": "Scan the source first, then the selected destination.",
+    "destHelp": "Scan the selected destination before continuing.",
+    "excess": "Only {accepted} accepted units remain at receiving.",
+    "notWhole": "Enter a whole number of units.",
+    "capacity": "Only {free} free places remain after another reservation.",
+    "wrongScan": "Scan {dest}. The code you scanned belongs to another place.",
+    "storage": "This destination is now classified Ambient; the product requires Chilled.",
+    "wrongBanner": "The destination scan must match the selected destination.",
+    "capacityBanner": "Destination availability changed. Refresh capacity or choose another location.",
+    "capacityLink": "Choose cold room instead",
+    "storageBanner": "Destination storage settings changed. Choose a compatible location and rescan it.",
+    "errorBanner": "Placement was not posted. Quantity, lot and scans are retained.",
+    "cancel": "Cancel",
+    "review": "Review placement",
+    "retry": "Retry review",
+    "card": "Movement details"
+  },
+  "review": {
+    "title": "Review placement",
+    "crumbs": [
+      "Placement",
+      "Review placement"
+    ],
+    "card": "Movement to post",
+    "facts": [
+      [
+        "Product / batch",
+        "YOG-1023"
+      ],
+      [
+        "From",
+        "Receiving bay · WH-001/receiving"
+      ],
+      [
+        "To",
+        "{destName}"
+      ],
+      [
+        "Move quantity",
+        "{qty} units"
+      ],
+      [
+        "Receiving quantity after placement",
+        "{remaining} units"
+      ],
+      [
+        "Destination lot quantity after placement",
+        "{qty} units"
+      ],
+      [
+        "Expiry",
+        "23 Oct 2026"
+      ],
+      [
+        "Business stock",
+        "Unchanged by an internal placement"
+      ]
+    ],
+    "back": "Back to movement",
+    "primary": "Confirm placement",
+    "saving": "Placing…"
+  },
+  "saved": {
+    "title": "Warehouse stock",
+    "crumbs": [
+      "Inventory",
+      "Warehouse stock"
+    ],
+    "card": {
+      "name": "Fresh yogurt",
+      "meta": "YOG-1023 · {destTitle}",
+      "summary": "{qty} units · Receiving balance {remaining} · Expires 23 Oct",
+      "action": "Move stock",
+      "reason": "Internal movements are not built yet",
+      "route": "f35.move-detail"
+    },
+    "toast": "{qty} units placed in {destShort}"
+  },
+  "discard": {
+    "title": "Discard changes?",
+    "text": "The unsaved changes in this task will be discarded.",
+    "keep": "Keep editing",
+    "discard": "Discard changes"
+  }
+}

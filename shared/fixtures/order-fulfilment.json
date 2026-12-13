@@ -1,0 +1,246 @@
+{
+  "branch": "Al Olaya · BR-001",
+  "crumb": "Al Olaya · RG-001",
+  "user": {
+    "name": "Karim Samir",
+    "who": "Customer service"
+  },
+  "_note": "Customer order fulfilment (flow 62, Sales). Designed from the plan's rules, not from Figma (no frames). Rules: reserved stock is held for its order and is not available to other sales; no order is promised more than the available stock (no oversell); a handover needs the recipient and the evidence checked; a failed delivery keeps the stock reserved for the next attempt. Quantities are kept apart: ordered, reserved, picked and unavailable.",
+  "screens": {
+    "list": {
+      "type": "list",
+      "title": "Customer orders",
+      "sub": "Al Olaya branch · orders to fulfil",
+      "head": [
+        "Order",
+        "Customer",
+        "Status",
+        "Stock",
+        "Action"
+      ],
+      "rows": [
+        {
+          "name": "ORD-118",
+          "cells": [
+            "ORD-118",
+            "Salma Adel",
+            {
+              "text": "Picking · 2 of 3 picked",
+              "tone": "info"
+            },
+            "Reserved 3",
+            "Open"
+          ],
+          "action": {
+            "label": "Open",
+            "route": "f62.order-picking"
+          }
+        },
+        {
+          "name": "ORD-119",
+          "cells": [
+            "ORD-119",
+            "Walk-in pickup",
+            {
+              "text": "Partial · 1 item unavailable",
+              "tone": "warning"
+            },
+            "Reserved 1 of 3",
+            "Open"
+          ],
+          "action": {
+            "label": "Open",
+            "route": "f62.order-partial"
+          }
+        },
+        {
+          "name": "ORD-120",
+          "cells": [
+            "ORD-120",
+            "Samir Nabil",
+            {
+              "text": "Ready for pickup",
+              "tone": "success"
+            },
+            "Reserved 2",
+            "Open"
+          ],
+          "action": {
+            "label": "Open",
+            "route": "f62.order-handover"
+          }
+        }
+      ],
+      "toasts": {
+        "handed": "Handover confirmed. ORD-120 is fulfilled.",
+        "partial": "Partial order confirmed. The unavailable item is not promised."
+      },
+      "sectionNav": "sales",
+      "sectionActive": "orders"
+    },
+    "picking": {
+      "type": "detail",
+      "title": "ORD-118 · Picking",
+      "crumbs": [
+        {
+          "label": "Customer orders",
+          "route": "f62.orders"
+        },
+        {
+          "label": "ORD-118"
+        }
+      ],
+      "card": "Lines",
+      "intro": "Reserved stock is held for this order and is not sold to another customer.",
+      "facts": [
+        [
+          "Fresh yogurt · YOG-1023",
+          "Ordered 3 · reserved 3 · picked 2"
+        ],
+        [
+          "Still water 1.5 L · W-310",
+          "Ordered 2 · reserved 2 · picked 2"
+        ],
+        [
+          "Stock status",
+          "Reserved stock is held for this order"
+        ]
+      ],
+      "primary": {
+        "label": "Confirm picked",
+        "route": "f62.order-handover"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f62.orders"
+        }
+      ]
+    },
+    "partial": {
+      "type": "detail",
+      "title": "ORD-119 · Partial",
+      "crumbs": [
+        {
+          "label": "Customer orders",
+          "route": "f62.orders"
+        },
+        {
+          "label": "ORD-119"
+        }
+      ],
+      "card": "Lines",
+      "intro": "One item is unavailable. The order cannot be promised more than the available stock.",
+      "banner": "Still water 1.5 L is unavailable: 0 units on the shelf. The order is not oversold.",
+      "facts": [
+        [
+          "Fresh yogurt · YOG-1023",
+          "Ordered 1 · reserved 1 · available"
+        ],
+        [
+          "Still water 1.5 L · W-310",
+          "Ordered 2 · reserved 0 · unavailable 2"
+        ]
+      ],
+      "toasts": {
+        "partial": "Partial order confirmed. The unavailable item is not promised."
+      },
+      "primary": {
+        "label": "Confirm partial order",
+        "route": "f62.orders",
+        "extraQuery": {
+          "toast": "partial"
+        }
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f62.orders"
+        }
+      ]
+    },
+    "handover": {
+      "type": "form",
+      "title": "Confirm handover · ORD-120",
+      "crumbs": [
+        {
+          "label": "Customer orders",
+          "route": "f62.orders"
+        },
+        {
+          "label": "ORD-120"
+        }
+      ],
+      "card": "Handover",
+      "fields": [
+        {
+          "id": "recipient",
+          "label": "Recipient name",
+          "kind": "input",
+          "rule": "required"
+        },
+        {
+          "id": "evidence",
+          "label": "Evidence (ID checked)",
+          "kind": "input",
+          "rule": "required"
+        }
+      ],
+      "text": "Check the recipient against the order before the handover. A failed delivery is recorded, not closed.",
+      "primary": {
+        "label": "Confirm handover",
+        "route": "f62.orders",
+        "needsValid": true,
+        "extraQuery": {
+          "toast": "handed"
+        }
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f62.orders"
+        }
+      ]
+    },
+    "failed": {
+      "type": "detail",
+      "title": "ORD-121 · Delivery failed",
+      "crumbs": [
+        {
+          "label": "Customer orders",
+          "route": "f62.orders"
+        },
+        {
+          "label": "ORD-121"
+        }
+      ],
+      "card": "Delivery",
+      "intro": "The delivery could not be completed.",
+      "banner": "Customer unavailable. The stock stays reserved for the next attempt.",
+      "facts": [
+        [
+          "Attempts",
+          "1"
+        ],
+        [
+          "Reserved stock",
+          "Held for the next attempt"
+        ],
+        [
+          "Order status",
+          "Delivery failed"
+        ]
+      ],
+      "primary": {
+        "label": "Reschedule delivery",
+        "route": "f62.orders"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f62.orders"
+        }
+      ]
+    }
+  }
+}

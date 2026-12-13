@@ -1,0 +1,84 @@
+{
+  "_note": "Dashboard (flow 11, Figma 27:69026). The needs-attention rows come from fixtures/expiry-queue.json, so the dashboard and the expiry queue show the same batches. The awaiting and loading states are designed. Reworked 24 Nov 2026 (UX audit): the four tiles use the section names and each links to its list; a sales strip (example figures) sits above them; the expired row adds Write off.",
+  "user": "Manager",
+  "branchName": "Al Olaya branch",
+  "title": "Dashboard",
+  "sub": "Al Olaya branch · 18 Oct 2026",
+  "metrics": {
+    "stock": {
+      "label": "Batches in stock",
+      "value": 10,
+      "route": "f2.view-inventory"
+    },
+    "expired": {
+      "label": "Expired",
+      "route": "f2.filter-expired-stock"
+    },
+    "expiring": {
+      "label": "Expiring soon",
+      "route": "f2.filter-at-risk-stock"
+    },
+    "missing": {
+      "label": "Missing expiry date",
+      "route": "f2.filter-missing-data"
+    }
+  },
+  "needsTitle": "Needs attention",
+  "groups": [
+    {
+      "status": "Expired",
+      "label": "Expired",
+      "viewAllSr": "expired batches"
+    },
+    {
+      "status": "Expiring soon",
+      "label": "Expiring soon",
+      "viewAllSr": "batches expiring soon"
+    },
+    {
+      "status": "Missing expiry date",
+      "label": "Missing expiry date",
+      "viewAllSr": "batches missing an expiry date"
+    }
+  ],
+  "viewAll": "View all",
+  "missingMeta": "Not recorded",
+  "nothingNeeded": {
+    "title": "Nothing needs attention",
+    "text": "No batch is expired, expiring soon or missing its expiry date."
+  },
+  "discountTitle": "Discount requests",
+  "nothingAwaiting": "Nothing awaiting approval",
+  "submittedText": "Submitted requests will appear here.",
+  "awaitingText": "request awaiting approval",
+  "awaitingPlural": "requests awaiting approval",
+  "viewDiscounts": "View discounts",
+  "reviewRequest": "Review request",
+  "stockTitle": "Keep stock up to date",
+  "addStock": "Add stock",
+  "addProduct": "Add product",
+  "loading": "Loading the dashboard…",
+  "tasksButton": "Tasks",
+  "handoversButton": "Handovers",
+  "salesTitle": "Today",
+  "sales": [
+    {
+      "label": "Sales today",
+      "value": "SAR 1,240.50",
+      "route": "f42.sales-home"
+    },
+    {
+      "label": "Orders today",
+      "value": "18",
+      "route": "f42.sales-home"
+    },
+    {
+      "label": "Cash",
+      "value": "1 register open",
+      "route": "f43.registers-home"
+    }
+  ],
+  "salesNote": "Example figures for the prototype.",
+  "writeOff": "Write off",
+  "writeOffRoute": "f40.loss-home"
+}

@@ -1,0 +1,664 @@
+{
+  "_note": "Locations (flow 23, group A: Figma frames 257:518010 to 257:597353 at 1440). Copy is the frames'. Stock is shown in units. The line 'Al Noor Markets · All assigned locations' under the title is kept as the branch line. Not built: the search field and the filter trigger; the open filter menu shows its three options as links under the table. Column labels are blank, as in flow25-a. Add location is off while a required field is empty (frame 257:518257 shows it on). Type is a text input with the value Warehouse, with no validation.",
+  "branch": "Al Noor Markets · All assigned locations",
+  "crumb": "All assigned locations",
+  "user": {
+    "name": "Manager",
+    "who": "Manager"
+  },
+  "screens": {
+    "f23aWarehouseBatch": {
+      "type": "detail",
+      "title": "Fresh yogurt · YOG-1023",
+      "crumbs": [
+        {
+          "label": "Warehouse stock",
+          "route": "f23.warehouse-stock"
+        },
+        {
+          "label": "Fresh yogurt · YOG-1023"
+        }
+      ],
+      "card": "Location overview",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Warehouse",
+          "Central warehouse"
+        ],
+        [
+          "Storage location",
+          "Cold room"
+        ],
+        [
+          "Available",
+          "48 units"
+        ],
+        [
+          "Held",
+          "0 units"
+        ],
+        [
+          "Expiry",
+          "23 Oct 2026"
+        ],
+        [
+          "Unit cost",
+          "SAR 2.50"
+        ]
+      ],
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f23.warehouse-stock"
+        }
+      ],
+      "primary": {
+        "label": "View storage locations",
+        "route": "f24.hierarchy-home"
+      }
+    },
+    "f23aLocationNew": {
+      "type": "form",
+      "title": "Add location",
+      "crumbs": [
+        {
+          "label": "Locations",
+          "route": "f23.locations-home"
+        },
+        {
+          "label": "Add location"
+        }
+      ],
+      "card": "Location information",
+      "fields": [
+        {
+          "kind": "input",
+          "id": "location-name",
+          "label": "Location name (required)",
+          "rule": "required",
+          "requiredError": "Enter a location name.",
+          "value": ""
+        },
+        {
+          "kind": "input",
+          "id": "location-code",
+          "label": "Location code (required)",
+          "rule": "required",
+          "requiredError": "Enter a unique code.",
+          "value": ""
+        },
+        {
+          "kind": "input",
+          "id": "location-type",
+          "label": "Type",
+          "rule": "none",
+          "value": "Warehouse"
+        },
+        {
+          "kind": "input",
+          "id": "location-city",
+          "label": "City",
+          "rule": "required",
+          "requiredError": "Enter the city.",
+          "value": ""
+        }
+      ],
+      "error": "Complete the required location information.",
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f23.locations-home"
+        }
+      ],
+      "primary": {
+        "label": "Add location",
+        "route": "f23.locations-saved",
+        "needsValid": true
+      }
+    },
+    "f23aLocationsList": {
+      "type": "list",
+      "title": "Locations",
+      "head": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "primary": {
+        "label": "Add new",
+        "route": "f23.a-location-new"
+      },
+      "rows": [
+        {
+          "name": "Central warehouse",
+          "cells": [
+            "Central warehouse",
+            "WH-001 · Riyadh",
+            "Active · Receiving, cold storage and inspection hold",
+            ""
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f23.warehouse-detail"
+          }
+        },
+        {
+          "name": "Al Olaya branch",
+          "cells": [
+            "Al Olaya branch",
+            "BR-001 · Riyadh",
+            "Active · Sales floor, backroom and registers",
+            ""
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f23.branch-olaya"
+          }
+        },
+        {
+          "name": "Al Malaz branch",
+          "cells": [
+            "Al Malaz branch",
+            "BR-002 · Riyadh",
+            "Active · Sales floor and backroom",
+            ""
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f23.branch-malaz"
+          }
+        },
+        {
+          "name": "Dammam branch",
+          "cells": [
+            "Dammam branch",
+            "BR-003 · Dammam",
+            "Active · Sales floor and backroom",
+            ""
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f23.branch-dammam"
+          }
+        }
+      ]
+    },
+    "f23aLocationsFilterList": {
+      "type": "list",
+      "title": "Locations",
+      "head": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "primary": {
+        "label": "Add new",
+        "route": "f23.a-location-new"
+      },
+      "rows": [
+        {
+          "name": "Central warehouse",
+          "cells": [
+            "Central warehouse",
+            "WH-001 · Riyadh",
+            "Active · Receiving, cold storage and inspection hold",
+            ""
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f23.warehouse-detail"
+          }
+        },
+        {
+          "name": "Al Olaya branch",
+          "cells": [
+            "Al Olaya branch",
+            "BR-001 · Riyadh",
+            "Active · Sales floor, backroom and registers",
+            ""
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f23.branch-olaya"
+          }
+        },
+        {
+          "name": "Al Malaz branch",
+          "cells": [
+            "Al Malaz branch",
+            "BR-002 · Riyadh",
+            "Active · Sales floor and backroom",
+            ""
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f23.branch-malaz"
+          }
+        },
+        {
+          "name": "Dammam branch",
+          "cells": [
+            "Dammam branch",
+            "BR-003 · Dammam",
+            "Active · Sales floor and backroom",
+            ""
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f23.branch-dammam"
+          }
+        }
+      ],
+      "links": [
+        {
+          "label": "All locations",
+          "route": "f23.locations-home",
+          "role": "nav",
+          "filter": "all"
+        },
+        {
+          "label": "Active",
+          "route": "f23.a-locations-active",
+          "role": "nav",
+          "filter": "active"
+        },
+        {
+          "label": "Archived",
+          "route": "f23.a-locations-archived",
+          "role": "nav",
+          "filter": "archived"
+        }
+      ],
+      "linksLabel": "Location status"
+    },
+    "f23aLocationsSavedList": {
+      "type": "list",
+      "title": "Locations",
+      "head": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "primary": {
+        "label": "Add new",
+        "route": "f23.a-location-new"
+      },
+      "rows": [
+        {
+          "name": "Central warehouse",
+          "cells": [
+            "Central warehouse",
+            "WH-001 · Riyadh",
+            "Active · Receiving, cold storage and inspection hold",
+            ""
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f23.warehouse-detail"
+          }
+        },
+        {
+          "name": "Al Olaya branch",
+          "cells": [
+            "Al Olaya branch",
+            "BR-001 · Riyadh",
+            "Active · Sales floor, backroom and registers",
+            ""
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f23.branch-olaya"
+          }
+        },
+        {
+          "name": "Al Malaz branch",
+          "cells": [
+            "Al Malaz branch",
+            "BR-002 · Riyadh",
+            "Active · Sales floor and backroom",
+            ""
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f23.branch-malaz"
+          }
+        },
+        {
+          "name": "Dammam branch",
+          "cells": [
+            "Dammam branch",
+            "BR-003 · Dammam",
+            "Active · Sales floor and backroom",
+            ""
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f23.branch-dammam"
+          }
+        },
+        {
+          "name": "Dammam warehouse",
+          "cells": [
+            "Dammam warehouse",
+            "WH-002 · Dammam",
+            "Active · No opening stock recorded",
+            ""
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f23.new-warehouse-detail"
+          }
+        }
+      ],
+      "toasts": {
+        "added": "Warehouse added"
+      }
+    },
+    "f23aLocationsSavedFilterList": {
+      "type": "list",
+      "title": "Locations",
+      "head": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "primary": {
+        "label": "Add new",
+        "route": "f23.a-location-new"
+      },
+      "rows": [
+        {
+          "name": "Central warehouse",
+          "cells": [
+            "Central warehouse",
+            "WH-001 · Riyadh",
+            "Active · Receiving, cold storage and inspection hold",
+            ""
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f23.warehouse-detail"
+          }
+        },
+        {
+          "name": "Al Olaya branch",
+          "cells": [
+            "Al Olaya branch",
+            "BR-001 · Riyadh",
+            "Active · Sales floor, backroom and registers",
+            ""
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f23.branch-olaya"
+          }
+        },
+        {
+          "name": "Al Malaz branch",
+          "cells": [
+            "Al Malaz branch",
+            "BR-002 · Riyadh",
+            "Active · Sales floor and backroom",
+            ""
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f23.branch-malaz"
+          }
+        },
+        {
+          "name": "Dammam branch",
+          "cells": [
+            "Dammam branch",
+            "BR-003 · Dammam",
+            "Active · Sales floor and backroom",
+            ""
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f23.branch-dammam"
+          }
+        },
+        {
+          "name": "Dammam warehouse",
+          "cells": [
+            "Dammam warehouse",
+            "WH-002 · Dammam",
+            "Active · No opening stock recorded",
+            ""
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f23.new-warehouse-detail"
+          }
+        }
+      ],
+      "links": [
+        {
+          "label": "All locations",
+          "route": "f23.locations-saved",
+          "role": "nav",
+          "filter": "all"
+        },
+        {
+          "label": "Active",
+          "route": "f23.a-locations-saved-active",
+          "role": "nav",
+          "filter": "active"
+        },
+        {
+          "label": "Archived",
+          "route": "f23.a-locations-saved-archived",
+          "role": "nav",
+          "filter": "archived"
+        }
+      ],
+      "toasts": {
+        "added": "Warehouse added"
+      },
+      "linksLabel": "Location status"
+    },
+    "f23aLocationsNoResults": {
+      "type": "detail",
+      "title": "Locations",
+      "crumbs": [],
+      "card": "No matching locations",
+      "intro": "Try another location name or clear the search.",
+      "facts": [
+        [
+          "Search",
+          "North depot"
+        ],
+        [
+          "Matches",
+          "0"
+        ]
+      ],
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f23.locations-home"
+        }
+      ],
+      "primary": {
+        "label": "Clear search",
+        "route": "f23.locations-home"
+      }
+    },
+    "f23aLocationsLoadError": {
+      "type": "detail",
+      "title": "Locations",
+      "crumbs": [],
+      "card": "Locations could not load",
+      "intro": "Check your connection and try again.",
+      "facts": [],
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f23.locations-home"
+        }
+      ],
+      "primary": {
+        "label": "Try again",
+        "route": "f23.locations-home"
+      }
+    },
+    "f23aLocationsArchived": {
+      "type": "detail",
+      "title": "Locations",
+      "crumbs": [],
+      "card": "No archived locations",
+      "intro": "Archived locations remain in your business history.",
+      "facts": [],
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f23.locations-home"
+        }
+      ],
+      "primary": {
+        "label": "Show all locations",
+        "route": "f23.locations-home"
+      }
+    },
+    "f23aLocationsSavedArchived": {
+      "type": "detail",
+      "title": "Locations",
+      "crumbs": [],
+      "card": "No archived locations",
+      "intro": "No archived locations match. Your newly added warehouse is still in the active list.",
+      "facts": [],
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f23.locations-saved"
+        }
+      ],
+      "primary": {
+        "label": "Show all locations",
+        "route": "f23.locations-saved"
+      }
+    },
+    "f23aLocationsSavedNoResults": {
+      "type": "detail",
+      "title": "Locations",
+      "crumbs": [],
+      "card": "No matching records",
+      "intro": "Try another name or clear the search to return to your current list.",
+      "facts": [
+        [
+          "Search",
+          "Unknown reference"
+        ],
+        [
+          "Matches",
+          "0"
+        ]
+      ],
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f23.locations-saved"
+        }
+      ],
+      "primary": {
+        "label": "Clear search",
+        "route": "f23.locations-saved"
+      }
+    },
+    "f23aLocationsActiveNoResults": {
+      "type": "detail",
+      "title": "Locations",
+      "crumbs": [],
+      "card": "No matching records",
+      "intro": "Try another name or clear the search to return to your current list.",
+      "facts": [
+        [
+          "Search",
+          "Unknown reference"
+        ],
+        [
+          "Matches",
+          "0"
+        ]
+      ],
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f23.a-locations-active"
+        }
+      ],
+      "primary": {
+        "label": "Clear search",
+        "route": "f23.a-locations-active"
+      }
+    },
+    "f23aLocationsSavedActiveNoResults": {
+      "type": "detail",
+      "title": "Locations",
+      "crumbs": [],
+      "card": "No matching records",
+      "intro": "Try another name or clear the search to return to your current list.",
+      "facts": [
+        [
+          "Search",
+          "Unknown reference"
+        ],
+        [
+          "Matches",
+          "0"
+        ]
+      ],
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f23.a-locations-saved-active"
+        }
+      ],
+      "primary": {
+        "label": "Clear search",
+        "route": "f23.a-locations-saved-active"
+      }
+    },
+    "f23aWarehouseStockNoResults": {
+      "type": "detail",
+      "title": "Warehouse stock",
+      "crumbs": [
+        {
+          "label": "Central warehouse",
+          "route": "f23.warehouse-detail"
+        },
+        {
+          "label": "Warehouse stock"
+        }
+      ],
+      "card": "No matching records",
+      "intro": "Try another name or clear the search to return to your current list.",
+      "facts": [
+        [
+          "Search",
+          "Unknown reference"
+        ],
+        [
+          "Matches",
+          "0"
+        ]
+      ],
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f23.warehouse-detail"
+        }
+      ],
+      "primary": {
+        "label": "Clear search",
+        "route": "f23.warehouse-stock"
+      }
+    }
+  }
+}

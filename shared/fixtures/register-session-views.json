@@ -1,0 +1,412 @@
+{
+  "_note": "Cashier register views (flow 46, Sales): the register before opening, while open, after the sale, after closing, and the cashier's account in each. Copied from 9 Figma frames (345:850602 to 345:852090 and 345:853913; see the scratchpad capture). The cashier's account shows her own sales only and no other employees' costs. The account's example email address is not copied. Designed on the shared designed-page engine.",
+  "branch": "Al Olaya · BR-001",
+  "crumb": "Al Olaya · RG-001",
+  "user": {
+    "name": "Mona Hassan Ali",
+    "who": "Cashier"
+  },
+  "screens": {
+    "before": {
+      "type": "detail",
+      "title": "Register session",
+      "crumbs": [
+        {
+          "label": "Register session",
+          "route": "f42.sales-home"
+        },
+        {
+          "label": "My register"
+        }
+      ],
+      "card": "My register",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Register",
+          "Front counter 01 · RG-001"
+        ],
+        [
+          "Session",
+          "None"
+        ],
+        [
+          "Status",
+          "Not open"
+        ],
+        [
+          "Opening float",
+          "Not recorded"
+        ],
+        [
+          "Cash balance",
+          "Not counted"
+        ],
+        [
+          "Attendance",
+          "Managed separately"
+        ]
+      ],
+      "primary": {
+        "label": "Open register",
+        "route": "f46.opening-ready"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f42.sales-home"
+        }
+      ]
+    },
+    "profileBefore": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f46.opening-ready"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "Cashier access",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Assigned location",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Register session",
+          "None · Not open"
+        ],
+        [
+          "Own sales",
+          "Allowed"
+        ],
+        [
+          "Other employees / costs",
+          "Not available"
+        ],
+        [
+          "Attendance",
+          "Separate from register sessions"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f42.sales-home"
+      }
+    },
+    "open": {
+      "type": "detail",
+      "title": "Register session",
+      "crumbs": [
+        {
+          "label": "Register session",
+          "route": "f42.sales-home"
+        },
+        {
+          "label": "My register"
+        }
+      ],
+      "card": "My register",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Register",
+          "Front counter 01 · RG-001"
+        ],
+        [
+          "Session",
+          "SES-024"
+        ],
+        [
+          "Status",
+          "Open"
+        ],
+        [
+          "Opening float",
+          "SAR 100.00"
+        ],
+        [
+          "Cash balance",
+          "SAR 100.00"
+        ],
+        [
+          "Attendance",
+          "Managed separately"
+        ]
+      ],
+      "primary": {
+        "label": "Checkout",
+        "route": "f44.checkout-two"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f42.sales-home"
+        }
+      ]
+    },
+    "profileOpen": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f46.opening-ready"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "Cashier access",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Assigned location",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Register session",
+          "SES-024 · Open"
+        ],
+        [
+          "Own sales",
+          "Allowed"
+        ],
+        [
+          "Other employees / costs",
+          "Not available"
+        ],
+        [
+          "Attendance",
+          "Separate from register sessions"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f42.sales-home"
+      }
+    },
+    "paid": {
+      "type": "detail",
+      "title": "Register session",
+      "crumbs": [
+        {
+          "label": "Register session",
+          "route": "f42.sales-home"
+        },
+        {
+          "label": "My register"
+        }
+      ],
+      "card": "My register",
+      "intro": "Review this record and its current status.",
+      "notice": "Sale S-023 recorded. Change due: SAR 8.50.",
+      "facts": [
+        [
+          "Branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Register",
+          "Front counter 01 · RG-001"
+        ],
+        [
+          "Session",
+          "SES-024"
+        ],
+        [
+          "Status",
+          "Open"
+        ],
+        [
+          "Opening float",
+          "SAR 100.00"
+        ],
+        [
+          "Cash balance",
+          "SAR 111.50"
+        ],
+        [
+          "Attendance",
+          "Managed separately"
+        ]
+      ],
+      "primary": {
+        "label": "Close register",
+        "route": "f46.closing-empty"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f42.sales-home"
+        }
+      ],
+      "links": [
+        {
+          "label": "My receipt",
+          "route": "f42.sale-receipt",
+          "role": "related"
+        },
+        {
+          "label": "Customer return",
+          "route": "f45.find-original",
+          "role": "related"
+        }
+      ]
+    },
+    "profilePaid": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f46.opening-ready"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "Cashier access",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Assigned location",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Register session",
+          "SES-024 · Open"
+        ],
+        [
+          "Own sales",
+          "Allowed"
+        ],
+        [
+          "Other employees / costs",
+          "Not available"
+        ],
+        [
+          "Attendance",
+          "Separate from register sessions"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f42.sales-home"
+      }
+    },
+    "profileClosed": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f46.opening-ready"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "Cashier access",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Assigned location",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Register session",
+          "SES-024 · Closed"
+        ],
+        [
+          "Own sales",
+          "Allowed"
+        ],
+        [
+          "Other employees / costs",
+          "Not available"
+        ],
+        [
+          "Attendance",
+          "Separate from register sessions"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f42.sales-home"
+      }
+    },
+    "race": {
+      "type": "detail",
+      "title": "Register session already open",
+      "crumbs": [
+        {
+          "label": "Register session",
+          "route": "f42.sales-home"
+        },
+        {
+          "label": "Resume your session"
+        }
+      ],
+      "card": "Resume your session",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Session",
+          "SES-024"
+        ],
+        [
+          "Register",
+          "RG-001 · Al Olaya"
+        ],
+        [
+          "Opening cash",
+          "SAR 100.00"
+        ],
+        [
+          "Duplicate opening",
+          "No additional float recorded"
+        ]
+      ],
+      "primary": {
+        "label": "Resume session",
+        "route": "f44.checkout-two"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f42.sales-home"
+        }
+      ]
+    }
+  }
+}

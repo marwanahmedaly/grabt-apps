@@ -1,0 +1,57 @@
+{
+  "_note": "Example customer and payment methods for the shop prototype. No account is created and no payment is taken. The card line shows a brand and example digits only.",
+  "customer": {
+    "name": "Example customer",
+    "initial": "E",
+    "phone": "0550000000",
+    "addresses": [
+      {
+        "id": "home",
+        "label": "Home",
+        "text": "Example address 1, Al Olaya",
+        "lat": 24.691,
+        "lng": 46.686
+      },
+      {
+        "id": "work",
+        "label": "Work",
+        "text": "Example address 2, Malaz",
+        "lat": 24.7179,
+        "lng": 46.7058
+      },
+      {
+        "id": "far",
+        "label": "Outside the example area",
+        "text": "Example address 3",
+        "lat": 24.8707,
+        "lng": 46.8837
+      }
+    ],
+    "selectedAddress": "home"
+  },
+  "methods": [
+    {
+      "id": "card",
+      "label": "Example card",
+      "detail": "Card ending 0000",
+      "default": true
+    },
+    {
+      "id": "wallet",
+      "label": "Example wallet",
+      "detail": "Balance not shown"
+    },
+    {
+      "id": "cash",
+      "label": "Cash at pickup",
+      "detail": "Pay when you collect",
+      "delivery": {
+        "label": "Cash at the door",
+        "detail": "Pay the driver"
+      }
+    }
+  ],
+  "favourites": [
+    "YOG-018"
+  ]
+}

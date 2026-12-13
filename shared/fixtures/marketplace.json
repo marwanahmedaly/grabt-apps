@@ -1,0 +1,22 @@
+{
+  "_note": "Marketplace listings (flow 64). A listing shows the picture, description, pickup window and quantity offered given at approval (flow 6), carried in the URL; without them it shows the batch's example. The placeholder picture is not a real product photo. Example data for the prototype: no live marketplace and no orders. A listing exists only for a batch with an approved discount, at its approved price (only approval publishes a price). The listing row is built from the batch and the rate in discount-shared.json. The commission is text only; no total in this prototype includes it. Source for the 5% commission: Discussion-Notes.md, Consumer marketplace. Only the Al Olaya branch is enrolled here.",
+  "branch": "Al Olaya branch",
+  "branchShort": "Al Olaya",
+  "user": "Manager",
+  "crumbs": [
+    {"label": "Discounts"},
+    {"label": "Marketplace listings"}
+  ],
+  "title": "Marketplace listings",
+  "sub": "Al Olaya branch · 18 Oct 2026",
+  "viewButton": "View discount",
+  "listedStatus": "Listed",
+  "listedTone": "success",
+  "summary": "{rate}% off · {price} per unit · Ends {expires}",
+  "commission": "Marketplace commission: 10% of each successful order’s value. Shown for information only; it is not in any figure on this page.",
+  "empty": {
+    "title": "Nothing is listed on the marketplace",
+    "text": "A discount can be listed when it is approved. Listed discounts appear here.",
+    "action": "Back to discounts"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "_note": "Shelf replenishment, source scanned (flow 37, Figma 296:599432 at 1440). The backroom source is scanned and the shelf A-01 scan is not yet made, so Review refill stays off. Counted in units; the frame's quantity label is corrected to units. Quantity: whole units from 1 to 24 (the free places on shelf A-01). The destination is a fixed shelf, shown as a fact. Differences kept: the frame has no helper line under the shelf scan, so none is shown; Cancel leads to the existing discard state (f37.refill-discard); the store manager name is the brief's example, not in the frame.",
+  "branch": "Al Noor Markets · Al Olaya branch",
+  "crumb": "Al Olaya · RG-001",
+  "user": {
+    "name": "Mona Hassan Ali",
+    "who": "Cashier"
+  },
+  "users": {
+    "store": {
+      "name": "Omar Khaled",
+      "who": "Store manager",
+      "crumb": "Al Olaya branch"
+    }
+  },
+  "screens": {
+    "f37aSourceScanned": {
+      "type": "form",
+      "as": "store",
+      "title": "Refill shelf",
+      "card": "Movement details",
+      "crumbs": [
+        {
+          "label": "Shelf replenishment",
+          "route": "f37.refill-detail"
+        },
+        {
+          "label": "Refill shelf"
+        }
+      ],
+      "fields": [
+        {
+          "id": "task",
+          "kind": "readonly",
+          "label": "Task",
+          "value": "REF-024"
+        },
+        {
+          "id": "productLot",
+          "kind": "readonly",
+          "label": "Product / batch",
+          "value": "Fresh yogurt · P-001 · YOG-1023"
+        },
+        {
+          "id": "source",
+          "kind": "readonly",
+          "label": "Source location",
+          "value": "Al Olaya backroom · BR-001/backroom"
+        },
+        {
+          "id": "destination",
+          "kind": "readonly",
+          "label": "Destination location",
+          "value": "Shelf A-01 · BR-001/floor/A/01"
+        },
+        {
+          "id": "qty",
+          "kind": "input",
+          "label": "Quantity (units)",
+          "rule": "count",
+          "value": "24",
+          "min": 1,
+          "max": 24,
+          "minError": "Enter a positive whole number of units.",
+          "maxError": "Shelf A-01 has only 24 free places."
+        },
+        {
+          "id": "src",
+          "kind": "input",
+          "label": "Scanned source code",
+          "rule": "required",
+          "value": "BR-001/backroom"
+        },
+        {
+          "id": "destScan",
+          "kind": "input",
+          "label": "Scanned destination code",
+          "rule": "required",
+          "value": ""
+        },
+        {
+          "id": "expiry",
+          "kind": "readonly",
+          "label": "Expiry",
+          "value": "23 Oct 2026"
+        }
+      ],
+      "primary": {
+        "label": "Review refill",
+        "route": "f37.refill-review",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f37.refill-discard",
+          "query": true
+        }
+      ]
+    }
+  }
+}

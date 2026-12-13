@@ -1,0 +1,2021 @@
+{
+  "_note": "Checkout views the cashier sees for flow 44 (rest of the frames): the basket with no lines, the add-product forms, the cash tender and its review, the card payment states, the cashier account and assigned stock views, and the register count with its discard question. Copied from 63 Figma frames (345:852337 to 383:458519; the menu-open add-product frame is not built, see the report). Rules kept: units for stock; a card payment retains its cash entry (SAR 20.00 or SAR 10.00) and is not collected; tax 15% in the basket total (2 units x SAR 5.00 = SAR 10.00, plus 15% tax, is SAR 11.50); stock adds up (physical less reserved is available; shelf plus backroom is the branch). A recalled lot cannot be sold; a free-text product field here does not enforce the menu. Shared screens keep one Back route each. Designed on the shared designed-page engine.",
+  "branch": "Al Olaya · BR-001",
+  "crumb": "Al Olaya · RG-001",
+  "user": {
+    "name": "Mona Hassan Ali",
+    "who": "Cashier"
+  },
+  "screens": {
+    "ckrCheckoutEmpty": {
+      "type": "detail",
+      "title": "Checkout",
+      "crumbs": [
+        {
+          "label": "Register session",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Checkout"
+        }
+      ],
+      "card": "Current sale",
+      "facts": [
+        [
+          "Register session",
+          "RG-001 · SES-024"
+        ],
+        [
+          "Cashier",
+          "Mona Hassan Ali"
+        ],
+        [
+          "Items",
+          "0"
+        ],
+        [
+          "Customer total",
+          "SAR 0.00"
+        ]
+      ],
+      "primary": {
+        "label": "Add product",
+        "route": "f44.ckr-checkout-add"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f42.sales-home"
+        }
+      ]
+    },
+    "ckrAddProduct": {
+      "type": "form",
+      "title": "Add product",
+      "crumbs": [
+        {
+          "label": "Register session",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Add product"
+        }
+      ],
+      "card": "Product and quantity",
+      "fields": [
+        {
+          "id": "product",
+          "kind": "input",
+          "rule": "required",
+          "label": "Product / lot",
+          "requiredError": "Choose a saleable product and lot."
+        },
+        {
+          "id": "qty",
+          "kind": "input",
+          "rule": "whole",
+          "label": "Quantity (units)",
+          "error": "Enter a quantity greater than zero.",
+          "requiredError": "Enter a quantity greater than zero."
+        }
+      ],
+      "primary": {
+        "label": "Add to basket",
+        "route": "f44.checkout-two",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f44.checkout-two"
+        }
+      ]
+    },
+    "ckrUpdateLine": {
+      "type": "form",
+      "title": "Add product",
+      "crumbs": [
+        {
+          "label": "Register session",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Add product"
+        }
+      ],
+      "card": "Product and quantity",
+      "fields": [
+        {
+          "id": "product",
+          "kind": "readonly",
+          "label": "Product / lot",
+          "value": "Fresh yogurt · YOG-1023"
+        },
+        {
+          "id": "qty",
+          "kind": "input",
+          "rule": "whole",
+          "label": "Quantity (units)",
+          "error": "Enter a quantity greater than zero.",
+          "requiredError": "Enter a quantity greater than zero."
+        }
+      ],
+      "primary": {
+        "label": "Update basket",
+        "route": "f44.checkout-two",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f44.checkout-two"
+        }
+      ]
+    },
+    "ckrCashTender": {
+      "type": "form",
+      "title": "Take payment",
+      "crumbs": [
+        {
+          "label": "Register session",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Take payment"
+        }
+      ],
+      "card": "Cash payment",
+      "fields": [
+        {
+          "id": "sale",
+          "kind": "readonly",
+          "label": "Sale reference",
+          "value": "S-023 · Draft"
+        },
+        {
+          "id": "due",
+          "kind": "readonly",
+          "label": "Amount due",
+          "value": "SAR 11.50"
+        },
+        {
+          "id": "method",
+          "kind": "readonly",
+          "label": "Payment method",
+          "value": "Cash"
+        },
+        {
+          "id": "tendered",
+          "kind": "input",
+          "rule": "money",
+          "label": "Cash tendered (SAR)",
+          "min": 11.5,
+          "minError": "Cash tendered must cover SAR 11.50."
+        }
+      ],
+      "primary": {
+        "label": "Review payment",
+        "route": "f44.ckr-cash-review",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Back to basket",
+          "route": "f44.checkout-two"
+        }
+      ]
+    },
+    "ckrCashReady": {
+      "type": "form",
+      "title": "Take payment",
+      "crumbs": [
+        {
+          "label": "Register session",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Take payment"
+        }
+      ],
+      "card": "Cash payment",
+      "fields": [
+        {
+          "id": "sale",
+          "kind": "readonly",
+          "label": "Sale reference",
+          "value": "S-023 · Draft"
+        },
+        {
+          "id": "due",
+          "kind": "readonly",
+          "label": "Amount due",
+          "value": "SAR 11.50"
+        },
+        {
+          "id": "method",
+          "kind": "readonly",
+          "label": "Payment method",
+          "value": "Cash"
+        },
+        {
+          "id": "tendered",
+          "kind": "input",
+          "rule": "money",
+          "label": "Cash tendered (SAR)",
+          "min": 11.5,
+          "minError": "Cash tendered must cover SAR 11.50."
+        }
+      ],
+      "primary": {
+        "label": "Review payment",
+        "route": "f44.ckr-cash-review",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Back to basket",
+          "route": "f44.checkout-two"
+        }
+      ],
+      "change": {
+        "from": "tendered",
+        "due": 11.5,
+        "label": "Change due"
+      }
+    },
+    "ckrCashReview": {
+      "type": "detail",
+      "title": "Review cash payment",
+      "crumbs": [
+        {
+          "label": "Register session",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Review cash payment"
+        }
+      ],
+      "card": "Confirm S-023",
+      "facts": [
+        [
+          "Register session",
+          "RG-001 · SES-024"
+        ],
+        [
+          "Cashier",
+          "Mona Hassan Ali"
+        ],
+        [
+          "Items",
+          "2 units · P-001 · YOG-1023"
+        ],
+        [
+          "Customer total",
+          "SAR 11.50"
+        ],
+        [
+          "Cash tendered",
+          "SAR 20.00"
+        ],
+        [
+          "Change to return",
+          "SAR 8.50"
+        ],
+        [
+          "Cash retained",
+          "SAR 11.50"
+        ],
+        [
+          "Stock effect after confirmation",
+          "−2 units · Shelf A-01"
+        ]
+      ],
+      "primary": {
+        "label": "Confirm cash sale",
+        "route": "f42.sale-receipt"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.ckr-cash-ready"
+        }
+      ]
+    },
+    "ckrCashUnknown": {
+      "type": "detail",
+      "title": "Check cash sale status",
+      "crumbs": [
+        {
+          "label": "Register session",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Check cash sale status"
+        }
+      ],
+      "card": "Sale confirmation unavailable",
+      "facts": [
+        [
+          "Sale reference",
+          "S-023"
+        ],
+        [
+          "Customer total",
+          "SAR 11.50"
+        ],
+        [
+          "Cash handed over",
+          "SAR 20.00"
+        ],
+        [
+          "Change due",
+          "SAR 8.50"
+        ],
+        [
+          "Status",
+          "Confirmation unknown"
+        ]
+      ],
+      "footnote": "Keep the same sale reference. Check its status before recording the payment again.",
+      "primary": {
+        "label": "Check sale status",
+        "route": "f42.sale-activity"
+      }
+    },
+    "ckrCardReadyTender": {
+      "type": "detail",
+      "title": "Card payment",
+      "crumbs": [],
+      "card": "Card payment",
+      "facts": [
+        [
+          "Sale / payment reference",
+          "S-023 · CARD-023"
+        ],
+        [
+          "Amount due",
+          "SAR 11.50 · Card"
+        ],
+        [
+          "Basket",
+          "2 units · P-001 · YOG-1023"
+        ],
+        [
+          "Payment status",
+          "Ready · No payment started"
+        ],
+        [
+          "Retained cash entry",
+          "SAR 20.00 · Not collected"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00 · Card does not add cash"
+        ],
+        [
+          "Stock handling",
+          "Reserve 2 before starting payment"
+        ],
+        [
+          "Register / terminal",
+          "RG-001 · SES-024 · Configured card terminal"
+        ]
+      ],
+      "intro": "Pay the full SAR 11.50 by card. The cash entry is retained for returning to cash; it is not collected or applied to this card payment.",
+      "primary": {
+        "label": "Start card payment",
+        "route": "f44.ckr-card-pending-tender"
+      },
+      "secondary": [
+        {
+          "label": "Back to cash",
+          "route": "f44.ckr-cash-ready"
+        }
+      ]
+    },
+    "ckrCardPendingTender": {
+      "type": "detail",
+      "title": "Waiting for terminal",
+      "crumbs": [],
+      "card": "Waiting for terminal",
+      "facts": [
+        [
+          "Sale / payment reference",
+          "S-023 · CARD-023"
+        ],
+        [
+          "Amount due",
+          "SAR 11.50 · Card"
+        ],
+        [
+          "Basket",
+          "2 units · P-001 · YOG-1023"
+        ],
+        [
+          "Payment status",
+          "Waiting for terminal result"
+        ],
+        [
+          "Retained cash entry",
+          "SAR 20.00 · Not collected"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00 · Card does not add cash"
+        ],
+        [
+          "Stock handling",
+          "RES-S023 · 2 units reserved; not issued"
+        ],
+        [
+          "Register / terminal",
+          "RG-001 · SES-024 · Configured card terminal"
+        ]
+      ],
+      "intro": "Payment CARD-023 is in progress. Keep the basket and reservation. Do not start another payment or hand over goods until the sale is confirmed.",
+      "primary": {
+        "label": "Check terminal status",
+        "disabled": true,
+        "reason": "The terminal check is not built yet."
+      }
+    },
+    "ckrCardUnknownTender": {
+      "type": "detail",
+      "title": "Check the terminal payment",
+      "crumbs": [],
+      "card": "Check the terminal payment",
+      "facts": [
+        [
+          "Sale / payment reference",
+          "S-023 · CARD-023"
+        ],
+        [
+          "Amount due",
+          "SAR 11.50 · Card"
+        ],
+        [
+          "Basket",
+          "2 units · P-001 · YOG-1023"
+        ],
+        [
+          "Payment status",
+          "Payment confirmation unknown"
+        ],
+        [
+          "Retained cash entry",
+          "SAR 20.00 · Not collected"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00 · Card does not add cash"
+        ],
+        [
+          "Stock handling",
+          "RES-S023 · Keep 2 reserved until result confirmed"
+        ],
+        [
+          "Register / terminal",
+          "RG-001 · SES-024 · Configured card terminal"
+        ]
+      ],
+      "footnote": "The terminal result is unknown. Check this payment reference before trying another method.",
+      "primary": {
+        "label": "Check payment status",
+        "route": "f44.ckr-card-pending-tender"
+      }
+    },
+    "ckrCardNochargeTender": {
+      "type": "detail",
+      "title": "No charge confirmed",
+      "crumbs": [],
+      "card": "No charge confirmed",
+      "facts": [
+        [
+          "Sale / payment reference",
+          "S-023 · CARD-023"
+        ],
+        [
+          "Amount due",
+          "SAR 11.50 · Card"
+        ],
+        [
+          "Basket",
+          "2 units · P-001 · YOG-1023"
+        ],
+        [
+          "Payment status",
+          "Declined · Confirmed not charged"
+        ],
+        [
+          "Retained cash entry",
+          "SAR 20.00 · Not collected"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00 · Card does not add cash"
+        ],
+        [
+          "Stock handling",
+          "RES-S023 released · No stock issued"
+        ],
+        [
+          "Register / terminal",
+          "RG-001 · SES-024 · Configured card terminal"
+        ]
+      ],
+      "intro": "The terminal confirmed a decline with no charge. The reservation is released and the two-unit basket is retained. You may return to cash payment.",
+      "primary": {
+        "label": "Return to cash payment",
+        "route": "f44.ckr-cash-ready"
+      }
+    },
+    "ckrCardReadyShort": {
+      "type": "detail",
+      "title": "Card payment",
+      "crumbs": [],
+      "card": "Card payment",
+      "facts": [
+        [
+          "Sale / payment reference",
+          "S-023 · CARD-023"
+        ],
+        [
+          "Amount due",
+          "SAR 11.50 · Card"
+        ],
+        [
+          "Basket",
+          "2 units · P-001 · YOG-1023"
+        ],
+        [
+          "Payment status",
+          "Ready · No payment started"
+        ],
+        [
+          "Retained cash entry",
+          "SAR 10.00 · Not collected"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00 · Card does not add cash"
+        ],
+        [
+          "Stock handling",
+          "Reserve 2 before starting payment"
+        ],
+        [
+          "Register / terminal",
+          "RG-001 · SES-024 · Configured card terminal"
+        ]
+      ],
+      "intro": "Pay the full SAR 11.50 by card. The cash entry is retained for returning to cash; it is not collected or applied to this card payment.",
+      "primary": {
+        "label": "Start card payment",
+        "route": "f44.ckr-card-pending-short"
+      },
+      "secondary": [
+        {
+          "label": "Back to cash",
+          "route": "f44.ckr-cash-short"
+        }
+      ]
+    },
+    "ckrCardPendingShort": {
+      "type": "detail",
+      "title": "Waiting for terminal",
+      "crumbs": [],
+      "card": "Waiting for terminal",
+      "facts": [
+        [
+          "Sale / payment reference",
+          "S-023 · CARD-023"
+        ],
+        [
+          "Amount due",
+          "SAR 11.50 · Card"
+        ],
+        [
+          "Basket",
+          "2 units · P-001 · YOG-1023"
+        ],
+        [
+          "Payment status",
+          "Waiting for terminal result"
+        ],
+        [
+          "Retained cash entry",
+          "SAR 10.00 · Not collected"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00 · Card does not add cash"
+        ],
+        [
+          "Stock handling",
+          "RES-S023 · 2 units reserved; not issued"
+        ],
+        [
+          "Register / terminal",
+          "RG-001 · SES-024 · Configured card terminal"
+        ]
+      ],
+      "intro": "Payment CARD-023 is in progress. Keep the basket and reservation. Do not start another payment or hand over goods until the sale is confirmed.",
+      "primary": {
+        "label": "Check terminal status",
+        "disabled": true,
+        "reason": "The terminal check is not built yet."
+      }
+    },
+    "ckrCardUnknownShort": {
+      "type": "detail",
+      "title": "Check the terminal payment",
+      "crumbs": [],
+      "card": "Check the terminal payment",
+      "facts": [
+        [
+          "Sale / payment reference",
+          "S-023 · CARD-023"
+        ],
+        [
+          "Amount due",
+          "SAR 11.50 · Card"
+        ],
+        [
+          "Basket",
+          "2 units · P-001 · YOG-1023"
+        ],
+        [
+          "Payment status",
+          "Payment confirmation unknown"
+        ],
+        [
+          "Retained cash entry",
+          "SAR 10.00 · Not collected"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00 · Card does not add cash"
+        ],
+        [
+          "Stock handling",
+          "RES-S023 · Keep 2 reserved until result confirmed"
+        ],
+        [
+          "Register / terminal",
+          "RG-001 · SES-024 · Configured card terminal"
+        ]
+      ],
+      "footnote": "The terminal result is unknown. Check this payment reference before trying another method.",
+      "primary": {
+        "label": "Check payment status",
+        "route": "f44.ckr-card-pending-short"
+      }
+    },
+    "ckrCardNochargeShort": {
+      "type": "detail",
+      "title": "No charge confirmed",
+      "crumbs": [],
+      "card": "No charge confirmed",
+      "facts": [
+        [
+          "Sale / payment reference",
+          "S-023 · CARD-023"
+        ],
+        [
+          "Amount due",
+          "SAR 11.50 · Card"
+        ],
+        [
+          "Basket",
+          "2 units · P-001 · YOG-1023"
+        ],
+        [
+          "Payment status",
+          "Declined · Confirmed not charged"
+        ],
+        [
+          "Retained cash entry",
+          "SAR 10.00 · Not collected"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00 · Card does not add cash"
+        ],
+        [
+          "Stock handling",
+          "RES-S023 released · No stock issued"
+        ],
+        [
+          "Register / terminal",
+          "RG-001 · SES-024 · Configured card terminal"
+        ]
+      ],
+      "intro": "The terminal confirmed a decline with no charge. The reservation is released and the two-unit basket is retained. You may return to cash payment.",
+      "primary": {
+        "label": "Return to cash payment",
+        "route": "f44.ckr-cash-short"
+      }
+    },
+    "ckrCardUnknownPaid": {
+      "type": "detail",
+      "title": "Check the terminal payment",
+      "crumbs": [],
+      "card": "Check the terminal payment",
+      "facts": [
+        [
+          "Sale / payment reference",
+          "S-023 · CARD-023"
+        ],
+        [
+          "Amount due",
+          "SAR 11.50 · Card"
+        ],
+        [
+          "Basket",
+          "2 units · P-001 · YOG-1023"
+        ],
+        [
+          "Payment status",
+          "Payment confirmation unknown"
+        ],
+        [
+          "Retained cash entry",
+          "No cash amount entered"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00 · Card does not add cash"
+        ],
+        [
+          "Stock handling",
+          "RES-S023 · Keep 2 reserved until result confirmed"
+        ],
+        [
+          "Register / terminal",
+          "RG-001 · SES-024 · Configured card terminal"
+        ]
+      ],
+      "footnote": "The terminal result is unknown. Check this payment reference before trying another method.",
+      "primary": {
+        "label": "Check payment status",
+        "route": "f44.pay-card-pending"
+      }
+    },
+    "ckrProfilePending": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned location",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024"
+        ],
+        [
+          "Own sales",
+          "Allowed"
+        ],
+        [
+          "Payment status",
+          "Waiting for terminal result"
+        ],
+        [
+          "Other employees / costs",
+          "Not available"
+        ],
+        [
+          "Cash draft",
+          "No cash amount entered"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.pay-card-pending"
+      }
+    },
+    "ckrProfileNocharge": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned location",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024"
+        ],
+        [
+          "Own sales",
+          "Allowed"
+        ],
+        [
+          "Payment status",
+          "Declined · Confirmed not charged"
+        ],
+        [
+          "Other employees / costs",
+          "Not available"
+        ],
+        [
+          "Cash draft",
+          "No cash amount entered"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.pay-card-nocharge"
+      }
+    },
+    "ckrProfileReadyTender": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned location",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024"
+        ],
+        [
+          "Own sales",
+          "Allowed"
+        ],
+        [
+          "Payment status",
+          "Ready · No payment started"
+        ],
+        [
+          "Other employees / costs",
+          "Not available"
+        ],
+        [
+          "Cash draft",
+          "SAR 20.00 · Not collected"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.ckr-card-ready-tender"
+      }
+    },
+    "ckrProfilePendingTender": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned location",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024"
+        ],
+        [
+          "Own sales",
+          "Allowed"
+        ],
+        [
+          "Payment status",
+          "Waiting for terminal result"
+        ],
+        [
+          "Other employees / costs",
+          "Not available"
+        ],
+        [
+          "Cash draft",
+          "SAR 20.00 · Not collected"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.ckr-card-pending-tender"
+      }
+    },
+    "ckrProfileUnknownTender": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned location",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024"
+        ],
+        [
+          "Own sales",
+          "Allowed"
+        ],
+        [
+          "Payment status",
+          "Payment confirmation unknown"
+        ],
+        [
+          "Other employees / costs",
+          "Not available"
+        ],
+        [
+          "Cash draft",
+          "SAR 20.00 · Not collected"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.ckr-card-unknown-tender"
+      }
+    },
+    "ckrProfileNochargeTender": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned location",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024"
+        ],
+        [
+          "Own sales",
+          "Allowed"
+        ],
+        [
+          "Payment status",
+          "Declined · Confirmed not charged"
+        ],
+        [
+          "Other employees / costs",
+          "Not available"
+        ],
+        [
+          "Cash draft",
+          "SAR 20.00 · Not collected"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.ckr-card-nocharge-tender"
+      }
+    },
+    "ckrProfileReadyShort": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned location",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024"
+        ],
+        [
+          "Own sales",
+          "Allowed"
+        ],
+        [
+          "Payment status",
+          "Ready · No payment started"
+        ],
+        [
+          "Other employees / costs",
+          "Not available"
+        ],
+        [
+          "Cash draft",
+          "SAR 10.00 · Not collected"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.ckr-card-ready-short"
+      }
+    },
+    "ckrProfilePendingShort": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned location",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024"
+        ],
+        [
+          "Own sales",
+          "Allowed"
+        ],
+        [
+          "Payment status",
+          "Waiting for terminal result"
+        ],
+        [
+          "Other employees / costs",
+          "Not available"
+        ],
+        [
+          "Cash draft",
+          "SAR 10.00 · Not collected"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.ckr-card-pending-short"
+      }
+    },
+    "ckrProfileUnknownShort": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned location",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024"
+        ],
+        [
+          "Own sales",
+          "Allowed"
+        ],
+        [
+          "Payment status",
+          "Payment confirmation unknown"
+        ],
+        [
+          "Other employees / costs",
+          "Not available"
+        ],
+        [
+          "Cash draft",
+          "SAR 10.00 · Not collected"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.ckr-card-unknown-short"
+      }
+    },
+    "ckrProfileNochargeShort": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned location",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024"
+        ],
+        [
+          "Own sales",
+          "Allowed"
+        ],
+        [
+          "Payment status",
+          "Declined · Confirmed not charged"
+        ],
+        [
+          "Other employees / costs",
+          "Not available"
+        ],
+        [
+          "Cash draft",
+          "SAR 10.00 · Not collected"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.ckr-card-nocharge-short"
+      }
+    },
+    "ckrProfilePaid": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned location",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024"
+        ],
+        [
+          "Own sales",
+          "Allowed"
+        ],
+        [
+          "Payment status",
+          "Paid · Sale S-023 recorded"
+        ],
+        [
+          "Other employees / costs",
+          "Not available"
+        ],
+        [
+          "Cash draft",
+          "None"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.pay-card-paid"
+      }
+    },
+    "ckrProfileClosed": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned location",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024"
+        ],
+        [
+          "Own sales",
+          "Allowed"
+        ],
+        [
+          "Payment status",
+          "Session closed"
+        ],
+        [
+          "Other employees / costs",
+          "Not available"
+        ],
+        [
+          "Cash draft",
+          "None"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.pay-card-closed"
+      }
+    },
+    "ckrProfileUnposted": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned location",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024"
+        ],
+        [
+          "Own sales",
+          "Allowed"
+        ],
+        [
+          "Payment status",
+          "Card paid · Sale confirmation unresolved"
+        ],
+        [
+          "Other employees / costs",
+          "Not available"
+        ],
+        [
+          "Cash draft",
+          "None"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.pay-card-unposted-record"
+      }
+    },
+    "ckrProfileReconcile": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned location",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024"
+        ],
+        [
+          "Own sales",
+          "Allowed"
+        ],
+        [
+          "Payment status",
+          "Sale reconciliation requested · REC-030"
+        ],
+        [
+          "Other employees / costs",
+          "Not available"
+        ],
+        [
+          "Cash draft",
+          "None"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.pay-card-reconcile-sale"
+      }
+    },
+    "ckrProfileProviderReconcile": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned location",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024"
+        ],
+        [
+          "Own sales",
+          "Allowed"
+        ],
+        [
+          "Payment status",
+          "Payment review requested · REC-029"
+        ],
+        [
+          "Other employees / costs",
+          "Not available"
+        ],
+        [
+          "Cash draft",
+          "None"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.pay-card-provider-reconcile"
+      }
+    },
+    "ckrProfileCardUnknown": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned location",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024"
+        ],
+        [
+          "Own sales",
+          "Allowed"
+        ],
+        [
+          "Payment status",
+          "Payment confirmation unknown"
+        ],
+        [
+          "Other employees / costs",
+          "Not available"
+        ],
+        [
+          "Cash draft",
+          "No cash amount entered"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.ckr-cp-unknown-paid"
+      }
+    },
+    "ckrProfileCash": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "Register session",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "Cashier access",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Location",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Unresolved transaction",
+          "S-023"
+        ],
+        [
+          "Payment status",
+          "Check required"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.ckr-cash-unknown"
+      }
+    },
+    "ckrStockReserved": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [],
+      "card": "Assigned stock",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026"
+        ],
+        [
+          "Location",
+          "Al Olaya · Shelf A-01"
+        ],
+        [
+          "Physical shelf quantity",
+          "24 units"
+        ],
+        [
+          "Reserved for this sale",
+          "2 units · RES-S023"
+        ],
+        [
+          "Available shelf quantity",
+          "22 units"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Branch physical stock",
+          "58 units"
+        ],
+        [
+          "Inventory authority",
+          "View only; no general move, count or release"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.checkout-two"
+      }
+    },
+    "ckrStockUnreserved": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [],
+      "card": "Assigned stock",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026"
+        ],
+        [
+          "Location",
+          "Al Olaya · Shelf A-01"
+        ],
+        [
+          "Physical shelf quantity",
+          "24 units"
+        ],
+        [
+          "Reserved for this sale",
+          "0 units"
+        ],
+        [
+          "Available shelf quantity",
+          "24 units"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Branch physical stock",
+          "58 units"
+        ],
+        [
+          "Inventory authority",
+          "View only; no general move, count or release"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.checkout-two"
+      }
+    },
+    "ckrStockIssued": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [],
+      "card": "Assigned stock",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026"
+        ],
+        [
+          "Location",
+          "Al Olaya · Shelf A-01"
+        ],
+        [
+          "Physical shelf quantity",
+          "22 units"
+        ],
+        [
+          "Reserved for this sale",
+          "0 units"
+        ],
+        [
+          "Available shelf quantity",
+          "22 units"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Branch physical stock",
+          "56 units"
+        ],
+        [
+          "Inventory authority",
+          "View only; no general move, count or release"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.checkout-two"
+      }
+    },
+    "ckrShelfBefore": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [],
+      "card": "Shelf availability",
+      "facts": [
+        [
+          "Location",
+          "Al Olaya · Shelf A-01"
+        ],
+        [
+          "Product",
+          "Fresh yogurt · P-001"
+        ],
+        [
+          "Lot",
+          "YOG-1023"
+        ],
+        [
+          "Saleable shelf quantity",
+          "24 units"
+        ],
+        [
+          "Expiry",
+          "24 Oct 2026"
+        ],
+        [
+          "Confirmed at",
+          "17 Oct 2026, 09:00"
+        ],
+        [
+          "Stock permissions",
+          "View only; no move, count or release"
+        ],
+        [
+          "Branch scope",
+          "BR-001 only"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.checkout-two"
+      }
+    },
+    "ckrShelfAfter": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [],
+      "card": "Shelf availability",
+      "facts": [
+        [
+          "Location",
+          "Al Olaya · Shelf A-01"
+        ],
+        [
+          "Product",
+          "Fresh yogurt · P-001"
+        ],
+        [
+          "Lot",
+          "YOG-1023"
+        ],
+        [
+          "Saleable shelf quantity",
+          "22 units"
+        ],
+        [
+          "Expiry",
+          "24 Oct 2026"
+        ],
+        [
+          "Confirmed at",
+          "17 Oct 2026, 10:00 · S-023"
+        ],
+        [
+          "Stock permissions",
+          "View only; no move, count or release"
+        ],
+        [
+          "Branch scope",
+          "BR-001 only"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.checkout-two"
+      }
+    },
+    "ckrStockCash": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [
+        {
+          "label": "Register session",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Assigned stock"
+        }
+      ],
+      "card": "Last confirmed shelf stock",
+      "facts": [
+        [
+          "Product",
+          "Fresh yogurt · P-001"
+        ],
+        [
+          "Lot",
+          "YOG-1023"
+        ],
+        [
+          "Location",
+          "Al Olaya · Shelf A-01"
+        ],
+        [
+          "Last confirmed stock",
+          "24 units · 17 Oct, 09:00"
+        ],
+        [
+          "Unresolved transaction",
+          "S-023"
+        ],
+        [
+          "Payment status",
+          "Check required before another sale"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.ckr-cash-unknown"
+      }
+    },
+    "ckrCloseCount": {
+      "type": "form",
+      "title": "Count closing cash",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Count closing cash"
+        }
+      ],
+      "card": "Count the cash in the drawer",
+      "fields": [
+        {
+          "id": "session",
+          "kind": "readonly",
+          "label": "Session",
+          "value": "RG-001 · SES-024"
+        },
+        {
+          "id": "cashier",
+          "kind": "readonly",
+          "label": "Cashier",
+          "value": "Mona Hassan Ali"
+        },
+        {
+          "id": "counted",
+          "kind": "input",
+          "rule": "money",
+          "label": "Counted cash (SAR)",
+          "requiredError": "Enter the counted cash."
+        }
+      ],
+      "primary": {
+        "label": "Review closing",
+        "route": "f44.ckr-cp-close-review",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f44.ckr-cp-close-discard",
+          "query": true
+        }
+      ],
+      "dialogs": {
+        "discard": {
+          "title": "Discard changes?",
+          "text": "Discard this closing count? The confirmed card sale and stock issue remain saved.",
+          "keep": {
+            "label": "Keep editing",
+            "route": "f44.ckr-cp-close-ready",
+            "query": true
+          },
+          "discard": {
+            "label": "Discard changes",
+            "route": "f44.pay-card-printed"
+          }
+        }
+      }
+    },
+    "ckrCloseReview": {
+      "type": "detail",
+      "title": "Review register closing",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Review register closing"
+        }
+      ],
+      "card": "Review register closing",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024"
+        ],
+        [
+          "Opening float",
+          "SAR 100.00"
+        ],
+        [
+          "Cash sales",
+          "SAR 0.00"
+        ],
+        [
+          "Card sales",
+          "SAR 11.50 · Excluded from drawer"
+        ],
+        [
+          "Other cash movements",
+          "SAR 0.00"
+        ],
+        [
+          "Expected cash",
+          "SAR 100.00"
+        ],
+        [
+          "Counted cash",
+          "SAR 100.00"
+        ],
+        [
+          "Difference",
+          "SAR 0.00"
+        ]
+      ],
+      "primary": {
+        "label": "Close register",
+        "route": "f44.pay-card-closed"
+      },
+      "secondary": [
+        {
+          "label": "Edit count",
+          "route": "f44.ckr-cp-close-ready"
+        }
+      ]
+    }
+  }
+}

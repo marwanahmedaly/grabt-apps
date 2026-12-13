@@ -1,0 +1,516 @@
+/* Generated from tokens.json. Do not edit by hand. */
+:root {
+  --color-orange: #FD5619;
+  --color-orangeHover: #E94A10;
+  --color-orangeInk: #B93608;
+  --color-orangeSoft: #FFF0E8;
+  --color-green: #127732;
+  --color-greenSoft: #EAF5EC;
+  --color-cream: #FDFAF5;
+  --color-white: #FFFFFF;
+  --color-ink: #111821;
+  --color-muted: #606B76;
+  /* The shop's Orders tab icon, grey as the reference's (measured (146, 144, 146) on the 21 s frame). */
+  --color-iconMuted: #929092;
+  --color-line: #DDE3E7;
+  --color-soft: #F4F6F7;
+  /* The round buttons over a store's hero picture: a flat light grey, not white (measured on the reference's 11.6 s frame, (238, 240, 242)). */
+  --color-heroButton: color-mix(in srgb, var(--color-ink) 6%, var(--color-cream));
+  /* The neutral grey of the location pill and the Reset chip in the reference's Groceries Pickup top (measured (241, 241, 243) at 21 s). */
+  --color-pillGrey: color-mix(in srgb, var(--color-ink) 5%, var(--color-cream));
+  /* The shop's fact circles, as the reference's (the mode of each circle at 11.6 s: the thumb teal, the clock and the bike amber). */
+  --color-factTeal: color-mix(in srgb, var(--color-green) 30%, var(--color-cream));
+  --color-factAmber: var(--color-yellow);
+  /* The grey picture band of the store's first two steps, neutral (measured on the video's flat grey at 10.25 s, light, and 10.5 s, darker). */
+  --color-placeholderLight: color-mix(in srgb, var(--color-ink) 8%, var(--color-cream));
+  --color-placeholderDark: color-mix(in srgb, var(--color-ink) 14%, var(--color-cream));
+  --color-placeholderDeep: color-mix(in srgb, var(--color-ink) 17%, var(--color-cream));
+  /* The Groceries loading picture, measured on the native frames (12 Nov 2026): the shell's light grey (2.63 s), the deeper grey of the head and
+     brand steps (3.38 to 3.55 s), and the back circle's paler grey. */
+  /* The shell's light grey at the opening's start, as the reference's (239, 238, 241) at 2.28 s (12 Nov 2026); it darkens to --color-shellDeep. */
+  --color-shellLight: color-mix(in srgb, var(--color-ink) 7%, var(--color-cream));
+  --color-shellDeep: color-mix(in srgb, var(--color-ink) 18%, var(--color-cream));
+  --color-shellBack: color-mix(in srgb, var(--color-ink) 6%, var(--color-cream));
+  --color-red: #B42318;
+  --color-redSoft: #FEEDEB;
+  --color-amber: #875B00;
+  --color-amberSoft: #FFF4D6;
+  --color-blue: #175CD3;
+  --color-blueSoft: #ECF3FF;
+  --color-disabled: #E7EAED;
+  --color-controlBorder: #7F8A95;
+  --color-orangePressed: #F16C35;
+  --color-orangePressedSoft: #FFE1CF;
+  --color-dangerHover: #951D14;
+  --color-dangerPressed: #851B12;
+  /* The palette red (AGENTS.md and tokens.json, color/tagRed), for the app outside the shop. */
+  --color-tagRed: #C5103A;
+  /* The shop's tag red (the -40% and Free tags): the palette red. Only the shop uses this name. */
+  --color-shopTagRed: var(--color-tagRed);
+  /* The local shops crate, in the palette: orange wood, darker slats and green cabbage. */
+  --color-crateWood: var(--color-orange);
+  --color-crateSlat: color-mix(in srgb, var(--color-orange) 70%, var(--color-ink));
+  --color-cabbage: var(--color-green);
+  /* The shop's status pill (the time in the status row): the palette red. */
+  --color-shopStatusRed: var(--color-tagRed);
+  /* The shop's text ink: the palette ink. */
+  --color-shopInk: var(--color-ink);
+  /* The mode boxes' border: a light tint of the palette ink on cream. */
+  --color-shopBoxBorder: color-mix(in srgb, var(--color-ink) 16%, var(--color-cream));
+  /* The offers map's ring (the radius around the address): the ink at a half tint, so it reads on the street map (flow 80). */
+  --color-shopMapRing: color-mix(in srgb, var(--color-ink) 55%, transparent);
+  --color-yellow: #FFB945;
+  --surface-canvas: var(--color-cream);
+  --surface-default: var(--color-white);
+  --surface-subtle: var(--color-soft);
+  --surface-hero-pill: color-mix(in srgb, var(--color-white) 40%, var(--color-orange));
+  --text-primary: var(--color-ink);
+  --text-secondary: var(--color-muted);
+  --text-action: var(--color-orangeInk);
+  --border-default: var(--color-line);
+  --action-primary: var(--color-orange);
+  /* Shop hierarchy (23 Nov 2026, PLAN-type-colour-hierarchy-20261123.md). Type: four weights (400 body and meta, 600 labels and names, 700 titles, prices and emphasis,
+     800 section headings and list titles) on seven sizes (12, 14, 16, 18, 20, 24, 28). Colour: orange is for the one primary action and the chosen option only;
+     progress and success are green; red is the discount rate tag and the promo code; ink is emphasis; grey is secondary. */
+  --action-progress: var(--color-green);
+  --weight-body: 400;
+  --weight-label: 600;
+  --weight-title: 700;
+  --weight-heading: 800;
+  --type-shop-card-title-size: 16px;
+  --type-shop-card-title-lh: 22px;
+  --type-shop-card-title-weight: 700;
+  --action-hover: var(--color-orangeHover);
+  --status-success: var(--color-green);
+  --status-warning: var(--color-amber);
+  --status-danger: var(--color-red);
+  --status-info: var(--color-blue);
+  --focus-ring: var(--color-blue);
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-96: 96px;
+  --radius-4: 4px;
+  --radius-8: 8px;
+  --radius-12: 12px;
+  --radius-16: 16px;
+  --radius-24: 24px;
+  --control-32: 32px;
+  /* The shop's chips, measured at 28 px high on the reference's 3.78 s frame (12 Nov 2026); the touch area stays 48 px. */
+  --control-28: 28px;
+  --control-40: 40px;
+  --control-42: 42px;
+  --control-48: 48px;
+  --device-width: 375px;
+  --device-height: 812px;
+  --device-corner: 40px;
+  --type-display-size: 56px;
+  --type-display-lh: 64px;
+  --type-display-family: "Manrope", system-ui, sans-serif;
+  --type-display-weight: 700;
+  --type-h1-size: 40px;
+  --type-h1-lh: 48px;
+  --type-h1-family: "Manrope", system-ui, sans-serif;
+  --type-h1-weight: 700;
+  --type-h2-size: 28px;
+  --type-h2-lh: 36px;
+  --type-h2-family: "Manrope", system-ui, sans-serif;
+  --type-h2-weight: 700;
+  --type-h3-size: 20px;
+  --type-h3-lh: 28px;
+  --type-h3-family: "Inter", system-ui, sans-serif;
+  --type-h3-weight: 600;
+  --type-metric-size: 32px;
+  --type-metric-lh: 40px;
+  --type-metric-family: "Inter", system-ui, sans-serif;
+  --type-metric-weight: 700;
+  --type-label-size: 14px;
+  --type-label-lh: 20px;
+  --type-label-family: "Inter", system-ui, sans-serif;
+  --type-label-weight: 600;
+  --type-label-small-size: 12px;
+  --type-label-small-lh: 18px;
+  --type-label-small-family: "Inter", system-ui, sans-serif;
+  --type-label-small-weight: 600;
+  --type-body-large-size: 16px;
+  --type-body-large-lh: 24px;
+  --type-body-large-family: "Inter", system-ui, sans-serif;
+  --type-body-large-weight: 400;
+  --type-body-size: 14px;
+  --type-body-lh: 22px;
+  --type-body-family: "Inter", system-ui, sans-serif;
+  --type-body-weight: 400;
+  --type-body-small-size: 12px;
+  --type-body-small-lh: 18px;
+  --type-body-small-family: "Inter", system-ui, sans-serif;
+  --type-body-small-weight: 400;
+  /* Shop type (11 Nov 2026, the reference app's sizes, measured from its frames): the customer app uses these roles, not the global ones. */
+  --type-shop-title-size: 24px;
+  --type-shop-title-lh: 30px;
+  --type-shop-title-family: "Manrope", system-ui, sans-serif;
+  --type-shop-title-weight: 700;
+  /* The product name and its unit on the item page (16 Nov 2026, owner's request): one size for both, a little above the shop title. */
+  --type-shop-item-name-size: 28px;
+  --type-shop-item-name-lh: 34px;
+  /* The list page title (Groceries): the reference's title is 119 px wide on its 3.5, 3.8 and 4.0 s frames, which 26 px at weight 800 with -0.5 px tracking matches (12 Nov 2026). Other shop titles keep the role above. */
+  --type-shop-list-title-size: 24px;
+  --type-shop-list-title-lh: 28px;
+  --type-shop-list-title-weight: 800;
+  --type-shop-list-title-tracking: -0.5px;
+  /* The store's name, as the reference's: its glyphs are wider at the same cap height, so weight 800 with 0.8 px tracking matches its width (12 Nov 2026). */
+  --type-shop-store-name-weight: 800;
+  --type-shop-store-name-tracking: 0.8px;
+  --type-shop-h2-size: 18px;
+  --type-shop-h2-lh: 24px;
+  --type-shop-h2-family: "Manrope", system-ui, sans-serif;
+  --type-shop-h2-weight: 800;
+  /* The heading's tracking: the reference's "Top sellers" is 98 px wide, the same heading at 800 with this tracking measures 97 (measured on the 11.6 s frame). */
+  --type-shop-h2-tracking: 0.2px;
+  --type-shop-section-tracking: 0.6px;
+  --type-shop-name-size: 14px;
+  --type-shop-name-lh: 20px;
+  --type-shop-name-family: "Inter", system-ui, sans-serif;
+  --type-shop-name-weight: 600;
+  /* The partner (brand) card's name: the reference's name is 133 px wide and heavier, which 700 weight with 0.4 px tracking matches on its 3.8 s frame (12 Nov 2026). Other names keep the role above. */
+  --type-shop-brand-name-weight: 700;
+  --type-shop-brand-name-tracking: 0.4px;
+  /* The shop chips (Groceries and Discover): 12 px at weight 600, as the reference's chip labels (Category's text is 56 px wide there, 12 Nov 2026). */
+  --type-shop-chip-size: 12px;
+  --type-shop-chip-lh: 16px;
+  --type-shop-chip-weight: 600;
+  /* The Groceries brand heading and its line, with the reference's spacing: "Top brands" is 103 px wide with 0.8 px tracking, and the line 147 px with 0.25 px (12 Nov 2026). */
+  --type-shop-h2-spaced-tracking: 0.8px;
+  --type-shop-status-spaced-tracking: 0.25px;
+  --type-shop-price-size: 14px;
+  --type-shop-price-lh: 20px;
+  --type-shop-price-family: "Manrope", system-ui, sans-serif;
+  --type-shop-price-weight: 700;
+  --type-shop-label-size: 14px;
+  --type-shop-label-lh: 18px;
+  --type-shop-label-family: "Inter", system-ui, sans-serif;
+  --type-shop-label-weight: 600;
+  --type-shop-body-size: 14px;
+  --type-shop-body-lh: 20px;
+  --type-shop-body-family: "Inter", system-ui, sans-serif;
+  --type-shop-body-weight: 400;
+  --type-shop-meta-size: 12px;
+  --type-shop-meta-lh: 16px;
+  --type-shop-note-lh: 13px;
+  --type-shop-meta-family: "Inter", system-ui, sans-serif;
+  --type-shop-meta-weight: 400;
+  /* The category labels (Groceries and Discover): 11 px at weight 600 matches the reference's label widths, Supermarket 68 px and Promotions 61 px (12 Nov 2026). */
+  --type-shop-cat-size: 12px;
+  --type-shop-cat-weight: 600;
+  /* The pickup card's meta line: the reference's "200m · 5-15 min" runs about 3 px wider than the same text at 0 tracking (12 Nov 2026). */
+  --type-shop-meta-pickup-tracking: 0.13px;
+  /* The Home partner row's heading ("save on top brands"): about 11 px in the reference (its text is 100 px wide; the name role's 14 px gives 130 px). Measured on the 0.5 s frame, 12 Nov 2026. */
+  --type-shop-brands-heading-size: 12px;
+  --type-shop-brands-heading-lh: 16px;
+  --type-shop-brands-heading-weight: 600;
+  /* The tab bar's labels, measured on the 0.5 s frame: "Discover" 45 px wide and "Home" 31 px (ours were 51 and 34 at 12 px), so 10.5 px; the current tab is bolder. */
+  --type-shop-tabbar-size: 12px;
+  --type-shop-tabbar-lh: 13px;
+  --type-shop-tabbar-weight: 400;
+  --type-shop-tabbar-current-weight: 700;
+  /* The store's facts under the icons ("100% (12)", "30-50 min"): 10.5 px, measured on the reference's 11.5 s frame ("100% (12)" is 48 px wide there, 61 px at 13 px). */
+  --type-shop-fact-size: 12px;
+  --type-shop-fact-lh: 16px;
+  --type-shop-fact-weight: 600;
+  /* The tab bar's dot (Discover, Profile): the palette green. */
+  --color-shopDot: var(--color-green);
+  /* The store grid's two-line names (measured on the reference's 31 s frame, 11 Nov 2026: the lines sit 17.6 px apart). */
+  --type-shop-grid-name-lh: 17.5px;
+  /* The store's tab labels, measured on the 27 and 31.2 s frames (11 Nov 2026): at regular weight the reference's words are wider than ours (Promotions 77 against our 72 native px), so the tracking is +0.25px; the current tab's word matches at +0.25px. */
+  --type-shop-tab-tracking: 0.25px;
+  --type-shop-tab-current-tracking: 0.25px;
+  /* Tags (the -10% and Free tags), measured on the reference's 27 and 28 s frames (-10% tag 34 by 17 native px, its text 26 by 8) and its 4.5 s frame (Free tag 48 to 49 by 17 to 18, its text 39 by 11), 11 Nov 2026: 10.5px text on a 13px line, 2px padding top and bottom, 4px each side. */
+  --type-shop-tag-size: 12px;
+  --type-shop-tag-lh: 13px;
+  /* The cart count and the sponsored label keep their former size (they are not tags in the reference). */
+  --type-shop-badge-size: 12px;
+  --type-shop-badge-lh: 16px;
+  --type-shop-tag-family: "Inter", system-ui, sans-serif;
+  --type-shop-tag-weight: 700;
+  /* Home welcome headline, measured on the reference's 0.5 s frame (11 Nov 2026): the first line is 188 px wide and its top is 25 px below the pill's; at 19.5px on a 24.5px line ours measures 189 px wide, 1 px lower. */
+  --type-shop-welcome-size: 20px;
+  --type-shop-welcome-lh: 26px;
+  --type-shop-welcome-family: "Manrope", system-ui, sans-serif;
+  --type-shop-welcome-weight: 700;
+  /* The banner title (the welcome gift on Groceries and Discover): 19 px at weight 800, as the reference's title (its width and stem, 8.3 s frame). */
+  --type-shop-banner-title-size: 20px;
+  --type-shop-banner-title-weight: 800;
+}
+
+/* Web-only tokens (6 Nov 2026). Not Figma variables yet.
+   Each one is a value the web build needs that the Figma variable set does not hold.
+   Reconcile with the design system before the next area; see PHASE0-STATUS-20261106.md. */
+:root {
+  --border-width: 1px;
+  --stroke-width: 2px;
+  /* The light shadow under a sticky chip row once the list has scrolled under the top bar (the reference's). */
+  --shadow-chip: 0 2px 8px rgba(17, 24, 33, 0.12);
+  /* The slide between shop pages (areas/shop/shop.css): the reference's screen change, measured on the video frames at 0.04 s steps, runs
+     about 0.36 s in each direction (checklist row 60). */
+  --motion-page: 360ms;
+  /* The slide's easing: a slow start, the fastest move in the middle and a slow stop, as the measured frames show. */
+  --motion-ease-page: cubic-bezier(0.4, 0, 0.2, 1);
+  /* The circle that opens a screen from a tapped Home category (the reference's Groceries tap): it grows from the icon in about 0.12 s
+     (frames at 0.02 s: visible at 2.16 to 2.18 s, complete by 2.26 to 2.28 s). */
+  --motion-reveal: 120ms;
+  /* The store's opening, as the reference's timed steps (measured on the native frames, 11 Nov 2026): the grey band with the chevron from the
+     slide's end (10.0 s) to 10.45 s; the darker band with the header icons to 10.7 s; the content step to 11.05 s, when the loaded layer has
+     faded in over the grey backdrop (linear, 350 ms from 10.70 s). */
+  --motion-store-open: 450ms;
+  --motion-store-band: 250ms;
+  --motion-store-content: 350ms;
+  /* The product photos fade in after the store loads (measured at 11.04 to 11.5 s on two patches): 375 ms on the same curve for all; the grid starts with
+     the store (0 ms), and the product rows start 90 ms later (their patch fits 11.14 s). */
+  --motion-store-arrive: 375ms;
+  --motion-store-arrive-delay: 0ms;
+  --motion-store-arrive-row-delay: 90ms;
+  --motion-ease-arrive: cubic-bezier(0.45, 0, 0.5, 1);
+  /* A late picture (the video's bag placeholder): it shows the placeholder for this long once its tile is in view, then fades in
+     (the video's four-pack: placeholder at 27.0 s, picture at 28.0 s; the chunky monkey: placeholder at 31.0 s, picture by 31.5 s). */
+  --motion-store-photo-wait: 1000ms;
+  /* The Pickup list's loading step, as the video shows it (11 Nov 2026, 0.05 s samples and the frames at 19.9 and 20.15 s): the chip turns on at
+     19.30 s; the grey photos hold their light grey to about 19.55 s, then darken to the list's deep grey by 20.15 s; the list shows at 20.20 s. */
+  --motion-pickup-loading: 900ms;
+  /* The Groceries opening, as the reference's timed steps (native frames 2.15 to 3.70 s, 12 Nov 2026): the shell holds to 3.36 s, the head step
+     (header, labels, grey cards) to 3.49 s, the brand step (chips, Top brands, blank logos) to 3.54 s, the icon step (icons, logos) to 3.57 s, and
+     the chips fade in from the brand step to about 3.70 s. */
+  --motion-groceries-shell: 1080ms;
+  /* The opening's steps, retuned to the reference's step starts (12 Nov 2026): the shell holds 1080 ms; the head (title and category labels) 106 ms; the brands (names, blank logos) 25 ms; the category icons 15 ms; the logos 78 ms, then the loaded list (its chips finish their fade). */
+  --motion-groceries-head: 106ms;
+  --motion-groceries-brands: 25ms;
+  --motion-groceries-icons: 15ms;
+  --motion-groceries-logos: 78ms;
+  /* The chips fade from the brand step's start over 200 ms, from 0.13 to solid, on one curve (fitted to the reference's chip text at 3.50 to 3.70 s:
+     progress 0.23, 0.41, 0.74 and 0.92 at 50, 80, 130 and 170 ms). Each re-render of the opening carries the fade on from the element it replaces. */
+  --motion-groceries-chip: 200ms;
+  --motion-ease-chip: cubic-bezier(0.5, 0.38, 0.54, 0.8);
+  /* The shell's grey darkens from the light grey to the deep grey over the shell's step (the reference's 2.28 to 3.23 s, ease-in-out). */
+  --motion-groceries-shell-darken: 950ms;
+  --motion-ease-shell: cubic-bezier(0.42, 0, 0.58, 1);
+  --size-2: 2px;
+  --size-3: 3px;
+  --size-5: 5px;
+  --size-7: 7px;
+  --size-9: 9px;
+  --size-12: 12px;
+  --size-13: 13px;
+  --size-14: 14px;
+  /* The search field's magnifier: the reference's is 16 px across (21 px box, 12 Nov 2026). */
+  --size-21: 21px;
+  --size-134: 134px;
+  --size-icon: 20px;
+  --size-28: 28px;
+  --size-30: 30px;
+  --size-34: 34px;
+  --size-36: 36px;
+  --size-40: 40px;
+  --size-44: 44px;
+  --size-160: 160px;
+  --size-240: 240px;
+  --size-280: 280px;
+  /* The store card's width in the Your local shops row (the reference's card, measured on the 17.2 s frame: 283). */
+  --size-283: 283px;
+  /* The store's named scroll state (view.scroll): the section heading's box top sits this far below the device's top, as the reference's 27 s frame (the
+     Customise heading's ink at 279 to 296 px of the 384 px frame). Calibrated in the checklist. */
+  --shop-section-reveal: 273px;
+  /* The tabs-aligned heading (view.align tabs): its box top sits this far from the pinned tab row's bottom edge. The 2 px shift was measured
+     on the reference's 31 s frame (12 Nov 2026); the section's content is now the swapped store's, the layout is unchanged. */
+  --shop-reveal-tabs-shift: -2px;
+  /* The other named scroll states (view.reveal names one of these; the element's box top sits at this height from the device's top). Each is a
+     measured heading ink top less 6 px on the reference frame named: the store states at 13 to 16 s (the swapped store, route ids unchanged), the
+     Groceries local shops at 8 and 9 s, and the Pickup card at 22 s. */
+  --shop-reveal-tempo-13: 328px;
+  --shop-reveal-tempo-14: 444px;
+  --shop-reveal-tempo-15: 209px;
+  --shop-reveal-tempo-16: 322px;
+  --shop-reveal-local-8: 475px;
+  --shop-reveal-local-9: 161px;
+  --shop-reveal-pickup-22: 349px;
+  /* The Discover Filter panel (its state is open, view.panel filter; our own layout, not a reference frame): the panel's box top sits 24 px under
+     the pinned chip row, whose bottom edge is 208 px from the device's top (13 Nov 2026). */
+  --shop-reveal-filter: 232px;
+  /* The gap between the row's cards (the reference's, measured on the 17.2 s frame: about 10). */
+  --size-10: 10px;
+  --size-293: 293px;
+  --size-360: 360px;
+  --size-480: 480px;
+  --size-528: 528px;
+  --size-560: 560px;
+  --size-600: 600px;
+  --layout-sidebar: 224px;
+  --layout-topbar: 68px;
+  --layout-brand-h: 80px;
+  --layout-gutter: 36px;
+  /* Measured in Figma, Inventory frame 4:6957 (6 Nov 2026). */
+  --space-20: 20px;
+  --size-176: 176px;
+  --layout-topbar-start: 28px;
+  --layout-topbar-end: 16px;
+  --layout-header-inset: 63px;
+  --layout-form-top: 18px;
+  --layout-form-col-gap: 38px;
+  --layout-footer-inset: 114px;
+  --layout-footer-inset-narrow: 95px;
+  --layout-detail-action-inset: 119px;
+  --layout-units-topbar-inset: 139px;
+  --logo-frame-w: 176px;
+  --logo-frame-h: 71px;
+  --logo-left: -20.35px;
+  --logo-top: -26.17px;
+  --logo-width: 216.95px;
+  --logo-height: 122.08px;
+  /* Shop redesign (11 Nov 2026): round category icons, round item thumbnails, item card pictures and horizontal pick-up tiles. */
+  --size-56: 56px;
+  --size-72: 72px;
+  /* Home (measured on the reference's 1.0 s and 24.5 s frames): the hub's round picture, the hub's column, the partner tile. */
+  --size-54: 54px;
+  --size-63: 63px;
+  --size-86: 86px;
+  /* Top brands (Groceries): a card 268 wide, its column 8 px from the next, the row starting 13 px in (the reference's measured card). */
+  --size-268: 268px;
+  --size-52: 52px;
+  --size-80: 80px;
+  --size-90: 90px;
+  --size-100: 100px;
+  --size-120: 120px;
+  /* The store card's picture (the reference's Your local shops cards, measured on the 17.2 s frame: 140 to 141 high, both the row card and the sponsored card). */
+  --size-140: 140px;
+  --size-15: 15px;
+  --size-96: 96px;
+  --size-128: 128px;
+  --size-271: 271px;
+  --size-6: 6px;
+  --size-200: 200px;
+  /* The Groceries loading picture's measured sizes (the reference's shell at 2.63 s and its head step at 3.38 s, in the 384 px frame, 12 Nov 2026). */
+  --size-1: 1px;
+  --size-19: 19px;
+  --size-37: 37px;
+  --size-57: 57px;
+  /* The Top brands card: 272 wide and 84 high on the reference's 3.78 s frame (12 Nov 2026). */
+  --size-272: 272px;
+  --size-84: 84px;
+  --size-117: 117px;
+  --size-145: 145px;
+  --size-146: 146px;
+  --size-174: 174px;
+  --radius-badge: 10px;
+  --shadow-menu: 0 8px 24px rgba(17, 24, 33, 0.12);
+  --scrim: rgba(17, 24, 33, 0.4);
+  /* The customer shop's canvas: the palette cream, as the rest of the app. */
+  --surface-shop-canvas: var(--color-cream);
+  /* The product and basket sheet, its sticky tabs and the top bar once scrolled: the canvas cream, so the white cards on it stand out. */
+  --surface-shop-sheet: var(--surface-shop-canvas);
+  /* The shop search field's fill: a light tint of the palette ink on cream. */
+  --surface-shop-search: color-mix(in srgb, var(--color-ink) 6%, var(--color-cream));
+  /* The shop chip fill: a light tint of the palette ink on cream. */
+  --surface-shop-chip: color-mix(in srgb, var(--color-ink) 6%, var(--color-cream));
+  /* The chip row's fade: the reference's chip text is about 0.13 of its ink at 3.50 s and solid by 3.70 s; the fade is linear from that start (12 Nov 2026). */
+  --opacity-shop-chip-start: 0.13;
+  /* The soft shadow under a shop brand card: the reference's cards have no border, and the shadow reads about 10 px below the card (12 Nov 2026). */
+  --shadow-brand-card: 0 2px 10px rgba(17, 24, 33, 0.08);
+}
+
+/* The retailer app's look (approved by the owner, 26 Nov 2026): cream, white, one orange, warm greys and room to breathe.
+   Used by retailer.css. The customer shop (body.shop-page) keeps the tokens above. */
+body:not(.shop-page) {
+  --color-ink: #241D18;
+  --color-muted: #766B61;
+  --color-line: #E6DCD0;
+  --color-soft: #F7F0E7;
+  --color-controlBorder: #968B80;
+  --color-disabled: #EFE8DF;
+  --color-amber: var(--color-orangeInk);
+  --color-amberSoft: var(--color-orangeSoft);
+  --color-blue: var(--color-muted);
+  --color-blueSoft: var(--color-soft);
+  --text-primary: var(--color-ink);
+  --text-secondary: var(--color-muted);
+  --border-default: var(--color-line);
+  --surface-subtle: var(--color-soft);
+  --status-warning: var(--color-orangeInk);
+  --status-info: var(--color-ink);
+  --focus-ring: var(--color-orange);
+  --shadow-menu: 0 16px 40px rgba(36, 29, 24, 0.14);
+  --scrim: rgba(36, 29, 24, 0.4);
+  --rt-hairline: #F1EAE1;
+  --rt-orange-tint: #FFD9C6;
+  --rt-edge: #E6DCD0;
+  --rt-field-ring: #968B80;
+  --rt-shadow: 0 1px 2px rgba(36, 29, 24, 0.03), 0 8px 24px rgba(36, 29, 24, 0.04);
+  --rt-gap: 40px;
+  --rt-gutter: 40px;
+  --rt-radius: 20px;
+  --rt-radius-field: 12px;
+  --rt-pill: 999px;
+  --rt-control: 44px;
+  --rt-control-s: 36px;
+  --rt-row: 72px;
+  --rt-page: 1520px;
+  --rt-side: 248px;
+  --rt-logo: 0.7;
+  --rt-dot: 8px;
+  --rt-tabbar: 64px;
+  --rt-chart: 176px;
+  --rt-bar: 28px;
+  --rt-kebab: 1.4px;
+  --rt-form: 760px;
+  --rt-summary: 296px;
+  --rt-option: 160px;
+  --rt-intro: 264px;
+  --rt-search: 296px;
+  --rt-part: 176px;
+  --rt-photo: 64px;
+  --rt-thumb: 44px;
+  --rt-row-s: 68px;
+  --rt-pop: 232px;
+  --rt-pop-height: 396px; /* a long menu scrolls after this height */
+  --rt-ask: 400px;
+  --rt-icon: 20px;
+  --rt-icon-s: 16px;
+  --rt-bar-split: 12px;
+  --rt-bar-value: 96px;
+  --rt-meter: 6px;
+  --rt-prev: #DCD0C2; /* a chart's earlier period */
+  --rt-dark: #8A7E73;
+  /* Icons drawn as masks, so they take the text colour: the search glass and the clear cross of a search field. */
+  --rt-mask-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E");
+  --rt-mask-cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 4l8 8M12 4l-8 8' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  --layout-sidebar: var(--rt-side);
+  --radius-8: 12px;
+  --radius-12: 20px;
+  --type-h2-size: 32px;
+  --type-h2-lh: 40px;
+  --type-h3-size: 18px;
+  --type-h3-lh: 26px;
+  --type-h3-family: "Manrope", system-ui, sans-serif;
+  --type-h3-weight: 700;
+  --type-metric-size: 28px;
+  --type-metric-lh: 36px;
+  --type-metric-family: "Manrope", system-ui, sans-serif;
+  --type-label-small-size: 13px;
+  --type-label-small-lh: 20px;
+  --type-body-small-size: 13px;
+  --type-body-small-lh: 20px;
+}
+@media (max-width: 600px) {
+  body:not(.shop-page) {
+    --rt-gap: 24px;
+    --rt-gutter: 20px;
+    --rt-control: 48px;
+    --rt-control-s: 48px;
+    --rt-logo: 0.5;
+    --type-h2-size: 26px;
+    --type-h2-lh: 34px;
+    --type-metric-size: 22px;
+    --type-metric-lh: 30px;
+  }
+}

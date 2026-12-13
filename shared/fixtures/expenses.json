@@ -1,0 +1,238 @@
+{
+  "branch": "Al Olaya · BR-001",
+  "crumb": "Al Olaya · RG-001",
+  "user": {
+    "name": "Rana Adel",
+    "who": "Accountant"
+  },
+  "_note": "Expenses (flow 57, Finance). Designed from the plan's rules, not from Figma (no frames). Rules: an expense needs an amount, a category and a reason; it needs its receipt as evidence; duplicates and missing evidence are reviewed; a cash payout is separate from the expense and needs a cash count. A returned expense is edited and resubmitted; it is not deleted.",
+  "screens": {
+    "list": {
+      "type": "list",
+      "title": "Expenses",
+      "sub": "Al Olaya branch · this month",
+      "head": [
+        "Expense",
+        "Category",
+        "Status",
+        "Amount",
+        "Action"
+      ],
+      "rows": [
+        {
+          "name": "EXP-041",
+          "cells": [
+            "EXP-041",
+            "Cleaning supplies",
+            "Submitted",
+            "SAR 85.00",
+            "Open"
+          ],
+          "action": {
+            "label": "Open",
+            "route": "f57.expense-submitted"
+          }
+        },
+        {
+          "name": "EXP-042",
+          "cells": [
+            "EXP-042",
+            "Delivery taxi",
+            "Returned",
+            "SAR 40.00",
+            "Open"
+          ],
+          "action": {
+            "label": "Open",
+            "route": "f57.expense-returned"
+          }
+        },
+        {
+          "name": "EXP-043",
+          "cells": [
+            "EXP-043",
+            "Shelf labels",
+            "Paid",
+            "SAR 120.00",
+            "Open"
+          ],
+          "action": {
+            "label": "Open",
+            "route": "f57.expense-paid"
+          }
+        }
+      ],
+      "toasts": {
+        "submitted": "Expense submitted for review."
+      },
+      "sectionNav": "finance",
+      "sectionActive": "expenses"
+    },
+    "form": {
+      "type": "form",
+      "title": "New expense",
+      "crumbs": [
+        {
+          "label": "Expenses",
+          "route": "f57.expenses"
+        },
+        {
+          "label": "New expense"
+        }
+      ],
+      "card": "Expense details",
+      "fields": [
+        {
+          "id": "amount",
+          "label": "Amount (SAR)",
+          "kind": "input",
+          "rule": "money"
+        },
+        {
+          "id": "category",
+          "label": "Category",
+          "kind": "input",
+          "rule": "required"
+        },
+        {
+          "id": "reason",
+          "label": "Reason",
+          "kind": "input",
+          "rule": "required"
+        },
+        {
+          "id": "receipt",
+          "label": "Receipt number",
+          "kind": "input",
+          "rule": "required"
+        }
+      ],
+      "text": "The receipt is the evidence. A duplicate receipt number is reviewed before payment.",
+      "primary": {
+        "label": "Submit expense",
+        "route": "f57.expenses",
+        "needsValid": true,
+        "extraQuery": {
+          "toast": "submitted"
+        }
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f57.expenses"
+        }
+      ]
+    },
+    "submitted": {
+      "type": "detail",
+      "title": "EXP-041 · Cleaning supplies",
+      "crumbs": [
+        {
+          "label": "Expenses",
+          "route": "f57.expenses"
+        },
+        {
+          "label": "EXP-041"
+        }
+      ],
+      "card": "Expense",
+      "intro": "Submitted for review. Payment is separate from the expense.",
+      "notice": "Submitted for review. A cash payout needs a cash count.",
+      "facts": [
+        [
+          "Amount",
+          "SAR 85.00"
+        ],
+        [
+          "Status",
+          "Submitted"
+        ],
+        [
+          "Receipt",
+          "RC-7710 attached"
+        ]
+      ],
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f57.expenses"
+        }
+      ]
+    },
+    "returned": {
+      "type": "detail",
+      "title": "EXP-042 · Delivery taxi",
+      "crumbs": [
+        {
+          "label": "Expenses",
+          "route": "f57.expenses"
+        },
+        {
+          "label": "EXP-042"
+        }
+      ],
+      "card": "Expense",
+      "intro": "Returned to the employee for correction.",
+      "banner": "Returned: the receipt is unreadable. Attach it again and submit.",
+      "facts": [
+        [
+          "Amount",
+          "SAR 40.00"
+        ],
+        [
+          "Status",
+          "Returned"
+        ],
+        [
+          "Receipt",
+          "Unreadable"
+        ]
+      ],
+      "primary": {
+        "label": "Edit and resubmit",
+        "route": "f57.expense-form"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f57.expenses"
+        }
+      ]
+    },
+    "paid": {
+      "type": "detail",
+      "title": "EXP-043 · Shelf labels",
+      "crumbs": [
+        {
+          "label": "Expenses",
+          "route": "f57.expenses"
+        },
+        {
+          "label": "EXP-043"
+        }
+      ],
+      "card": "Expense",
+      "intro": "Approved and paid by bank transfer.",
+      "facts": [
+        [
+          "Amount",
+          "SAR 120.00"
+        ],
+        [
+          "Status",
+          "Paid"
+        ],
+        [
+          "Paid on",
+          "10 Nov 2026 by bank transfer"
+        ]
+      ],
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f57.expenses"
+        }
+      ]
+    }
+  }
+}

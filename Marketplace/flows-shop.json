@@ -1,0 +1,1464 @@
+{
+  "schema": "grabt-web-flows-v1",
+  "generated": "2026-11-10",
+  "app": "customer-shop",
+  "area": "Shop",
+  "widths": [
+    1440,
+    375
+  ],
+  "source": "PLAN-shop-mobile-20261110.md (customer shop, areas/shop/). Kept apart from flows.json, which is the retailer app.",
+  "flows": [
+    {
+      "id": 65,
+      "name": "Shop discovery",
+      "area": "Shop",
+      "entryRoute": "s65.home",
+      "states": [
+        {
+          "route": "s65.home",
+          "label": "Home",
+          "status": "built-pending-review",
+          "page": "areas/shop/home.html",
+          "view": {
+            "net": "ok"
+          }
+        },
+        {
+          "route": "s65.home-loading",
+          "label": "Home loading",
+          "status": "built-pending-review",
+          "page": "areas/shop/home.html",
+          "view": {
+            "net": "loading"
+          }
+        },
+        {
+          "route": "s65.home-offline",
+          "label": "Home offline",
+          "status": "built-pending-review",
+          "page": "areas/shop/home.html",
+          "view": {
+            "net": "offline"
+          }
+        },
+        {
+          "route": "s65.home-error",
+          "label": "Home error",
+          "status": "built-pending-review",
+          "page": "areas/shop/home.html",
+          "view": {
+            "net": "error"
+          }
+        },
+        {
+          "route": "s65.home-address",
+          "label": "Home, address menu open",
+          "status": "built-pending-review",
+          "page": "areas/shop/home.html",
+          "view": {
+            "net": "ok",
+            "addressMenu": "open"
+          }
+        },
+        {
+          "route": "s65.home-address-work",
+          "label": "Home at the Work address (Malaz): stores in range",
+          "status": "built-pending-review",
+          "page": "areas/shop/home.html",
+          "view": {
+            "net": "ok",
+            "addr": "work"
+          }
+        },
+        {
+          "route": "s65.home-no-stores",
+          "label": "Home at the far address: no store in range (empty state)",
+          "status": "built-pending-review",
+          "page": "areas/shop/home.html",
+          "view": {
+            "net": "ok",
+            "addr": "far"
+          }
+        },
+        {
+          "route": "s65.home-repeat",
+          "label": "Home, after a first order (no welcome offer)",
+          "page": "areas/shop/home.html",
+          "view": {
+            "net": "ok",
+            "priorOrder": true
+          },
+          "status": "built-pending-review"
+        },
+        {
+          "route": "s65.discover",
+          "label": "Discover",
+          "status": "built-pending-review",
+          "page": "areas/shop/discover.html",
+          "view": {}
+        },
+        {
+          "route": "s65.discover-search",
+          "label": "Discover search",
+          "status": "built-pending-review",
+          "page": "areas/shop/discover.html",
+          "view": {
+            "q": "ban"
+          }
+        },
+        {
+          "route": "s65.discover-products",
+          "label": "Discover, search across stores: one card per product (bananas at its best in-range store)",
+          "status": "built-pending-review",
+          "page": "areas/shop/discover.html",
+          "view": {
+            "q": "bananas"
+          }
+        },
+        {
+          "route": "s65.discover-no-stores",
+          "label": "Discover at the far address: no store in range (empty state)",
+          "status": "built-pending-review",
+          "page": "areas/shop/discover.html",
+          "view": {
+            "addr": "far"
+          }
+        },
+        {
+          "route": "s65.discover-empty",
+          "label": "Discover no match",
+          "status": "built-pending-review",
+          "page": "areas/shop/discover.html",
+          "view": {
+            "q": "zzz"
+          }
+        },
+        {
+          "route": "s65.discover-filter",
+          "label": "Discover filter panel",
+          "status": "built-pending-review",
+          "page": "areas/shop/discover.html",
+          "view": {
+            "panel": "filter"
+          }
+        },
+        {
+          "route": "s65.discover-sort",
+          "label": "Discover sorted by price",
+          "status": "built-pending-review",
+          "page": "areas/shop/discover.html",
+          "view": {
+            "sort": "price-low"
+          }
+        },
+        {
+          "route": "s65.discover-savings",
+          "label": "Discover 20% or more",
+          "status": "built-pending-review",
+          "page": "areas/shop/discover.html",
+          "view": {
+            "savings": "20"
+          }
+        },
+        {
+          "route": "s65.discover-collection",
+          "label": "Discover, one collection (Breakfast)",
+          "status": "built-pending-review",
+          "page": "areas/shop/discover.html",
+          "view": {
+            "collection": "breakfast"
+          }
+        },
+        {
+          "route": "s65.discover-loading",
+          "label": "Discover loading",
+          "status": "built-pending-review",
+          "page": "areas/shop/discover.html",
+          "view": {
+            "load": "loading"
+          }
+        },
+        {
+          "route": "s65.discover-photo-loading",
+          "label": "Discover, first card's photo loading",
+          "status": "built-pending-review",
+          "page": "areas/shop/discover.html",
+          "view": {
+            "photo": "first"
+          }
+        },
+        {
+          "route": "s65.discover-added",
+          "label": "Discover with item added to cart",
+          "status": "built-pending-review",
+          "page": "areas/shop/discover.html",
+          "view": {
+            "cart": "YOG-018:1",
+            "added": "YOG-018"
+          }
+        },
+        {
+          "route": "s65.discover-repeat",
+          "label": "Discover, after a first order (no welcome banner)",
+          "page": "areas/shop/discover.html",
+          "view": {
+            "priorOrder": true
+          },
+          "status": "built-pending-review"
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "name": "Shop sign-in",
+      "area": "Shop",
+      "entryRoute": "s66.signin",
+      "states": [
+        {
+          "route": "s66.signin",
+          "label": "Sign in",
+          "status": "built-pending-review",
+          "page": "areas/shop/signin.html",
+          "view": {
+            "mode": "signin"
+          }
+        },
+        {
+          "route": "s66.signin-busy",
+          "label": "Signing in",
+          "status": "built-pending-review",
+          "page": "areas/shop/signin.html",
+          "view": {
+            "mode": "busy"
+          }
+        },
+        {
+          "route": "s66.signin-error",
+          "label": "Sign-in error",
+          "status": "built-pending-review",
+          "page": "areas/shop/signin.html",
+          "view": {
+            "mode": "error"
+          }
+        },
+        {
+          "route": "s66.signup",
+          "label": "Create example account",
+          "status": "built-pending-review",
+          "page": "areas/shop/signin.html",
+          "view": {
+            "mode": "signup"
+          }
+        }
+      ]
+    },
+    {
+      "id": 70,
+      "name": "Shop profile",
+      "area": "Shop",
+      "entryRoute": "s70.profile",
+      "states": [
+        {
+          "route": "s70.profile",
+          "label": "Profile",
+          "status": "built-pending-review",
+          "page": "areas/shop/profile.html",
+          "view": {
+            "guest": false
+          }
+        },
+        {
+          "route": "s70.profile-guest",
+          "label": "Profile, not signed in",
+          "status": "built-pending-review",
+          "page": "areas/shop/profile.html",
+          "view": {
+            "guest": true
+          }
+        },
+        {
+          "route": "s70.profile-favourites-empty",
+          "label": "Profile, no favourites",
+          "status": "built-pending-review",
+          "page": "areas/shop/profile.html",
+          "view": {
+            "guest": false,
+            "fav": ""
+          }
+        },
+        {
+          "route": "s70.addresses",
+          "label": "Addresses: the three addresses with their range lines; the current one is marked",
+          "status": "built-pending-review",
+          "page": "areas/shop/addresses.html",
+          "view": {}
+        },
+        {
+          "route": "s70.payments",
+          "label": "Payment methods: the saved methods, the default marked",
+          "status": "built-pending-review",
+          "page": "areas/shop/payments.html",
+          "view": {}
+        }
+      ]
+    },
+    {
+      "id": 72,
+      "name": "Shop orders",
+      "area": "Shop",
+      "entryRoute": "s72.orders",
+      "states": [
+        {
+          "route": "s72.orders",
+          "label": "Orders list",
+          "status": "built-pending-review",
+          "page": "areas/shop/orders.html",
+          "view": {
+            "branch": "MLZ"
+          }
+        },
+        {
+          "route": "s72.orders-empty",
+          "label": "Orders, none yet",
+          "status": "built-pending-review",
+          "page": "areas/shop/orders.html",
+          "view": {
+            "empty": true
+          }
+        },
+        {
+          "route": "s72.orders-loading",
+          "label": "Orders loading",
+          "status": "built-pending-review",
+          "page": "areas/shop/orders.html",
+          "view": {
+            "net": "loading"
+          }
+        },
+        {
+          "route": "s72.orders-offline",
+          "label": "Orders, offline",
+          "status": "built-pending-review",
+          "page": "areas/shop/orders.html",
+          "view": {
+            "net": "offline",
+            "branch": "MLZ"
+          }
+        },
+        {
+          "route": "s72.orders-error",
+          "label": "Orders did not load",
+          "status": "built-pending-review",
+          "page": "areas/shop/orders.html",
+          "view": {
+            "net": "error"
+          }
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "name": "Shop item",
+      "area": "Shop",
+      "entryRoute": "s67.item",
+      "states": [
+        {
+          "route": "s67.item",
+          "label": "Item",
+          "status": "built-pending-review",
+          "page": "areas/shop/item.html",
+          "view": {
+            "code": "YOG-018",
+            "from": "discover"
+          }
+        },
+        {
+          "route": "s67.item-banana",
+          "label": "Item, bananas",
+          "status": "built-pending-review",
+          "page": "areas/shop/item.html",
+          "view": {
+            "code": "BAN-009",
+            "from": "home"
+          }
+        },
+        {
+          "route": "s67.item-in-cart",
+          "label": "Item already in cart",
+          "status": "built-pending-review",
+          "page": "areas/shop/item.html",
+          "view": {
+            "code": "YOG-018",
+            "cart": "YOG-018:3",
+            "from": "discover"
+          }
+        },
+        {
+          "route": "s67.item-loading",
+          "label": "Item, loading",
+          "status": "built-pending-review",
+          "page": "areas/shop/item.html",
+          "view": {
+            "code": "YOG-018",
+            "from": "discover",
+            "net": "loading"
+          }
+        },
+        {
+          "route": "s67.item-more",
+          "label": "Item, more menu open",
+          "status": "built-pending-review",
+          "page": "areas/shop/item.html",
+          "view": {
+            "code": "YOG-018",
+            "from": "discover",
+            "more": "open"
+          }
+        },
+        {
+          "route": "s67.item-out-of-range",
+          "label": "Item at a store out of range of the Home address (Carrefour, 5.7 km): notice, add button off",
+          "status": "built-pending-review",
+          "page": "areas/shop/item.html",
+          "view": {
+            "code": "CRF-01",
+            "from": "home"
+          }
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "name": "Shop cart",
+      "area": "Shop",
+      "entryRoute": "s68.cart",
+      "states": [
+        {
+          "route": "s68.cart",
+          "label": "Cart",
+          "status": "built-pending-review",
+          "page": "areas/shop/cart.html",
+          "view": {
+            "cart": "YOG-018:2,BAN-009:1"
+          }
+        },
+        {
+          "route": "s68.cart-empty",
+          "label": "Cart empty",
+          "status": "built-pending-review",
+          "page": "areas/shop/cart.html",
+          "view": {
+            "cart": ""
+          }
+        },
+        {
+          "route": "s68.cart-promo-open",
+          "label": "Cart with the promo code field open and empty (opened by the \"Have a promo code?\" row)",
+          "status": "built-pending-review",
+          "page": "areas/shop/cart.html",
+          "view": {
+            "cart": "YOG-018:2,BAN-009:1",
+            "promoOpen": "1"
+          }
+        },
+        {
+          "route": "s68.cart-promo",
+          "label": "Cart with promo code",
+          "status": "built-pending-review",
+          "page": "areas/shop/cart.html",
+          "view": {
+            "cart": "YOG-018:2,BAN-009:1",
+            "promo": "BANANA30",
+            "promoOpen": "1"
+          }
+        },
+        {
+          "route": "s68.cart-promo-invalid",
+          "label": "Cart with invalid promo code",
+          "status": "built-pending-review",
+          "page": "areas/shop/cart.html",
+          "view": {
+            "cart": "YOG-018:2,BAN-009:1",
+            "promo": "NOPE",
+            "promoOpen": "1"
+          }
+        },
+        {
+          "route": "s68.cart-promo-not-here",
+          "label": "Cart, promo for an item not in the cart",
+          "status": "built-pending-review",
+          "page": "areas/shop/cart.html",
+          "view": {
+            "cart": "YOG-018:2",
+            "promo": "BANANA30",
+            "promoOpen": "1"
+          }
+        },
+        {
+          "route": "s68.cart-limit",
+          "label": "Cart at the most available",
+          "status": "built-pending-review",
+          "page": "areas/shop/cart.html",
+          "view": {
+            "cart": "YOG-018:18"
+          }
+        },
+        {
+          "route": "s68.cart-two-stores",
+          "label": "Cart with lines from two stores (Al Olaya, Alcampo): two groups, one total",
+          "status": "built-pending-review",
+          "page": "areas/shop/cart.html",
+          "view": {
+            "cart": "YOG-018:1,YOG-118:1"
+          }
+        },
+        {
+          "route": "s68.cart-address-removed",
+          "label": "Cart at the Work address after a line from Alcampo (out of range): the line is removed, toast with the count",
+          "status": "built-pending-review",
+          "page": "areas/shop/cart.html",
+          "view": {
+            "cart": "YOG-018:1,YOG-118:1",
+            "addr": "work"
+          }
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "name": "Checkout and payment",
+      "area": "Shop",
+      "entryRoute": "s69.pickup",
+      "states": [
+        {
+          "route": "s69.pickup",
+          "label": "Collection for the Al Olaya market: Pickup, with no window chosen yet (Continue is off, with its reason)",
+          "status": "built-pending-review",
+          "page": "areas/shop/checkout-pickup.html",
+          "view": {
+            "cart": "YOG-018:2,BAN-009:1"
+          }
+        },
+        {
+          "route": "s69.pickup-window",
+          "label": "Collection: Pickup with the Afternoon window chosen",
+          "status": "built-pending-review",
+          "page": "areas/shop/checkout-pickup.html",
+          "view": {
+            "cart": "YOG-018:2,BAN-009:1",
+            "window": "afternoon"
+          }
+        },
+        {
+          "route": "s69.pickup-delivery",
+          "label": "Delivery address",
+          "page": "areas/shop/checkout-pickup.html",
+          "view": {
+            "cart": "YOG-018:5,BAN-009:1",
+            "modes": "OLY:delivery"
+          },
+          "status": "built-pending-review"
+        },
+        {
+          "route": "s69.pickup-delivery-group",
+          "label": "Collection: Delivery, Group buying chosen for the Al Olaya market (Continue to group order)",
+          "page": "areas/shop/checkout-pickup.html",
+          "view": {
+            "cart": "BAN-009:1,YOG-018:2",
+            "modes": "OLY:delivery",
+            "how": "group"
+          },
+          "status": "built-pending-review"
+        },
+        {
+          "route": "s69.pickup-delivery-single",
+          "label": "Collection: Delivery as a single order (the market's delivery fee)",
+          "page": "areas/shop/checkout-pickup.html",
+          "view": {
+            "cart": "APL-004:5",
+            "modes": "OLY:delivery",
+            "how": "single"
+          },
+          "status": "built-pending-review"
+        },
+        {
+          "route": "s69.pickup-delivery-below",
+          "label": "Delivery on your own, below the minimum order (Continue off)",
+          "page": "areas/shop/checkout-pickup.html",
+          "view": {
+            "cart": "APL-004:1",
+            "modes": "OLY:delivery",
+            "how": "single"
+          },
+          "status": "built-pending-review"
+        },
+        {
+          "route": "s69.pickup-delivery-no-address",
+          "label": "Delivery address, empty (Continue off)",
+          "page": "areas/shop/checkout-pickup.html",
+          "view": {
+            "cart": "YOG-018:5,BAN-009:1",
+            "address": "",
+            "modes": "OLY:delivery"
+          },
+          "status": "built-pending-review"
+        },
+        {
+          "route": "s69.pickup-delivery-work",
+          "label": "Pickup or delivery at the Work address: the address field shows Example address 2, Malaz",
+          "status": "built-pending-review",
+          "page": "areas/shop/checkout-pickup.html",
+          "view": {
+            "cart": "YOG-018:5,BAN-009:1",
+            "addr": "work",
+            "modes": "OLY:delivery"
+          }
+        },
+        {
+          "route": "s69.payment",
+          "label": "Pay (step 2 of 2): the order, the payment method and the total; the hold starts here",
+          "status": "built-pending-review",
+          "page": "areas/shop/checkout-payment.html",
+          "view": {
+            "cart": "YOG-018:2,BAN-009:1",
+            "window": "afternoon"
+          }
+        },
+        {
+          "route": "s69.methods",
+          "label": "Payment method: the saved methods as a list, opened from Change",
+          "status": "built-pending-review",
+          "page": "areas/shop/checkout-methods.html",
+          "view": {
+            "cart": "YOG-018:2,BAN-009:1"
+          }
+        },
+        {
+          "route": "s69.stock-changed",
+          "label": "Payment, stock changed: other customers hold some of the items, so only the units left are shown and Update my cart is the one primary",
+          "status": "built-pending-review",
+          "page": "areas/shop/checkout-payment.html",
+          "view": {
+            "cart": "YOG-018:2,BAN-009:1",
+            "holds": "YOG-018:17"
+          }
+        },
+        {
+          "route": "s69.add-card",
+          "label": "Add a payment method, provider not connected",
+          "status": "built-pending-review",
+          "page": "areas/shop/checkout-card.html",
+          "view": {
+            "cart": "YOG-018:2,BAN-009:1"
+          }
+        },
+        {
+          "route": "s69.payment-delivery",
+          "label": "Pay, delivery (first order)",
+          "page": "areas/shop/checkout-payment.html",
+          "view": {
+            "cart": "YOG-018:5,BAN-009:1",
+            "mode": "delivery"
+          },
+          "status": "built-pending-review"
+        },
+        {
+          "route": "s69.payment-delivery-repeat",
+          "label": "Pay, delivery after a first order (fee charged)",
+          "page": "areas/shop/checkout-payment.html",
+          "view": {
+            "cart": "YOG-018:5,BAN-009:1",
+            "mode": "delivery",
+            "priorOrder": true
+          },
+          "status": "built-pending-review"
+        },
+        {
+          "route": "s69.pickup-two-stores",
+          "label": "Collection for the Alcampo market only: the cart also holds Al Olaya items, which stay in the cart",
+          "status": "built-pending-review",
+          "page": "areas/shop/checkout-pickup.html",
+          "view": {
+            "cart": "YOG-018:1,YOG-118:1",
+            "modes": "ALC:pickup",
+            "store": "ALC",
+            "window": "morning"
+          }
+        },
+        {
+          "route": "s69.payment-two-stores",
+          "label": "Pay for the Alcampo market only (its items, its window, its total)",
+          "status": "built-pending-review",
+          "page": "areas/shop/checkout-payment.html",
+          "view": {
+            "cart": "YOG-018:1,YOG-118:1",
+            "modes": "ALC:pickup",
+            "store": "ALC",
+            "window": "morning"
+          }
+        },
+        {
+          "route": "s69.processing",
+          "label": "Processing payment",
+          "status": "built-pending-review",
+          "page": "areas/shop/checkout-result.html",
+          "view": {
+            "cart": "YOG-018:2,BAN-009:1",
+            "result": "processing"
+          }
+        },
+        {
+          "route": "s69.success",
+          "label": "Order confirmed (pickup): the code, the store, the window and Directions",
+          "status": "built-pending-review",
+          "page": "areas/shop/checkout-result.html",
+          "view": {
+            "order": "EX-1010",
+            "ordered": "YOG-018:2:10,BAN-009:1:20",
+            "method": "card",
+            "slot": "afternoon"
+          }
+        },
+        {
+          "route": "s69.success-delivery",
+          "label": "Order confirmed, delivery (first order, fee free)",
+          "page": "areas/shop/checkout-result.html",
+          "view": {
+            "order": "EX-1011",
+            "ordered": "YOG-018:4:10,BAN-009:1:20",
+            "method": "card",
+            "mode": "delivery",
+            "address": "Example address 1, Al Olaya"
+          },
+          "status": "built-pending-review"
+        },
+        {
+          "route": "s69.success-more-markets",
+          "label": "Order placed for one market while another market is still in the cart (Back to cart is the one primary)",
+          "status": "built-pending-review",
+          "page": "areas/shop/checkout-result.html",
+          "view": {
+            "cart": "YOG-018:1",
+            "order": "EX-1012",
+            "ordered": "YOG-118:1:20",
+            "method": "card",
+            "slot": "morning"
+          }
+        },
+        {
+          "route": "s69.declined",
+          "label": "Payment declined",
+          "status": "built-pending-review",
+          "page": "areas/shop/checkout-result.html",
+          "view": {
+            "cart": "YOG-018:2,BAN-009:1",
+            "method": "wallet"
+          }
+        },
+        {
+          "route": "s69.failed",
+          "label": "Payment failed",
+          "status": "built-pending-review",
+          "page": "areas/shop/checkout-result.html",
+          "view": {
+            "cart": "YOG-018:2,BAN-009:1",
+            "method": "card"
+          }
+        },
+        {
+          "route": "s69.hold-expired",
+          "label": "Hold ended: the 10 minutes ran out before the payment, the items are back on the shelf",
+          "status": "built-pending-review",
+          "page": "areas/shop/checkout-result.html",
+          "view": {
+            "cart": "YOG-018:2,BAN-009:1"
+          }
+        }
+      ]
+    },
+    {
+      "id": 71,
+      "name": "Group buying",
+      "area": "Shop",
+      "entryRoute": "s71.group-confirm",
+      "states": [
+        {
+          "route": "s71.group-open",
+          "label": "Group open, with the join requests to approve or decline",
+          "status": "built-pending-review",
+          "page": "areas/shop/group-progress.html",
+          "view": {
+            "group": "GRP-OLY",
+            "status": "open",
+            "buyers": "3",
+            "glines": "YOG-018:2,BAN-009:1"
+          }
+        },
+        {
+          "route": "s71.group-confirm",
+          "label": "Group order: the customer joins the open group at Al Noor Markets (3 members, so 4 with them); Confirm group order is off until they agree",
+          "status": "built-pending-review",
+          "page": "areas/shop/group-confirm.html",
+          "view": {
+            "glines": "YOG-018:2,BAN-009:1"
+          }
+        },
+        {
+          "route": "s71.group-confirm-agreed",
+          "label": "Group order after the customer agrees: Confirm group order is on",
+          "status": "built-pending-review",
+          "page": "areas/shop/group-confirm.html",
+          "view": {
+            "glines": "YOG-018:2,BAN-009:1",
+            "agree": "1"
+          }
+        },
+        {
+          "route": "s71.group-confirm-new",
+          "label": "Group order at Malaz, which has no open group: the system starts one for the customer",
+          "status": "built-pending-review",
+          "page": "areas/shop/group-confirm.html",
+          "view": {
+            "glines": "LAB-005:1"
+          }
+        },
+        {
+          "route": "s71.group-joined",
+          "label": "Your group order just after confirming at Alcampo (the group had 2 buyers, so 3 with the customer: delivery is free)",
+          "status": "built-pending-review",
+          "page": "areas/shop/group-progress.html",
+          "view": {
+            "group": "GRP-ALC",
+            "buyers": "3",
+            "glines": "ALC-01:1,ALC-02:1",
+            "joined": "1"
+          }
+        },
+        {
+          "route": "s71.group-reached",
+          "label": "Group reached top price",
+          "status": "built-pending-review",
+          "page": "areas/shop/group-progress.html",
+          "view": {
+            "group": "GRP-OLY",
+            "status": "reached",
+            "buyers": "8",
+            "glines": "YOG-018:2,BAN-009:1"
+          }
+        },
+        {
+          "route": "s71.group-expired",
+          "label": "Group closed",
+          "status": "built-pending-review",
+          "page": "areas/shop/group-progress.html",
+          "view": {
+            "group": "GRP-OLY",
+            "status": "expired",
+            "buyers": "5",
+            "glines": "YOG-018:2,BAN-009:1"
+          }
+        },
+        {
+          "route": "s71.group-leave",
+          "label": "Leave group",
+          "status": "built-pending-review",
+          "page": "areas/shop/group-leave.html",
+          "view": {
+            "group": "GRP-OLY",
+            "buyers": "3",
+            "glines": "YOG-018:2,BAN-009:1"
+          }
+        },
+        {
+          "route": "s71.basket-group-open",
+          "label": "Basket group: open, three buyers so far",
+          "status": "built-pending-review",
+          "page": "areas/shop/group-progress.html",
+          "view": {
+            "group": "GRP-MLZ",
+            "status": "open",
+            "buyers": "1",
+            "glines": "BSK-02:1"
+          }
+        },
+        {
+          "route": "s71.basket-group-reached",
+          "label": "Basket group: top price reached",
+          "status": "built-pending-review",
+          "page": "areas/shop/group-progress.html",
+          "view": {
+            "group": "GRP-MLZ",
+            "status": "reached",
+            "buyers": "8",
+            "glines": "BSK-02:1"
+          }
+        },
+        {
+          "route": "s71.basket-group-expired",
+          "label": "Basket group: closed before its top price",
+          "status": "built-pending-review",
+          "page": "areas/shop/group-progress.html",
+          "view": {
+            "group": "GRP-MLZ",
+            "status": "expired",
+            "buyers": "5",
+            "glines": "BSK-02:1"
+          }
+        },
+        {
+          "route": "s71.my-groups",
+          "label": "Your groups: the groups the customer started or joined, information only (not in the cart total)",
+          "status": "built-pending-review",
+          "page": "areas/shop/my-groups.html",
+          "view": {}
+        },
+        {
+          "route": "s71.group-start",
+          "label": "Create a group: the customer starts a group at the market (rules, minimum, time to fill); Create group is off until they agree",
+          "status": "built-pending-review",
+          "page": "areas/shop/group-start.html",
+          "view": {
+            "glines": "YOG-018:2,BAN-009:1"
+          }
+        },
+        {
+          "route": "s71.group-start-agreed",
+          "label": "Create a group after the customer agrees: Create group is on",
+          "status": "built-pending-review",
+          "page": "areas/shop/group-start.html",
+          "view": {
+            "glines": "YOG-018:2,BAN-009:1",
+            "agree": "1"
+          }
+        },
+        {
+          "route": "s71.group-invite",
+          "label": "Invite others: the group link to copy, the minimum and the time to fill",
+          "status": "built-pending-review",
+          "page": "areas/shop/group-invite.html",
+          "view": {
+            "group": "GRP-OLY",
+            "glines": "YOG-018:2,BAN-009:1"
+          }
+        }
+      ]
+    },
+    {
+      "id": 73,
+      "name": "Order detail",
+      "area": "Shop",
+      "entryRoute": "s73.order",
+      "states": [
+        {
+          "route": "s73.order",
+          "label": "Order ready for pickup",
+          "status": "built-pending-review",
+          "page": "areas/shop/order.html",
+          "view": {
+            "id": "EX-1006",
+            "branch": "MLZ"
+          }
+        },
+        {
+          "route": "s73.order-collected",
+          "label": "Order collected",
+          "status": "built-pending-review",
+          "page": "areas/shop/order.html",
+          "view": {
+            "id": "EX-1007",
+            "branch": "MLZ"
+          }
+        },
+        {
+          "route": "s73.order-cancelled",
+          "label": "Order cancelled",
+          "status": "built-pending-review",
+          "page": "areas/shop/order.html",
+          "view": {
+            "id": "EX-1008",
+            "branch": "MLZ"
+          }
+        },
+        {
+          "route": "s73.order-preparing",
+          "label": "Delivery being prepared (can be cancelled)",
+          "status": "built-pending-review",
+          "page": "areas/shop/order.html",
+          "view": {
+            "id": "EX-0971",
+            "branch": "MLZ"
+          }
+        },
+        {
+          "route": "s73.order-out",
+          "label": "Delivery on its way, with its delivery code",
+          "status": "built-pending-review",
+          "page": "areas/shop/order.html",
+          "view": {
+            "id": "EX-0972",
+            "branch": "MLZ"
+          }
+        },
+        {
+          "route": "s73.order-failed",
+          "label": "Delivery not delivered, with the reason",
+          "status": "built-pending-review",
+          "page": "areas/shop/order.html",
+          "view": {
+            "id": "EX-0973",
+            "branch": "MLZ"
+          }
+        },
+        {
+          "route": "s73.order-delivered",
+          "label": "Delivery delivered",
+          "status": "built-pending-review",
+          "page": "areas/shop/order.html",
+          "view": {
+            "id": "EX-0974",
+            "branch": "MLZ"
+          }
+        },
+        {
+          "route": "s73.cancel",
+          "label": "Cancel order",
+          "status": "built-pending-review",
+          "page": "areas/shop/order-cancel.html",
+          "view": {
+            "id": "EX-1006",
+            "branch": "MLZ"
+          }
+        },
+        {
+          "route": "s73.receipt",
+          "label": "Receipt",
+          "status": "built-pending-review",
+          "page": "areas/shop/order-receipt.html",
+          "view": {
+            "id": "EX-1007",
+            "branch": "MLZ"
+          }
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "name": "Report an issue",
+      "area": "Shop",
+      "entryRoute": "s74.report",
+      "states": [
+        {
+          "route": "s74.report",
+          "label": "Report an issue",
+          "status": "built-pending-review",
+          "page": "areas/shop/report.html",
+          "view": {
+            "id": "EX-1006",
+            "branch": "MLZ"
+          }
+        },
+        {
+          "route": "s74.report-short",
+          "label": "Report, text too short",
+          "status": "built-pending-review",
+          "page": "areas/shop/report.html",
+          "view": {
+            "id": "EX-1006",
+            "details": "Late",
+            "branch": "MLZ"
+          }
+        }
+      ]
+    },
+    {
+      "id": 75,
+      "name": "Notifications",
+      "area": "Shop",
+      "entryRoute": "s75.notifications",
+      "states": [
+        {
+          "route": "s75.notifications",
+          "label": "Notifications: some unread (green dot, \"2 new\"), newest first",
+          "status": "built-pending-review",
+          "page": "areas/shop/notifications.html",
+          "view": {
+            "branch": "MLZ"
+          }
+        },
+        {
+          "route": "s75.notifications-read",
+          "label": "Notifications, all read (no unread dot, \"Nothing new\")",
+          "status": "built-pending-review",
+          "page": "areas/shop/notifications.html",
+          "view": {
+            "branch": "MLZ",
+            "allRead": true
+          }
+        },
+        {
+          "route": "s75.notifications-empty",
+          "label": "Notifications, none yet",
+          "status": "built-pending-review",
+          "page": "areas/shop/notifications.html",
+          "view": {
+            "empty": true
+          }
+        }
+      ]
+    },
+    {
+      "id": 76,
+      "name": "Help",
+      "area": "Shop",
+      "entryRoute": "s76.help",
+      "states": [
+        {
+          "route": "s76.help",
+          "label": "Help",
+          "status": "built-pending-review",
+          "page": "areas/shop/help.html",
+          "view": {}
+        },
+        {
+          "route": "s76.faq",
+          "label": "FAQ",
+          "status": "built-pending-review",
+          "page": "areas/shop/help.html",
+          "view": {
+            "topic": "faq"
+          }
+        },
+        {
+          "route": "s76.contact",
+          "label": "Contact",
+          "status": "built-pending-review",
+          "page": "areas/shop/help.html",
+          "view": {
+            "topic": "contact"
+          }
+        },
+        {
+          "route": "s76.terms",
+          "label": "Terms",
+          "status": "built-pending-review",
+          "page": "areas/shop/help.html",
+          "view": {
+            "topic": "terms"
+          }
+        },
+        {
+          "route": "s76.privacy",
+          "label": "Privacy",
+          "status": "built-pending-review",
+          "page": "areas/shop/help.html",
+          "view": {
+            "topic": "privacy"
+          }
+        }
+      ]
+    },
+    {
+      "id": 77,
+      "name": "Settings",
+      "area": "Shop",
+      "entryRoute": "s77.settings",
+      "states": [
+        {
+          "route": "s77.settings",
+          "label": "Settings",
+          "status": "built-pending-review",
+          "page": "areas/shop/settings.html",
+          "view": {}
+        },
+        {
+          "route": "s77.settings-off",
+          "label": "Settings, order updates off",
+          "status": "built-pending-review",
+          "page": "areas/shop/settings.html",
+          "view": {
+            "updates": "off"
+          }
+        }
+      ]
+    },
+    {
+      "id": 78,
+      "name": "Shop store",
+      "area": "Shop",
+      "entryRoute": "s78.store",
+      "states": [
+        {
+          "route": "s78.store",
+          "label": "Store (branch page)",
+          "status": "built-pending-review",
+          "page": "areas/shop/store.html",
+          "view": {}
+        },
+        {
+          "route": "s78.store-out-of-range",
+          "label": "Store out of range of the Home address (Carrefour, direct link): notice, add buttons off",
+          "status": "built-pending-review",
+          "page": "areas/shop/store.html",
+          "view": {
+            "branch": "CRF"
+          }
+        },
+        {
+          "route": "s78.store-enter",
+          "label": "Store, opening (grey picture band, back chevron only, no icons)",
+          "status": "built-pending-review",
+          "page": "areas/shop/store.html",
+          "view": {
+            "net": "enter"
+          }
+        },
+        {
+          "route": "s78.store-loading",
+          "label": "Store, loading (darker picture band, header icons, no content)",
+          "status": "built-pending-review",
+          "page": "areas/shop/store.html",
+          "view": {
+            "net": "loading"
+          }
+        },
+        {
+          "route": "s78.store-more",
+          "label": "Store, ⋮ menu open",
+          "status": "built-pending-review",
+          "page": "areas/shop/store.html",
+          "view": {
+            "more": "open"
+          }
+        },
+        {
+          "route": "s78.store-saved",
+          "label": "Store, saved",
+          "status": "built-pending-review",
+          "page": "areas/shop/store.html",
+          "view": {
+            "saved": true
+          }
+        },
+        {
+          "route": "s78.store-cards-loading",
+          "label": "Store, content step (the loaded layer as the reference has it at 11.05 s: picture, title, toggles, facts, tabs, grey product tiles; played by a tap, it fades in over the grey backdrop)",
+          "status": "built-pending-review",
+          "page": "areas/shop/store.html",
+          "view": {
+            "cards": "loading"
+          }
+        },
+        {
+          "route": "s78.store-malaz",
+          "label": "Store, second branch (Malaz)",
+          "status": "built-pending-review",
+          "page": "areas/shop/store.html",
+          "view": {
+            "branch": "MLZ"
+          }
+        },
+        {
+          "route": "s78.store-tempo",
+          "label": "Store, Carrefour (the 10 to 16 s store page)",
+          "page": "areas/shop/store.html",
+          "view": {
+            "branch": "CRF"
+          },
+          "status": "built-pending-review"
+        },
+        {
+          "route": "s78.store-tempo-13",
+          "label": "Store, Carrefour scrolled to Top sellers (the 13 s heading)",
+          "page": "areas/shop/store.html",
+          "view": {
+            "branch": "CRF",
+            "scroll": "sec-top",
+            "reveal": "shop-reveal-tempo-13"
+          },
+          "status": "built-pending-review"
+        },
+        {
+          "route": "s78.store-tempo-14",
+          "label": "Store, Carrefour scrolled to Frozen family packs (the 14 s heading)",
+          "page": "areas/shop/store.html",
+          "view": {
+            "branch": "CRF",
+            "scroll": "sec-col-0",
+            "reveal": "shop-reveal-tempo-14"
+          },
+          "status": "built-pending-review"
+        },
+        {
+          "route": "s78.store-tempo-15",
+          "label": "Store, Carrefour scrolled to Frozen family packs, tabs pinned (the 15 s heading)",
+          "page": "areas/shop/store.html",
+          "view": {
+            "branch": "CRF",
+            "scroll": "sec-col-0",
+            "reveal": "shop-reveal-tempo-15"
+          },
+          "status": "built-pending-review"
+        },
+        {
+          "route": "s78.store-tempo-16",
+          "label": "Store, Carrefour scrolled to Snacks and sides, tabs pinned (the 16 s heading)",
+          "page": "areas/shop/store.html",
+          "view": {
+            "branch": "CRF",
+            "scroll": "sec-col-1",
+            "reveal": "shop-reveal-tempo-16"
+          },
+          "status": "built-pending-review"
+        },
+        {
+          "route": "s78.store-ben-jerry",
+          "label": "Store, Alcampo (the 24 to 31.5 s store page)",
+          "page": "areas/shop/store.html",
+          "view": {
+            "branch": "ALC"
+          },
+          "status": "built-pending-review"
+        },
+        {
+          "route": "s78.store-ben-jerry-customise",
+          "label": "Store, Alcampo scrolled to Frozen multipacks (the 27 s heading)",
+          "page": "areas/shop/store.html",
+          "view": {
+            "branch": "ALC",
+            "scroll": "sec-col-0"
+          },
+          "status": "built-pending-review"
+        },
+        {
+          "route": "s78.store-ben-jerry-promotions",
+          "label": "Store, Alcampo scrolled to Promotions (the 25 s heading)",
+          "page": "areas/shop/store.html",
+          "view": {
+            "branch": "ALC",
+            "scroll": "sec-promo"
+          },
+          "status": "built-pending-review"
+        },
+        {
+          "route": "s78.store-ben-jerry-sofa",
+          "label": "Store, Alcampo scrolled to Frozen desserts under the tabs (the 31 s heading)",
+          "page": "areas/shop/store.html",
+          "view": {
+            "branch": "ALC",
+            "scroll": "sec-col-1",
+            "align": "tabs"
+          },
+          "status": "built-pending-review"
+        },
+        {
+          "route": "s78.store-la-romana",
+          "label": "Store, Rawdah (the pickup list)",
+          "page": "areas/shop/store.html",
+          "view": {
+            "branch": "RWD"
+          },
+          "status": "built-pending-review"
+        },
+        {
+          "route": "s78.store-telegrafo",
+          "label": "Store, Malaz (the pickup list)",
+          "page": "areas/shop/store.html",
+          "view": {
+            "branch": "MLZ"
+          },
+          "status": "built-pending-review"
+        },
+        {
+          "route": "s78.store-mercato",
+          "label": "Store, Al Olaya (the video's local shops)",
+          "page": "areas/shop/store.html",
+          "view": {
+            "branch": "OLY"
+          },
+          "status": "built-pending-review"
+        }
+      ]
+    },
+    {
+      "id": 80,
+      "name": "Shop offers map",
+      "area": "Shop",
+      "entryRoute": "s80.offers-map",
+      "states": [
+        {
+          "route": "s80.offers-map",
+          "label": "Offers map: all offers, the nearest store with offers chosen, zoom 1",
+          "status": "built-pending-review",
+          "page": "areas/shop/offers-map.html",
+          "view": {}
+        },
+        {
+          "route": "s80.offers-map-fire",
+          "label": "Offers map, Fire offers filter (approved rate 30% or more): the one store with fire offers chosen",
+          "status": "built-pending-review",
+          "page": "areas/shop/offers-map.html",
+          "view": {
+            "filter": "fire"
+          }
+        },
+        {
+          "route": "s80.offers-map-group",
+          "label": "Offers map, Group bundles filter, zoom 2 centred on the chosen store",
+          "status": "built-pending-review",
+          "page": "areas/shop/offers-map.html",
+          "view": {
+            "filter": "group",
+            "zoom": "2"
+          }
+        },
+        {
+          "route": "s80.offers-map-work",
+          "label": "Offers map at the Work address: two stores with offers, nearest chosen",
+          "status": "built-pending-review",
+          "page": "areas/shop/offers-map.html",
+          "view": {
+            "addr": "work"
+          }
+        },
+        {
+          "route": "s80.offers-map-no-stores",
+          "label": "Offers map at the far address: no store in range, the empty state with one primary button (Change address)",
+          "status": "built-pending-review",
+          "page": "areas/shop/offers-map.html",
+          "view": {
+            "addr": "far"
+          }
+        }
+      ]
+    },
+    {
+      "id": 81,
+      "name": "Shop basket",
+      "area": "Shop",
+      "entryRoute": "s81.basket",
+      "states": [
+        {
+          "route": "s81.basket",
+          "label": "Basket: on sale, opened from Home",
+          "status": "built-pending-review",
+          "page": "areas/shop/basket.html",
+          "view": {
+            "code": "BSK-01",
+            "from": "home"
+          }
+        },
+        {
+          "route": "s81.basket-group",
+          "label": "Basket with group buying: the Buy button (pickup only, no delivery at this market)",
+          "status": "built-pending-review",
+          "page": "areas/shop/basket.html",
+          "view": {
+            "code": "BSK-02",
+            "from": "home"
+          }
+        }
+      ]
+    }
+  ]
+}

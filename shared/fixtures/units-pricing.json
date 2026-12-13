@@ -1,0 +1,64 @@
+{
+  "_note": "Illustrative example data for flow 28 (product units and pricing). Values come from the Figma screens (read 6 Nov 2026). Placeholder labels were replaced by owner decision (6 Nov 2026): see PLAN section Owner decisions.",
+  "branch": "Al Olaya branch",
+  "date": "18 Oct 2026",
+  "product": {
+    "code": "P-001",
+    "name": "Fresh yogurt",
+    "category": "Dairy",
+    "barcode": "6281005566778"
+  },
+  "weighted": {
+    "code": "P-013",
+    "name": "Wholegrain bread",
+    "category": "Bakery",
+    "barcode": "6281000000028",
+    "price": "20.00",
+    "cost": "10.00",
+    "exampleQty": "0.125",
+    "exampleSale": "2.50",
+    "exampleProfit": "1.25"
+  },
+  "migration": {
+    "product": "Bananas",
+    "code": "P-003",
+    "counted": 50,
+    "requested": "Weight in kg",
+    "category": "Produce"
+  },
+  "unitOptions": [
+    "Cup",
+    "Case"
+  ],
+  "copy": {
+    "units": {
+      "zero": "Enter a positive number of cups per purchase unit.",
+      "fraction": "Counted cups require a whole-number conversion.",
+      "saveError": "The purchase unit was not updated. Your draft is retained.",
+      "discard": {
+        "title": "Discard changes?",
+        "text": "The unsaved changes in this task will be discarded."
+      },
+      "saved": "Purchase unit updated"
+    },
+    "pricing": {
+      "saveError": "The price was not saved. The requested price is retained.",
+      "discard": {
+        "title": "Discard changes?",
+        "text": "The unsaved changes in this task will be discarded."
+      },
+      "saved": "Regular price saved"
+    },
+    "migrationResult": "Base-unit change blocked",
+    "migrationNext": "Verify stock and use an authorized unit migration or a new SKU",
+    "weighted": {
+      "saved": "Weighted setup saved"
+    }
+  },
+  "org": "Al Noor Markets · Assigned locations",
+  "listCopy": {
+    "yogurt": "Counted cups, purchase packs and regular pricing",
+    "bread": "Imported identity · No stock or transactions",
+    "bananas": "Existing counted stock requires a migration review"
+  }
+}

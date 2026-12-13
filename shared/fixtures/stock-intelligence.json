@@ -1,0 +1,227 @@
+{
+  "_note": "Stock intelligence (flow 52, Insights). Designed from the plan's rules, not from Figma (no frames). Queues for expiry, slow stock and shortage; each item shows its evidence and how fresh it is. Rules: missing sales history is unavailable, and no demand figure is shown for it; a shelf issue (refill, move stock) is told apart from a demand issue (reorder, discount). Choosing an action creates an operational task; it does not change stock or price by itself. Frames are not used; the example figures are the prototype's fixed data.",
+  "branch": "Al Olaya · BR-001",
+  "crumb": "Al Olaya · RG-001",
+  "user": {
+    "name": "Manager",
+    "who": "Manager"
+  },
+  "screens": {
+    "queues": {
+      "type": "list",
+      "title": "Stock intelligence",
+      "sub": "Al Olaya branch · queues for today",
+      "head": [
+        "Queue",
+        "Product",
+        "Signal",
+        "Evidence",
+        "Action"
+      ],
+      "rows": [
+        {
+          "name": "Expiry",
+          "cells": [
+            "Expiry",
+            "Fresh yogurt · YOG-1023",
+            "2 days to expiry",
+            "Sales history: 14 days",
+            "Review"
+          ],
+          "action": {
+            "label": "Review",
+            "route": "f52.queue-detail"
+          }
+        },
+        {
+          "name": "Slow",
+          "cells": [
+            "Slow stock",
+            "Fresh milk · M-204",
+            "No sale in 5 days",
+            "Sales history: 14 days",
+            "Review"
+          ],
+          "action": {
+            "label": "Review",
+            "route": "f52.queue-detail"
+          }
+        },
+        {
+          "name": "Shortage",
+          "cells": [
+            "Shortage",
+            "Still water 1.5 L · W-310",
+            "Shelf empty; backroom has stock",
+            "Sales history: 3 days only",
+            "Review"
+          ],
+          "action": {
+            "label": "Review",
+            "route": "f52.queue-no-history"
+          }
+        }
+      ],
+      "toasts": {
+        "created": "Task created. Open it from the tasks list."
+      },
+      "tableClass": "spaced",
+      "sectionNav": "insights",
+      "sectionActive": "queues"
+    },
+    "detail": {
+      "type": "detail",
+      "title": "Expiry · Fresh yogurt · YOG-1023",
+      "crumbs": [
+        {
+          "label": "Stock intelligence",
+          "route": "f52.queues"
+        },
+        {
+          "label": "Fresh yogurt · YOG-1023"
+        }
+      ],
+      "card": "Evidence",
+      "intro": "The shelf issue and the demand issue are told apart before an action is chosen.",
+      "facts": [
+        [
+          "Shelf stock",
+          "24 units · Shelf A-01"
+        ],
+        [
+          "Expiry",
+          "2 days"
+        ],
+        [
+          "Sales history",
+          "Available · 14 days"
+        ],
+        [
+          "Freshness",
+          "Recorded label YOG-1023"
+        ],
+        [
+          "Suggested first step",
+          "Move stock to the front of the shelf and discount the nearest lot"
+        ]
+      ],
+      "primary": {
+        "label": "Choose action",
+        "route": "f52.action-form"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f52.queues"
+        }
+      ]
+    },
+    "noHistory": {
+      "type": "detail",
+      "title": "Shortage · Still water 1.5 L",
+      "crumbs": [
+        {
+          "label": "Stock intelligence",
+          "route": "f52.queues"
+        },
+        {
+          "label": "Still water 1.5 L · W-310"
+        }
+      ],
+      "card": "Evidence",
+      "intro": "Demand is not shown: there is not enough sales history for this product.",
+      "banner": "Missing history is unavailable. Only the shelf issue can be acted on.",
+      "facts": [
+        [
+          "Shelf stock",
+          "0 units · Shelf B-02"
+        ],
+        [
+          "Backroom stock",
+          "40 units"
+        ],
+        [
+          "Sales history",
+          "Unavailable · 3 days"
+        ],
+        [
+          "Demand issue",
+          "Not assessed"
+        ]
+      ],
+      "primary": {
+        "label": "Create refill task",
+        "route": "f52.queues-created",
+        "disabled": false
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f52.queues"
+        }
+      ]
+    },
+    "action": {
+      "type": "form",
+      "title": "Choose action",
+      "crumbs": [
+        {
+          "label": "Stock intelligence",
+          "route": "f52.queues"
+        },
+        {
+          "label": "Choose action"
+        }
+      ],
+      "card": "Cause and action",
+      "fields": [
+        {
+          "id": "cause",
+          "label": "Cause: shelf issue or demand issue",
+          "kind": "input",
+          "rule": "required"
+        },
+        {
+          "id": "action",
+          "label": "Action",
+          "kind": "input",
+          "rule": "required"
+        }
+      ],
+      "text": "A shelf issue is fixed on the shelf: refill or move stock. A demand issue changes the order or the price: reorder or discount.",
+      "primary": {
+        "label": "Create task",
+        "route": "f52.queues",
+        "needsValid": true,
+        "extraQuery": {
+          "toast": "created"
+        }
+      },
+      "secondary": [
+        {
+          "label": "Monitor only",
+          "route": "f52.queues"
+        },
+        {
+          "label": "Cancel",
+          "route": "f52.queue-detail"
+        }
+      ],
+      "dialogs": {
+        "discard": {
+          "title": "Discard the action?",
+          "text": "The cause and the action will not be saved.",
+          "keep": {
+            "label": "Keep editing",
+            "route": "f52.action-form",
+            "query": true
+          },
+          "discard": {
+            "label": "Discard",
+            "route": "f52.queue-detail"
+          }
+        }
+      }
+    }
+  }
+}

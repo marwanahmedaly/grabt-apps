@@ -1,0 +1,1522 @@
+{
+  "_note": "Stock write-offs, group A of flow 40: near-expiry, expired and damaged-return write-off requests, their review, submit and pending records, the approver screens, and the disposal and posting records. Built from 50 Figma frames (314:501285 to 315:518838, 1440 px). Shell, sidebar and header text are dropped; the header branch strip is the store and approver crumb. Counts are written in units; money in SAR as the frames show. The damage quantity is limited to 1 unit, with the wording of the existing losses page (the damage review takes one unit). The near-expiry and expired quantities use the count rule only: the frames give no maximum message. The expired review is built in flow 40 group B, so the expired primary stays off until that route is merged. Return for changes and Reject request go to the approvals list.",
+  "branch": "Al Noor Markets · Al Olaya branch",
+  "crumb": "Al Olaya · RG-001",
+  "user": {
+    "name": "Mona Hassan Ali",
+    "who": "Cashier"
+  },
+  "users": {
+    "store": {
+      "name": "Omar Khaled",
+      "who": "Store manager",
+      "crumb": "Al Olaya branch"
+    },
+    "approver": {
+      "name": "Rana Adel",
+      "who": "Inventory approver",
+      "crumb": "WH-001 and BR-001"
+    }
+  },
+  "screens": {
+    "f40aShortdateDetail": {
+      "type": "detail",
+      "as": "store",
+      "title": "Inspect near expiry",
+      "crumbs": [
+        {
+          "label": "Stock losses",
+          "route": "f40.loss-home"
+        },
+        {
+          "label": "Inspect near expiry"
+        }
+      ],
+      "card": "Stock condition record",
+      "intro": "Record the eligible quantity, reason and inspection evidence before requesting approval.",
+      "facts": [
+        [
+          "Product / batch",
+          "Fresh yogurt · P-001 · YOG-1023"
+        ],
+        [
+          "Source",
+          "Backroom · BR-001/backroom"
+        ],
+        [
+          "Condition",
+          "Near expiry · not calendar-expired"
+        ],
+        [
+          "Observed / expiry",
+          "22 Oct 2026 / 23 Oct 2026"
+        ],
+        [
+          "Eligible at source",
+          "35 units"
+        ],
+        [
+          "Came from",
+          "Backroom 35 · after damaged-return disposition"
+        ],
+        [
+          "Physical / saleable business stock",
+          "99 / 99 units"
+        ],
+        [
+          "Loss posting",
+          "Only after approved physical disposal"
+        ]
+      ],
+      "secondary": [
+        {
+          "label": "Back to losses",
+          "route": "f40.loss-home"
+        }
+      ],
+      "primary": {
+        "label": "Prepare write-off",
+        "route": "f40.a-shortdate-draft"
+      }
+    },
+    "f40aShortdateForm": {
+      "type": "form",
+      "as": "store",
+      "title": "Request write-off",
+      "crumbs": [
+        {
+          "label": "Stock losses",
+          "route": "f40.loss-home"
+        },
+        {
+          "label": "Request write-off"
+        }
+      ],
+      "card": "Write-off details",
+      "fields": [
+        {
+          "id": "writeoff",
+          "kind": "readonly",
+          "label": "Write-off",
+          "value": "WO-E024 · v1"
+        },
+        {
+          "id": "product",
+          "kind": "readonly",
+          "label": "Product / batch",
+          "value": "Fresh yogurt · P-001 · YOG-1023"
+        },
+        {
+          "id": "source",
+          "kind": "readonly",
+          "label": "Source location",
+          "value": "Backroom · BR-001/backroom"
+        },
+        {
+          "id": "qty",
+          "kind": "input",
+          "rule": "count",
+          "label": "Quantity (units)",
+          "value": ""
+        },
+        {
+          "id": "condition",
+          "kind": "readonly",
+          "label": "Condition / inspection date",
+          "value": "Near expiry · not calendar-expired · 22 Oct 2026"
+        },
+        {
+          "id": "unitcost",
+          "kind": "readonly",
+          "label": "Unit cost",
+          "value": "SAR 2.50 per unit"
+        },
+        {
+          "id": "reason",
+          "kind": "input",
+          "rule": "required",
+          "label": "Reason",
+          "value": ""
+        },
+        {
+          "id": "evidence",
+          "kind": "input",
+          "rule": "required",
+          "label": "Inspection evidence",
+          "value": ""
+        }
+      ],
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f40.a-shortdate-discard",
+          "query": true
+        }
+      ],
+      "primary": {
+        "label": "Review request",
+        "route": "f40.a-shortdate-review",
+        "needsValid": true
+      },
+      "dialogs": {
+        "discard": {
+          "title": "Discard changes?",
+          "text": "Only the unsent draft is discarded. Existing holds, approvals and stock movements remain recorded.",
+          "keep": {
+            "label": "Keep editing",
+            "route": "f40.a-shortdate-ready",
+            "query": true
+          },
+          "discard": {
+            "label": "Discard draft",
+            "route": "f40.loss-home"
+          }
+        }
+      }
+    },
+    "f40aShortdateSubmitError": {
+      "type": "form",
+      "as": "store",
+      "title": "Request write-off",
+      "crumbs": [
+        {
+          "label": "Stock losses",
+          "route": "f40.loss-home"
+        },
+        {
+          "label": "Request write-off"
+        }
+      ],
+      "card": "Write-off details",
+      "fields": [
+        {
+          "id": "writeoff",
+          "kind": "readonly",
+          "label": "Write-off",
+          "value": "WO-E024 · v1"
+        },
+        {
+          "id": "product",
+          "kind": "readonly",
+          "label": "Product / batch",
+          "value": "Fresh yogurt · P-001 · YOG-1023"
+        },
+        {
+          "id": "source",
+          "kind": "readonly",
+          "label": "Source location",
+          "value": "Backroom · BR-001/backroom"
+        },
+        {
+          "id": "qty",
+          "kind": "input",
+          "rule": "count",
+          "label": "Quantity (units)",
+          "value": ""
+        },
+        {
+          "id": "condition",
+          "kind": "readonly",
+          "label": "Condition / inspection date",
+          "value": "Near expiry · not calendar-expired · 22 Oct 2026"
+        },
+        {
+          "id": "unitcost",
+          "kind": "readonly",
+          "label": "Unit cost",
+          "value": "SAR 2.50 per unit"
+        },
+        {
+          "id": "reason",
+          "kind": "input",
+          "rule": "required",
+          "label": "Reason",
+          "value": ""
+        },
+        {
+          "id": "evidence",
+          "kind": "input",
+          "rule": "required",
+          "label": "Inspection evidence",
+          "value": ""
+        }
+      ],
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f40.a-shortdate-discard",
+          "query": true
+        }
+      ],
+      "primary": {
+        "label": "Retry request review",
+        "route": "f40.a-shortdate-review",
+        "needsValid": true
+      },
+      "error": "Request was not submitted. Quantity, reason and evidence are retained."
+    },
+    "f40aShortdateReview": {
+      "type": "detail",
+      "as": "store",
+      "title": "Review write-off request",
+      "crumbs": [
+        {
+          "label": "Stock losses",
+          "route": "f40.loss-home"
+        },
+        {
+          "label": "Review write-off request"
+        }
+      ],
+      "card": "Exact write-off request",
+      "facts": [
+        [
+          "Request",
+          "WO-E024 · v1 · Manager"
+        ],
+        [
+          "Product / batch",
+          "Fresh yogurt · P-001 · YOG-1023"
+        ],
+        [
+          "Quantity / cost",
+          "3 units · SAR 7.50"
+        ],
+        [
+          "Condition / date",
+          "Near expiry · not calendar-expired · 22 Oct 2026"
+        ],
+        [
+          "Reason",
+          "Manager requests removal of a short-dated allocation before expiry."
+        ],
+        [
+          "Inspection evidence",
+          "Manager reviewed three selected units and recorded their removal decision."
+        ],
+        [
+          "Pending approval effect",
+          "3 selected units blocked; physical stock unchanged"
+        ],
+        [
+          "After confirmed disposal",
+          "96 physical / 96 saleable units"
+        ]
+      ],
+      "secondary": [
+        {
+          "label": "Back to request",
+          "route": "f40.a-shortdate-ready"
+        }
+      ],
+      "primary": {
+        "label": "Block & submit request",
+        "route": "f40.a-shortdate-submit-saving",
+        "run": true,
+        "saving": "Submitting…"
+      },
+      "saving": {
+        "next": "f40.a-shortdate-pending",
+        "toast": "submitted"
+      }
+    },
+    "f40aShortdatePending": {
+      "type": "list",
+      "as": "store",
+      "title": "Stock losses",
+      "head": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "rows": [
+        {
+          "name": "WO-E024 · v1",
+          "cells": [
+            "WO-E024 · v1",
+            "Awaiting independent approval",
+            "99 physical / 96 saleable units · No loss posted",
+            ""
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f40.a-shortdate-pending-record"
+          }
+        }
+      ],
+      "toasts": {
+        "submitted": "WO-E024 submitted; selected stock remains blocked"
+      }
+    },
+    "f40aShortdatePendingRecord": {
+      "type": "detail",
+      "as": "store",
+      "title": "WO-E024 · Approval pending",
+      "crumbs": [
+        {
+          "label": "Stock losses",
+          "route": "f40.loss-home"
+        },
+        {
+          "label": "WO-E024 · Approval pending"
+        }
+      ],
+      "card": "Stock condition record",
+      "intro": "Physical stock has not been deducted. The selected allocation cannot be sold or released while disposition is pending.",
+      "facts": [
+        [
+          "Request",
+          "WO-E024 · v1 · Manager"
+        ],
+        [
+          "Product / batch",
+          "Fresh yogurt · P-001 · YOG-1023"
+        ],
+        [
+          "Quantity / cost",
+          "3 units · SAR 7.50"
+        ],
+        [
+          "Condition / date",
+          "Near expiry · not calendar-expired · 22 Oct 2026"
+        ],
+        [
+          "Reason",
+          "Manager requests removal of a short-dated allocation before expiry."
+        ],
+        [
+          "Inspection evidence",
+          "Manager reviewed three selected units and recorded their removal decision."
+        ],
+        [
+          "Pending approval effect",
+          "3 selected units blocked; physical stock unchanged"
+        ],
+        [
+          "After confirmed disposal",
+          "96 physical / 96 saleable units"
+        ]
+      ],
+      "primary": {
+        "label": "Back to losses",
+        "route": "f40.loss-home"
+      }
+    },
+    "f40aShortdateDisposalQueue": {
+      "type": "list",
+      "as": "store",
+      "title": "Stock losses",
+      "head": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "rows": [
+        {
+          "name": "WO-E024 · v1",
+          "cells": [
+            "WO-E024 · v1",
+            "Approved · Awaiting physical disposal",
+            "3 blocked units · Physical stock still 99",
+            ""
+          ],
+          "action": {
+            "label": "Record disposition",
+            "route": "f40.a-shortdate-disposal-draft"
+          }
+        }
+      ]
+    },
+    "f40aShortdateDisposalDraft": {
+      "type": "form",
+      "as": "store",
+      "title": "Record physical disposition",
+      "crumbs": [
+        {
+          "label": "Stock losses",
+          "route": "f40.loss-home"
+        },
+        {
+          "label": "Record physical disposition"
+        }
+      ],
+      "card": "Disposition confirmation",
+      "fields": [
+        {
+          "id": "writeoff",
+          "kind": "readonly",
+          "label": "Approved write-off",
+          "value": "WO-E024 · v1"
+        },
+        {
+          "id": "product",
+          "kind": "readonly",
+          "label": "Product / batch",
+          "value": "Fresh yogurt · P-001 · YOG-1023"
+        },
+        {
+          "id": "source",
+          "kind": "readonly",
+          "label": "Source",
+          "value": "Backroom · BR-001/backroom"
+        },
+        {
+          "id": "approvedqty",
+          "kind": "readonly",
+          "label": "Approved quantity",
+          "value": "3 units"
+        },
+        {
+          "id": "performed",
+          "kind": "readonly",
+          "label": "Approval / performed date",
+          "value": "APP-E024 · v1 · 22 Oct 2026"
+        },
+        {
+          "id": "loss",
+          "kind": "readonly",
+          "label": "Loss value",
+          "value": "SAR 7.50"
+        },
+        {
+          "id": "note",
+          "kind": "input",
+          "rule": "required",
+          "label": "Disposition note",
+          "value": ""
+        }
+      ],
+      "text": "Record what was physically disposed of.",
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f40.a-shortdate-disposal-discard",
+          "query": true
+        }
+      ],
+      "primary": {
+        "label": "Review disposition",
+        "route": "f40.a-shortdate-disposal-review",
+        "needsValid": true
+      }
+    },
+    "f40aShortdateDisposal": {
+      "type": "form",
+      "as": "store",
+      "title": "Record physical disposition",
+      "crumbs": [
+        {
+          "label": "Stock losses",
+          "route": "f40.loss-home"
+        },
+        {
+          "label": "Record physical disposition"
+        }
+      ],
+      "card": "Disposition confirmation",
+      "fields": [
+        {
+          "id": "writeoff",
+          "kind": "readonly",
+          "label": "Approved write-off",
+          "value": "WO-E024 · v1"
+        },
+        {
+          "id": "product",
+          "kind": "readonly",
+          "label": "Product / batch",
+          "value": "Fresh yogurt · P-001 · YOG-1023"
+        },
+        {
+          "id": "source",
+          "kind": "readonly",
+          "label": "Source",
+          "value": "Backroom · BR-001/backroom"
+        },
+        {
+          "id": "approvedqty",
+          "kind": "readonly",
+          "label": "Approved quantity",
+          "value": "3 units"
+        },
+        {
+          "id": "performed",
+          "kind": "readonly",
+          "label": "Approval / performed date",
+          "value": "APP-E024 · v1 · 22 Oct 2026"
+        },
+        {
+          "id": "loss",
+          "kind": "readonly",
+          "label": "Loss value",
+          "value": "SAR 7.50"
+        },
+        {
+          "id": "note",
+          "kind": "input",
+          "rule": "required",
+          "label": "Disposition note",
+          "value": ""
+        }
+      ],
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f40.a-shortdate-disposal-discard",
+          "query": true
+        }
+      ],
+      "primary": {
+        "label": "Review disposition",
+        "route": "f40.a-shortdate-disposal-review",
+        "needsValid": true
+      },
+      "dialogs": {
+        "discard": {
+          "title": "Discard changes?",
+          "text": "Only the unsent draft is discarded. Existing holds, approvals and stock movements remain recorded.",
+          "keep": {
+            "label": "Keep editing",
+            "route": "f40.a-shortdate-disposal-ready",
+            "query": true
+          },
+          "discard": {
+            "label": "Discard draft",
+            "route": "f40.a-shortdate-disposal-queue"
+          }
+        }
+      }
+    },
+    "f40aShortdateDisposalReview": {
+      "type": "detail",
+      "as": "store",
+      "title": "Review recorded disposition",
+      "crumbs": [
+        {
+          "label": "Stock losses",
+          "route": "f40.loss-home"
+        },
+        {
+          "label": "Review recorded disposition"
+        }
+      ],
+      "card": "Stock condition record",
+      "intro": "Confirm only after the approved allocation has been physically removed. This posts the stock deduction and loss once.",
+      "facts": [
+        [
+          "Write-off",
+          "WO-E024 · v1"
+        ],
+        [
+          "Product / batch",
+          "Fresh yogurt · P-001 · YOG-1023"
+        ],
+        [
+          "Disposed quantity",
+          "3 units"
+        ],
+        [
+          "Recorded loss value",
+          "SAR 7.50"
+        ],
+        [
+          "Source quantity before / after",
+          "35 / 32 units"
+        ],
+        [
+          "Location result",
+          "Backroom 35 → 32; shelf 16 / warehouse 48"
+        ],
+        [
+          "Business physical / saleable after",
+          "96 / 96 units"
+        ],
+        [
+          "Condition / date",
+          "Near expiry · not calendar-expired · 22 Oct 2026"
+        ]
+      ],
+      "secondary": [
+        {
+          "label": "Back to disposition",
+          "route": "f40.a-shortdate-disposal-ready"
+        }
+      ],
+      "primary": {
+        "label": "Confirm physical disposal",
+        "route": "f40.a-shortdate-posted",
+        "extraQuery": {
+          "toast": "posted"
+        }
+      }
+    },
+    "f40aShortdatePosted": {
+      "type": "list",
+      "as": "store",
+      "title": "Stock losses",
+      "head": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "rows": [
+        {
+          "name": "WO-E024",
+          "cells": [
+            "WO-E024",
+            "Posted · 22 Oct 2026",
+            "96 physical / 96 saleable units",
+            ""
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f40.a-shortdate-record"
+          }
+        }
+      ],
+      "toasts": {
+        "posted": "3 units disposed; SAR 7.50 loss recorded"
+      }
+    },
+    "f40aShortdateRecord": {
+      "type": "detail",
+      "as": "store",
+      "title": "WO-E024 · Posted",
+      "crumbs": [
+        {
+          "label": "Stock losses",
+          "route": "f40.loss-home"
+        },
+        {
+          "label": "WO-E024 · Posted"
+        }
+      ],
+      "card": "Disposition and stock history",
+      "intro": "Approved by Rana Adel; disposition recorded by Manager on 22 Oct 2026.",
+      "facts": [
+        [
+          "Write-off",
+          "WO-E024 · v1"
+        ],
+        [
+          "Product / batch",
+          "Fresh yogurt · P-001 · YOG-1023"
+        ],
+        [
+          "Disposed quantity",
+          "3 units"
+        ],
+        [
+          "Recorded loss value",
+          "SAR 7.50"
+        ],
+        [
+          "Source quantity before / after",
+          "35 / 32 units"
+        ],
+        [
+          "Location result",
+          "Backroom 35 → 32; shelf 16 / warehouse 48"
+        ],
+        [
+          "Business physical / saleable after",
+          "96 / 96 units"
+        ],
+        [
+          "Condition / date",
+          "Near expiry · not calendar-expired · 22 Oct 2026"
+        ]
+      ],
+      "primary": {
+        "label": "Back to losses",
+        "route": "f40.loss-home"
+      }
+    },
+    "f40aExpiredDetail": {
+      "type": "detail",
+      "as": "store",
+      "title": "Inspect expired",
+      "crumbs": [
+        {
+          "label": "Stock losses",
+          "route": "f40.loss-home"
+        },
+        {
+          "label": "Inspect expired"
+        }
+      ],
+      "card": "Stock condition record",
+      "intro": "Record the eligible quantity, reason and inspection evidence before requesting approval.",
+      "facts": [
+        [
+          "Product / batch",
+          "Fresh yogurt · P-001 · YOG-1023"
+        ],
+        [
+          "Source",
+          "Backroom · BR-001/backroom"
+        ],
+        [
+          "Condition",
+          "Expired · all remaining lot stock blocked"
+        ],
+        [
+          "Observed / expiry",
+          "24 Oct 2026 / 23 Oct 2026"
+        ],
+        [
+          "Eligible at source",
+          "32 units"
+        ],
+        [
+          "Came from",
+          "After 22 Oct closing stock of 96; all remaining lot units expired"
+        ],
+        [
+          "Physical / saleable business stock",
+          "96 / 0 units"
+        ],
+        [
+          "Loss posting",
+          "Only after approved physical disposal"
+        ]
+      ],
+      "secondary": [
+        {
+          "label": "Back to losses",
+          "route": "f40.loss-home"
+        }
+      ],
+      "primary": {
+        "label": "Prepare write-off",
+        "route": "f40.a-expired-draft"
+      }
+    },
+    "f40aExpiredForm": {
+      "type": "form",
+      "as": "store",
+      "title": "Request write-off",
+      "crumbs": [
+        {
+          "label": "Stock losses",
+          "route": "f40.loss-home"
+        },
+        {
+          "label": "Request write-off"
+        }
+      ],
+      "card": "Write-off details",
+      "fields": [
+        {
+          "id": "writeoff",
+          "kind": "readonly",
+          "label": "Write-off",
+          "value": "WO-X025 · v1"
+        },
+        {
+          "id": "product",
+          "kind": "readonly",
+          "label": "Product / batch",
+          "value": "Fresh yogurt · P-001 · YOG-1023"
+        },
+        {
+          "id": "source",
+          "kind": "readonly",
+          "label": "Source location",
+          "value": "Backroom · BR-001/backroom"
+        },
+        {
+          "id": "qty",
+          "kind": "input",
+          "rule": "count",
+          "label": "Quantity (units)",
+          "value": ""
+        },
+        {
+          "id": "condition",
+          "kind": "readonly",
+          "label": "Condition / inspection date",
+          "value": "Expired · all remaining lot stock blocked · 24 Oct 2026"
+        },
+        {
+          "id": "unitcost",
+          "kind": "readonly",
+          "label": "Unit cost",
+          "value": "SAR 2.50 per unit"
+        },
+        {
+          "id": "reason",
+          "kind": "input",
+          "rule": "required",
+          "label": "Reason",
+          "value": ""
+        },
+        {
+          "id": "evidence",
+          "kind": "input",
+          "rule": "required",
+          "label": "Inspection evidence",
+          "value": ""
+        }
+      ],
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f40.a-expired-detail"
+        }
+      ],
+      "primary": {
+        "label": "Review request",
+        "disabled": true,
+        "reason": "Built in flow 40 group B (f40.b-expired-review); not merged yet"
+      }
+    },
+    "f40aDamageForm": {
+      "type": "form",
+      "as": "store",
+      "title": "Request write-off",
+      "crumbs": [
+        {
+          "label": "Stock losses",
+          "route": "f40.loss-home"
+        },
+        {
+          "label": "Request write-off"
+        }
+      ],
+      "card": "Write-off details",
+      "fields": [
+        {
+          "id": "writeoff",
+          "kind": "readonly",
+          "label": "Write-off",
+          "value": "WO-D024 · v1"
+        },
+        {
+          "id": "product",
+          "kind": "readonly",
+          "label": "Product / batch",
+          "value": "Fresh yogurt · P-001 · YOG-1023"
+        },
+        {
+          "id": "source",
+          "kind": "readonly",
+          "label": "Source location",
+          "value": "Returns hold · BR-001/hold"
+        },
+        {
+          "id": "qty",
+          "kind": "input",
+          "rule": "count",
+          "label": "Quantity (units)",
+          "value": "",
+          "min": 1,
+          "minError": "Enter a whole number of units, up to the eligible 1 unit.",
+          "max": 1,
+          "maxError": "Enter a whole number of units, up to the eligible 1 unit."
+        },
+        {
+          "id": "condition",
+          "kind": "readonly",
+          "label": "Condition / inspection date",
+          "value": "Damaged customer return · 17 Oct 2026"
+        },
+        {
+          "id": "unitcost",
+          "kind": "readonly",
+          "label": "Unit cost",
+          "value": "SAR 2.50 per unit"
+        },
+        {
+          "id": "reason",
+          "kind": "input",
+          "rule": "required",
+          "label": "Reason",
+          "value": ""
+        },
+        {
+          "id": "evidence",
+          "kind": "input",
+          "rule": "required",
+          "label": "Inspection evidence",
+          "value": ""
+        }
+      ],
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f40.damage-discard",
+          "query": true
+        }
+      ],
+      "primary": {
+        "label": "Review request",
+        "route": "f40.damage-review",
+        "needsValid": true
+      }
+    },
+    "f40aDamagePending": {
+      "type": "list",
+      "as": "store",
+      "title": "Stock losses",
+      "head": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "rows": [
+        {
+          "name": "WO-D024 · v1",
+          "cells": [
+            "WO-D024 · v1",
+            "Awaiting independent approval",
+            "100 physical / 99 saleable units · No loss posted",
+            ""
+          ],
+          "action": {
+            "label": "View details",
+            "route": "f40.damage-pending"
+          }
+        }
+      ],
+      "toasts": {
+        "submitted": "WO-D024 submitted; selected stock remains blocked"
+      }
+    },
+    "f40aDamageDisposalDraft": {
+      "type": "form",
+      "as": "store",
+      "title": "Record physical disposition",
+      "crumbs": [
+        {
+          "label": "Stock losses",
+          "route": "f40.loss-home"
+        },
+        {
+          "label": "Record physical disposition"
+        }
+      ],
+      "card": "Disposition confirmation",
+      "fields": [
+        {
+          "id": "writeoff",
+          "kind": "readonly",
+          "label": "Approved write-off",
+          "value": "WO-D024 · v1"
+        },
+        {
+          "id": "product",
+          "kind": "readonly",
+          "label": "Product / batch",
+          "value": "Fresh yogurt · P-001 · YOG-1023"
+        },
+        {
+          "id": "source",
+          "kind": "readonly",
+          "label": "Source",
+          "value": "Returns hold · BR-001/hold"
+        },
+        {
+          "id": "approvedqty",
+          "kind": "readonly",
+          "label": "Approved quantity",
+          "value": "1 unit"
+        },
+        {
+          "id": "performed",
+          "kind": "readonly",
+          "label": "Approval / performed date",
+          "value": "APP-D024 · v1 · 17 Oct 2026"
+        },
+        {
+          "id": "loss",
+          "kind": "readonly",
+          "label": "Loss value",
+          "value": "SAR 2.50"
+        },
+        {
+          "id": "note",
+          "kind": "input",
+          "rule": "required",
+          "label": "Disposition note",
+          "value": ""
+        }
+      ],
+      "text": "Record what was physically disposed of.",
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f40.a-damage-disposal-discard",
+          "query": true
+        }
+      ],
+      "primary": {
+        "label": "Review disposition",
+        "route": "f40.disposal-review",
+        "needsValid": true
+      }
+    },
+    "f40aDamageDisposal": {
+      "type": "form",
+      "as": "store",
+      "title": "Record physical disposition",
+      "crumbs": [
+        {
+          "label": "Stock losses",
+          "route": "f40.loss-home"
+        },
+        {
+          "label": "Record physical disposition"
+        }
+      ],
+      "card": "Disposition confirmation",
+      "fields": [
+        {
+          "id": "writeoff",
+          "kind": "readonly",
+          "label": "Approved write-off",
+          "value": "WO-D024 · v1"
+        },
+        {
+          "id": "product",
+          "kind": "readonly",
+          "label": "Product / batch",
+          "value": "Fresh yogurt · P-001 · YOG-1023"
+        },
+        {
+          "id": "source",
+          "kind": "readonly",
+          "label": "Source",
+          "value": "Returns hold · BR-001/hold"
+        },
+        {
+          "id": "approvedqty",
+          "kind": "readonly",
+          "label": "Approved quantity",
+          "value": "1 unit"
+        },
+        {
+          "id": "performed",
+          "kind": "readonly",
+          "label": "Approval / performed date",
+          "value": "APP-D024 · v1 · 17 Oct 2026"
+        },
+        {
+          "id": "loss",
+          "kind": "readonly",
+          "label": "Loss value",
+          "value": "SAR 2.50"
+        },
+        {
+          "id": "note",
+          "kind": "input",
+          "rule": "required",
+          "label": "Disposition note",
+          "value": ""
+        }
+      ],
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f40.a-damage-disposal-discard",
+          "query": true
+        }
+      ],
+      "primary": {
+        "label": "Review disposition",
+        "route": "f40.disposal-review",
+        "needsValid": true
+      },
+      "dialogs": {
+        "discard": {
+          "title": "Discard changes?",
+          "text": "Only the unsent draft is discarded. Existing holds, approvals and stock movements remain recorded.",
+          "keep": {
+            "label": "Keep editing",
+            "route": "f40.a-damage-disposal-ready",
+            "query": true
+          },
+          "discard": {
+            "label": "Discard draft",
+            "route": "f40.disposal-queue"
+          }
+        }
+      }
+    },
+    "f40aShortdateApprovalHome": {
+      "type": "list",
+      "as": "approver",
+      "title": "Write-off approvals",
+      "head": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "rows": [
+        {
+          "name": "WO-E024 · v1",
+          "cells": [
+            "WO-E024 · v1",
+            "Requested by Manager",
+            "3 units · SAR 7.50 · No physical deduction yet",
+            ""
+          ],
+          "action": {
+            "label": "Review exact request",
+            "route": "f40.a-shortdate-approval"
+          }
+        }
+      ]
+    },
+    "f40aShortdateApprovalSaved": {
+      "type": "list",
+      "as": "approver",
+      "title": "Write-off approvals",
+      "head": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "rows": [
+        {
+          "name": "WO-E024 · v1",
+          "cells": [
+            "WO-E024 · v1",
+            "Approved · Rana Adel",
+            "3 units · SAR 7.50 · No physical deduction yet",
+            ""
+          ],
+          "action": {
+            "label": "View approval",
+            "route": "f40.a-shortdate-approved-actor"
+          }
+        }
+      ],
+      "toasts": {
+        "approved": "WO-E024 approved for physical disposal"
+      }
+    },
+    "f40aShortdateApproval": {
+      "type": "detail",
+      "as": "approver",
+      "title": "Approve physical disposition",
+      "crumbs": [
+        {
+          "label": "Inventory approvals",
+          "route": "f40.a-shortdate-approval-home"
+        },
+        {
+          "label": "Physical disposition"
+        }
+      ],
+      "card": "Exact write-off quote",
+      "facts": [
+        [
+          "Request",
+          "WO-E024 · v1 · Manager"
+        ],
+        [
+          "Product / batch",
+          "Fresh yogurt · P-001 · YOG-1023"
+        ],
+        [
+          "Quantity / cost",
+          "3 units · SAR 7.50"
+        ],
+        [
+          "Condition / date",
+          "Near expiry · not calendar-expired · 22 Oct 2026"
+        ],
+        [
+          "Reason",
+          "Manager requests removal of a short-dated allocation before expiry."
+        ],
+        [
+          "Inspection evidence",
+          "Manager reviewed three selected units and recorded their removal decision."
+        ],
+        [
+          "Pending approval effect",
+          "3 selected units blocked; physical stock unchanged"
+        ],
+        [
+          "After confirmed disposal",
+          "96 physical / 96 saleable units"
+        ]
+      ],
+      "secondary": [
+        {
+          "label": "Back to approvals",
+          "route": "f40.a-shortdate-approval-home"
+        },
+        {
+          "label": "Return for changes",
+          "route": "f40.a-shortdate-approval-home"
+        },
+        {
+          "label": "Reject request",
+          "route": "f40.a-shortdate-approval-home"
+        }
+      ],
+      "primary": {
+        "label": "Approve 3-unit disposal",
+        "route": "f40.a-shortdate-approve-saving",
+        "run": true,
+        "saving": "Approving…"
+      },
+      "saving": {
+        "next": "f40.a-shortdate-approval-saved",
+        "toast": "approved"
+      }
+    },
+    "f40aShortdateApprovedActor": {
+      "type": "detail",
+      "as": "approver",
+      "title": "WO-E024 · Approved",
+      "crumbs": [
+        {
+          "label": "Inventory approvals",
+          "route": "f40.a-shortdate-approval-home"
+        },
+        {
+          "label": "WO-E024 · Approved"
+        }
+      ],
+      "card": "Stock condition record",
+      "facts": [
+        [
+          "Approved request",
+          "WO-E024 · v1"
+        ],
+        [
+          "Approved by",
+          "Rana Adel · EMP-INV-001"
+        ],
+        [
+          "Approved quantity / value",
+          "3 units · SAR 7.50"
+        ],
+        [
+          "Approval reference",
+          "APP-E024 · v1"
+        ],
+        [
+          "Current physical stock",
+          "99 units · unchanged"
+        ],
+        [
+          "Current saleable stock",
+          "96 units"
+        ],
+        [
+          "Disposition",
+          "Awaiting physical confirmation"
+        ],
+        [
+          "Observed / expiry",
+          "22 Oct 2026 / 23 Oct 2026"
+        ]
+      ],
+      "primary": {
+        "label": "Back to approvals",
+        "route": "f40.a-shortdate-approval-home"
+      }
+    },
+    "f40aShortdateProfile": {
+      "type": "detail",
+      "as": "approver",
+      "title": "Rana Adel",
+      "crumbs": [
+        {
+          "label": "Inventory approvals",
+          "route": "f40.a-shortdate-approval-home"
+        },
+        {
+          "label": "Rana Adel"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee ID",
+          "EMP-INV-001"
+        ],
+        [
+          "Role",
+          "Inventory approver"
+        ],
+        [
+          "Locations",
+          "WH-001 and BR-001"
+        ],
+        [
+          "Authority",
+          "Approve other employees exact write-off and release requests"
+        ],
+        [
+          "Self-approval",
+          "Denied"
+        ]
+      ],
+      "primary": {
+        "label": "Back to approvals",
+        "route": "f40.a-shortdate-approval-home"
+      }
+    },
+    "f40aDamageApprovalHome": {
+      "type": "list",
+      "as": "approver",
+      "title": "Write-off approvals",
+      "head": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "rows": [
+        {
+          "name": "WO-D024 · v1",
+          "cells": [
+            "WO-D024 · v1",
+            "Requested by Manager",
+            "1 unit · SAR 2.50 · No physical deduction yet",
+            ""
+          ],
+          "action": {
+            "label": "Review exact request",
+            "route": "f40.damage-approval"
+          }
+        }
+      ]
+    },
+    "f40aDamageApprovalSaved": {
+      "type": "list",
+      "as": "approver",
+      "title": "Write-off approvals",
+      "head": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "rows": [
+        {
+          "name": "WO-D024 · v1",
+          "cells": [
+            "WO-D024 · v1",
+            "Approved · Rana Adel",
+            "1 unit · SAR 2.50 · No physical deduction yet",
+            ""
+          ],
+          "action": {
+            "label": "View approval",
+            "route": "f40.a-damage-approved-actor"
+          }
+        }
+      ],
+      "toasts": {
+        "approved": "WO-D024 approved for physical disposal"
+      }
+    },
+    "f40aDamageApprovedActor": {
+      "type": "detail",
+      "as": "approver",
+      "title": "WO-D024 · Approved",
+      "crumbs": [
+        {
+          "label": "Inventory approvals",
+          "route": "f40.a-damage-approval-home"
+        },
+        {
+          "label": "WO-D024 · Approved"
+        }
+      ],
+      "card": "Stock condition record",
+      "facts": [
+        [
+          "Approved request",
+          "WO-D024 · v1"
+        ],
+        [
+          "Approved by",
+          "Rana Adel · EMP-INV-001"
+        ],
+        [
+          "Approved quantity / value",
+          "1 unit · SAR 2.50"
+        ],
+        [
+          "Approval reference",
+          "APP-D024 · v1"
+        ],
+        [
+          "Current physical stock",
+          "100 units · unchanged"
+        ],
+        [
+          "Current saleable stock",
+          "99 units"
+        ],
+        [
+          "Disposition",
+          "Awaiting physical confirmation"
+        ],
+        [
+          "Observed / expiry",
+          "17 Oct 2026 / 23 Oct 2026"
+        ]
+      ],
+      "primary": {
+        "label": "Back to approvals",
+        "route": "f40.a-damage-approval-home"
+      }
+    },
+    "f40aDamageProfile": {
+      "type": "detail",
+      "as": "approver",
+      "title": "Rana Adel",
+      "crumbs": [
+        {
+          "label": "Inventory approvals",
+          "route": "f40.a-damage-approval-home"
+        },
+        {
+          "label": "Rana Adel"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee ID",
+          "EMP-INV-001"
+        ],
+        [
+          "Role",
+          "Inventory approver"
+        ],
+        [
+          "Locations",
+          "WH-001 and BR-001"
+        ],
+        [
+          "Authority",
+          "Approve other employees exact write-off and release requests"
+        ],
+        [
+          "Self-approval",
+          "Denied"
+        ]
+      ],
+      "primary": {
+        "label": "Back to approvals",
+        "route": "f40.a-damage-approval-home"
+      }
+    }
+  }
+}

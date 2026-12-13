@@ -1,0 +1,124 @@
+{
+  "_note": "Team requests (flow 63): corrections, leave and swap requests from staff, for a manager to approve or decline. A manager cannot approve their own request; a different manager approves it. Approving a correction changes the record, and approving leave takes its days from the balance. Example data: the names, dates and balances are the Team example set, not real records.",
+  "user": "Manager",
+  "crumb": "All assigned locations",
+  "branch": "Al Noor Markets · All assigned locations",
+  "screens": {
+    "requestsList": {
+      "type": "list",
+      "title": "Team",
+      "sectionNav": "team",
+      "sectionActive": "requests",
+      "head": ["Request", "Employee", "Details", "Action"],
+      "rows": [
+        {
+          "id": "correction",
+          "name": "Mona Hassan, correction",
+          "gone": ["correction", "correctionDeclined"],
+          "cells": [{"tone": "warning", "text": "Correction"}, "Mona Hassan", "16 Oct 2026 · recorded 09:55, asked 09:50", ""],
+          "action": {"label": "Review", "route": "f63.review-correction"}
+        },
+        {
+          "id": "leave",
+          "name": "Rana Adel, leave",
+          "gone": ["leave", "leaveDeclined"],
+          "cells": [{"tone": "neutral", "text": "Leave"}, "Rana Adel", "Annual leave · 26–27 Oct 2026 · 2 days", ""],
+          "action": {"label": "Review", "route": "f63.review-leave"}
+        },
+        {
+          "id": "swap",
+          "name": "Youssef Samir, swap",
+          "gone": ["swap", "swapDeclined"],
+          "cells": [{"tone": "neutral", "text": "Swap"}, "Youssef Samir", "Monday 19 Oct · 08:00–16:00 · Central warehouse", ""],
+          "action": {"label": "Review", "route": "f63.review-swap"}
+        },
+        {
+          "id": "own",
+          "name": "your sick leave",
+          "gone": [],
+          "cells": [{"tone": "neutral", "text": "Leave"}, "You", "Sick leave · 22 Oct 2026 · 1 day", ""],
+          "action": {"label": "Review", "route": "f63.review-own"}
+        }
+      ],
+      "empty": {"title": "No requests waiting.", "text": "Corrections, leave and swap requests from staff appear here."},
+      "toasts": {
+        "correction": "Correction approved.",
+        "leave": "Leave approved.",
+        "swap": "Swap approved.",
+        "correctionDeclined": "Correction declined.",
+        "leaveDeclined": "Leave declined.",
+        "swapDeclined": "Swap declined."
+      }
+    },
+    "reviewCorrection": {
+      "type": "detail",
+      "title": "Correction request",
+      "crumbs": [{"label": "Requests", "route": "f63.requests-list"}, {"label": "Mona Hassan"}],
+      "card": "Attendance correction",
+      "intro": "Mona Hassan asks to change this check-in time. Approve or decline the request.",
+      "facts": [
+        ["Employee", "Mona Hassan"],
+        ["Role", "Cashier"],
+        ["Date", "16 Oct 2026"],
+        ["Recorded time", "09:55"],
+        ["Requested time", "09:50"],
+        ["Reason", "Arrived at 09:50 and checked in at the till at 09:55."]
+      ],
+      "secondary": [{"label": "Decline", "route": "f63.requests-after-correction-declined"}],
+      "primary": {"label": "Approve correction", "route": "f63.review-correction-saving", "run": true, "saving": "Approving…"},
+      "saving": {"next": "f63.requests-after-correction", "toast": "correction"}
+    },
+    "reviewLeave": {
+      "type": "detail",
+      "title": "Leave request",
+      "crumbs": [{"label": "Requests", "route": "f63.requests-list"}, {"label": "Rana Adel"}],
+      "card": "Leave request",
+      "intro": "Rana Adel asks for leave on these dates. Approve or decline the request.",
+      "facts": [
+        ["Employee", "Rana Adel"],
+        ["Leave type", "Annual leave"],
+        ["Dates", "26–27 Oct 2026"],
+        ["Days", "2"],
+        ["Leave balance now", "14 days"],
+        ["Balance after approval", "12 days"],
+        ["Note", "Family event"]
+      ],
+      "secondary": [{"label": "Decline", "route": "f63.requests-after-leave-declined"}],
+      "primary": {"label": "Approve leave", "route": "f63.review-leave-saving", "run": true, "saving": "Approving…"},
+      "saving": {"next": "f63.requests-after-leave", "toast": "leave"}
+    },
+    "reviewSwap": {
+      "type": "detail",
+      "title": "Swap request",
+      "crumbs": [{"label": "Requests", "route": "f63.requests-list"}, {"label": "Youssef Samir"}],
+      "card": "Shift swap",
+      "intro": "Youssef Samir asks to swap this shift. Approve or decline the request.",
+      "facts": [
+        ["Employee", "Youssef Samir"],
+        ["Shift", "Monday 19 Oct · 08:00–16:00"],
+        ["Location", "Central warehouse"],
+        ["Reason", "Family appointment in the morning"]
+      ],
+      "secondary": [{"label": "Decline", "route": "f63.requests-after-swap-declined"}],
+      "primary": {"label": "Approve swap", "route": "f63.review-swap-saving", "run": true, "saving": "Approving…"},
+      "saving": {"next": "f63.requests-after-swap", "toast": "swap"}
+    },
+    "reviewOwn": {
+      "type": "detail",
+      "title": "Leave request",
+      "crumbs": [{"label": "Requests", "route": "f63.requests-list"}, {"label": "Your leave request"}],
+      "card": "Leave request",
+      "intro": "This is your own request. A different manager approves it.",
+      "facts": [
+        ["Employee", "You (Manager)"],
+        ["Leave type", "Sick leave"],
+        ["Dates", "22 Oct 2026"],
+        ["Days", "1"],
+        ["Leave balance now", "5 days"],
+        ["Balance after approval", "4 days"]
+      ],
+      "secondary": [{"label": "Back to requests", "route": "f63.requests-list"}],
+      "primary": {"label": "Approve leave", "route": "f63.review-own", "disabled": true, "help": "You cannot approve your own request. A different manager approves it."}
+    }
+  }
+}

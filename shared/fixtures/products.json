@@ -1,0 +1,16 @@
+{
+  "_note": "Illustrative example data, fixed for the prototype. Product list as shown in the Figma 'Choose product' picker.",
+  "products": [
+    {"value": "P-001", "label": "Fresh yogurt · P-001"},
+    {"value": "P-002", "label": "Fresh milk · P-002"},
+    {"value": "P-003", "label": "Bananas · P-003"},
+    {"value": "P-004", "label": "White bread · P-004"},
+    {"value": "P-005", "label": "Oranges · P-005"},
+    {"value": "P-006", "label": "Apples · P-006"},
+    {"value": "P-007", "label": "Cheddar cheese · P-007"},
+    {"value": "P-008", "label": "Eggs · P-008"},
+    {"value": "P-009", "label": "Pasta · P-009"},
+    {"value": "P-010", "label": "Chocolate · P-010"},
+    {"value": "P-011", "label": "Greek yogurt · P-011"}
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "_note": "Business reports (flow 59). No Figma frame: designed from the analytics figures. Scope: the branch on the page. Prices are those at the time of sale. Totals are summed from the rows, so they add up. Export is not designed (it produces a file).",
+  "user": "Manager",
+  "branchName": "Al Olaya branch",
+  "title": "Business reports",
+  "sub": "Al Olaya branch · 18 Oct 2026 · Owner and authorized managers",
+  "reports": [
+    {"key": "margin", "title": "Margin by batch", "text": "Revenue, cost and gross profit for each closed batch, at the price at the time of sale."},
+    {"key": "loss", "title": "Loss from expiry", "text": "Stock that expired and was written off, valued at its cost."}
+  ],
+  "open": "Open",
+  "back": "Back to reports",
+  "marginTitle": "Margin by batch",
+  "marginHead": ["Batch", "Units sold", "Price", "Revenue", "Cost", "Gross profit"],
+  "marginRows": [
+    {"product": "Fresh yogurt", "code": "YOG-018", "sold": 14, "price": 4.5, "cost": 2.5},
+    {"product": "Whole milk 1 L", "code": "MLK-004", "sold": 33, "price": 6, "cost": 4.2},
+    {"product": "Sourdough loaf", "code": "BRD-021", "sold": 18, "price": 9, "cost": 5.4},
+    {"product": "Cheddar block 350 g", "code": "CHE-007", "sold": 12, "price": 9.5, "cost": 13.5}
+  ],
+  "marginNote": "Price is the price at the time of sale. Gross profit = revenue minus cost.",
+  "lossTitle": "Loss from expiry",
+  "lossHead": ["Batch", "Units lost", "Cost per unit", "Loss"],
+  "lossRows": [
+    {"product": "White bread", "code": "BRD-014", "units": 3, "cost": 1.2}
+  ],
+  "lossNote": "Loss = units lost times cost per unit.",
+  "total": "Total"
+}

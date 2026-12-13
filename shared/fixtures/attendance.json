@@ -1,0 +1,68 @@
+{
+  "_note": "Attendance and leave (flow 49). No Figma frame: designed from the shared patterns. Staff see their own records unless a manager grants access. A correction keeps the recorded time next to the requested one. Leave needs a valid date range; the form shows the leave balance for the type and the days the dates ask for. Balances are example data.",
+  "user": "Manager",
+  "crumb": "All assigned locations",
+  "company": "Al Noor Markets",
+  "scope": "All assigned locations",
+  "title": "Team",
+  "today": "Today, 18 Oct 2026",
+  "requestLeave": "Request leave",
+  "records": [
+    {"employee": "Youssef Samir", "role": "Warehouse receiver", "in": "07:58", "out": "", "label": "Checked in", "tone": "success"},
+    {"employee": "Mona Hassan", "role": "Cashier", "in": "09:55", "out": "", "label": "Correction requested", "tone": "warning", "correct": true},
+    {"employee": "Omar Khaled", "role": "Manager", "in": "08:55", "out": "17:04", "label": "Checked out", "tone": "neutral"}
+  ],
+  "requestCorrection": "Request correction",
+  "emptyTitle": "No check-ins today.",
+  "emptyText": "Records appear here when staff check in.",
+  "deniedTitle": "You can see your own records.",
+  "deniedText": "Ask a manager for access to other staff records.",
+  "correction": {
+    "title": "Request a correction",
+    "crumbs": ["Attendance", "Request a correction"],
+    "employee": "Employee",
+    "date": "Date",
+    "recorded": "Recorded time",
+    "requested": "Requested time (required, HH:MM)",
+    "reason": "Reason (required)",
+    "reasonHelp": "Your manager reviews the request.",
+    "needDetails": "Enter the requested time and a reason to send the request.",
+    "timeError": "Enter a time as HH:MM.",
+    "send": "Send correction request",
+    "sending": "Sending…",
+    "cancel": "Cancel"
+  },
+  "leave": {
+    "title": "Request leave",
+    "crumbs": ["Attendance", "Request leave"],
+    "type": "Leave type",
+    "typeOptions": [
+      {"value": "annual", "label": "Annual leave"},
+      {"value": "sick", "label": "Sick leave"},
+      {"value": "unpaid", "label": "Unpaid leave"}
+    ],
+    "balanceLabel": "Leave balance",
+    "balances": {
+      "annual": {"days": 14, "label": "14 days left"},
+      "sick": {"days": 5, "label": "5 days left"},
+      "unpaid": {"days": null, "label": "No balance limit"}
+    },
+    "start": "Start date",
+    "end": "End date",
+    "note": "Note (optional)",
+    "daysLabel": "Days requested",
+    "daysHint": "Choose the dates to see the days requested.",
+    "afterLabel": "Balance after this request",
+    "overBalance": "More days than the balance left.",
+    "coverage": "Coverage: 2 of 3 staff on this shift are scheduled.",
+    "endError": "The end date must be on or after the start date.",
+    "needDates": "Choose an end date on or after the start date to send.",
+    "send": "Send leave request",
+    "sending": "Sending…",
+    "cancel": "Cancel"
+  },
+  "toasts": {
+    "correction": "Correction request sent.",
+    "leave": "Leave request sent. Your manager reviews it."
+  }
+}

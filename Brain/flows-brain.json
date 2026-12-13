@@ -1,0 +1,282 @@
+{
+ "schema": "grabt-web-flows-v1",
+ "generated": "2026-12-11",
+ "area": "Brain",
+ "widths": [
+  1440,
+  375
+ ],
+ "flows": [
+  {
+   "id": 1,
+   "name": "Home",
+   "area": "Home",
+   "entryRoute": "b.home",
+   "states": [
+    {
+     "route": "b.home",
+     "label": "Home",
+     "page": "areas/brain/brain.html"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "name": "Stores",
+   "area": "Stores",
+   "entryRoute": "b.stores",
+   "states": [
+    {
+     "route": "b.stores",
+     "label": "Stores",
+     "page": "areas/brain/brain.html"
+    },
+    {
+     "route": "b.store",
+     "label": "Store",
+     "page": "areas/brain/brain.html",
+     "query": "id=S-102"
+    },
+    {
+     "route": "b.types",
+     "label": "Business types",
+     "page": "areas/brain/brain.html"
+    },
+    {
+     "route": "b.type",
+     "label": "One ready type",
+     "page": "areas/brain/brain.html",
+     "query": "t=Pharmacy"
+    },
+    {
+     "route": "b.types-custom",
+     "label": "What Custom businesses chose",
+     "page": "areas/brain/brain.html"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "name": "Requests",
+   "area": "Requests",
+   "entryRoute": "b.requests",
+   "states": [
+    {
+     "route": "b.requests",
+     "label": "Requests",
+     "page": "areas/brain/brain.html"
+    },
+    {
+     "route": "b.message",
+     "label": "Message",
+     "page": "areas/brain/brain.html",
+     "query": "id=M-31"
+    },
+    {
+     "route": "b.demo",
+     "label": "Demo",
+     "page": "areas/brain/brain.html",
+     "query": "id=D-15"
+    },
+    {
+     "route": "b.application",
+     "label": "Application",
+     "page": "areas/brain/brain.html",
+     "query": "id=A-22"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "name": "Marketplace",
+   "area": "Marketplace",
+   "entryRoute": "b.market",
+   "states": [
+    {
+     "route": "b.market",
+     "label": "Marketplace",
+     "page": "areas/brain/brain.html"
+    },
+    {
+     "route": "b.listing",
+     "label": "Listing",
+     "page": "areas/brain/brain.html",
+     "query": "id=LS-502"
+    },
+    {
+     "route": "b.order",
+     "label": "Order",
+     "page": "areas/brain/brain.html",
+     "query": "id=GO-7117"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "name": "Delivery",
+   "area": "Delivery",
+   "entryRoute": "b.delivery",
+   "states": [
+    {
+     "route": "b.delivery",
+     "label": "Delivery",
+     "page": "areas/brain/brain.html"
+    },
+    {
+     "route": "b.driver",
+     "label": "Driver",
+     "page": "areas/brain/brain.html",
+     "query": "id=DR-01"
+    },
+    {
+     "route": "b.office",
+     "label": "Delivery office",
+     "page": "areas/brain/brain.html",
+     "query": "id=OFC-1"
+    },
+    {
+     "route": "b.closing",
+     "label": "Closing and collection",
+     "page": "areas/brain/brain.html",
+     "query": "id=CL-105"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "name": "Shoppers",
+   "area": "Shoppers",
+   "entryRoute": "b.shoppers",
+   "states": [
+    {
+     "route": "b.shoppers",
+     "label": "Shoppers",
+     "page": "areas/brain/brain.html"
+    },
+    {
+     "route": "b.shopper",
+     "label": "Shopper",
+     "page": "areas/brain/brain.html",
+     "query": "id=C-306"
+    },
+    {
+     "route": "b.complaint",
+     "label": "Complaint",
+     "page": "areas/brain/brain.html",
+     "query": "id=CM-19"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "name": "Money",
+   "area": "Money",
+   "entryRoute": "b.money",
+   "states": [
+    {
+     "route": "b.money",
+     "label": "Money",
+     "page": "areas/brain/brain.html"
+    },
+    {
+     "route": "b.payout",
+     "label": "Payout",
+     "page": "areas/brain/brain.html",
+     "query": "id=GP-1044"
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "name": "Ads",
+   "area": "Ads",
+   "entryRoute": "b.ads",
+   "states": [
+    {
+     "route": "b.ads",
+     "label": "Ads",
+     "page": "areas/brain/brain.html"
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "name": "Analytics",
+   "area": "Analytics",
+   "entryRoute": "b.analytics",
+   "states": [
+    {
+     "route": "b.analytics",
+     "label": "Analytics",
+     "page": "areas/brain/brain.html"
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "name": "Team",
+   "area": "Team",
+   "entryRoute": "b.team",
+   "states": [
+    {
+     "route": "b.team",
+     "label": "Team",
+     "page": "areas/brain/brain.html"
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "name": "Messages",
+   "area": "Messages",
+   "entryRoute": "b.messages",
+   "states": [
+    {
+     "route": "b.messages",
+     "label": "Messages",
+     "page": "areas/brain/brain.html"
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "name": "Settings",
+   "area": "Settings",
+   "entryRoute": "b.settings",
+   "states": [
+    {
+     "route": "b.settings",
+     "label": "Settings",
+     "page": "areas/brain/brain.html"
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "name": "Activity",
+   "area": "Activity",
+   "entryRoute": "b.activity",
+   "states": [
+    {
+     "route": "b.activity",
+     "label": "Activity",
+     "page": "areas/brain/brain.html"
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "name": "Forms",
+   "area": "Forms",
+   "entryRoute": "b.form",
+   "states": [
+    {
+     "route": "b.form",
+     "label": "Forms",
+     "page": "areas/brain/brain.html",
+     "query": "f=store"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+/* ---------- inside a client's store: one strip above every page (the Brain, 11 Dec 2026; sample system/look/?s=br-inside, to approve) ---------- */
+body .inside-strip{display:flex;align-items:center;gap:var(--space-12);width:100%;padding:var(--space-8) var(--rt-gutter,24px);background:var(--color-orangeSoft);color:var(--text-primary)}
+body .inside-strip p{flex:1;min-width:0;margin:0}
+body .inside-strip .nx-i{flex:none;color:var(--text-action)}
+body .inside-strip .btn{flex:none;width:auto;min-width:0}

@@ -1,0 +1,153 @@
+{
+  "_note": "Illustrative example data, fixed for the prototype. Rows match the Figma Inventory screens (read 6 Nov 2026).",
+  "branch": "Al Olaya branch",
+  "date": "18 Oct 2026",
+  "user": "Manager",
+  "pageSize": 5,
+  "metrics": [
+    {
+      "label": "Batches in stock",
+      "value": 10
+    },
+    {
+      "label": "Expiring soon",
+      "value": 2
+    },
+    {
+      "label": "Missing expiry date",
+      "value": 1
+    }
+  ],
+  "batches": [
+    {
+      "product": "Fresh yogurt",
+      "code": "YOG-018",
+      "category": "Dairy",
+      "onHand": 40,
+      "expiry": "21 Oct · 3 days",
+      "daysLeft": 3,
+      "status": "Expiring soon",
+      "tone": "warning",
+      "action": "Review batch",
+      "productCode": "P-001",
+      "location": "Cold room"
+    },
+    {
+      "product": "Fresh milk",
+      "code": "MIL-021",
+      "category": "Dairy",
+      "onHand": 30,
+      "expiry": "25 Oct · 7 days",
+      "daysLeft": 7,
+      "status": "Healthy",
+      "tone": "success",
+      "action": "View product",
+      "productCode": "P-002",
+      "location": "Cold room"
+    },
+    {
+      "product": "Bananas",
+      "code": "BAN-009",
+      "category": "Produce",
+      "onHand": 50,
+      "expiry": "20 Oct · 2 days",
+      "daysLeft": 2,
+      "status": "Expiring soon",
+      "tone": "warning",
+      "action": "Review batch",
+      "productCode": "P-003",
+      "location": "Shelf A-01"
+    },
+    {
+      "product": "White bread",
+      "code": "BRD-014",
+      "category": "Bakery",
+      "onHand": 8,
+      "expiry": "17 Oct · past date",
+      "daysLeft": -1,
+      "status": "Expired",
+      "tone": "danger",
+      "action": "Review batch",
+      "productCode": "P-004",
+      "location": "Bakery shelf"
+    },
+    {
+      "product": "Oranges",
+      "code": "ORA-006",
+      "category": "Produce",
+      "onHand": 50,
+      "expiry": "Not recorded",
+      "daysLeft": null,
+      "status": "Missing expiry date",
+      "tone": "neutral",
+      "action": "Record expiry date",
+      "productCode": "P-005",
+      "location": "Shelf A-02"
+    },
+    {
+      "product": "Apples",
+      "code": "APP-025",
+      "category": "Produce",
+      "onHand": 42,
+      "expiry": "28 Oct · 10 days",
+      "daysLeft": 10,
+      "status": "Healthy",
+      "tone": "success",
+      "action": "View product",
+      "productCode": "P-006",
+      "location": "Shelf A-01"
+    },
+    {
+      "product": "Cheddar cheese",
+      "code": "CHE-031",
+      "category": "Dairy",
+      "onHand": 18,
+      "expiry": "30 Oct · 12 days",
+      "daysLeft": 12,
+      "status": "Healthy",
+      "tone": "success",
+      "action": "View product",
+      "productCode": "P-007",
+      "location": "Cold room"
+    },
+    {
+      "product": "Eggs",
+      "code": "EGG-022",
+      "category": "Dairy",
+      "onHand": 22,
+      "expiry": "26 Oct · 8 days",
+      "daysLeft": 8,
+      "status": "Healthy",
+      "tone": "success",
+      "action": "View product",
+      "productCode": "P-008",
+      "location": "Shelf B-01"
+    },
+    {
+      "product": "Pasta",
+      "code": "PAS-014",
+      "category": "Pantry",
+      "onHand": 60,
+      "expiry": "29 Oct · 11 days",
+      "daysLeft": 11,
+      "status": "Healthy",
+      "tone": "success",
+      "action": "View product",
+      "productCode": "P-009",
+      "location": "Backroom"
+    },
+    {
+      "product": "Chocolate",
+      "code": "CHO-018",
+      "category": "Sweets",
+      "onHand": 75,
+      "expiry": "18 Nov · 31 days",
+      "daysLeft": 31,
+      "status": "Healthy",
+      "tone": "success",
+      "action": "View product",
+      "productCode": "P-010",
+      "location": "Backroom"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "_note": "Discounts list (flow 8, Figma 45:166867 for the open tab with the active discount). The rows, the toasts and the detail are built from the batch and the rate in discount-shared.json. The awaiting, toast, history, empty and detail states are designed. Toasts report a finished action.",
+  "branch": "Al Olaya branch",
+  "user": "Manager",
+  "title": "Discounts",
+  "sub": "Al Olaya branch · 18 Oct 2026",
+  "crumbs": [
+    {
+      "label": "Discounts"
+    }
+  ],
+  "metrics": [
+    {
+      "key": "awaiting",
+      "label": "Awaiting approval"
+    },
+    {
+      "key": "active",
+      "label": "Active discounts"
+    },
+    {
+      "key": "toClose",
+      "label": "Batches to close"
+    }
+  ],
+  "tabs": [
+    {
+      "label": "Open"
+    },
+    {
+      "label": "History"
+    }
+  ],
+  "requestButton": "Request discount",
+  "viewButton": "View discount",
+  "reviewButton": "Review request",
+  "activeStatus": "Active",
+  "activeTone": "success",
+  "activeSummary": "{rate}% active · {price} per unit · Ends {expires}",
+  "awaitingStatus": "Awaiting approval",
+  "awaitingTone": "warning",
+  "awaitingSummary": "{rate}% requested · {price} per unit · {requestedBy}",
+  "empty": {
+    "title": "No discounts yet",
+    "text": "Discounts appear here once a request is sent and approved."
+  },
+  "historyEmpty": {
+    "title": "No history yet",
+    "text": "Ended and closed discounts appear here."
+  },
+  "toasts": {
+    "published": "Discount published. {rate}% is live on {code} at Al Olaya.",
+    "publishedListed": "Discount published. {rate}% is live on {code} at Al Olaya and listed on the marketplace.",
+    "returned": "Request returned to the store team.",
+    "rejected": "Request rejected. No price is active.",
+    "closed": "Batch {code} closed. {counted} units counted.",
+    "promotionSent": "Promotion sent for approval. No price is active until it is approved.",
+    "promotionEnded": "Promotion ended. The record stays in history."
+  },
+  "detail": {
+    "title": "{product} · {code}",
+    "labels": {
+      "rate": "Rate",
+      "finalPrice": "Final price",
+      "margin": "Margin",
+      "ends": "Ends",
+      "request": "Request",
+      "units": "Units"
+    },
+    "listingTitle": "Marketplace listing",
+    "closeButton": "Close batch",
+    "backButton": "Back to discounts",
+    "where": {
+      "title": "Where this price applies",
+      "grabtLabel": "Grabt",
+      "grabtValue": "Live",
+      "marketLabel": "Marketplace",
+      "listedValue": "Listed",
+      "notListedValue": "Not listed",
+      "posLabel": "Shelf labels and POS",
+      "posValue": "Not connected in the prototype",
+      "viewListing": "View listing"
+    }
+  },
+  "newPromotionButton": "New promotion"
+}

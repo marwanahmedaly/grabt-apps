@@ -1,0 +1,1459 @@
+{
+  "_note": "Shop catalogue (customer app, flows 65 onward). Each item is an approved, published listing from discount-shared.json. This file adds only what the shop needs: the category, the approved rate the shop shows, the branch it is sold at and its picture. Branch codes are the catalogue keys (for example CRF is Carrefour, ALC is Alcampo, ERS is Eroski, SPR is SuperCor); the item codes carry the branch code as their prefix.",
+  "_art": "Product pictures are photographs, one per product, in areas/shop/img/products/ (credits and licences in CREDITS.md there). The retailer logos are real logo files in areas/shop/img/brands/ and the storefront photographs are real photographs in areas/shop/img/stores/ (credits and licences in the CREDITS.md in each folder). The category pictures of the Groceries and Discover rows, and the loading placeholder, are flat vector illustrations (tools/shop-art.mjs writes them into components/shop-art.js, as inline SVG with token colours). The five Home hero categories (Sweets, Bakery, Frozen, Dairy, Fresh fruit) are cut-out pictures (transparent PNG, background removed) in areas/shop/img/categories/, named by their photo key. All five come from the owner's shared Drive folder. The frozen picture is a frozen-peas bag mockup, not ice cream, and it shows visible text and a watermark. Credits and licences are in CREDITS.md there.",
+  "categories": [
+    {
+      "value": "all",
+      "label": "All",
+      "icon": "cat-all.svg"
+    },
+    {
+      "value": "promotions",
+      "label": "Promotions",
+      "icon": "cat-promo.svg",
+      "image": "promotions.svg",
+      "photo": "promotions.png"
+    },
+    {
+      "value": "supermarket",
+      "label": "Supermarket",
+      "icon": "cat-supermarket.svg",
+      "image": "supermarket.svg",
+      "photo": "supermarket.png"
+    },
+    {
+      "value": "sweets",
+      "label": "Sweets",
+      "icon": "cat-sweets.svg",
+      "image": "sweets.svg",
+      "photo": "sweets.png"
+    },
+    {
+      "value": "bakery",
+      "label": "Bakery",
+      "icon": "cat-bakery.svg",
+      "image": "bakery.svg",
+      "photo": "bakery.png"
+    },
+    {
+      "value": "icecream",
+      "label": "Frozen",
+      "icon": "cat-icecream.svg",
+      "image": "frozen.svg",
+      "photo": "frozen.png"
+    },
+    {
+      "value": "pets",
+      "label": "Pets",
+      "icon": "cat-pets.svg",
+      "image": "pets.svg",
+      "photo": "pets.png"
+    },
+    {
+      "value": "dairy",
+      "label": "Dairy",
+      "icon": "cat-dairy.svg",
+      "photo": "dairy.png"
+    },
+    {
+      "value": "fruit",
+      "label": "Fresh fruit",
+      "icon": "cat-fruit.svg",
+      "photo": "fruit.png"
+    },
+    {
+      "value": "health",
+      "label": "Health & medical",
+      "icon": "cat-all.svg",
+      "photo": "health.png"
+    },
+    {
+      "value": "personal",
+      "label": "Personal care",
+      "icon": "cat-all.svg",
+      "photo": "personal.png"
+    }
+  ],
+  "items": [
+    {
+      "code": "YOG-018", "ratingExample": {"percent": 92, "count": 24},
+      "category": "dairy",
+      "picture": "yogurt.jpg",
+      "pictureAlt": "Photo of a bowl of plain yogurt",
+      "approvedRate": 10,
+      "groupSteps": [
+        {
+          "buyers": 1,
+          "rate": 10
+        },
+        {
+          "buyers": 4,
+          "rate": 20
+        },
+        {
+          "buyers": 8,
+          "rate": 30
+        }
+      ],
+      "branch": "OLY",
+      "size": "500 g",
+      "lowest30": 5
+    },
+    {
+      "code": "BAN-009", "ratingExample": {"percent": 80, "count": 10},
+      "category": "fruit",
+      "picture": "bananas.jpg",
+      "pictureAlt": "Photo of a bunch of bananas on display",
+      "approvedRate": 20,
+      "groupSteps": [
+        {
+          "buyers": 1,
+          "rate": 20
+        },
+        {
+          "buyers": 4,
+          "rate": 30
+        }
+      ],
+      "branch": "OLY",
+      "size": "1 kg bag",
+      "lowest30": 6
+    },
+    {
+      "code": "MLK-021",
+      "category": "dairy",
+      "branch": "OLY",
+      "size": "1 L",
+      "picture": "milk.jpg",
+      "pictureAlt": "Photo of a paper carton of milk",
+      "approvedRate": 10,
+      "groupSteps": [
+        {
+          "buyers": 1,
+          "rate": 10
+        },
+        {
+          "buyers": 4,
+          "rate": 20
+        },
+        {
+          "buyers": 8,
+          "rate": 30
+        }
+      ],
+      "lowest30": 4
+    },
+    {
+      "code": "EGG-012",
+      "category": "dairy",
+      "branch": "OLY",
+      "size": "Tray of 12",
+      "picture": "eggs.jpg",
+      "pictureAlt": "Photo of eggs in a carton on a white background",
+      "approvedRate": 10,
+      "groupSteps": [
+        {
+          "buyers": 1,
+          "rate": 10
+        },
+        {
+          "buyers": 4,
+          "rate": 20
+        }
+      ],
+      "lowest30": 12
+    },
+    {
+      "code": "APL-004",
+      "category": "fruit",
+      "branch": "OLY",
+      "size": "1 kg bag",
+      "picture": "apples.jpg",
+      "pictureAlt": "Photo of a pile of red apples",
+      "approvedRate": 10,
+      "groupSteps": [
+        {
+          "buyers": 1,
+          "rate": 10
+        },
+        {
+          "buyers": 4,
+          "rate": 20
+        },
+        {
+          "buyers": 8,
+          "rate": 30
+        }
+      ],
+      "lowest30": 5
+    },
+    {
+      "code": "ORA-007",
+      "category": "fruit",
+      "branch": "OLY",
+      "size": "1 kg bag",
+      "picture": "oranges.jpg",
+      "pictureAlt": "Photo of oranges",
+      "approvedRate": 20,
+      "groupSteps": [
+        {
+          "buyers": 1,
+          "rate": 20
+        },
+        {
+          "buyers": 4,
+          "rate": 30
+        }
+      ],
+      "lowest30": 4
+    },
+    {
+      "code": "LAB-005",
+      "category": "dairy",
+      "branch": "MLZ",
+      "size": "400 g",
+      "picture": "labneh.jpg",
+      "pictureAlt": "Photo of labneh with pita bread",
+      "approvedRate": 20,
+      "groupSteps": [
+        {
+          "buyers": 1,
+          "rate": 20
+        },
+        {
+          "buyers": 4,
+          "rate": 30
+        }
+      ],
+      "lowest30": 7
+    },
+    {
+      "code": "CHE-002",
+      "category": "dairy",
+      "branch": "MLZ",
+      "size": "200 g",
+      "picture": "cheese.jpg",
+      "pictureAlt": "Photo of a block of cheese on a wooden board",
+      "approvedRate": 10,
+      "groupSteps": [
+        {
+          "buyers": 1,
+          "rate": 10
+        },
+        {
+          "buyers": 4,
+          "rate": 20
+        },
+        {
+          "buyers": 8,
+          "rate": 30
+        }
+      ],
+      "lowest30": 9
+    },
+    {
+      "code": "GRA-011",
+      "category": "fruit",
+      "branch": "MLZ",
+      "size": "500 g",
+      "picture": "grapes.jpg",
+      "pictureAlt": "Photo of a bunch of grapes on the vine",
+      "approvedRate": 20,
+      "groupSteps": [
+        {
+          "buyers": 1,
+          "rate": 20
+        },
+        {
+          "buyers": 4,
+          "rate": 30
+        }
+      ],
+      "lowest30": 8
+    },
+    {
+      "code": "PAS-016",
+      "category": "supermarket",
+      "branch": "OLY",
+      "size": "500 g",
+      "picture": "pasta.jpg",
+      "pictureAlt": "Photo of spaghetti being cooked in a pot",
+      "approvedRate": 20,
+      "groupSteps": [
+        {
+          "buyers": 1,
+          "rate": 20
+        },
+        {
+          "buyers": 4,
+          "rate": 30
+        }
+      ],
+      "lowest30": 7
+    },
+    {
+      "code": "CHO-013",
+      "category": "sweets",
+      "branch": "OLY",
+      "size": "100 g",
+      "picture": "chocolate.jpg",
+      "pictureAlt": "Photo of stacked milk chocolate squares",
+      "approvedRate": 40,
+      "customApproval": {
+        "rate": 40,
+        "requestedBy": "Store team",
+        "approvedBy": "Manager"
+      },
+      "groupSteps": [],
+      "lowest30": 9
+    },
+    {
+      "code": "BRD-006",
+      "category": "bakery",
+      "branch": "OLY",
+      "size": "600 g",
+      "picture": "bread.jpg",
+      "pictureAlt": "Photo of bread rolls and a sliced loaf",
+      "approvedRate": 20,
+      "groupSteps": [
+        {
+          "buyers": 1,
+          "rate": 20
+        },
+        {
+          "buyers": 4,
+          "rate": 30
+        }
+      ],
+      "lowest30": 5
+    },
+    {
+      "code": "ICE-003",
+      "category": "icecream",
+      "branch": "OLY",
+      "size": "750 ml",
+      "picture": "icecream.jpg",
+      "pictureAlt": "Photo of a tub of ice cream with dark flecks",
+      "approvedRate": 10,
+      "groupSteps": [
+        {
+          "buyers": 1,
+          "rate": 10
+        },
+        {
+          "buyers": 4,
+          "rate": 20
+        },
+        {
+          "buyers": 8,
+          "rate": 30
+        }
+      ],
+      "lowest30": 16
+    },
+    {
+      "code": "BAN-109",
+      "category": "fruit",
+      "picture": "bananas.jpg",
+      "pictureAlt": "Photo of a bunch of bananas on display",
+      "approvedRate": 20,
+      "groupSteps": [
+        {
+          "buyers": 1,
+          "rate": 20
+        },
+        {
+          "buyers": 4,
+          "rate": 30
+        }
+      ],
+      "branch": "RWD",
+      "size": "1 kg bag",
+      "lowest30": 6
+    },
+    {
+      "code": "MLK-121",
+      "category": "dairy",
+      "branch": "RWD",
+      "size": "1 L",
+      "picture": "milk.jpg",
+      "pictureAlt": "Photo of a paper carton of milk",
+      "approvedRate": 10,
+      "groupSteps": [
+        {
+          "buyers": 1,
+          "rate": 10
+        },
+        {
+          "buyers": 4,
+          "rate": 20
+        },
+        {
+          "buyers": 8,
+          "rate": 30
+        }
+      ],
+      "lowest30": 4
+    },
+    {
+      "code": "EGG-112",
+      "category": "dairy",
+      "branch": "RWD",
+      "size": "Tray of 12",
+      "picture": "eggs.jpg",
+      "pictureAlt": "Photo of eggs in a carton on a white background",
+      "approvedRate": 10,
+      "groupSteps": [
+        {
+          "buyers": 1,
+          "rate": 10
+        },
+        {
+          "buyers": 4,
+          "rate": 20
+        }
+      ],
+      "lowest30": 12
+    },
+    {
+      "code": "APL-104",
+      "category": "fruit",
+      "branch": "RWD",
+      "size": "1 kg bag",
+      "picture": "apples.jpg",
+      "pictureAlt": "Photo of a pile of red apples",
+      "approvedRate": 10,
+      "groupSteps": [
+        {
+          "buyers": 1,
+          "rate": 10
+        },
+        {
+          "buyers": 4,
+          "rate": 20
+        },
+        {
+          "buyers": 8,
+          "rate": 30
+        }
+      ],
+      "lowest30": 5
+    },
+    {
+      "code": "CRF-01",
+      "category": "icecream",
+      "branch": "CRF",
+      "size": "500 g",
+      "picture": "frozen-mixed-vegetables.jpg",
+      "pictureAlt": "Photo of bags of frozen mixed vegetables",
+      "approvedRate": 0,
+      "groupSteps": [
+        {
+          "buyers": 1,
+          "rate": 0
+        },
+        {
+          "buyers": 4,
+          "rate": 10
+        },
+        {
+          "buyers": 8,
+          "rate": 20
+        }
+      ],
+      "lowest30": null
+    },
+    {
+      "code": "CRF-02",
+      "category": "icecream",
+      "branch": "CRF",
+      "size": "1 kg",
+      "picture": "frozen-peas.jpg",
+      "pictureAlt": "Photo of frozen green peas",
+      "approvedRate": 0,
+      "groupSteps": [
+        {
+          "buyers": 1,
+          "rate": 0
+        },
+        {
+          "buyers": 4,
+          "rate": 10
+        },
+        {
+          "buyers": 8,
+          "rate": 20
+        }
+      ],
+      "lowest30": null
+    },
+    {
+      "code": "CRF-03",
+      "category": "icecream",
+      "branch": "CRF",
+      "size": "450 g",
+      "picture": "frozen-sweetcorn.jpg",
+      "pictureAlt": "Photo of yellow sweet corn kernels",
+      "approvedRate": 0,
+      "groupSteps": [
+        {
+          "buyers": 1,
+          "rate": 0
+        },
+        {
+          "buyers": 4,
+          "rate": 10
+        },
+        {
+          "buyers": 8,
+          "rate": 20
+        }
+      ],
+      "lowest30": null
+    },
+    {
+      "code": "CRF-04",
+      "category": "icecream",
+      "branch": "CRF",
+      "size": "450 g",
+      "picture": "frozen-spinach.jpg",
+      "pictureAlt": "Photo of a frozen block of spinach",
+      "approvedRate": 0,
+      "groupSteps": [
+        {
+          "buyers": 1,
+          "rate": 0
+        },
+        {
+          "buyers": 4,
+          "rate": 10
+        },
+        {
+          "buyers": 8,
+          "rate": 20
+        }
+      ],
+      "lowest30": null
+    },
+    {
+      "code": "CRF-05",
+      "category": "icecream",
+      "branch": "CRF",
+      "size": "1 kg",
+      "picture": "frozen-fries.jpg",
+      "pictureAlt": "Photo of french fries in a box",
+      "approvedRate": 0,
+      "groupSteps": [
+        {
+          "buyers": 1,
+          "rate": 0
+        },
+        {
+          "buyers": 4,
+          "rate": 10
+        },
+        {
+          "buyers": 8,
+          "rate": 20
+        }
+      ],
+      "lowest30": null
+    },
+    {
+      "code": "ALC-01",
+      "category": "icecream",
+      "branch": "ALC",
+      "size": "2 × 400 g",
+      "picture": "frozen-berries.jpg",
+      "pictureAlt": "Photo of frozen raspberries",
+      "approvedRate": 10,
+      "groupSteps": [
+        {
+          "buyers": 1,
+          "rate": 10
+        },
+        {
+          "buyers": 4,
+          "rate": 20
+        },
+        {
+          "buyers": 8,
+          "rate": 30
+        }
+      ],
+      "lowest30": 16
+    },
+    {
+      "code": "ALC-02",
+      "category": "icecream",
+      "branch": "ALC",
+      "size": "3 × 400 g",
+      "picture": "frozen-berries.jpg",
+      "pictureAlt": "Photo of frozen raspberries",
+      "approvedRate": 10,
+      "groupSteps": [
+        {
+          "buyers": 1,
+          "rate": 10
+        },
+        {
+          "buyers": 4,
+          "rate": 20
+        },
+        {
+          "buyers": 8,
+          "rate": 30
+        }
+      ],
+      "lowest30": 24
+    },
+    {
+      "code": "ALC-03",
+      "category": "icecream",
+      "branch": "ALC",
+      "size": "4 × 60 g",
+      "picture": "frozen-fruit-bars.jpg",
+      "pictureAlt": "Photo of fruit ice pops with grapes",
+      "photoLoad": "late",
+      "approvedRate": 10,
+      "groupSteps": [
+        {
+          "buyers": 1,
+          "rate": 10
+        },
+        {
+          "buyers": 4,
+          "rate": 20
+        },
+        {
+          "buyers": 8,
+          "rate": 30
+        }
+      ],
+      "lowest30": 12
+    },
+    {
+      "code": "ALC-04",
+      "category": "icecream",
+      "branch": "ALC",
+      "size": "",
+      "picture": "frozen-bonbons.jpg",
+      "pictureAlt": "Photo of chocolate bonbons on a wooden board",
+      "approvedRate": 10,
+      "groupSteps": [
+        {
+          "buyers": 1,
+          "rate": 10
+        },
+        {
+          "buyers": 4,
+          "rate": 20
+        },
+        {
+          "buyers": 8,
+          "rate": 30
+        }
+      ],
+      "lowest30": 4.49
+    },
+    {
+      "code": "ALC-05",
+      "category": "icecream",
+      "branch": "ALC",
+      "size": "465 g",
+      "picture": "frozen-brownie-bites.jpg",
+      "pictureAlt": "Photo of brownie bites on a tray",
+      "approvedRate": 0,
+      "groupSteps": [
+        {
+          "buyers": 1,
+          "rate": 0
+        },
+        {
+          "buyers": 4,
+          "rate": 10
+        },
+        {
+          "buyers": 8,
+          "rate": 20
+        }
+      ],
+      "lowest30": 8.99
+    },
+    {
+      "code": "ALC-06",
+      "category": "icecream",
+      "branch": "ALC",
+      "size": "465 g",
+      "picture": "frozen-cookie-dough-bites.jpg",
+      "pictureAlt": "Photo of pieces of cookie dough",
+      "approvedRate": 0,
+      "groupSteps": [
+        {
+          "buyers": 1,
+          "rate": 0
+        },
+        {
+          "buyers": 4,
+          "rate": 10
+        },
+        {
+          "buyers": 8,
+          "rate": 20
+        }
+      ],
+      "lowest30": 9.99
+    },
+    {
+      "code": "ALC-07",
+      "category": "icecream",
+      "branch": "ALC",
+      "size": "465 g",
+      "picture": "frozen-banana-slices.jpg",
+      "pictureAlt": "Photo of banana slices",
+      "photoLoad": "late",
+      "approvedRate": 0,
+      "groupSteps": [
+        {
+          "buyers": 1,
+          "rate": 0
+        },
+        {
+          "buyers": 4,
+          "rate": 10
+        },
+        {
+          "buyers": 8,
+          "rate": 20
+        }
+      ],
+      "lowest30": 8.99
+    },
+    {
+      "code": "ALC-08",
+      "category": "icecream",
+      "branch": "ALC",
+      "size": "465 g",
+      "picture": "frozen-mango.jpg",
+      "pictureAlt": "Photo of mango chunks in a bowl",
+      "approvedRate": 0,
+      "groupSteps": [
+        {
+          "buyers": 1,
+          "rate": 0
+        },
+        {
+          "buyers": 4,
+          "rate": 10
+        },
+        {
+          "buyers": 8,
+          "rate": 20
+        }
+      ],
+      "lowest30": 8.99
+    },
+    {
+      "code": "ALC-09",
+      "category": "icecream",
+      "branch": "ALC",
+      "size": "427 g",
+      "picture": "frozen-sweet-potato-fries.jpg",
+      "pictureAlt": "Photo of sweet potato fries",
+      "approvedRate": 0,
+      "groupSteps": [
+        {
+          "buyers": 1,
+          "rate": 0
+        },
+        {
+          "buyers": 4,
+          "rate": 10
+        },
+        {
+          "buyers": 8,
+          "rate": 20
+        }
+      ],
+      "lowest30": 9.99
+    },
+    {
+      "code": "ALC-10",
+      "category": "icecream",
+      "branch": "ALC",
+      "size": "100 g",
+      "picture": "frozen-mixed-vegetables.jpg",
+      "pictureAlt": "Photo of bags of frozen mixed vegetables",
+      "approvedRate": 0,
+      "groupSteps": [
+        {
+          "buyers": 1,
+          "rate": 0
+        },
+        {
+          "buyers": 4,
+          "rate": 10
+        },
+        {
+          "buyers": 8,
+          "rate": 20
+        }
+      ],
+      "lowest30": 4.49
+    },
+    {
+      "code": "ALC-11",
+      "category": "icecream",
+      "branch": "ALC",
+      "size": "100 g",
+      "picture": "frozen-broccoli.jpg",
+      "pictureAlt": "Photo of broccoli florets",
+      "approvedRate": 0,
+      "groupSteps": [
+        {
+          "buyers": 1,
+          "rate": 0
+        },
+        {
+          "buyers": 4,
+          "rate": 10
+        },
+        {
+          "buyers": 8,
+          "rate": 20
+        }
+      ],
+      "lowest30": 3.99
+    },
+    {
+      "code": "ALC-12",
+      "category": "icecream",
+      "branch": "ALC",
+      "size": "100 g",
+      "picture": "frozen-spinach.jpg",
+      "pictureAlt": "Photo of a frozen block of spinach",
+      "approvedRate": 0,
+      "groupSteps": [
+        {
+          "buyers": 1,
+          "rate": 0
+        },
+        {
+          "buyers": 4,
+          "rate": 10
+        },
+        {
+          "buyers": 8,
+          "rate": 20
+        }
+      ],
+      "lowest30": 3.99
+    },
+    {
+      "code": "ALC-13",
+      "category": "icecream",
+      "branch": "ALC",
+      "size": "100 g",
+      "picture": "frozen-strawberries.jpg",
+      "pictureAlt": "Photo of strawberries, close up",
+      "approvedRate": 0,
+      "groupSteps": [
+        {
+          "buyers": 1,
+          "rate": 0
+        },
+        {
+          "buyers": 4,
+          "rate": 10
+        },
+        {
+          "buyers": 8,
+          "rate": 20
+        }
+      ],
+      "lowest30": 3.99
+    },
+    {
+      "code": "ALC-14",
+      "category": "icecream",
+      "branch": "ALC",
+      "size": "440 g",
+      "picture": "frozen-mango.jpg",
+      "pictureAlt": "Photo of mango chunks in a bowl",
+      "approvedRate": 0,
+      "groupSteps": [
+        {
+          "buyers": 1,
+          "rate": 0
+        },
+        {
+          "buyers": 4,
+          "rate": 10
+        },
+        {
+          "buyers": 8,
+          "rate": 20
+        }
+      ],
+      "lowest30": 9.99
+    },
+    {
+      "code": "ALC-15",
+      "category": "icecream",
+      "branch": "ALC",
+      "size": "",
+      "picture": "frozen-fish-fillets.jpg",
+      "pictureAlt": "Photo of fish fillets on a plate",
+      "approvedRate": 0,
+      "groupSteps": [
+        {
+          "buyers": 1,
+          "rate": 0
+        },
+        {
+          "buyers": 4,
+          "rate": 10
+        },
+        {
+          "buyers": 8,
+          "rate": 20
+        }
+      ],
+      "lowest30": 6.99
+    },
+    {
+      "code": "ALC-16",
+      "category": "icecream",
+      "branch": "ALC",
+      "size": "4 pack",
+      "picture": "frozen-corn-cobs.jpg",
+      "pictureAlt": "Photo of raw corn cobs on a grill",
+      "approvedRate": 0,
+      "groupSteps": [
+        {
+          "buyers": 1,
+          "rate": 0
+        },
+        {
+          "buyers": 4,
+          "rate": 10
+        },
+        {
+          "buyers": 8,
+          "rate": 20
+        }
+      ],
+      "lowest30": 6.99
+    },
+    {
+      "code": "YOG-118",
+      "category": "dairy",
+      "picture": "yogurt.jpg",
+      "pictureAlt": "Photo of a bowl of plain yogurt",
+      "approvedRate": 20,
+      "branch": "ALC",
+      "size": "500 g",
+      "lowest30": 5.5,
+      "groupSteps": [
+        {
+          "buyers": 1,
+          "rate": 20
+        },
+        {
+          "buyers": 4,
+          "rate": 30
+        }
+      ]
+    },
+    {
+      "code": "LAB-105",
+      "category": "dairy",
+      "picture": "labneh.jpg",
+      "pictureAlt": "Photo of labneh with pita bread",
+      "approvedRate": 20,
+      "branch": "OLY",
+      "size": "400 g",
+      "lowest30": 7.5,
+      "groupSteps": [
+        {
+          "buyers": 1,
+          "rate": 20
+        },
+        {
+          "buyers": 4,
+          "rate": 30
+        }
+      ]
+    },
+    {
+      "code": "GRA-111",
+      "category": "fruit",
+      "picture": "grapes.jpg",
+      "pictureAlt": "Photo of a bunch of grapes on the vine",
+      "approvedRate": 20,
+      "branch": "ALC",
+      "size": "500 g",
+      "lowest30": 7.25,
+      "groupSteps": [
+        {
+          "buyers": 1,
+          "rate": 20
+        },
+        {
+          "buyers": 4,
+          "rate": 30
+        }
+      ]
+    },
+    {
+      "code": "CHE-102",
+      "category": "dairy",
+      "picture": "cheese.jpg",
+      "pictureAlt": "Photo of a block of cheese on a wooden board",
+      "approvedRate": 10,
+      "branch": "RWD",
+      "size": "200 g",
+      "lowest30": 9.5,
+      "groupSteps": [
+        {
+          "buyers": 1,
+          "rate": 10
+        },
+        {
+          "buyers": 4,
+          "rate": 20
+        },
+        {
+          "buyers": 8,
+          "rate": 30
+        }
+      ]
+    },
+    {
+      "code": "PAS-116",
+      "category": "supermarket",
+      "picture": "pasta.jpg",
+      "pictureAlt": "Photo of spaghetti being cooked in a pot",
+      "approvedRate": 20,
+      "branch": "ALC",
+      "size": "500 g",
+      "lowest30": 6.75,
+      "groupSteps": [
+        {
+          "buyers": 1,
+          "rate": 20
+        },
+        {
+          "buyers": 4,
+          "rate": 30
+        }
+      ]
+    },
+    {
+      "code": "ORA-107",
+      "category": "fruit",
+      "picture": "oranges.jpg",
+      "pictureAlt": "Photo of oranges",
+      "approvedRate": 20,
+      "branch": "RWD",
+      "size": "1 kg bag",
+      "lowest30": 4.2,
+      "groupSteps": [
+        {
+          "buyers": 1,
+          "rate": 20
+        },
+        {
+          "buyers": 4,
+          "rate": 30
+        }
+      ]
+    },
+    {
+      "code": "HLT-031",
+      "category": "health",
+      "picture": "vitamin-c.jpg",
+      "pictureAlt": "Photo of medicine tablets and packs",
+      "approvedRate": 20,
+      "groupSteps": [
+        {
+          "buyers": 1,
+          "rate": 20
+        },
+        {
+          "buyers": 4,
+          "rate": 30
+        }
+      ],
+      "branch": "OLY",
+      "size": "20 tablets",
+      "lowest30": 30
+    },
+    {
+      "code": "PRC-032",
+      "category": "personal",
+      "picture": "hand-soap.jpg",
+      "pictureAlt": "Photo of a bar of soap",
+      "approvedRate": 20,
+      "groupSteps": [
+        {
+          "buyers": 1,
+          "rate": 20
+        },
+        {
+          "buyers": 4,
+          "rate": 30
+        }
+      ],
+      "branch": "OLY",
+      "size": "125 g bar",
+      "lowest30": 12
+    }
+  ],
+  "collections": [
+    {
+      "label": "Breakfast",
+      "items": [
+        "YOG-018",
+        "MLK-021",
+        "EGG-012",
+        "LAB-005"
+      ]
+    },
+    {
+      "label": "Fruit for the week",
+      "items": [
+        "BAN-009",
+        "APL-004",
+        "ORA-007",
+        "GRA-011"
+      ]
+    },
+    {
+      "label": "Frozen family packs",
+      "items": [
+        "CRF-01",
+        "CRF-02"
+      ]
+    },
+    {
+      "label": "Frozen multipacks",
+      "items": [
+        "ALC-01",
+        "ALC-02",
+        "ALC-03"
+      ]
+    },
+    {
+      "label": "Frozen desserts",
+      "items": [
+        "ALC-05",
+        "ALC-06",
+        "ALC-07",
+        "ALC-08",
+        "ALC-09"
+      ]
+    },
+    {
+      "label": "Frozen mini packs",
+      "items": [
+        "ALC-10",
+        "ALC-11",
+        "ALC-12",
+        "ALC-13"
+      ]
+    },
+    {
+      "label": "Frozen bonbons and bars",
+      "items": [
+        "ALC-04",
+        "ALC-14",
+        "ALC-15",
+        "ALC-16"
+      ]
+    },
+    {
+      "label": "Snacks and sides",
+      "items": [
+        "CRF-03",
+        "CRF-04",
+        "CRF-05"
+      ]
+    }
+  ],
+  "promotions": [
+    {
+      "code": "BANANA30",
+      "item": "BAN-009",
+      "rate": 30
+    },
+    {
+      "code": "MILK20",
+      "item": "MLK-021",
+      "rate": 20
+    },
+    {
+      "code": "APPLE30",
+      "item": "APL-004",
+      "rate": 30
+    },
+    {
+      "code": "CHEESE20",
+      "item": "CHE-002",
+      "rate": 20
+    },
+    {
+      "code": "FZ-P2",
+      "item": "ALC-01",
+      "rate": 10
+    },
+    {
+      "code": "FZ-P3",
+      "item": "ALC-02",
+      "rate": 10
+    },
+    {
+      "code": "FZ-MT",
+      "item": "ALC-03",
+      "rate": 10
+    },
+    {
+      "code": "FZ-MB",
+      "item": "ALC-04",
+      "rate": 10
+    }
+  ],
+  "group": {
+    "closesAt": "19 Oct, 20:00",
+    "exampleBuyers": {
+      "open": 3,
+      "reached": 8,
+      "expired": 5
+    },
+    "mine": "GRP-OLY",
+    "mineLines": "YOG-018:2,BAN-009:1",
+    "leaveFine": 10,
+    "rangeKm": 5,
+    "freeDeliveryFrom": 3,
+    "buyers": {
+      "GRP-OLY": 3,
+      "GRP-ALC": 2,
+      "GRP-RWD": 1
+    },
+    "minOrder": 100,
+    "windowHours": 2,
+    "singleMinOrder": 20,
+    "amounts": {
+      "GRP-OLY": 70,
+      "GRP-ALC": 40,
+      "GRP-RWD": 20
+    }
+  },
+  "localShops": {
+    "_note": "Your local shops on Home and Groceries: the sideways row first, then the sponsored list. The order and the sponsorship are example values. A branch may be in the row and in the list.",
+    "row": [
+      "CRF",
+      "OLY",
+      "RWD"
+    ],
+    "sponsored": [
+      "CRF",
+      "MLZ"
+    ]
+  },
+  "branches": [
+    {
+      "code": "OLY",
+      "name": "Al Olaya branch",
+      "address": "Olaya Street, Al Olaya district",
+      "lat": 24.6955,
+      "lng": 46.686,
+      "picture": "branch-storefront-alnoor.svg",
+      "logo": "brand-alnoor.svg",
+      "delivery": {
+        "offered": true,
+        "fee": 5,
+        "minutes": "25-35 min"
+      },
+      "brand": "Al Noor Markets",
+      "brandEta": "45-55 min",
+      "brandRank": 1,
+      "pickupMinutes": "5–15 min"
+    },
+    {
+      "code": "MLZ",
+      "name": "Malaz branch",
+      "address": "Calle Malaz, 14",
+      "lat": 24.691,
+      "lng": 46.6979,
+      "picture": "store-elsuper.jpg",
+      "logo": "brand-elsuper.png",
+      "delivery": {
+        "offered": true,
+        "fee": 6,
+        "minutes": "30-45 min"
+      },
+      "sponsored": true,
+      "brand": "El Súper",
+      "brandEta": "10-25 min",
+      "brandRank": 2,
+      "pickupMinutes": "5–15 min"
+    },
+    {
+      "code": "RWD",
+      "name": "Rawdah branch",
+      "address": "Calle Rawdah, 7",
+      "lat": 24.6694,
+      "lng": 46.686,
+      "picture": "store-carrefour-1.jpg",
+      "logo": "brand-carrefour.svg",
+      "delivery": {
+        "offered": true,
+        "fee": 7,
+        "minutes": "35-45 min"
+      },
+      "brand": "Carrefour",
+      "brandEta": "25-40 min",
+      "brandRank": 3,
+      "pickupMinutes": "5–15 min"
+    },
+    {
+      "code": "CRF",
+      "name": "Carrefour",
+      "address": "Calle Central, 5",
+      "lat": 24.7314,
+      "lng": 46.7206,
+      "brand": "Carrefour",
+      "brandEta": "35-55 min",
+      "brandRank": 7,
+      "picture": "store-carrefour-2.jpg",
+      "logo": "brand-carrefour.svg",
+      "delivery": {
+        "offered": true,
+        "fee": 3.49,
+        "minutes": "30-50 min"
+      },
+      "sponsored": true,
+      "sections": "themed",
+      "topCodes": [
+        "CRF-01"
+      ],
+      "ratingExample": {
+        "percent": 100,
+        "count": 12
+      },
+      "defaultMode": "delivery",
+      "pickupMinutes": "5–15 min"
+    },
+    {
+      "code": "ALC",
+      "name": "Alcampo",
+      "address": "Calle Norte, 2",
+      "lat": 24.7,
+      "lng": 46.6465,
+      "brand": "Alcampo",
+      "brandEta": "20-35 min",
+      "brandRank": 8,
+      "picture": "store-alcampo.jpg",
+      "logo": "brand-alcampo.png",
+      "delivery": {
+        "offered": true,
+        "fee": 0,
+        "minutes": "20-35 min"
+      },
+      "sponsored": true,
+      "sections": "themed",
+      "topCodes": [
+        "ALC-01",
+        "ALC-02"
+      ],
+      "pickupMinutes": "5–15 min"
+    }
+  ],
+  "partners": [
+    {
+      "name": "Al Noor Markets",
+      "logo": "brand-alnoor.svg",
+      "rate": 30
+    },
+    {
+      "name": "El Súper",
+      "logo": "brand-elsuper.png",
+      "rate": 20
+    },
+    {
+      "name": "Carrefour",
+      "logo": "brand-carrefour.svg",
+      "rate": 10
+    },
+    {
+      "name": "Alcampo",
+      "logo": "brand-alcampo.png",
+      "rate": 25
+    }
+  ],
+  "halalCheck": {
+    "_note": "Kept and flagged for halal certification (not removed): cheese may use animal rennet, and ice cream may contain gelatine. The data has no ingredient lists.",
+    "cheese": [
+      "CHE-002",
+      "CHE-202",
+      "CHE-302",
+      "MRC-D1",
+      "CHE-102"
+    ],
+    "iceCream": [
+      "ICE-003",
+      "ICE-303"
+    ]
+  },
+  "shelfLifeDays": {
+    "dairy": 14,
+    "bakery": 5,
+    "fruit": 10,
+    "icecream": 365,
+    "sweets": 180,
+    "supermarket": 30,
+    "health": 730,
+    "personal": 540
+  },
+  "fireOffers": {
+    "CHO-013": {
+      "endsAt": "18 Oct, 14:30",
+      "cycleHours": 6
+    },
+    "BAN-009": {
+      "endsAt": "18 Oct, 17:00",
+      "cycleHours": 12
+    },
+    "YOG-118": {
+      "endsAt": "18 Oct, 20:00",
+      "cycleHours": 24
+    },
+    "LAB-005": {
+      "endsAt": "18 Oct, 13:00",
+      "cycleHours": 8
+    },
+    "PAS-016": {
+      "endsAt": "18 Oct, 11:30",
+      "cycleHours": 10
+    },
+    "BSK-01": {
+      "endsAt": "18 Oct, 18:30",
+      "cycleHours": 12
+    },
+    "BSK-04": {
+      "endsAt": "18 Oct, 15:00",
+      "cycleHours": 6
+    }
+  },
+  "radiusKm": 5,
+  "offersMap": {
+    "_note": "The offers map's street picture (flow 80): OpenStreetMap tiles at this zoom, columns x0 to x0 + tilesX - 1 and rows y0 to y0 + tilesY - 1, stitched into the image (areas/shop/img/map/, credits in its CREDITS.md). Pins are placed from the stores' coordinates on this grid (Web Mercator). The picture is taller than wide so that a full-height map shows the 5 km around the address at zoom 1.",
+    "zoom": 13,
+    "x0": 5156,
+    "y0": 3513,
+    "tilesX": 4,
+    "tilesY": 7,
+    "image": "offers-map.webp"
+  }
+}

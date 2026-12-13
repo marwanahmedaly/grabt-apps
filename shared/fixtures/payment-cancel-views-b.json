@@ -1,0 +1,413 @@
+{
+  "_note": "Payment cancellation, part B (flow 44): the cashier's My account and Assigned stock views during a card payment cancellation. Copied from 47 Figma frames (392:660593 to 456:862363). The frames make 8 distinct texts, checked by a hash of each frame's kept text: 23 frames are identical to the Figma frames behind f44.pay-cancel-profile and f44.pay-cancel-stock, and reuse those routes; the other 24 frames are 6 screens here. The card SAR 5.75 is paid, and reversed only after approval (SAR 5.75 / SAR 0.00, then SAR 5.75 / SAR 5.75). The cash entry of SAR 10.00 or SAR 20.00 is the cash tendered against the SAR 5.75 cash remainder (split views: change 4.25 or 14.25), shown as not collected; the frames have no change row, so none is shown. Stock: 24 physical = 0 reserved + 24 available after release (22 + 2 before); 24 + 34 backroom = 58 branch. The frames say cups; written as units. No intro line is added: the frames have none.",
+  "branch": "Al Olaya · BR-001",
+  "crumb": "Al Olaya · RG-001",
+  "user": {
+    "name": "Mona Hassan Ali",
+    "who": "Cashier"
+  },
+  "screens": {
+    "pcbProfile10": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role / branch",
+          "Cashier · Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 v1"
+        ],
+        [
+          "Card paid / reversed",
+          "SAR 5.75 / SAR 0.00"
+        ],
+        [
+          "Cash entry",
+          "SAR 10.00 · Not collected"
+        ],
+        [
+          "Cancellation authority",
+          "Request approval; execute exact approved cancellation only"
+        ],
+        [
+          "General inventory / other registers",
+          "No access"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.pay-cancel-request-10"
+      }
+    },
+    "pcbProfile20": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role / branch",
+          "Cashier · Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 v1"
+        ],
+        [
+          "Card paid / reversed",
+          "SAR 5.75 / SAR 0.00"
+        ],
+        [
+          "Cash entry",
+          "SAR 20.00 · Not collected"
+        ],
+        [
+          "Cancellation authority",
+          "Request approval; execute exact approved cancellation only"
+        ],
+        [
+          "General inventory / other registers",
+          "No access"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.pay-cancel-request-20"
+      }
+    },
+    "pcbProfileReversing": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role / branch",
+          "Cashier · Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 v1"
+        ],
+        [
+          "Card paid / reversed",
+          "SAR 5.75 / SAR 0.00"
+        ],
+        [
+          "Cash collected",
+          "SAR 0.00"
+        ],
+        [
+          "Cancellation authority",
+          "Request approval; execute exact approved cancellation only"
+        ],
+        [
+          "General inventory / other registers",
+          "No access"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.pay-cancel-execute"
+      }
+    },
+    "pcbProfileReversed": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role / branch",
+          "Cashier · Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 v1"
+        ],
+        [
+          "Card paid / reversed",
+          "SAR 5.75 / SAR 5.75"
+        ],
+        [
+          "Cash collected",
+          "SAR 0.00"
+        ],
+        [
+          "Cancellation authority",
+          "Request approval; execute exact approved cancellation only"
+        ],
+        [
+          "General inventory / other registers",
+          "No access"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.pay-cancel-unposted"
+      }
+    },
+    "pcbProfileClosed": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role / branch",
+          "Cashier · Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024 · Closed"
+        ],
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 v1"
+        ],
+        [
+          "Card paid / reversed",
+          "SAR 5.75 / SAR 5.75"
+        ],
+        [
+          "Cash collected",
+          "SAR 0.00"
+        ],
+        [
+          "Cancellation authority",
+          "Request approval; execute exact approved cancellation only"
+        ],
+        [
+          "General inventory / other registers",
+          "No access"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.pay-cancel-print-error"
+      }
+    },
+    "pcbStockReleased": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [],
+      "card": "Assigned stock",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026 · Shelf A-01"
+        ],
+        [
+          "Physical shelf quantity",
+          "24 units"
+        ],
+        [
+          "Reserved for this sale",
+          "0 units"
+        ],
+        [
+          "Available shelf quantity",
+          "24 units"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Branch physical stock",
+          "58 units"
+        ],
+        [
+          "Posting",
+          "Reservation released after confirmed reversal; no issue"
+        ],
+        [
+          "Inventory authority",
+          "View only; approved cancellation may release only its unused reservation"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.pay-cancel-print-error"
+      }
+    },
+    "pcbProfileApproved": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role / branch",
+          "Cashier · Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 v1"
+        ],
+        [
+          "Card paid / reversed",
+          "SAR 5.75 / SAR 0.00"
+        ],
+        [
+          "Cash entry",
+          "Not entered · Not collected"
+        ],
+        [
+          "Cancellation authority",
+          "Request approval; execute exact approved cancellation only"
+        ],
+        [
+          "General inventory / other registers",
+          "No access"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.pay-cancel-ready"
+      }
+    },
+    "pcbStockReserved": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [],
+      "card": "Assigned stock",
+      "intro": "",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026 · Shelf A-01"
+        ],
+        [
+          "Physical shelf quantity",
+          "24 units"
+        ],
+        [
+          "Reserved for this sale",
+          "2 units · RES-SP023"
+        ],
+        [
+          "Available shelf quantity",
+          "22 units"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Branch physical stock",
+          "58 units"
+        ],
+        [
+          "Posting",
+          "No stock issue or release"
+        ],
+        [
+          "Inventory authority",
+          "View only; approved cancellation may release only its unused reservation"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.pay-cancel-ready"
+      }
+    }
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "_note": "Decision outcomes (flow 54, Insights). Designed from the plan's rules, not from Figma (no frames). Each recorded decision is compared with what actually happened in stock and sales, period by period. Rules: recorded revenue is kept apart from incremental recovery; an outcome with no baseline shows 'Not measured', never a figure; no avoided waste is claimed without evidence. The example figures are the prototype's fixed data.",
+  "branch": "Al Olaya · BR-001",
+  "crumb": "Al Olaya · RG-001",
+  "user": {
+    "name": "Manager",
+    "who": "Manager"
+  },
+  "screens": {
+    "list": {
+      "type": "list",
+      "title": "Decision outcomes",
+      "sub": "Al Olaya branch · decisions with a recorded outcome",
+      "head": [
+        "Decision",
+        "Product",
+        "Period",
+        "Recorded revenue",
+        "Action"
+      ],
+      "rows": [
+        {
+          "name": "DEC-031",
+          "cells": [
+            "DEC-031 · Discount 20%",
+            "Fresh yogurt · YOG-1023",
+            "11 to 17 Oct 2026",
+            "SAR 40.25",
+            "Open"
+          ],
+          "action": {
+            "label": "Open",
+            "route": "f54.outcome-detail"
+          }
+        },
+        {
+          "name": "DEC-029",
+          "cells": [
+            "DEC-029 · Refill",
+            "Fresh milk · M-204",
+            "3 to 10 Oct 2026",
+            "SAR 0.00",
+            "Open"
+          ],
+          "action": {
+            "label": "Open",
+            "route": "f54.outcome-no-baseline"
+          }
+        }
+      ],
+      "empty": {
+        "title": "No outcomes yet",
+        "text": "An outcome appears once a decision has been recorded and a period has passed."
+      },
+      "tableClass": "spaced",
+      "sectionNav": "insights",
+      "sectionActive": "outcomes"
+    },
+    "detail": {
+      "type": "detail",
+      "title": "DEC-031 · Discount 20%",
+      "crumbs": [
+        {
+          "label": "Decision outcomes",
+          "route": "f54.outcomes"
+        },
+        {
+          "label": "DEC-031"
+        }
+      ],
+      "card": "Outcome compared with the baseline",
+      "intro": "Recorded revenue and incremental recovery are different figures. Incremental recovery needs a baseline that was measured before the decision.",
+      "facts": [
+        [
+          "Decision",
+          "Discount 20% on Fresh yogurt · YOG-1023, from 11 Oct 2026"
+        ],
+        [
+          "Action history",
+          "Recorded by Manager · 11 Oct 2026"
+        ],
+        [
+          "Recorded revenue",
+          "SAR 40.25 in the period"
+        ],
+        [
+          "Incremental recovery",
+          "Not measured: the baseline period has less than 7 days of sales"
+        ],
+        [
+          "Assumptions",
+          "Shelf price unchanged; no competing promotion on the shelf"
+        ]
+      ],
+      "primary": {
+        "label": "Open decision",
+        "route": "f54.outcomes"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f54.outcomes"
+        }
+      ]
+    },
+    "noBaseline": {
+      "type": "detail",
+      "title": "DEC-029 · Refill",
+      "crumbs": [
+        {
+          "label": "Decision outcomes",
+          "route": "f54.outcomes"
+        },
+        {
+          "label": "DEC-029"
+        }
+      ],
+      "card": "Outcome compared with the baseline",
+      "intro": "No outcome is shown: this decision has no measured baseline.",
+      "banner": "No baseline: avoided waste is not claimed for this decision.",
+      "facts": [
+        [
+          "Decision",
+          "Refill of Fresh milk · M-204 from the backroom"
+        ],
+        [
+          "Recorded revenue",
+          "SAR 0.00 in the period"
+        ],
+        [
+          "Incremental recovery",
+          "Not measured"
+        ],
+        [
+          "Avoided waste",
+          "Not claimed"
+        ]
+      ],
+      "primary": {
+        "label": "Open decision",
+        "route": "f54.outcomes"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f54.outcomes"
+        }
+      ]
+    }
+  }
+}

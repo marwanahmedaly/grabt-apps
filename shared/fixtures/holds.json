@@ -1,0 +1,523 @@
+{
+  "_note": "Holds and recalls (flow 41, Figma 317:615392 to 317:630376 at 1440; 14 frames copied). Stock is counted in units (the frames say cups). Business rules: a held or recalled unit is blocked from sale and from transfer to sale; a hold needs a reason and inspection evidence; a recall blocks the whole lot and each location is verified in turn; a release needs a final condition check and an authorized approval; a released unit returns to saleable stock only once the hold is released; the physical stock does not change when a hold is recorded.",
+  "company": "Al Noor Markets",
+  "scope": "WH-001 and BR-001",
+  "crumb": "WH-001 and BR-001",
+  "user": "Manager",
+  "product": "Fresh yogurt",
+  "productCode": "P-001",
+  "lot": "YOG-1023",
+  "home": {
+    "title": "Holds and recalls",
+    "cards": [
+      {
+        "name": "Temporary stock hold",
+        "meta": "Condition inspection",
+        "summary": "Block a selected allocation pending investigation",
+        "action": "Record hold",
+        "route": "hold"
+      },
+      {
+        "name": "Supplier recall",
+        "meta": "Whole-batch safety block",
+        "summary": "Block the affected lot and verify every assigned location",
+        "action": "Record recall",
+        "route": "recall"
+      }
+    ],
+    "inventory": "Inventory",
+    "table": {
+      "heads": [
+        "Record",
+        "Stock",
+        "Quantity",
+        "Status",
+        "Action"
+      ],
+      "options": [
+        {
+          "value": "active",
+          "label": "Active"
+        },
+        {
+          "value": "released",
+          "label": "Released"
+        },
+        {
+          "value": "all",
+          "label": "All"
+        }
+      ],
+      "empty": {
+        "title": "No active holds or recalls",
+        "text": "Record a hold when stock fails an inspection, or a recall when a supplier asks."
+      },
+      "primary": "Record hold",
+      "secondary": "Record recall",
+      "rows": [
+        {
+          "status": "released",
+          "id": "HOL-023",
+          "sub": "Temporary hold",
+          "stock": "Fresh milk",
+          "stockSub": "MIL-1019",
+          "qty": "6 units",
+          "chip": [
+            "success",
+            "Released"
+          ],
+          "note": "Released on 14 Oct",
+          "type": "Temporary hold",
+          "rec": {
+            "id": "HOL-023",
+            "type": "Temporary hold",
+            "stock": "Fresh milk",
+            "batch": "MIL-1019",
+            "qty": "6 units",
+            "when": "14 Oct 2026"
+          }
+        },
+        {
+          "status": "released",
+          "id": "RCL-022",
+          "sub": "Supplier recall",
+          "stock": "Bananas",
+          "stockSub": "BAN-1009",
+          "qty": "30 units",
+          "chip": [
+            "success",
+            "Released"
+          ],
+          "note": "Released on 11 Oct",
+          "type": "Supplier recall",
+          "rec": {
+            "id": "RCL-022",
+            "type": "Supplier recall",
+            "stock": "Bananas",
+            "batch": "BAN-1009",
+            "qty": "30 units",
+            "when": "11 Oct 2026"
+          }
+        }
+      ],
+      "filters": [
+        {
+          "id": "type",
+          "label": "Type",
+          "param": "type",
+          "field": "type",
+          "options": [
+            [
+              "all",
+              "All types"
+            ],
+            [
+              "Temporary hold",
+              "Temporary hold"
+            ],
+            [
+              "Supplier recall",
+              "Supplier recall"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "holdDraft": {
+    "title": "Record stock hold",
+    "crumbs": [
+      "Holds and recalls",
+      "Record stock hold"
+    ],
+    "card": "Record stock hold",
+    "facts": [
+      [
+        "Hold reference",
+        "HOL-024"
+      ],
+      [
+        "Product / batch",
+        "Fresh yogurt · YOG-1023"
+      ],
+      [
+        "Location",
+        "Backroom · BR-001/backroom"
+      ],
+      [
+        "Inspected by",
+        "Manager (you), with the date, recorded on save"
+      ],
+      [
+        "Stock effect",
+        "106 physical / 102 saleable after block"
+      ]
+    ],
+    "reason": "Reason",
+    "evidence": "Inspection note (what you saw and checked)",
+    "cancel": "Cancel",
+    "review": "Review hold",
+    "reasonDefault": "Four units require a seal-condition inspection before sale.",
+    "evidenceDefault": "Four selected units identified in the backroom; no physical relocation recorded.",
+    "maxQty": 34,
+    "qty": "Quantity to hold (of 34 units)",
+    "qtyHelp": "The units to block from sale, up to 34.",
+    "qtyError": "Enter a whole number from 1 to 34."
+  },
+  "holdReview": {
+    "title": "Review stock hold",
+    "crumbs": [
+      "Holds and recalls",
+      "Review stock hold"
+    ],
+    "card": "Condition and traceability",
+    "facts": [
+      [
+        "Hold",
+        "HOL-024"
+      ],
+      [
+        "Product / batch",
+        "Fresh yogurt · YOG-1023"
+      ],
+      [
+        "Location / quantity",
+        "BR-001/backroom · {qty} units"
+      ],
+      [
+        "Reason",
+        "{reason}"
+      ],
+      [
+        "Evidence",
+        "{evidence}"
+      ],
+      [
+        "Business physical / saleable",
+        "106 / 102 units"
+      ],
+      [
+        "Backroom physical / saleable",
+        "34 / 30 units"
+      ],
+      [
+        "Restriction",
+        "Selected allocation blocked from sale and transfer-to-sale; no physical move"
+      ]
+    ],
+    "back": "Back to hold",
+    "primary": "Block selected stock",
+    "saving": "Blocking…"
+  },
+  "holdSaved": {
+    "toast": "{qty} units blocked; physical stock unchanged",
+    "card": {
+      "name": "HOL-024 · Active",
+      "meta": "BR-001/backroom · {qty} units",
+      "summary": "106 physical / 102 saleable units",
+      "action": "View hold"
+    }
+  },
+  "holdRecord": {
+    "title": "HOL-024 · Active",
+    "crumbs": [
+      "Holds and recalls",
+      "HOL-024 · Active"
+    ],
+    "card": "Condition and traceability",
+    "facts": [
+      [
+        "Hold",
+        "HOL-024"
+      ],
+      [
+        "Product / batch",
+        "Fresh yogurt · YOG-1023"
+      ],
+      [
+        "Location / quantity",
+        "BR-001/backroom · 4 units"
+      ],
+      [
+        "Reason",
+        "Four units require a seal-condition inspection before sale."
+      ],
+      [
+        "Evidence",
+        "Four selected units identified in the backroom; no physical relocation recorded."
+      ],
+      [
+        "Business physical / saleable",
+        "106 / 102 units"
+      ],
+      [
+        "Backroom physical / saleable",
+        "34 / 30 units"
+      ],
+      [
+        "Restriction",
+        "Selected allocation blocked from sale and transfer-to-sale; no physical move"
+      ]
+    ],
+    "back": "Back",
+    "primary": "Inspect for release",
+    "reason": "The release review is not built yet",
+    "saleLink": "Check sale restriction",
+    "relatedTitle": "Related records"
+  },
+  "holdGuard": {
+    "title": "Held stock cannot be sold",
+    "crumbs": [
+      "Holds and recalls",
+      "Held stock cannot be sold"
+    ],
+    "card": "Condition and traceability",
+    "facts": [
+      [
+        "Hold",
+        "HOL-024 · Active"
+      ],
+      [
+        "Blocked allocation",
+        "4 units · BR-001/backroom"
+      ],
+      [
+        "Physical stock",
+        "106 units · unchanged"
+      ],
+      [
+        "Saleable stock",
+        "102 units"
+      ],
+      [
+        "Required next action",
+        "Complete condition checks and obtain release approval"
+      ]
+    ],
+    "back": "Back",
+    "primary": "Open active hold"
+  },
+  "recallDraft": {
+    "title": "Record supplier recall",
+    "crumbs": [
+      "Holds and recalls",
+      "Record supplier recall"
+    ],
+    "card": "Record supplier recall",
+    "facts": [
+      [
+        "Recall",
+        "RCL-024"
+      ],
+      [
+        "Supplier / notice",
+        "Fresh Dairy Supply · SUP-001 · NOTICE-024"
+      ],
+      [
+        "Product / batch",
+        "Fresh yogurt · YOG-1023"
+      ],
+      [
+        "Affected locations",
+        "WH-001/cold; BR-001/backroom; BR-001/floor/shelf-01"
+      ],
+      [
+        "Scope / expiry",
+        "All 106 lot units · expiry 23 Oct 2026"
+      ],
+      [
+        "Recorded on",
+        "16 Oct 2026"
+      ]
+    ],
+    "reason": "Reason",
+    "evidence": "Inspection evidence",
+    "cancel": "Cancel",
+    "review": "Review recall",
+    "reasonDefault": "Supplier requests a temporary lot-wide safety recall.",
+    "evidenceDefault": "NOTICE-024 identifies P-001 / YOG-1023 and all retailer locations holding this lot."
+  },
+  "recallTasks": {
+    "title": "Recall verification",
+    "crumbs": [
+      "Holds and recalls",
+      "Recall verification"
+    ],
+    "cards": [
+      {
+        "name": "Warehouse cold room",
+        "meta": "WH-001/cold · Assigned",
+        "summary": "Record observed stock; the lot is already blocked",
+        "action": "Verify location",
+        "state": "open"
+      },
+      {
+        "name": "Branch backroom",
+        "meta": "BR-001/backroom · Waiting",
+        "summary": "Record observed stock; the lot is already blocked",
+        "action": "Verify location",
+        "state": "waiting"
+      },
+      {
+        "name": "Sales-floor shelf",
+        "meta": "BR-001/floor/shelf-01 · Waiting",
+        "summary": "Record observed stock; the lot is already blocked",
+        "action": "Verify location",
+        "state": "waiting"
+      }
+    ],
+    "toast": "Batch blocked at all locations; checks assigned"
+  },
+  "recallCheck": {
+    "title": "Verify warehouse cold room",
+    "crumbs": [
+      "Holds and recalls",
+      "Verify warehouse cold room"
+    ],
+    "card": "Condition and traceability",
+    "intro": "Confirm only after checking this location. Other locations remain unverified until recorded.",
+    "facts": [
+      [
+        "Recall",
+        "RCL-024"
+      ],
+      [
+        "Assigned location",
+        "WH-001/cold"
+      ],
+      [
+        "Product / batch",
+        "Fresh yogurt · YOG-1023"
+      ],
+      [
+        "Observed quantity",
+        "48 units"
+      ],
+      [
+        "Condition",
+        "Batch blocked in place; no physical movement"
+      ],
+      [
+        "Verified by",
+        "Manager · 16 Oct 2026"
+      ],
+      [
+        "Business physical / saleable",
+        "106 / 0 units"
+      ],
+      [
+        "Verification result",
+        "Matches assigned physical quantity"
+      ]
+    ],
+    "back": "Back",
+    "primary": "Confirm 48 observed units"
+  },
+  "releaseQueue": {
+    "title": "Holds and recalls",
+    "crumbs": [
+      "Holds and recalls",
+      "Approved releases"
+    ],
+    "card": {
+      "name": "REL-H024 · Approved",
+      "meta": "Final condition check required",
+      "summary": "4 units still blocked",
+      "action": "Review final release"
+    }
+  },
+  "releaseConfirm": {
+    "title": "Confirm hold release",
+    "crumbs": [
+      "Holds and recalls",
+      "Confirm hold release"
+    ],
+    "card": "Condition and traceability",
+    "intro": "Confirm only after rechecking expiry, condition and any newer restrictions.",
+    "facts": [
+      [
+        "Approved release",
+        "REL-H024"
+      ],
+      [
+        "Product / batch",
+        "Fresh yogurt · YOG-1023"
+      ],
+      [
+        "Quantity to release",
+        "4 units"
+      ],
+      [
+        "Location result",
+        "Backroom physical 34; saleable 34"
+      ],
+      [
+        "Physical stock before / after",
+        "106 / 106 units"
+      ],
+      [
+        "Saleable stock before / after",
+        "102 / 106 units"
+      ],
+      [
+        "Final checks",
+        "16 Oct 2026 · expiry valid; no other active block"
+      ],
+      [
+        "Current restriction",
+        "HOL-024 remains active until confirmation"
+      ]
+    ],
+    "back": "Back to approved release",
+    "primary": "Confirm release"
+  },
+  "released": {
+    "title": "HOL-024 · Released",
+    "crumbs": [
+      "Holds and recalls",
+      "HOL-024 · Released"
+    ],
+    "card": "Condition and traceability",
+    "facts": [
+      [
+        "Approved release",
+        "REL-H024"
+      ],
+      [
+        "Product / batch",
+        "Fresh yogurt · YOG-1023"
+      ],
+      [
+        "Released quantity",
+        "4 units"
+      ],
+      [
+        "Location result",
+        "Backroom physical 34; saleable 34"
+      ],
+      [
+        "Physical stock before / after",
+        "106 / 106 units"
+      ],
+      [
+        "Saleable stock before / after",
+        "102 / 106 units"
+      ],
+      [
+        "Final checks",
+        "16 Oct 2026 · expiry valid; no other active block"
+      ],
+      [
+        "History",
+        "HOL-024 released after inspection"
+      ]
+    ],
+    "back": "Back"
+  },
+  "discard": {
+    "title": "Discard changes?",
+    "text": "Unsaved entries will be discarded. Existing holds and stock movements remain recorded.",
+    "keep": "Keep editing",
+    "discard": "Discard changes"
+  }
+}

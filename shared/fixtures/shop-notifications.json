@@ -1,0 +1,59 @@
+{
+  "_note": "Example notification events for the group, payment and hold kinds. The prototype keeps no history of these, so they are fixed examples (dates and times are examples). Order notifications come from each order's history in shop-orders.json and from the orders placed in this tab. read true: already read.",
+  "events": [
+    {
+      "id": "pickup-reminder",
+      "kind": "pickup-reminder",
+      "order": "EX-1006",
+      "date": "18 Oct 2026",
+      "time": "09:45",
+      "read": true
+    },
+    {
+      "id": "grp-alc-open",
+      "kind": "group-open",
+      "group": "GRP-ALC",
+      "date": "18 Oct 2026",
+      "time": "07:10",
+      "read": true
+    },
+    {
+      "id": "grp-oly-dropped",
+      "kind": "group-dropped",
+      "group": "GRP-OLY",
+      "date": "18 Oct 2026",
+      "time": "11:20",
+      "read": false
+    },
+    {
+      "id": "pay-failed",
+      "kind": "payment-failed",
+      "date": "17 Oct 2026",
+      "time": "13:05",
+      "read": true
+    },
+    {
+      "id": "hold-ended",
+      "kind": "hold-ended",
+      "date": "16 Oct 2026",
+      "time": "19:30",
+      "read": true
+    },
+    {
+      "id": "deal-favourite",
+      "kind": "deal-favourite",
+      "item": "YOG-018",
+      "date": "18 Oct 2026",
+      "time": "08:10",
+      "read": true
+    },
+    {
+      "id": "deal-ending",
+      "kind": "deal-ending",
+      "item": "BAN-009",
+      "date": "18 Oct 2026",
+      "time": "07:30",
+      "read": true
+    }
+  ]
+}

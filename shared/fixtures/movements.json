@@ -1,0 +1,288 @@
+{
+  "_note": "Internal stock movements (flow 35, Figma 293:537424 to 293:542220 at 1440). Stock is counted in units (the frames say cups). Business rules: only eligible stock moves (held goods cannot move to saleable stock); the quantity is whole units, above zero and at most the available stock; the destination scan must match the selected destination; the batch is preserved (the same product and lot, the same expiry); a movement is posted once it is confirmed, and the stock shows the new balances. Placeholders in braces are filled by movements.js.",
+  "company": "Al Noor Markets",
+  "scope": "Central warehouse",
+  "crumb": "Central warehouse",
+  "user": "Manager",
+  "task": "MOV-024",
+  "product": "Fresh yogurt",
+  "productCode": "P-001",
+  "lot": "YOG-1023",
+  "expiry": "23 Oct 2026",
+  "available": 108,
+  "defaultQty": "12",
+  "shelfCapacity": 120,
+  "shelfOnHand": 0,
+  "source": {
+    "name": "Cold room · WH-001/cold",
+    "title": "Cold room",
+    "code": "WH-001/cold"
+  },
+  "destinations": {
+    "shelf": {
+      "name": "Cold shelf C-01 · WH-001/cold/C-01",
+      "title": "Cold shelf C-01",
+      "code": "WH-001/cold/C-01"
+    }
+  },
+  "stock": {
+    "title": "Movements",
+    "crumbs": [
+      "Inventory",
+      "Movements"
+    ],
+    "before": {
+      "name": "Fresh yogurt",
+      "batch": "YOG-1023",
+      "location": "Cold room",
+      "available": "108 units",
+      "expires": "23 Oct",
+      "action": "Move stock",
+      "cat": "Dairy"
+    },
+    "afterCards": [
+      {
+        "name": "Cold room",
+        "meta": "YOG-1023 · WH-001/cold",
+        "summary": "{coldAfter} units · Expires 23 Oct",
+        "action": "View movement"
+      },
+      {
+        "name": "Cold shelf C-01",
+        "meta": "YOG-1023 · WH-001/cold/C-01",
+        "summary": "{qty} units · Expires 23 Oct",
+        "action": "View movement"
+      }
+    ],
+    "historyLink": "Movement history",
+    "relatedTitle": "Related records",
+    "table": {
+      "heads": [
+        "Product / batch",
+        "Location",
+        "Available",
+        "Expires",
+        "Action"
+      ],
+      "searchLabel": "Search stock",
+      "searchPlaceholder": "Search product, batch or location",
+      "empty": "No stock matches",
+      "emptyText": "Check the spelling or clear the search.",
+      "clear": "Clear search",
+      "filters": [
+        {
+          "id": "location",
+          "label": "Location",
+          "param": "location",
+          "field": "location",
+          "options": [
+            [
+              "all",
+              "All locations"
+            ],
+            [
+              "Cold room",
+              "Cold room"
+            ],
+            [
+              "Receiving bay",
+              "Receiving bay"
+            ]
+          ]
+        }
+      ]
+    },
+    "more": []
+  },
+  "detail": {
+    "title": "YOG-1023 · Internal move",
+    "crumbs": [
+      "Movements",
+      "YOG-1023 · Internal move"
+    ],
+    "card": "Eligible stock",
+    "facts": [
+      [
+        "Product",
+        "Fresh yogurt"
+      ],
+      [
+        "Source",
+        "Cold room · WH-001/cold"
+      ],
+      [
+        "Available",
+        "108 units"
+      ],
+      [
+        "Destination",
+        "Cold shelf C-01 · WH-001/cold/C-01"
+      ],
+      [
+        "Shelf capacity / on hand",
+        "120 / 0 units"
+      ],
+      [
+        "Storage requirement",
+        "Chilled"
+      ],
+      [
+        "Expiry",
+        "23 Oct 2026"
+      ]
+    ],
+    "back": "Back to stock",
+    "primary": "Prepare movement"
+  },
+  "form": {
+    "card": "Movement details",
+    "title": "Move stock",
+    "crumbs": [
+      "Movements",
+      "Move stock"
+    ],
+    "task": "Task",
+    "productLot": "Product / batch",
+    "source": "Source location",
+    "destination": "Destination location",
+    "qty": "Quantity (units)",
+    "scanSource": "Scanned source code",
+    "scanDest": "Scanned destination code",
+    "expiry": "Expiry",
+    "sourceHelp": "Scan the source first, then the selected destination.",
+    "destHelp": "Scan the selected destination before continuing.",
+    "excess": "Only {available} units are available at the source.",
+    "notWhole": "Enter a positive whole number of units.",
+    "wrongScan": "Scan the selected {dest} destination.",
+    "wrongBanner": "The destination scan must match the selected destination.",
+    "errorBanner": "Movement was not posted. The source and destination draft is retained.",
+    "cancel": "Cancel",
+    "review": "Review movement",
+    "retry": "Retry review"
+  },
+  "review": {
+    "title": "Review internal movement",
+    "crumbs": [
+      "Movement",
+      "Review internal movement"
+    ],
+    "card": "Movement to post",
+    "facts": [
+      [
+        "Product / batch",
+        "YOG-1023"
+      ],
+      [
+        "Source",
+        "{sourceName}"
+      ],
+      [
+        "Destination",
+        "{destName}"
+      ],
+      [
+        "Move quantity",
+        "{qty} units"
+      ],
+      [
+        "Cold room after move",
+        "{coldAfter} units"
+      ],
+      [
+        "Cold shelf C-01 after move",
+        "{qty} units"
+      ],
+      [
+        "Warehouse total after move",
+        "{total} units"
+      ],
+      [
+        "Expiry",
+        "23 Oct 2026"
+      ]
+    ],
+    "back": "Back to movement",
+    "primary": "Confirm movement",
+    "saving": "Moving…"
+  },
+  "after": {
+    "toast": "{qty} units moved to cold shelf C-01"
+  },
+  "record": {
+    "title": "MOV-024 · Posted",
+    "crumbs": [
+      "Movements",
+      "MOV-024 · Posted"
+    ],
+    "card": "Movement history",
+    "facts": [
+      [
+        "Product / batch",
+        "Fresh yogurt · YOG-1023"
+      ],
+      [
+        "From",
+        "Cold room · WH-001/cold"
+      ],
+      [
+        "To",
+        "Cold shelf C-01 · WH-001/cold/C-01"
+      ],
+      [
+        "Moved",
+        "{qty} units"
+      ],
+      [
+        "Cold room / cold shelf",
+        "{coldAfter} / {qty} units"
+      ],
+      [
+        "Warehouse total",
+        "{total} units"
+      ],
+      [
+        "Expiry",
+        "23 Oct 2026"
+      ]
+    ],
+    "back": "Back to warehouse stock"
+  },
+  "held": {
+    "title": "Stock is held for inspection",
+    "crumbs": [
+      "Movements",
+      "Stock is held for inspection"
+    ],
+    "card": "Held-stock guard",
+    "facts": [
+      [
+        "Product / batch",
+        "Fresh yogurt · YOG-1023"
+      ],
+      [
+        "Condition",
+        "Inspection hold"
+      ],
+      [
+        "Held quantity",
+        "12 units"
+      ],
+      [
+        "Eligible saleable movement",
+        "0 units"
+      ],
+      [
+        "Reason",
+        "Held goods cannot be moved into saleable stock"
+      ]
+    ],
+    "back": "Back to inventory",
+    "primary": "Review held stock"
+  },
+  "discard": {
+    "title": "Discard changes?",
+    "text": "The unsaved changes in this task will be discarded.",
+    "keep": "Keep editing",
+    "discard": "Discard changes"
+  }
+}

@@ -1,0 +1,2411 @@
+{
+  "_note": "Checkout split payment, part A (flow 44): the cash remainder, the card and allocation checks for SAR 10.00 and 20.00 tenders, the closing count, the receipts and paid records, and the cashier's account and assigned-stock views. Copied from 53 Figma frames (387:502707 to 388:529547), read as text only. Rules kept: tax 15%; customer total SAR 11.50 = subtotal 10.00 + tax 1.50; card 5.75 + cash 5.75 = 11.50; change = cash tendered less the cash remaining; drawer 100.00 + cash 5.75 = 105.75 with the card excluded; a card portion is more than 0 and less than 11.50; an unknown or no-charge card result blocks another charge. Differences: the receipt table is one 2-unit line (the two extra \"Case of 12\" rows are not in the subtotal, an open difference); the table is flattened into facts; \"Save changes\" (primary on profile, stock and closed records) and the receipt \"Cancel\" are dropped, so Back is the primary; \"Register totals\" and \"Assigned stock\" links are dropped (no matching route); derived rows render after the fields; the remainder suffix \"Calculated from total less card\" is not shown.",
+  "branch": "Al Olaya · BR-001",
+  "crumb": "Al Olaya · RG-001",
+  "user": {
+    "name": "Mona Hassan Ali",
+    "who": "Cashier"
+  },
+  "screens": {
+    "spaCash10": {
+      "type": "form",
+      "title": "Complete split payment",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Complete split payment"
+        }
+      ],
+      "card": "Collect the cash remainder",
+      "fields": [
+        {
+          "id": "sale",
+          "kind": "readonly",
+          "label": "Sale / split reference",
+          "value": "S-023 · SPLIT-023"
+        },
+        {
+          "id": "total",
+          "kind": "readonly",
+          "label": "Customer total",
+          "value": "SAR 11.50"
+        },
+        {
+          "id": "confirmed",
+          "kind": "readonly",
+          "label": "Confirmed card portion",
+          "value": "SAR 5.75 · CARD-SP023 · TX-SP023"
+        },
+        {
+          "id": "remaining",
+          "kind": "readonly",
+          "label": "Cash remaining",
+          "value": "SAR 5.75"
+        },
+        {
+          "id": "tendered",
+          "kind": "input",
+          "rule": "money",
+          "label": "Cash tendered (SAR)",
+          "min": 5.75,
+          "minError": "Cash must cover the remaining SAR 5.75."
+        },
+        {
+          "id": "drawer",
+          "kind": "readonly",
+          "label": "Drawer before collection",
+          "value": "SAR 100.00"
+        },
+        {
+          "id": "cashref",
+          "kind": "readonly",
+          "label": "Cash reference",
+          "value": "CASH-SP023 · Not collected"
+        }
+      ],
+      "change": {
+        "label": "Change due",
+        "from": "tendered",
+        "due": 5.75,
+        "unavailable": "Unavailable until cash entry is valid"
+      },
+      "primary": {
+        "label": "Review cash portion",
+        "route": "f44.pay-split-cash-review-10",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.pay-split"
+        }
+      ],
+      "links": [
+        {
+          "label": "Request payment cancellation",
+          "route": "f44.pay-cancel",
+          "role": "footer"
+        }
+      ]
+    },
+    "spaCash20": {
+      "type": "form",
+      "title": "Complete split payment",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Complete split payment"
+        }
+      ],
+      "card": "Collect the cash remainder",
+      "fields": [
+        {
+          "id": "sale",
+          "kind": "readonly",
+          "label": "Sale / split reference",
+          "value": "S-023 · SPLIT-023"
+        },
+        {
+          "id": "total",
+          "kind": "readonly",
+          "label": "Customer total",
+          "value": "SAR 11.50"
+        },
+        {
+          "id": "confirmed",
+          "kind": "readonly",
+          "label": "Confirmed card portion",
+          "value": "SAR 5.75 · CARD-SP023 · TX-SP023"
+        },
+        {
+          "id": "remaining",
+          "kind": "readonly",
+          "label": "Cash remaining",
+          "value": "SAR 5.75"
+        },
+        {
+          "id": "tendered",
+          "kind": "input",
+          "rule": "money",
+          "label": "Cash tendered (SAR)",
+          "min": 5.75,
+          "minError": "Cash must cover the remaining SAR 5.75."
+        },
+        {
+          "id": "drawer",
+          "kind": "readonly",
+          "label": "Drawer before collection",
+          "value": "SAR 100.00"
+        },
+        {
+          "id": "cashref",
+          "kind": "readonly",
+          "label": "Cash reference",
+          "value": "CASH-SP023 · Not collected"
+        }
+      ],
+      "change": {
+        "label": "Change due",
+        "from": "tendered",
+        "due": 5.75,
+        "unavailable": "Unavailable until cash entry is valid"
+      },
+      "primary": {
+        "label": "Review cash portion",
+        "route": "f44.pay-split-cash-review-20",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.pay-split"
+        }
+      ],
+      "links": [
+        {
+          "label": "Request payment cancellation",
+          "route": "f44.pay-cancel",
+          "role": "footer"
+        }
+      ]
+    },
+    "spaAllocationTender": {
+      "type": "form",
+      "title": "Split payment",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Split payment"
+        }
+      ],
+      "card": "Allocate card and cash",
+      "fields": [
+        {
+          "id": "total",
+          "kind": "readonly",
+          "label": "Sale / total",
+          "value": "S-023 · SAR 11.50"
+        },
+        {
+          "id": "card",
+          "kind": "input",
+          "rule": "money",
+          "label": "Card portion (SAR)",
+          "min": 0.01,
+          "minError": "Enter a positive card portion.",
+          "max": 11.49,
+          "maxError": "Enter a card portion below SAR 11.50.",
+          "requiredError": "Enter the card portion."
+        },
+        {
+          "id": "retained",
+          "kind": "readonly",
+          "label": "Retained cash entry",
+          "value": "SAR 20.00 · Not collected"
+        },
+        {
+          "id": "order",
+          "kind": "readonly",
+          "label": "Payment order",
+          "value": "Card first; cash after card confirmation"
+        },
+        {
+          "id": "stock",
+          "kind": "readonly",
+          "label": "Stock handling",
+          "value": "Reserve 2 units before the first payment"
+        }
+      ],
+      "remainder": {
+        "label": "Cash remainder",
+        "total": 11.5,
+        "from": "card",
+        "unavailable": "Unavailable until the allocation is valid"
+      },
+      "text": "More than 0 and less than 11.50; up to two decimals.",
+      "primary": {
+        "label": "Start card portion",
+        "route": "f44.spa-card-pending-tender",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Back to payment",
+          "route": "f44.pay-method-ready"
+        }
+      ]
+    },
+    "spaAllocationShort": {
+      "type": "form",
+      "title": "Split payment",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Split payment"
+        }
+      ],
+      "card": "Allocate card and cash",
+      "fields": [
+        {
+          "id": "total",
+          "kind": "readonly",
+          "label": "Sale / total",
+          "value": "S-023 · SAR 11.50"
+        },
+        {
+          "id": "card",
+          "kind": "input",
+          "rule": "money",
+          "label": "Card portion (SAR)",
+          "min": 0.01,
+          "minError": "Enter a positive card portion.",
+          "max": 11.49,
+          "maxError": "Enter a card portion below SAR 11.50.",
+          "requiredError": "Enter the card portion."
+        },
+        {
+          "id": "retained",
+          "kind": "readonly",
+          "label": "Retained cash entry",
+          "value": "SAR 10.00 · Not collected"
+        },
+        {
+          "id": "order",
+          "kind": "readonly",
+          "label": "Payment order",
+          "value": "Card first; cash after card confirmation"
+        },
+        {
+          "id": "stock",
+          "kind": "readonly",
+          "label": "Stock handling",
+          "value": "Reserve 2 units before the first payment"
+        }
+      ],
+      "remainder": {
+        "label": "Cash remainder",
+        "total": 11.5,
+        "from": "card",
+        "unavailable": "Unavailable until the allocation is valid"
+      },
+      "text": "More than 0 and less than 11.50; up to two decimals.",
+      "primary": {
+        "label": "Start card portion",
+        "route": "f44.spa-card-pending-short",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Back to payment",
+          "route": "f44.pay-method-short"
+        }
+      ]
+    },
+    "spaAllocationExcessTender": {
+      "type": "form",
+      "title": "Split payment",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Split payment"
+        }
+      ],
+      "card": "Allocate card and cash",
+      "fields": [
+        {
+          "id": "total",
+          "kind": "readonly",
+          "label": "Sale / total",
+          "value": "S-023 · SAR 11.50"
+        },
+        {
+          "id": "card",
+          "kind": "input",
+          "rule": "money",
+          "label": "Card portion (SAR)",
+          "min": 0.01,
+          "minError": "Enter a positive card portion.",
+          "max": 11.49,
+          "maxError": "Enter a card portion below SAR 11.50.",
+          "requiredError": "Enter the card portion."
+        },
+        {
+          "id": "retained",
+          "kind": "readonly",
+          "label": "Retained cash entry",
+          "value": "SAR 20.00 · Not collected"
+        },
+        {
+          "id": "order",
+          "kind": "readonly",
+          "label": "Payment order",
+          "value": "Card first; cash after card confirmation"
+        },
+        {
+          "id": "stock",
+          "kind": "readonly",
+          "label": "Stock handling",
+          "value": "Reserve 2 units before the first payment"
+        }
+      ],
+      "remainder": {
+        "label": "Cash remainder",
+        "total": 11.5,
+        "from": "card",
+        "unavailable": "Unavailable until the allocation is valid"
+      },
+      "primary": {
+        "label": "Start card portion",
+        "route": "f44.spa-card-pending-tender",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Back to payment",
+          "route": "f44.pay-method-ready"
+        }
+      ],
+      "dialogs": {
+        "discard": {
+          "title": "Discard changes?",
+          "text": "Discard this allocation? No payment has started; the original cash entry remains unchanged.",
+          "keep": {
+            "label": "Keep editing",
+            "route": "f44.spa-allocation-excess-tender",
+            "query": true
+          },
+          "discard": {
+            "label": "Discard changes",
+            "route": "f44.pay-method-ready"
+          }
+        }
+      }
+    },
+    "spaAllocationExcessShort": {
+      "type": "form",
+      "title": "Split payment",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Split payment"
+        }
+      ],
+      "card": "Allocate card and cash",
+      "fields": [
+        {
+          "id": "total",
+          "kind": "readonly",
+          "label": "Sale / total",
+          "value": "S-023 · SAR 11.50"
+        },
+        {
+          "id": "card",
+          "kind": "input",
+          "rule": "money",
+          "label": "Card portion (SAR)",
+          "min": 0.01,
+          "minError": "Enter a positive card portion.",
+          "max": 11.49,
+          "maxError": "Enter a card portion below SAR 11.50.",
+          "requiredError": "Enter the card portion."
+        },
+        {
+          "id": "retained",
+          "kind": "readonly",
+          "label": "Retained cash entry",
+          "value": "SAR 10.00 · Not collected"
+        },
+        {
+          "id": "order",
+          "kind": "readonly",
+          "label": "Payment order",
+          "value": "Card first; cash after card confirmation"
+        },
+        {
+          "id": "stock",
+          "kind": "readonly",
+          "label": "Stock handling",
+          "value": "Reserve 2 units before the first payment"
+        }
+      ],
+      "remainder": {
+        "label": "Cash remainder",
+        "total": 11.5,
+        "from": "card",
+        "unavailable": "Unavailable until the allocation is valid"
+      },
+      "primary": {
+        "label": "Start card portion",
+        "route": "f44.spa-card-pending-short",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Back to payment",
+          "route": "f44.pay-method-short"
+        }
+      ],
+      "dialogs": {
+        "discard": {
+          "title": "Discard changes?",
+          "text": "Discard this allocation? No payment has started; the original cash entry remains unchanged.",
+          "keep": {
+            "label": "Keep editing",
+            "route": "f44.spa-allocation-excess-short",
+            "query": true
+          },
+          "discard": {
+            "label": "Discard changes",
+            "route": "f44.pay-method-short"
+          }
+        }
+      }
+    },
+    "spaAllocationRequired": {
+      "type": "form",
+      "title": "Split payment",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Split payment"
+        }
+      ],
+      "card": "Allocate card and cash",
+      "fields": [
+        {
+          "id": "total",
+          "kind": "readonly",
+          "label": "Sale / total",
+          "value": "S-023 · SAR 11.50"
+        },
+        {
+          "id": "card",
+          "kind": "input",
+          "rule": "money",
+          "label": "Card portion (SAR)",
+          "min": 0.01,
+          "minError": "Enter a positive card portion.",
+          "max": 11.49,
+          "maxError": "Enter a card portion below SAR 11.50.",
+          "requiredError": "Enter the card portion."
+        },
+        {
+          "id": "retained",
+          "kind": "readonly",
+          "label": "Retained cash entry",
+          "value": "Not entered"
+        },
+        {
+          "id": "order",
+          "kind": "readonly",
+          "label": "Payment order",
+          "value": "Card first; cash after card confirmation"
+        },
+        {
+          "id": "stock",
+          "kind": "readonly",
+          "label": "Stock handling",
+          "value": "Reserve 2 units before the first payment"
+        }
+      ],
+      "remainder": {
+        "label": "Cash remainder",
+        "total": 11.5,
+        "from": "card",
+        "unavailable": "Unavailable until the allocation is valid"
+      },
+      "primary": {
+        "label": "Start card portion",
+        "route": "f44.pay-split-card-pending",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Back to payment",
+          "route": "f44.pay-method"
+        }
+      ]
+    },
+    "spaClose10Form": {
+      "type": "form",
+      "title": "Count closing cash",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Count closing cash"
+        }
+      ],
+      "card": "Count the cash in the drawer",
+      "fields": [
+        {
+          "id": "session",
+          "kind": "readonly",
+          "label": "Session",
+          "value": "RG-001 · SES-024"
+        },
+        {
+          "id": "cashier",
+          "kind": "readonly",
+          "label": "Cashier",
+          "value": "Mona Hassan Ali"
+        },
+        {
+          "id": "counted",
+          "kind": "input",
+          "rule": "money",
+          "label": "Counted cash (SAR)",
+          "requiredError": "Enter the counted cash."
+        }
+      ],
+      "primary": {
+        "label": "Review closing",
+        "route": "f44.spa-close-review10",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f44.pay-split-paid"
+        }
+      ],
+      "dialogs": {
+        "discard": {
+          "title": "Discard changes?",
+          "text": "Discard this closing count? Both confirmed portions and the saved sale/stock issue remain unchanged.",
+          "keep": {
+            "label": "Keep editing",
+            "route": "f44.spa-close-ready10",
+            "query": true
+          },
+          "discard": {
+            "label": "Discard changes",
+            "route": "f44.pay-split-paid"
+          }
+        }
+      }
+    },
+    "spaClose10Review": {
+      "type": "detail",
+      "title": "Review register closing",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Review register closing"
+        }
+      ],
+      "card": "Review register closing",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024"
+        ],
+        [
+          "Opening float",
+          "SAR 100.00"
+        ],
+        [
+          "Cash retained from split",
+          "SAR 5.75"
+        ],
+        [
+          "Card portion",
+          "SAR 5.75 · Excluded from drawer"
+        ],
+        [
+          "Other cash movements",
+          "SAR 0.00"
+        ],
+        [
+          "Expected cash",
+          "SAR 105.75"
+        ],
+        [
+          "Counted cash",
+          "SAR 105.75"
+        ],
+        [
+          "Difference",
+          "SAR 0.00"
+        ]
+      ],
+      "primary": {
+        "label": "Close register",
+        "route": "f44.pay-split-paid-closed"
+      },
+      "secondary": [
+        {
+          "label": "Edit count",
+          "route": "f44.spa-close-ready10"
+        }
+      ]
+    },
+    "spaClose20Form": {
+      "type": "form",
+      "title": "Count closing cash",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Count closing cash"
+        }
+      ],
+      "card": "Count the cash in the drawer",
+      "fields": [
+        {
+          "id": "session",
+          "kind": "readonly",
+          "label": "Session",
+          "value": "RG-001 · SES-024"
+        },
+        {
+          "id": "cashier",
+          "kind": "readonly",
+          "label": "Cashier",
+          "value": "Mona Hassan Ali"
+        },
+        {
+          "id": "counted",
+          "kind": "input",
+          "rule": "money",
+          "label": "Counted cash (SAR)",
+          "requiredError": "Enter the counted cash."
+        }
+      ],
+      "primary": {
+        "label": "Review closing",
+        "route": "f44.spa-close-review20",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f44.spa-paid20"
+        }
+      ],
+      "dialogs": {
+        "discard": {
+          "title": "Discard changes?",
+          "text": "Discard this closing count? Both confirmed portions and the saved sale/stock issue remain unchanged.",
+          "keep": {
+            "label": "Keep editing",
+            "route": "f44.spa-close-ready20",
+            "query": true
+          },
+          "discard": {
+            "label": "Discard changes",
+            "route": "f44.spa-paid20"
+          }
+        }
+      }
+    },
+    "spaClose20Review": {
+      "type": "detail",
+      "title": "Review register closing",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Review register closing"
+        }
+      ],
+      "card": "Review register closing",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024"
+        ],
+        [
+          "Opening float",
+          "SAR 100.00"
+        ],
+        [
+          "Cash retained from split",
+          "SAR 5.75"
+        ],
+        [
+          "Card portion",
+          "SAR 5.75 · Excluded from drawer"
+        ],
+        [
+          "Other cash movements",
+          "SAR 0.00"
+        ],
+        [
+          "Expected cash",
+          "SAR 105.75"
+        ],
+        [
+          "Counted cash",
+          "SAR 105.75"
+        ],
+        [
+          "Difference",
+          "SAR 0.00"
+        ]
+      ],
+      "primary": {
+        "label": "Close register",
+        "route": "f44.spa-paid20-closed"
+      },
+      "secondary": [
+        {
+          "label": "Edit count",
+          "route": "f44.spa-close-ready20"
+        }
+      ]
+    },
+    "spaCardUnknown": {
+      "type": "detail",
+      "title": "Check card portion",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Check card portion"
+        }
+      ],
+      "card": "Check card portion",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Sale / split reference",
+          "S-023 · SPLIT-023"
+        ],
+        [
+          "Allocation",
+          "Card SAR 5.75 · Cash SAR 5.75"
+        ],
+        [
+          "Card reference",
+          "CARD-SP023"
+        ],
+        [
+          "Card status",
+          "Outcome unresolved; check this reference"
+        ],
+        [
+          "Cash collected",
+          "SAR 0.00"
+        ],
+        [
+          "Retained cash entry",
+          "Not entered"
+        ],
+        [
+          "Stock",
+          "2 units reserved · RES-SP023"
+        ],
+        [
+          "Drawer cash",
+          "SAR 100.00"
+        ]
+      ],
+      "primary": {
+        "label": "Check same card reference",
+        "route": null,
+        "disabled": true,
+        "reason": "This card check is not built yet."
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.pay-split-card-pending"
+        }
+      ],
+      "banner": "The card result is unknown. Do not charge again or change payment method."
+    },
+    "spaCardNocharge": {
+      "type": "detail",
+      "title": "Card portion not charged",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Card portion not charged"
+        }
+      ],
+      "card": "Card portion not charged",
+      "intro": "No portion has been collected. The basket and cash entry are retained.",
+      "facts": [
+        [
+          "Sale / split reference",
+          "S-023 · SPLIT-023"
+        ],
+        [
+          "Allocation",
+          "Card SAR 5.75 · Cash SAR 5.75"
+        ],
+        [
+          "Card reference",
+          "CARD-SP023"
+        ],
+        [
+          "Card status",
+          "Declined · Confirmed not charged"
+        ],
+        [
+          "Cash collected",
+          "SAR 0.00"
+        ],
+        [
+          "Retained cash entry",
+          "Not entered"
+        ],
+        [
+          "Stock",
+          "Reservation released · No issue"
+        ],
+        [
+          "Drawer cash",
+          "SAR 100.00"
+        ]
+      ],
+      "primary": {
+        "label": "Edit split",
+        "route": "f44.pay-split"
+      },
+      "secondary": [
+        {
+          "label": "Return to cash",
+          "route": "f44.pay-method"
+        }
+      ]
+    },
+    "spaCardPendingTender": {
+      "type": "detail",
+      "title": "Waiting for card portion",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Waiting for card portion"
+        }
+      ],
+      "card": "Waiting for card portion",
+      "intro": "Card first. Do not collect the cash portion or hand over goods until this result is confirmed.",
+      "facts": [
+        [
+          "Sale / split reference",
+          "S-023 · SPLIT-023"
+        ],
+        [
+          "Allocation",
+          "Card SAR 5.75 · Cash SAR 5.75"
+        ],
+        [
+          "Card reference",
+          "CARD-SP023"
+        ],
+        [
+          "Card status",
+          "Waiting for terminal result"
+        ],
+        [
+          "Cash collected",
+          "SAR 0.00"
+        ],
+        [
+          "Retained cash entry",
+          "SAR 20.00 · Not collected"
+        ],
+        [
+          "Stock",
+          "2 units reserved · RES-SP023"
+        ],
+        [
+          "Drawer cash",
+          "SAR 100.00"
+        ]
+      ],
+      "primary": {
+        "label": "Check card portion",
+        "route": null,
+        "disabled": true,
+        "reason": "This card check is not built yet."
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.spa-allocation-tender"
+        }
+      ]
+    },
+    "spaCardUnknownTender": {
+      "type": "detail",
+      "title": "Check card portion",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Check card portion"
+        }
+      ],
+      "card": "Check card portion",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Sale / split reference",
+          "S-023 · SPLIT-023"
+        ],
+        [
+          "Allocation",
+          "Card SAR 5.75 · Cash SAR 5.75"
+        ],
+        [
+          "Card reference",
+          "CARD-SP023"
+        ],
+        [
+          "Card status",
+          "Outcome unresolved; check this reference"
+        ],
+        [
+          "Cash collected",
+          "SAR 0.00"
+        ],
+        [
+          "Retained cash entry",
+          "SAR 20.00 · Not collected"
+        ],
+        [
+          "Stock",
+          "2 units reserved · RES-SP023"
+        ],
+        [
+          "Drawer cash",
+          "SAR 100.00"
+        ]
+      ],
+      "primary": {
+        "label": "Check same card reference",
+        "route": null,
+        "disabled": true,
+        "reason": "This card check is not built yet."
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.spa-card-pending-tender"
+        }
+      ],
+      "banner": "The card result is unknown. Do not charge again or change payment method."
+    },
+    "spaCardNochargeTender": {
+      "type": "detail",
+      "title": "Card portion not charged",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Card portion not charged"
+        }
+      ],
+      "card": "Card portion not charged",
+      "intro": "No portion has been collected. The basket and cash entry are retained.",
+      "facts": [
+        [
+          "Sale / split reference",
+          "S-023 · SPLIT-023"
+        ],
+        [
+          "Allocation",
+          "Card SAR 5.75 · Cash SAR 5.75"
+        ],
+        [
+          "Card reference",
+          "CARD-SP023"
+        ],
+        [
+          "Card status",
+          "Declined · Confirmed not charged"
+        ],
+        [
+          "Cash collected",
+          "SAR 0.00"
+        ],
+        [
+          "Retained cash entry",
+          "SAR 20.00 · Not collected"
+        ],
+        [
+          "Stock",
+          "Reservation released · No issue"
+        ],
+        [
+          "Drawer cash",
+          "SAR 100.00"
+        ]
+      ],
+      "primary": {
+        "label": "Edit split",
+        "route": "f44.spa-allocation-tender"
+      },
+      "secondary": [
+        {
+          "label": "Return to cash",
+          "route": "f44.pay-method-ready"
+        }
+      ]
+    },
+    "spaCardPendingShort": {
+      "type": "detail",
+      "title": "Waiting for card portion",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Waiting for card portion"
+        }
+      ],
+      "card": "Waiting for card portion",
+      "intro": "Card first. Do not collect the cash portion or hand over goods until this result is confirmed.",
+      "facts": [
+        [
+          "Sale / split reference",
+          "S-023 · SPLIT-023"
+        ],
+        [
+          "Allocation",
+          "Card SAR 5.75 · Cash SAR 5.75"
+        ],
+        [
+          "Card reference",
+          "CARD-SP023"
+        ],
+        [
+          "Card status",
+          "Waiting for terminal result"
+        ],
+        [
+          "Cash collected",
+          "SAR 0.00"
+        ],
+        [
+          "Retained cash entry",
+          "SAR 10.00 · Not collected"
+        ],
+        [
+          "Stock",
+          "2 units reserved · RES-SP023"
+        ],
+        [
+          "Drawer cash",
+          "SAR 100.00"
+        ]
+      ],
+      "primary": {
+        "label": "Check card portion",
+        "route": null,
+        "disabled": true,
+        "reason": "This card check is not built yet."
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.spa-allocation-short"
+        }
+      ]
+    },
+    "spaCardUnknownShort": {
+      "type": "detail",
+      "title": "Check card portion",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Check card portion"
+        }
+      ],
+      "card": "Check card portion",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Sale / split reference",
+          "S-023 · SPLIT-023"
+        ],
+        [
+          "Allocation",
+          "Card SAR 5.75 · Cash SAR 5.75"
+        ],
+        [
+          "Card reference",
+          "CARD-SP023"
+        ],
+        [
+          "Card status",
+          "Outcome unresolved; check this reference"
+        ],
+        [
+          "Cash collected",
+          "SAR 0.00"
+        ],
+        [
+          "Retained cash entry",
+          "SAR 10.00 · Not collected"
+        ],
+        [
+          "Stock",
+          "2 units reserved · RES-SP023"
+        ],
+        [
+          "Drawer cash",
+          "SAR 100.00"
+        ]
+      ],
+      "primary": {
+        "label": "Check same card reference",
+        "route": null,
+        "disabled": true,
+        "reason": "This card check is not built yet."
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.spa-card-pending-short"
+        }
+      ],
+      "banner": "The card result is unknown. Do not charge again or change payment method."
+    },
+    "spaCardNochargeShort": {
+      "type": "detail",
+      "title": "Card portion not charged",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Card portion not charged"
+        }
+      ],
+      "card": "Card portion not charged",
+      "intro": "No portion has been collected. The basket and cash entry are retained.",
+      "facts": [
+        [
+          "Sale / split reference",
+          "S-023 · SPLIT-023"
+        ],
+        [
+          "Allocation",
+          "Card SAR 5.75 · Cash SAR 5.75"
+        ],
+        [
+          "Card reference",
+          "CARD-SP023"
+        ],
+        [
+          "Card status",
+          "Declined · Confirmed not charged"
+        ],
+        [
+          "Cash collected",
+          "SAR 0.00"
+        ],
+        [
+          "Retained cash entry",
+          "SAR 10.00 · Not collected"
+        ],
+        [
+          "Stock",
+          "Reservation released · No issue"
+        ],
+        [
+          "Drawer cash",
+          "SAR 100.00"
+        ]
+      ],
+      "primary": {
+        "label": "Edit split",
+        "route": "f44.spa-allocation-short"
+      },
+      "secondary": [
+        {
+          "label": "Return to cash",
+          "route": "f44.pay-method-short"
+        }
+      ]
+    },
+    "spaReceipt10Closed": {
+      "type": "detail",
+      "title": "Split receipt R-023",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Split receipt R-023"
+        }
+      ],
+      "card": "Sale details",
+      "intro": "Review the record and related activity.",
+      "facts": [
+        [
+          "Receipt",
+          "R-023 · Sale S-023"
+        ],
+        [
+          "Paid at",
+          "17 Oct 2026, 10:00"
+        ],
+        [
+          "Branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Register",
+          "Front counter 01 · RG-001"
+        ],
+        [
+          "Cashier",
+          "Mona Hassan Ali"
+        ],
+        [
+          "Payment",
+          "Card 5.75 · Cash 5.75 · SPLIT-023 · Paid"
+        ],
+        [
+          "Stock location",
+          "Shelf A-01"
+        ],
+        [
+          "Price basis",
+          "Before tax · configured rate 15%"
+        ],
+        [
+          "Product",
+          "Fresh yogurt · P-001"
+        ],
+        [
+          "Quantity",
+          "2"
+        ],
+        [
+          "Unit",
+          "unit"
+        ],
+        [
+          "Price / unit",
+          "SAR 5.00"
+        ],
+        [
+          "Line total",
+          "SAR 10.00"
+        ],
+        [
+          "Subtotal before tax",
+          "SAR 10.00"
+        ],
+        [
+          "Tax · Configured 15%",
+          "SAR 1.50"
+        ],
+        [
+          "Customer total",
+          "SAR 11.50"
+        ],
+        [
+          "Paid by card",
+          "SAR 5.75"
+        ],
+        [
+          "Cash retained",
+          "SAR 5.75"
+        ],
+        [
+          "Cash tendered",
+          "SAR 10.00"
+        ],
+        [
+          "Change returned",
+          "SAR 4.25"
+        ],
+        [
+          "Remaining due",
+          "SAR 0.00"
+        ]
+      ],
+      "primary": {
+        "label": "Print receipt",
+        "route": "f44.pay-split-printed-closed"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.pay-split-paid-closed"
+        }
+      ],
+      "links": [
+        {
+          "label": "Payment activity",
+          "route": "f44.pay-split-history-closed",
+          "role": "related"
+        }
+      ]
+    },
+    "spaReceipt20Closed": {
+      "type": "detail",
+      "title": "Split receipt R-023",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Split receipt R-023"
+        }
+      ],
+      "card": "Sale details",
+      "intro": "Review the record and related activity.",
+      "facts": [
+        [
+          "Receipt",
+          "R-023 · Sale S-023"
+        ],
+        [
+          "Paid at",
+          "17 Oct 2026, 10:00"
+        ],
+        [
+          "Branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Register",
+          "Front counter 01 · RG-001"
+        ],
+        [
+          "Cashier",
+          "Mona Hassan Ali"
+        ],
+        [
+          "Payment",
+          "Card 5.75 · Cash 5.75 · SPLIT-023 · Paid"
+        ],
+        [
+          "Stock location",
+          "Shelf A-01"
+        ],
+        [
+          "Price basis",
+          "Before tax · configured rate 15%"
+        ],
+        [
+          "Product",
+          "Fresh yogurt · P-001"
+        ],
+        [
+          "Quantity",
+          "2"
+        ],
+        [
+          "Unit",
+          "unit"
+        ],
+        [
+          "Price / unit",
+          "SAR 5.00"
+        ],
+        [
+          "Line total",
+          "SAR 10.00"
+        ],
+        [
+          "Subtotal before tax",
+          "SAR 10.00"
+        ],
+        [
+          "Tax · Configured 15%",
+          "SAR 1.50"
+        ],
+        [
+          "Customer total",
+          "SAR 11.50"
+        ],
+        [
+          "Paid by card",
+          "SAR 5.75"
+        ],
+        [
+          "Cash retained",
+          "SAR 5.75"
+        ],
+        [
+          "Cash tendered",
+          "SAR 20.00"
+        ],
+        [
+          "Change returned",
+          "SAR 14.25"
+        ],
+        [
+          "Remaining due",
+          "SAR 0.00"
+        ]
+      ],
+      "primary": {
+        "label": "Print receipt",
+        "route": "f44.spa-printed20-closed"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.spa-paid20-closed"
+        }
+      ],
+      "links": [
+        {
+          "label": "Payment activity",
+          "route": "f44.spa-history20-closed",
+          "role": "related"
+        }
+      ]
+    },
+    "spaPrintError20Closed": {
+      "type": "detail",
+      "title": "Split receipt R-023",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Split receipt R-023"
+        }
+      ],
+      "card": "Sale details",
+      "intro": "Review the record and related activity.",
+      "facts": [
+        [
+          "Receipt",
+          "R-023 · Sale S-023"
+        ],
+        [
+          "Paid at",
+          "17 Oct 2026, 10:00"
+        ],
+        [
+          "Branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Register",
+          "Front counter 01 · RG-001"
+        ],
+        [
+          "Cashier",
+          "Mona Hassan Ali"
+        ],
+        [
+          "Payment",
+          "Card 5.75 · Cash 5.75 · SPLIT-023 · Paid"
+        ],
+        [
+          "Stock location",
+          "Shelf A-01"
+        ],
+        [
+          "Price basis",
+          "Before tax · configured rate 15%"
+        ],
+        [
+          "Product",
+          "Fresh yogurt · P-001"
+        ],
+        [
+          "Quantity",
+          "2"
+        ],
+        [
+          "Unit",
+          "unit"
+        ],
+        [
+          "Price / unit",
+          "SAR 5.00"
+        ],
+        [
+          "Line total",
+          "SAR 10.00"
+        ],
+        [
+          "Subtotal before tax",
+          "SAR 10.00"
+        ],
+        [
+          "Tax · Configured 15%",
+          "SAR 1.50"
+        ],
+        [
+          "Customer total",
+          "SAR 11.50"
+        ],
+        [
+          "Paid by card",
+          "SAR 5.75"
+        ],
+        [
+          "Cash retained",
+          "SAR 5.75"
+        ],
+        [
+          "Cash tendered",
+          "SAR 20.00"
+        ],
+        [
+          "Change returned",
+          "SAR 14.25"
+        ],
+        [
+          "Remaining due",
+          "SAR 0.00"
+        ]
+      ],
+      "banner": "The split sale is saved. Printing failed; retrying does not collect either portion or issue stock again.",
+      "primary": {
+        "label": "Retry print",
+        "route": "f44.spa-printed20-closed"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.spa-paid20-closed"
+        }
+      ],
+      "links": [
+        {
+          "label": "Payment activity",
+          "route": "f44.spa-history20-closed",
+          "role": "related"
+        }
+      ]
+    },
+    "spaPaid20": {
+      "type": "detail",
+      "title": "My register",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My register"
+        }
+      ],
+      "card": "My register",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Sale / receipt",
+          "S-023 · R-023 · Fully paid"
+        ],
+        [
+          "Card confirmed",
+          "SAR 5.75 · CARD-SP023 · TX-SP023"
+        ],
+        [
+          "Cash retained",
+          "SAR 5.75 · CASH-SP023"
+        ],
+        [
+          "Cash tendered / change",
+          "SAR 20.00 / SAR 14.25"
+        ],
+        [
+          "Opening float",
+          "SAR 100.00"
+        ],
+        [
+          "Expected drawer cash",
+          "SAR 105.75 · Card excluded"
+        ],
+        [
+          "Stock posting",
+          "STK-SP023 · 2 issued; reservation released"
+        ]
+      ],
+      "primary": {
+        "label": "Close register",
+        "route": "f44.spa-close-empty20"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.checkout-two"
+        }
+      ],
+      "links": [
+        {
+          "label": "My receipt",
+          "route": "f44.pay-split-receipt-20",
+          "role": "related"
+        },
+        {
+          "label": "Payment activity",
+          "route": "f44.pay-split-history-20",
+          "role": "related"
+        }
+      ],
+      "toasts": {
+        "paid": "Split sale S-023 recorded. No further payment is due.",
+        "printed": "Split receipt R-023 printed."
+      }
+    },
+    "spaPaid20Closed": {
+      "type": "detail",
+      "title": "My register",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My register"
+        }
+      ],
+      "card": "My register",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Closed"
+        ],
+        [
+          "Sale / receipt",
+          "S-023 · R-023 · Fully paid"
+        ],
+        [
+          "Card confirmed",
+          "SAR 5.75 · CARD-SP023 · TX-SP023"
+        ],
+        [
+          "Cash retained",
+          "SAR 5.75 · CASH-SP023"
+        ],
+        [
+          "Cash tendered / change",
+          "SAR 20.00 / SAR 14.25"
+        ],
+        [
+          "Opening float",
+          "SAR 100.00"
+        ],
+        [
+          "Expected drawer cash",
+          "SAR 105.75 · Card excluded"
+        ],
+        [
+          "Stock posting",
+          "STK-SP023 · 2 issued; reservation released"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f42.sales-home"
+      },
+      "links": [
+        {
+          "label": "My receipt",
+          "route": "f44.spa-receipt20-closed",
+          "role": "related"
+        },
+        {
+          "label": "Payment activity",
+          "route": "f44.spa-history20-closed",
+          "role": "related"
+        }
+      ],
+      "toasts": {
+        "closed": "Register closed at SAR 105.75; no cash difference.",
+        "printed": "Split receipt R-023 printed."
+      }
+    },
+    "spaHistory20Closed": {
+      "type": "detail",
+      "title": "Split payment activity",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Split payment activity"
+        }
+      ],
+      "card": "Split payment activity",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Sale / split reference",
+          "S-023 · SPLIT-023"
+        ],
+        [
+          "09:58 · Reservation",
+          "RES-SP023 · 2 units"
+        ],
+        [
+          "09:59 · Card confirmed",
+          "CARD-SP023 · TX-SP023 · SAR 5.75"
+        ],
+        [
+          "10:00 · Cash acknowledged",
+          "Tender 20.00 − change 14.25 = SAR 5.75"
+        ],
+        [
+          "10:00 · Final sale posted",
+          "Net 10.00 + tax 1.50 = SAR 11.50"
+        ],
+        [
+          "10:00 · Stock issue",
+          "STK-SP023 · 2 units; reservation released"
+        ],
+        [
+          "Drawer equation",
+          "Float 100.00 + cash 5.75 = 105.75; card excluded"
+        ],
+        [
+          "Repeat query / print",
+          "Read existing records; no new charge or issue"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.spa-paid20-closed"
+      }
+    },
+    "spaStockFree": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Assigned stock"
+        }
+      ],
+      "card": "Assigned stock",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026 · Shelf A-01"
+        ],
+        [
+          "Physical shelf quantity",
+          "24 units"
+        ],
+        [
+          "Reserved for this sale",
+          "0 units"
+        ],
+        [
+          "Available shelf quantity",
+          "24 units"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Branch physical stock",
+          "58 units"
+        ],
+        [
+          "Posting",
+          "No stock issue"
+        ],
+        [
+          "Inventory authority",
+          "BR-001 view only; no general move, count or release"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.checkout-two"
+      }
+    },
+    "spaStockReserved": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Assigned stock"
+        }
+      ],
+      "card": "Assigned stock",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026 · Shelf A-01"
+        ],
+        [
+          "Physical shelf quantity",
+          "24 units"
+        ],
+        [
+          "Reserved for this sale",
+          "2 units · RES-SP023"
+        ],
+        [
+          "Available shelf quantity",
+          "22 units"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Branch physical stock",
+          "58 units"
+        ],
+        [
+          "Posting",
+          "No stock issue"
+        ],
+        [
+          "Inventory authority",
+          "BR-001 view only; no general move, count or release"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.checkout-two"
+      }
+    },
+    "spaProfileAllocation": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Split status",
+          "Allocate card and cash"
+        ],
+        [
+          "Card portion",
+          "Not confirmed"
+        ],
+        [
+          "Cash draft (SAR)",
+          "Not entered"
+        ],
+        [
+          "Other employees / costs",
+          "Not available"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.checkout-two"
+      }
+    },
+    "spaProfileCardPending": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Split status",
+          "Waiting for card result"
+        ],
+        [
+          "Card portion",
+          "Not confirmed"
+        ],
+        [
+          "Cash draft (SAR)",
+          "Not entered"
+        ],
+        [
+          "Other employees / costs",
+          "Not available"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.checkout-two"
+      }
+    },
+    "spaProfileCardUnknown": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Split status",
+          "Card result unknown"
+        ],
+        [
+          "Card portion",
+          "Not confirmed"
+        ],
+        [
+          "Cash draft (SAR)",
+          "Not entered"
+        ],
+        [
+          "Other employees / costs",
+          "Not available"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.checkout-two"
+      }
+    },
+    "spaProfileCardNocharge": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Split status",
+          "Card declined; no charge"
+        ],
+        [
+          "Card portion",
+          "Not confirmed"
+        ],
+        [
+          "Cash draft (SAR)",
+          "Not entered"
+        ],
+        [
+          "Other employees / costs",
+          "Not available"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.checkout-two"
+      }
+    },
+    "spaProfileExcess": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Split status",
+          "Allocation needs correction"
+        ],
+        [
+          "Card portion",
+          "Not confirmed"
+        ],
+        [
+          "Cash draft (SAR)",
+          "Not entered"
+        ],
+        [
+          "Other employees / costs",
+          "Not available"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.checkout-two"
+      }
+    },
+    "spaProfileAllocationTender": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Split status",
+          "Allocate card and cash"
+        ],
+        [
+          "Card portion",
+          "Not confirmed"
+        ],
+        [
+          "Cash draft (SAR)",
+          "20.00 · Not collected"
+        ],
+        [
+          "Other employees / costs",
+          "Not available"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.checkout-two"
+      }
+    },
+    "spaProfileCardPendingTender": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Split status",
+          "Waiting for card result"
+        ],
+        [
+          "Card portion",
+          "Not confirmed"
+        ],
+        [
+          "Cash draft (SAR)",
+          "20.00 · Not collected"
+        ],
+        [
+          "Other employees / costs",
+          "Not available"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.checkout-two"
+      }
+    },
+    "spaProfileCardUnknownTender": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Split status",
+          "Card result unknown"
+        ],
+        [
+          "Card portion",
+          "Not confirmed"
+        ],
+        [
+          "Cash draft (SAR)",
+          "20.00 · Not collected"
+        ],
+        [
+          "Other employees / costs",
+          "Not available"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.checkout-two"
+      }
+    },
+    "spaProfileCardNochargeTender": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Split status",
+          "Card declined; no charge"
+        ],
+        [
+          "Card portion",
+          "Not confirmed"
+        ],
+        [
+          "Cash draft (SAR)",
+          "20.00 · Not collected"
+        ],
+        [
+          "Other employees / costs",
+          "Not available"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.checkout-two"
+      }
+    }
+  }
+}

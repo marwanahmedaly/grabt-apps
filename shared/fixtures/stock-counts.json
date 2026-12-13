@@ -1,0 +1,485 @@
+{
+  "_note": "Stock counts (flow 38, Figma 303:651377 to 328:769535 at 1440; 16 frames copied). Stock is counted in units (the frames say cups; 1 case = 12 units). Business rules: a count is blind (the expected quantity is hidden during entry); cases are whole numbers from zero, loose units are whole numbers from zero to 11; the calculated count is cases times 12 plus loose units; submitting a count does not change stock; a product is counted once per count (a repeated scan adds no line); a full count is done location by location, and shelf stock is counted separately from the cold room.",
+  "company": "Al Noor Markets",
+  "scope": "Central warehouse",
+  "crumb": "Central warehouse",
+  "createCrumb": "WH-001 and BR-001",
+  "user": "Manager",
+  "product": "Fresh yogurt",
+  "productCode": "P-001",
+  "lot": "YOG-1023",
+  "expiry": "23 Oct 2026",
+  "unitsPerCase": 12,
+  "cutoff": "16 Oct 2026, 12:00 · STK-104",
+  "barcode": "6281005566778",
+  "entry": {
+    "title": "Record physical count",
+    "crumbs": [
+      "Stock counts",
+      "Record physical count"
+    ],
+    "card": "Count details",
+    "reference": "Count reference",
+    "location": "Count location",
+    "locationValue": "Cold room · WH-001/cold",
+    "cutoffLabel": "Movement cutoff",
+    "cases": "Full cases",
+    "loose": "Loose units",
+    "casesHint": "{unitsPerCase} units per case",
+    "looseHint": "Enter full cases first. Leave this empty if there are no loose units (counted as 0).",
+    "looseRange": "0 to 11 whole units",
+    "calc": "Calculated count",
+    "calcNone": "Appears when you enter cases and loose units",
+    "expiry": "Expiry",
+    "cancel": "Cancel",
+    "review": "Review count",
+    "retry": "Retry review",
+    "casesError": "Enter zero or a positive whole number of cases.",
+    "looseError": "Enter loose units, including zero when there are none.",
+    "errorBanner": "Count was not submitted. Cases, loose units and cutoff are retained."
+  },
+  "review": {
+    "title": "Review cycle count",
+    "crumbs": [
+      "Count entry",
+      "Review cycle count"
+    ],
+    "card": "Count record",
+    "facts": [
+      [
+        "Count",
+        "CNT-024"
+      ],
+      [
+        "Product / batch",
+        "Fresh yogurt · YOG-1023"
+      ],
+      [
+        "Location",
+        "Cold room · WH-001/cold"
+      ],
+      [
+        "Cases / loose units",
+        "{cases} / {loose}"
+      ],
+      [
+        "Calculated count",
+        "{calc} units"
+      ],
+      [
+        "Location coverage",
+        "1 of 1 recorded"
+      ],
+      [
+        "Cutoff",
+        "16 Oct 2026, 12:00 · STK-104"
+      ],
+      [
+        "Stock effect",
+        "No stock adjustment on submission"
+      ]
+    ],
+    "back": "Back to entry",
+    "primary": "Submit count",
+    "saving": "Submitting…"
+  },
+  "submitted": {
+    "title": "Stock counts",
+    "crumbs": [
+      "Stock counts",
+      "Stock counts"
+    ],
+    "card": {
+      "name": "CNT-024",
+      "meta": "Submitted · {calc} units counted",
+      "summary": "Stock unchanged pending comparison and review",
+      "action": "View details"
+    },
+    "toast": "CNT-024 submitted for review"
+  },
+  "cycle": {
+    "title": "CNT-024 · Cycle count",
+    "crumbs": [
+      "Stock counts",
+      "CNT-024 · Cycle count"
+    ],
+    "card": "Count record",
+    "facts": [
+      [
+        "Scope",
+        "Fresh yogurt · Cold room only"
+      ],
+      [
+        "Product / batch",
+        "Fresh yogurt · YOG-1023"
+      ],
+      [
+        "Unit conversion",
+        "1 case = 12 units"
+      ],
+      [
+        "Assigned counter",
+        "Manager · current account"
+      ],
+      [
+        "Cutoff",
+        "16 Oct 2026, 12:00 · STK-104"
+      ],
+      [
+        "Location coverage",
+        "1 assigned location"
+      ],
+      [
+        "Expected quantity",
+        "Hidden until you submit, so you count what is on the shelf, not what the system expects"
+      ],
+      [
+        "Stock effect",
+        "Count submission does not change on-hand stock"
+      ]
+    ],
+    "back": "Back to counts",
+    "primary": "Start blind count"
+  },
+  "duplicate": {
+    "title": "Product already in this count",
+    "crumbs": [
+      "Stock counts",
+      "Product already in this count"
+    ],
+    "card": "Count record",
+    "facts": [
+      [
+        "Product / batch",
+        "Fresh yogurt · YOG-1023"
+      ],
+      [
+        "Barcode",
+        "{barcode}"
+      ],
+      [
+        "Current recorded count",
+        "{calc} units"
+      ],
+      [
+        "Repeated scan",
+        "No extra line or quantity added"
+      ]
+    ],
+    "back": "Back to counts",
+    "primary": "Review existing count line"
+  },
+  "full": {
+    "title": "Full warehouse count",
+    "crumbs": [
+      "Stock counts",
+      "Full warehouse count"
+    ],
+    "subtitle": "{company} · FULL-024 · {recorded} of 4 locations recorded · Assigned route",
+    "locations": [
+      {
+        "name": "Cold room · WH-001/cold",
+        "start": {
+          "meta": "Not yet recorded",
+          "summary": "A physical count is required, including explicit zero",
+          "action": "Count location",
+          "enabled": true
+        },
+        "done": {
+          "meta": "Recorded",
+          "summary": "{calc} units counted",
+          "action": "Review saved counts",
+          "enabled": true
+        }
+      },
+      {
+        "name": "Receiving bay · WH-001/receiving",
+        "start": {
+          "meta": "Later in assigned route",
+          "summary": "Count the current location before continuing.",
+          "action": "Waiting",
+          "enabled": false
+        },
+        "done": {
+          "meta": "Not yet recorded",
+          "summary": "A physical count is required, including explicit zero",
+          "action": "Count location",
+          "enabled": true
+        }
+      },
+      {
+        "name": "Cold shelf C-01 · WH-001/cold/C-01",
+        "start": {
+          "meta": "Later in assigned route",
+          "summary": "Count the current location before continuing.",
+          "action": "Waiting",
+          "enabled": false
+        },
+        "done": {
+          "meta": "Later in assigned route",
+          "summary": "Count the current location before continuing.",
+          "action": "Waiting",
+          "enabled": false
+        }
+      },
+      {
+        "name": "Inspection hold · WH-001/hold",
+        "start": {
+          "meta": "Later in assigned route",
+          "summary": "Count the current location before continuing.",
+          "action": "Waiting",
+          "enabled": false
+        },
+        "done": {
+          "meta": "Later in assigned route",
+          "summary": "Count the current location before continuing.",
+          "action": "Waiting",
+          "enabled": false
+        }
+      }
+    ],
+    "toast": "1 of 4 location counts saved"
+  },
+  "fullReview": {
+    "title": "Review full warehouse count",
+    "crumbs": [
+      "Full warehouse count",
+      "Full count review"
+    ],
+    "card": "Count record",
+    "facts": [
+      [
+        "Count",
+        "FULL-024"
+      ],
+      [
+        "Cold room",
+        "{calc} units"
+      ],
+      [
+        "Receiving / cold shelf / hold",
+        "0 / 0 / 0 units"
+      ],
+      [
+        "Locations recorded",
+        "4 of 4"
+      ],
+      [
+        "Total physically counted",
+        "{calc} units"
+      ],
+      [
+        "Cutoff",
+        "16 Oct 2026, 12:00 · STK-104"
+      ],
+      [
+        "Counting rule",
+        "Child shelf stock counted separately from direct cold-room stock"
+      ],
+      [
+        "Stock effect",
+        "Submission does not change on-hand stock"
+      ]
+    ],
+    "back": "Back to locations",
+    "primary": "Submit full count"
+  },
+  "home": {
+    "title": "Stock counts",
+    "subtitle": "{company} · Central warehouse",
+    "cards": [
+      {
+        "name": "Cycle count",
+        "meta": "CNT-024 · Cold room",
+        "summary": "Count the assigned product and location",
+        "action": "Start count"
+      },
+      {
+        "name": "Full warehouse count",
+        "meta": "FULL-024 · Central warehouse",
+        "summary": "Receiving, cold room, cold shelf and inspection hold",
+        "action": "Start count"
+      },
+      {
+        "name": "Shelf count",
+        "meta": "SHELF-024 · Al Olaya",
+        "summary": "Count shelf A-01 separately from backroom stock",
+        "action": "Start count"
+      }
+    ],
+    "inProgress": {
+      "name": "Full warehouse count",
+      "meta": "FULL-024 · In progress",
+      "summary": "{recorded} of 4 locations recorded",
+      "action": "Continue count"
+    },
+    "create": "Create count",
+    "table": {
+      "heads": [
+        "Count",
+        "Where",
+        "Scope",
+        "Status",
+        "Action"
+      ],
+      "options": [
+        {
+          "value": "open",
+          "label": "Open"
+        },
+        {
+          "value": "done",
+          "label": "Done"
+        },
+        {
+          "value": "all",
+          "label": "All"
+        }
+      ],
+      "empty": {
+        "title": "No counts in this view",
+        "text": "Choose Create count to start one."
+      },
+      "rows": [
+        {
+          "status": "open",
+          "id": "CNT-024",
+          "sub": "Cycle count",
+          "where": "Cold room",
+          "scope": "Assigned product and location",
+          "chip": [
+            "warning",
+            "Open"
+          ],
+          "action": "Start count",
+          "aria": "Cycle count",
+          "kind": "cycle",
+          "type": "Cycle count",
+          "open": "f38.count-open-cycle"
+        },
+        {
+          "status": "open",
+          "id": "FULL-024",
+          "sub": "Full warehouse count",
+          "where": "Central warehouse",
+          "scope": "Receiving, cold room, cold shelf, inspection hold",
+          "chip": [
+            "warning",
+            "Open"
+          ],
+          "action": "Start count",
+          "aria": "Full warehouse count",
+          "kind": "full",
+          "type": "Full warehouse count",
+          "open": "f38.count-open-full"
+        },
+        {
+          "status": "open",
+          "id": "SHELF-024",
+          "sub": "Shelf count",
+          "where": "Al Olaya",
+          "scope": "Shelf A-01, separate from backroom",
+          "chip": [
+            "warning",
+            "Open"
+          ],
+          "note": "Opens in a later build",
+          "kind": "shelf",
+          "type": "Shelf count",
+          "open": "f38.count-open-shelf"
+        },
+        {
+          "status": "done",
+          "id": "CNT-023",
+          "sub": "Cycle count",
+          "where": "Cold room",
+          "scope": "Fresh milk",
+          "chip": [
+            "success",
+            "Done"
+          ],
+          "note": "Posted on 16 Oct",
+          "kind": "done",
+          "type": "Cycle count",
+          "rec": {
+            "id": "CNT-023",
+            "type": "Cycle count",
+            "where": "Cold room",
+            "scope": "Fresh milk",
+            "counted": "60 units",
+            "diff": "None",
+            "when": "16 Oct 2026"
+          },
+          "open": null
+        }
+      ],
+      "filters": [
+        {
+          "id": "type",
+          "label": "Type",
+          "param": "type",
+          "field": "type",
+          "options": [
+            [
+              "all",
+              "All types"
+            ],
+            [
+              "Cycle count",
+              "Cycle count"
+            ],
+            [
+              "Full warehouse count",
+              "Full warehouse count"
+            ],
+            [
+              "Shelf count",
+              "Shelf count"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "create": {
+    "title": "Create stock count",
+    "crumbs": [
+      "Stock counts",
+      "Create stock count"
+    ],
+    "card": "Count setup",
+    "type": "Count type",
+    "typePlaceholder": "Choose an option",
+    "options": [
+      [
+        "cycle",
+        "Cycle count"
+      ],
+      [
+        "full",
+        "Full warehouse count"
+      ],
+      [
+        "shelf",
+        "Shelf count"
+      ]
+    ],
+    "scope": "Count scope",
+    "scopeNone": "Choose a count type first",
+    "products": "Products and lots",
+    "productsNone": "Determined by the selected scope",
+    "assigned": "Assigned to",
+    "snapshot": "Stock snapshot",
+    "snapshotValue": "Captured when counting starts",
+    "changes": "Stock changes",
+    "changesValue": "Creation and assignment do not change stock",
+    "cancel": "Cancel",
+    "review": "Review count plan"
+  },
+  "discard": {
+    "title": "Discard changes?",
+    "text": "Unsaved entries will be discarded. Previously saved locations and stock movements remain recorded.",
+    "keep": "Keep counting",
+    "discard": "Discard changes"
+  }
+}

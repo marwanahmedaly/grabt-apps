@@ -1,0 +1,226 @@
+{
+  "_note": "Cash discrepancies (flow 47, Sales). Copied from Figma 351:919371 to 351:924626 for the recount, the reason, the request, the approval, the closing and its error (15 frames); the submitting state is designed. Money is in SAR. Business rules: the expected cash is SAR 111.50 and the first count was SAR 110.00, so the difference is -SAR 1.50 until a recount changes it; a difference needs a reason and an independent approval; the requester cannot approve their own request; a submit that fails keeps the recount and the reason; the register closes only after the approved request. Frames show 'cups' for stock; the page counts units.",
+  "crumb": "Al Olaya · RG-001",
+  "user": {
+    "name": "Mona Hassan Ali",
+    "who": "Cashier"
+  },
+  "register": "RG-001 · SES-024",
+  "relatedTitle": "Related records",
+  "session": "SES-024",
+  "requester": "Mona Hassan Ali",
+  "approver": "Omar Khaled",
+  "expected": "111.50",
+  "initial": "110.00",
+  "reasonDefault": "Recount confirmed; possible change error.",
+  "request": "DIF-024 · Version 1",
+  "recount": {
+    "title": "Recount closing cash",
+    "crumbs": [
+      "Closing cash",
+      "Recount closing cash"
+    ],
+    "card": "Confirm the physical cash",
+    "facts": [
+      [
+        "Register session",
+        "RG-001 · SES-024"
+      ],
+      [
+        "Initial count",
+        "SAR 110.00"
+      ]
+    ],
+    "field": "Recounted cash (SAR)",
+    "cancel": "Cancel",
+    "review": "Continue",
+    "invalid": "Enter zero or a positive amount with up to two decimals.",
+    "needCash": "Enter the counted cash to continue."
+  },
+  "reason": {
+    "title": "Explain cash difference",
+    "crumbs": [
+      "Closing cash",
+      "Explain cash difference"
+    ],
+    "card": "Cash difference request",
+    "field": "Reason",
+    "cancel": "Cancel",
+    "back": "Back to recount",
+    "review": "Review request",
+    "required": "Explain the cash difference before requesting review.",
+    "error": "The request was not saved. No approval was recorded. Your recount and reason are retained.",
+    "needReason": "Choose a reason to continue."
+  },
+  "review": {
+    "title": "Review cash difference request",
+    "crumbs": [
+      "Closing cash",
+      "Review cash difference request"
+    ],
+    "card": "Request independent review",
+    "intro": "Review this record and its current status.",
+    "back": "Back",
+    "primary": "Submit for review",
+    "saving": "Submitting…"
+  },
+  "discard": {
+    "title": "Discard changes?",
+    "text": "The review request will not be submitted. The original closing count remains available.",
+    "keep": "Keep editing",
+    "discard": "Discard changes"
+  },
+  "pending": {
+    "title": "Awaiting cash review",
+    "crumbs": [
+      "My register",
+      "Awaiting cash review"
+    ],
+    "card": "Request",
+    "intro": "Review this record and its current status.",
+    "back": "Back",
+    "refresh": "Refresh review status",
+    "notice": "Cash difference request submitted. Register remains open."
+  },
+  "approved": {
+    "title": "Approved cash difference",
+    "crumbs": [
+      "My register",
+      "Approved cash difference"
+    ],
+    "card": "Request",
+    "intro": "Approval is recorded. The register stays open until you confirm closing.",
+    "back": "Back",
+    "primary": "Review closing"
+  },
+  "denied": {
+    "title": "Independent approval required",
+    "crumbs": [
+      "My register",
+      "Independent approval required"
+    ],
+    "card": "Request",
+    "intro": "You cannot approve your own request",
+    "back": "Back",
+    "primary": "Back",
+    "approval": "An eligible independent reviewer is required"
+  },
+  "closed": {
+    "title": "Cash difference review",
+    "crumbs": [
+      "My register",
+      "Cash difference review"
+    ],
+    "card": "Register session",
+    "intro": "Register closed with the approved cash difference.",
+    "back": "Back",
+    "links": {
+      "receipt": "My receipt",
+      "history": "Review history"
+    }
+  },
+  "closeReview": {
+    "title": "Review closing with shortage",
+    "crumbs": [
+      "My register",
+      "Review closing with shortage"
+    ],
+    "card": "Close SES-024",
+    "intro": "Review this record and its current status.",
+    "back": "Back",
+    "primary": "Close register"
+  },
+  "closeError": {
+    "banner": "Closing could not be saved. The session remains open and the approved request is retained.",
+    "primary": "Retry closing"
+  },
+  "approverUser": {
+    "name": "Omar Khaled",
+    "who": "Store manager"
+  },
+  "approverCrumb": "Al Olaya · Cash reviews",
+  "approverList": {
+    "title": "Cash difference reviews",
+    "sub": "Al Olaya branch · up to SAR 2.00 at this branch",
+    "head": [
+      "Request",
+      "Requested by",
+      "Difference",
+      "Status",
+      "Action"
+    ],
+    "rows": [
+      {
+        "name": "DIF-024",
+        "cells": [
+          "DIF-024 · SES-024",
+          "Mona Hassan Ali · Al Olaya",
+          "−SAR 1.50",
+          "Awaiting review"
+        ],
+        "action": {
+          "label": "View details",
+          "route": "f47.diff-omar-review"
+        }
+      }
+    ]
+  },
+  "approverReview": {
+    "title": "Independent cash review",
+    "crumbs": [
+      "Cash reviews",
+      "DIF-024"
+    ],
+    "card": "Request",
+    "intro": "You can review cash differences up to SAR 2.00 at Al Olaya.",
+    "back": "Back",
+    "primary": "Review approval",
+    "route": "f47.diff-omar-decision"
+  },
+  "approverError": {
+    "title": "Approve DIF-024 v1",
+    "crumbs": [
+      "Cash reviews",
+      "DIF-024"
+    ],
+    "card": "Decision",
+    "intro": "Allows this quote to close; does not close it.",
+    "banner": "The decision could not be saved. The request is still awaiting review.",
+    "back": "Back",
+    "primary": "Retry approval",
+    "route": "f47.diff-omar-decision"
+  },
+  "approverDecision": {
+    "title": "Decision for DIF-024",
+    "crumbs": [
+      "Cash reviews",
+      "DIF-024"
+    ],
+    "card": "Approved cash difference",
+    "intro": "Review this record and its current status.",
+    "back": "Back",
+    "links": {
+      "history": "Review history"
+    }
+  },
+  "stockPending": {
+    "title": "Assigned stock",
+    "crumbs": [
+      "My register",
+      "Assigned stock"
+    ],
+    "card": "Shelf availability",
+    "intro": "Review this record and its current status.",
+    "back": "Back"
+  },
+  "profilePending": {
+    "title": "My account",
+    "crumbs": [
+      "My register",
+      "My account"
+    ],
+    "card": "Cashier access",
+    "intro": "Review this record and its current status.",
+    "back": "Back"
+  }
+}

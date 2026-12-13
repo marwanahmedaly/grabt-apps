@@ -1,0 +1,80 @@
+{
+  "_note": "Manager approval (flow 6). The review (REQ-018) is copied from Figma 50:181097; the other states are designed. The batch, its request code, the presets and the rate copy are in discount-shared.json. {rate} is filled in by the page. Finished actions return to the Discounts list (flow 8) with a toast.",
+  "branch": "Al Olaya branch",
+  "branchShort": "Al Olaya",
+  "user": "Manager",
+  "crumbs": [
+    {
+      "label": "Discounts"
+    }
+  ],
+  "title": "Review discount request",
+  "sub": "Al Olaya branch · 18 Oct 2026",
+  "changedRate": 20,
+  "approveSection": "Approve a discount rate",
+  "confirmSection": "Confirm the price",
+  "belowCostAck": "I approve selling below cost at this exact price",
+  "belowCostAckHelp": "The approval covers this quote only. Changing the rate or the custom percentage clears it.",
+  "rejectTitle": "Reject request",
+  "rejectText": "The store team is told the request was rejected. No price is activated.",
+  "reasonLabel": "Reason for rejecting",
+  "reasonHelp": "Required. The store team sees this reason.",
+  "approve": "Approve & publish",
+  "approving": "Publishing…",
+  "returnButton": "Return for changes",
+  "rejectButton": "Reject request",
+  "rejectSubmit": "Reject request",
+  "cancel": "Cancel",
+  "backToDiscounts": "Back to discounts",
+  "notices": {
+    "self": {
+      "title": "You cannot approve your own request",
+      "text": "You sent this request, so another manager must approve it."
+    },
+    "changed": {
+      "title": "The request changed while you were reviewing it",
+      "text": "The requested rate is now {rate}%. Choose a rate again before you approve."
+    },
+    "failed": {
+      "title": "The discount was not published",
+      "text": "Nothing changed. Try again."
+    }
+  },
+  "marketplace": {
+    "enrolled": true,
+    "eligibleStatuses": [
+      "Expiring soon",
+      "Expiring soon"
+    ],
+    "title": "Marketplace",
+    "label": "Also sell on the marketplace",
+    "helper": "Lists this discount on the marketplace at the approved price. Only approval publishes a price."
+  },
+  "belowCostReason": "Approve selling below cost to continue.",
+  "listing": {
+    "title": "Marketplace listing",
+    "text": "These details are shown to shoppers on the marketplace. Each one is needed before you can approve.",
+    "picture": "Product picture",
+    "pictureHelp": "PNG, JPG or SVG. Shown on the listing.",
+    "pictureAdd": "Upload picture",
+    "pictureReplace": "Replace picture",
+    "pictureRemove": "Remove picture",
+    "pictureInvalid": "Choose a PNG, JPG or SVG file.",
+    "pictureNotKept": "This picture could not be kept for this draft. Try again.",
+    "description": "Description",
+    "descriptionHelp": "Shown on the listing. {count} of {max} characters used.",
+    "descriptionTooLong": "Use {max} characters or fewer. This is {count}.",
+    "pickup": "Pickup window",
+    "pickupPlaceholder": "Choose a pickup window",
+    "quantity": "Quantity offered",
+    "quantityHelp": "A whole number from 1 to {units}.",
+    "quantityInvalid": "Enter a whole number from 1 to {units}.",
+    "reasons": {
+      "picture": "Add a product picture to list on the marketplace.",
+      "description": "Add a description to list on the marketplace.",
+      "descriptionLong": "Shorten the description to {max} characters or fewer.",
+      "pickup": "Choose a pickup window to list on the marketplace.",
+      "quantity": "Enter a quantity offered from 1 to {units} to list on the marketplace."
+    }
+  }
+}

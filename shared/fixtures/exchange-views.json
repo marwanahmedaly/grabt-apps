@@ -1,0 +1,3727 @@
+{
+  "_note": "Non-cash exchange views (flow 45, Sales): the exchange request, the goods receipt, the execution and recording, the handover, the receipts and closed views, the close family and the store manager review family. Built from the Figma frames of the non-cash exchange in two halves (exchange-views-a and exchange-views-b were merged into this file). Business rules kept: a reason is required before review (the reason field is required, so Review exchange stays off until it is typed); money adds up; the return and replacement quantities are whole units within the eligible and saleable limits; the store manager cannot approve their own request.",
+  "branch": "Al Olaya · BR-001",
+  "crumb": "Al Olaya · RG-001",
+  "user": {
+    "name": "Mona Hassan Ali",
+    "who": "Cashier"
+  },
+  "users": {
+    "store": {
+      "name": "Omar Khaled",
+      "who": "Store manager",
+      "crumb": "Al Olaya · Exchange reviews"
+    }
+  },
+  "screens": {
+    "xaStart": {
+      "type": "form",
+      "title": "Prepare customer exchange",
+      "crumbs": [
+        {
+          "label": "Original purchase",
+          "route": "f45.xchg-original"
+        },
+        {
+          "label": "Prepare customer exchange"
+        }
+      ],
+      "card": "Return and replacement",
+      "fields": [
+        {
+          "id": "origin",
+          "kind": "readonly",
+          "label": "Original purchase",
+          "value": "R-023 · S-023"
+        },
+        {
+          "id": "returnedProduct",
+          "kind": "readonly",
+          "label": "Returned product / eligibility",
+          "value": "P-001 · YOG-1023 · 2 eligible units"
+        },
+        {
+          "id": "returnQty",
+          "kind": "input",
+          "rule": "whole",
+          "whole": true,
+          "label": "Return quantity (units)",
+          "value": "1",
+          "requiredError": "Enter the return quantity.",
+          "error": "Enter a positive whole return quantity.",
+          "max": 2,
+          "maxError": "Only 2 units remain eligible on the original purchase."
+        },
+        {
+          "id": "replacementProduct",
+          "kind": "readonly",
+          "label": "Replacement product / lot",
+          "value": "P-001 · YOG-1023"
+        },
+        {
+          "id": "replacementQty",
+          "kind": "input",
+          "rule": "whole",
+          "whole": true,
+          "label": "Replacement quantity (units)",
+          "value": "1",
+          "requiredError": "Enter the replacement quantity.",
+          "error": "Enter a positive whole replacement quantity.",
+          "max": 22,
+          "maxError": "Only 22 saleable units are available on Shelf A-01."
+        },
+        {
+          "id": "settlement",
+          "kind": "readonly",
+          "label": "Settlement",
+          "value": "Return credit SAR 5.75 · New charge SAR 5.75"
+        },
+        {
+          "id": "handling",
+          "kind": "readonly",
+          "label": "Condition / stock handling",
+          "value": "Damaged return → hold · Replacement from Shelf A-01"
+        },
+        {
+          "id": "reason",
+          "kind": "input",
+          "rule": "required",
+          "label": "Reason",
+          "value": "",
+          "requiredError": "Enter a reason for the exchange."
+        }
+      ],
+      "primary": {
+        "label": "Review exchange",
+        "route": "f45.xchg-request-review",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f45.xchg-discard"
+        }
+      ],
+      "text": "22 saleable units on Shelf A-01.",
+      "dialogs": {
+        "discard": {
+          "title": "Discard changes?",
+          "text": "Discard this unsent exchange request? The original purchase stays unchanged.",
+          "keep": {
+            "label": "Keep editing",
+            "route": "f45.xchg-ready",
+            "query": true
+          },
+          "discard": {
+            "label": "Discard changes",
+            "route": "f45.xchg-original"
+          }
+        }
+      },
+      "error": "Request was not saved. Your reason and exact return / replacement are retained."
+    },
+    "xaQtyInvalid": {
+      "type": "form",
+      "title": "Prepare customer exchange",
+      "crumbs": [
+        {
+          "label": "Original purchase",
+          "route": "f45.xchg-original"
+        },
+        {
+          "label": "Prepare customer exchange"
+        }
+      ],
+      "card": "Return and replacement",
+      "fields": [
+        {
+          "id": "origin",
+          "kind": "readonly",
+          "label": "Original purchase",
+          "value": "R-023 · S-023"
+        },
+        {
+          "id": "returnedProduct",
+          "kind": "readonly",
+          "label": "Returned product / eligibility",
+          "value": "P-001 · YOG-1023 · 2 eligible units"
+        },
+        {
+          "id": "returnQty",
+          "kind": "input",
+          "rule": "whole",
+          "whole": true,
+          "label": "Return quantity (units)",
+          "value": "1",
+          "requiredError": "Enter the return quantity.",
+          "error": "Enter a positive whole return quantity.",
+          "max": 2,
+          "maxError": "Only 2 units remain eligible on the original purchase."
+        },
+        {
+          "id": "replacementProduct",
+          "kind": "readonly",
+          "label": "Replacement product / lot",
+          "value": "P-001 · YOG-1023"
+        },
+        {
+          "id": "replacementQty",
+          "kind": "input",
+          "rule": "whole",
+          "whole": true,
+          "label": "Replacement quantity (units)",
+          "value": "1",
+          "requiredError": "Enter the replacement quantity.",
+          "error": "Enter a positive whole replacement quantity.",
+          "max": 22,
+          "maxError": "Only 22 saleable units are available on Shelf A-01."
+        },
+        {
+          "id": "settlement",
+          "kind": "readonly",
+          "label": "Settlement",
+          "value": "Unavailable until quantities are valid"
+        },
+        {
+          "id": "handling",
+          "kind": "readonly",
+          "label": "Condition / stock handling",
+          "value": "Damaged return → hold · Replacement from Shelf A-01"
+        },
+        {
+          "id": "reason",
+          "kind": "input",
+          "rule": "required",
+          "label": "Reason",
+          "value": "",
+          "requiredError": "Enter a reason for the exchange."
+        }
+      ],
+      "primary": {
+        "label": "Review exchange",
+        "route": "f45.xchg-request-review",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f45.xchg-discard"
+        }
+      ],
+      "text": "22 saleable units on Shelf A-01."
+    },
+    "xaReplacementInvalid": {
+      "type": "form",
+      "title": "Prepare customer exchange",
+      "crumbs": [
+        {
+          "label": "Original purchase",
+          "route": "f45.xchg-original"
+        },
+        {
+          "label": "Prepare customer exchange"
+        }
+      ],
+      "card": "Return and replacement",
+      "fields": [
+        {
+          "id": "origin",
+          "kind": "readonly",
+          "label": "Original purchase",
+          "value": "R-023 · S-023"
+        },
+        {
+          "id": "returnedProduct",
+          "kind": "readonly",
+          "label": "Returned product / eligibility",
+          "value": "P-001 · YOG-1023 · 2 eligible units"
+        },
+        {
+          "id": "returnQty",
+          "kind": "input",
+          "rule": "whole",
+          "whole": true,
+          "label": "Return quantity (units)",
+          "value": "1",
+          "requiredError": "Enter the return quantity.",
+          "error": "Enter a positive whole return quantity.",
+          "max": 2,
+          "maxError": "Only 2 units remain eligible on the original purchase."
+        },
+        {
+          "id": "replacementProduct",
+          "kind": "readonly",
+          "label": "Replacement product / lot",
+          "value": "P-001 · YOG-1023"
+        },
+        {
+          "id": "replacementQty",
+          "kind": "input",
+          "rule": "whole",
+          "whole": true,
+          "label": "Replacement quantity (units)",
+          "value": "1",
+          "requiredError": "Enter the replacement quantity.",
+          "error": "Enter a positive whole replacement quantity.",
+          "max": 22,
+          "maxError": "Only 22 saleable units are available on Shelf A-01."
+        },
+        {
+          "id": "settlement",
+          "kind": "readonly",
+          "label": "Settlement",
+          "value": "Unavailable until quantities are valid"
+        },
+        {
+          "id": "handling",
+          "kind": "readonly",
+          "label": "Condition / stock handling",
+          "value": "Damaged return → hold · Replacement from Shelf A-01"
+        },
+        {
+          "id": "reason",
+          "kind": "input",
+          "rule": "required",
+          "label": "Reason",
+          "value": "",
+          "requiredError": "Enter a reason for the exchange."
+        }
+      ],
+      "primary": {
+        "label": "Review exchange",
+        "route": "f45.xchg-request-review",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f45.xchg-discard"
+        }
+      ]
+    },
+    "xaRequestReview": {
+      "type": "detail",
+      "title": "Review exchange request",
+      "crumbs": [
+        {
+          "label": "Original purchase",
+          "route": "f45.xchg-original"
+        },
+        {
+          "label": "Review exchange request"
+        }
+      ],
+      "card": "Review exchange request",
+      "intro": "Mona Hassan Ali · Al Olaya. Request approval of this exact return credit and replacement. Submission posts no stock or money.",
+      "facts": [
+        [
+          "Exchange request",
+          "XCH-024 · Version 1"
+        ],
+        [
+          "Original purchase / returned quantity",
+          "R-023 · S-023 · 1 of 2 units"
+        ],
+        [
+          "Condition / reason",
+          "Damaged packaging · Customer requests a replacement for damaged packaging."
+        ],
+        [
+          "Original saved credit",
+          "Net SAR 5.00 + tax SAR 0.75 = SAR 5.75"
+        ],
+        [
+          "Replacement item",
+          "P-001 · YOG-1023 · 1 unit"
+        ],
+        [
+          "Replacement price / tax",
+          "Net SAR 5.00 + tax SAR 0.75 = SAR 5.75"
+        ],
+        [
+          "Customer settlement",
+          "Credit 5.75 · Due 0.00 · Cash refund 0.00"
+        ],
+        [
+          "Stock disposition",
+          "Return to hold · Replacement from Shelf A-01"
+        ]
+      ],
+      "secondary": [
+        {
+          "label": "Edit exchange",
+          "route": "f45.xchg-ready"
+        }
+      ],
+      "primary": {
+        "label": "Request approval",
+        "route": "f45.xchg-pending-detail"
+      }
+    },
+    "xaPendingDetail": {
+      "type": "detail",
+      "title": "Exchange quote",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f42.sales-home"
+        },
+        {
+          "label": "Exchange quote"
+        }
+      ],
+      "card": "Exchange quote",
+      "intro": "Requested by Mona at 10:04. No stock or financial posting.",
+      "facts": [
+        [
+          "Exchange request",
+          "XCH-024 · Version 1"
+        ],
+        [
+          "Original purchase / returned quantity",
+          "R-023 · S-023 · 1 of 2 units"
+        ],
+        [
+          "Condition / reason",
+          "Damaged packaging · Customer requests a replacement for damaged packaging."
+        ],
+        [
+          "Original saved credit",
+          "Net SAR 5.00 + tax SAR 0.75 = SAR 5.75"
+        ],
+        [
+          "Replacement item",
+          "P-001 · YOG-1023 · 1 unit"
+        ],
+        [
+          "Replacement price / tax",
+          "Net SAR 5.00 + tax SAR 0.75 = SAR 5.75"
+        ],
+        [
+          "Customer settlement",
+          "Credit 5.75 · Due 0.00 · Cash refund 0.00"
+        ],
+        [
+          "Stock disposition",
+          "Return to hold · Replacement from Shelf A-01"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f42.sales-home"
+      }
+    },
+    "xaApprovedDetail": {
+      "type": "detail",
+      "title": "Exchange quote",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f42.sales-home"
+        },
+        {
+          "label": "Exchange quote"
+        }
+      ],
+      "card": "Exchange quote",
+      "intro": "Omar approved the exact quote at 10:06. Goods and financial records are not yet posted.",
+      "facts": [
+        [
+          "Exchange request",
+          "XCH-024 · Version 1"
+        ],
+        [
+          "Original purchase / returned quantity",
+          "R-023 · S-023 · 1 of 2 units"
+        ],
+        [
+          "Condition / reason",
+          "Damaged packaging · Customer requests a replacement for damaged packaging."
+        ],
+        [
+          "Original saved credit",
+          "Net SAR 5.00 + tax SAR 0.75 = SAR 5.75"
+        ],
+        [
+          "Replacement item",
+          "P-001 · YOG-1023 · 1 unit"
+        ],
+        [
+          "Replacement price / tax",
+          "Net SAR 5.00 + tax SAR 0.75 = SAR 5.75"
+        ],
+        [
+          "Customer settlement",
+          "Credit 5.75 · Due 0.00 · Cash refund 0.00"
+        ],
+        [
+          "Stock disposition",
+          "Return to hold · Replacement from Shelf A-01"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f42.sales-home"
+      }
+    },
+    "xaSelfDenied": {
+      "type": "detail",
+      "title": "Independent approval required",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f42.sales-home"
+        },
+        {
+          "label": "Independent approval required"
+        }
+      ],
+      "card": "Independent approval required",
+      "facts": [
+        [
+          "Request",
+          "XCH-024 · Version 1"
+        ],
+        [
+          "Requester",
+          "Mona Hassan Ali"
+        ],
+        [
+          "Credit requiring approval",
+          "SAR 5.75 gross, even though net cash due is zero"
+        ],
+        [
+          "Your authority",
+          "Request credit; cannot approve own request"
+        ],
+        [
+          "Branch",
+          "Al Olaya · BR-001"
+        ]
+      ],
+      "primary": {
+        "label": "Return to register",
+        "route": "f42.sales-home"
+      }
+    },
+    "xaReceiveReview": {
+      "type": "detail",
+      "title": "Confirm returned goods",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f42.sales-home"
+        },
+        {
+          "label": "Confirm returned goods"
+        }
+      ],
+      "card": "Confirm returned goods",
+      "intro": "Confirm only after receiving the returned unit. Keep it in hold for inspection; never use it as the replacement.",
+      "facts": [
+        [
+          "Approved quote",
+          "XCH-024 · Version 1 · Omar Khaled"
+        ],
+        [
+          "Original purchase",
+          "R-023 · S-023"
+        ],
+        [
+          "Returned item",
+          "P-001 · YOG-1023 · 1 unit"
+        ],
+        [
+          "Condition",
+          "Damaged packaging"
+        ],
+        [
+          "Destination",
+          "Al Olaya · Returns hold"
+        ],
+        [
+          "Replacement",
+          "Not reserved or handed over"
+        ],
+        [
+          "Financial records",
+          "Not posted · No cash moves"
+        ],
+        [
+          "Receipt reference",
+          "XRET-024 · Register once"
+        ]
+      ],
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f45.xchg-received"
+        }
+      ],
+      "primary": {
+        "label": "Confirm goods received",
+        "route": "f45.xchg-goods-receipt"
+      }
+    },
+    "xaReceived": {
+      "type": "detail",
+      "title": "My register",
+      "crumbs": [],
+      "card": "Current exchange",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Exchange",
+          "XCH-024 · Version 1"
+        ],
+        [
+          "Exchange status",
+          "Returned goods held · Exchange not recorded"
+        ],
+        [
+          "Cash balance",
+          "SAR 111.50 · Exchange moves no cash"
+        ],
+        [
+          "Return credit / replacement",
+          "SAR 5.75 / SAR 5.75 · Customer balance 0.00"
+        ],
+        [
+          "Returned goods",
+          "1 unit held · XRET-024"
+        ],
+        [
+          "Replacement",
+          "Not reserved"
+        ],
+        [
+          "Available shelf stock",
+          "22 units"
+        ]
+      ],
+      "primary": {
+        "label": "Review exchange",
+        "route": "f45.xchg-approved-detail"
+      },
+      "links": [
+        {
+          "label": "Goods receipt",
+          "route": "f45.xchg-receive-review",
+          "role": "related"
+        }
+      ],
+      "toasts": {
+        "registered": "Returned unit registered in hold."
+      }
+    },
+    "xaUnknown": {
+      "type": "detail",
+      "title": "My register",
+      "crumbs": [],
+      "card": "Current exchange",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Exchange",
+          "XCH-024 · Version 1"
+        ],
+        [
+          "Exchange status",
+          "Exchange confirmation unknown"
+        ],
+        [
+          "Cash balance",
+          "SAR 111.50 · Exchange moves no cash"
+        ],
+        [
+          "Return credit / replacement",
+          "SAR 5.75 / SAR 5.75 · Customer balance 0.00"
+        ],
+        [
+          "Returned goods",
+          "1 unit held · XRET-024"
+        ],
+        [
+          "Replacement",
+          "Confirmation unresolved; check existing reference"
+        ],
+        [
+          "Available shelf stock",
+          "Last confirmed 22 units · Reservation unresolved"
+        ]
+      ],
+      "primary": {
+        "label": "Check exchange status",
+        "route": "f45.xchg-unknown"
+      },
+      "links": [
+        {
+          "label": "Unresolved exchange",
+          "route": "f45.xchg-unknown-detail",
+          "role": "related"
+        }
+      ]
+    },
+    "xaRecorded": {
+      "type": "detail",
+      "title": "My register",
+      "crumbs": [],
+      "card": "Current exchange",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Exchange",
+          "XCH-024 · Version 1"
+        ],
+        [
+          "Exchange status",
+          "Recorded · Replacement awaits handover"
+        ],
+        [
+          "Cash balance",
+          "SAR 111.50 · Exchange moves no cash"
+        ],
+        [
+          "Return credit / replacement",
+          "SAR 5.75 / SAR 5.75 · Customer balance 0.00"
+        ],
+        [
+          "Returned goods",
+          "1 unit held · XRET-024"
+        ],
+        [
+          "Replacement",
+          "1 unit reserved · XRES-024"
+        ],
+        [
+          "Available shelf stock",
+          "21 units"
+        ]
+      ],
+      "primary": {
+        "label": "Record handover",
+        "route": "f45.xchg-handover-review"
+      },
+      "links": [
+        {
+          "label": "Recorded exchange",
+          "route": "f45.xchg-recorded-detail",
+          "role": "related"
+        }
+      ],
+      "toasts": {
+        "recorded": "Exchange recorded. Replacement is reserved for handover."
+      }
+    },
+    "xaDone": {
+      "type": "detail",
+      "title": "My register",
+      "crumbs": [],
+      "card": "Current exchange",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Exchange",
+          "XCH-024 · Version 1"
+        ],
+        [
+          "Exchange status",
+          "Replacement handed over"
+        ],
+        [
+          "Cash balance",
+          "SAR 111.50 · Exchange moves no cash"
+        ],
+        [
+          "Return credit / replacement",
+          "SAR 5.75 / SAR 5.75 · Customer balance 0.00"
+        ],
+        [
+          "Returned goods",
+          "1 unit held · XRET-024"
+        ],
+        [
+          "Replacement",
+          "1 unit handed over · XISS-024"
+        ],
+        [
+          "Available shelf stock",
+          "21 units"
+        ]
+      ],
+      "primary": {
+        "label": "Close register",
+        "route": "f46.closing-empty"
+      },
+      "links": [
+        {
+          "label": "Exchange receipt",
+          "route": "f45.xchg-receipt",
+          "role": "related"
+        },
+        {
+          "label": "Exchange activity",
+          "route": "f45.xchg-history",
+          "role": "related"
+        },
+        {
+          "label": "Original purchase",
+          "route": "f45.xchg-original",
+          "role": "related"
+        }
+      ],
+      "toasts": {
+        "handed": "Replacement handover recorded."
+      }
+    },
+    "xaClosed": {
+      "type": "detail",
+      "title": "My register",
+      "crumbs": [],
+      "card": "Current exchange",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Closed"
+        ],
+        [
+          "Exchange",
+          "XCH-024 · Version 1"
+        ],
+        [
+          "Exchange status",
+          "Session closed"
+        ],
+        [
+          "Cash balance",
+          "SAR 111.50 · Exchange moves no cash"
+        ],
+        [
+          "Return credit / replacement",
+          "SAR 5.75 / SAR 5.75 · Customer balance 0.00"
+        ],
+        [
+          "Returned goods",
+          "1 unit held · XRET-024"
+        ],
+        [
+          "Replacement",
+          "1 unit handed over · XISS-024"
+        ],
+        [
+          "Available shelf stock",
+          "21 units"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f42.sales-home"
+      },
+      "links": [
+        {
+          "label": "Exchange receipt",
+          "route": "f45.xchg-receipt-closed",
+          "role": "related"
+        },
+        {
+          "label": "Exchange activity",
+          "route": "f45.xchg-history-closed",
+          "role": "related"
+        },
+        {
+          "label": "Original purchase",
+          "route": "f45.xchg-original-closed",
+          "role": "related"
+        }
+      ],
+      "toasts": {
+        "closed": "Register closed at SAR 111.50; no cash difference."
+      }
+    },
+    "xaProfilePending": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f42.sales-home"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "SES-024 · Open"
+        ],
+        [
+          "Return / exchange credit",
+          "Independent exact-quote approval required"
+        ],
+        [
+          "Returned stock",
+          "Register approved goods into hold only"
+        ],
+        [
+          "General move / release / disposal",
+          "Not permitted"
+        ],
+        [
+          "Current exchange",
+          "Awaiting exchange approval"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xchg-pending-detail"
+      }
+    },
+    "xaProfileApproved": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f42.sales-home"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "SES-024 · Open"
+        ],
+        [
+          "Return / exchange credit",
+          "Independent exact-quote approval required"
+        ],
+        [
+          "Returned stock",
+          "Register approved goods into hold only"
+        ],
+        [
+          "General move / release / disposal",
+          "Not permitted"
+        ],
+        [
+          "Current exchange",
+          "Approved · Goods not registered"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xchg-approved-detail"
+      }
+    },
+    "xaProfileReceived": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f42.sales-home"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "SES-024 · Open"
+        ],
+        [
+          "Return / exchange credit",
+          "Independent exact-quote approval required"
+        ],
+        [
+          "Returned stock",
+          "Register approved goods into hold only"
+        ],
+        [
+          "General move / release / disposal",
+          "Not permitted"
+        ],
+        [
+          "Current exchange",
+          "Returned goods held · Exchange not recorded"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xchg-received"
+      }
+    },
+    "xaProfileUnknown": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f42.sales-home"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "SES-024 · Open"
+        ],
+        [
+          "Return / exchange credit",
+          "Independent exact-quote approval required"
+        ],
+        [
+          "Returned stock",
+          "Register approved goods into hold only"
+        ],
+        [
+          "General move / release / disposal",
+          "Not permitted"
+        ],
+        [
+          "Current exchange",
+          "Exchange confirmation unknown"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xchg-unknown"
+      }
+    },
+    "xaProfileRecorded": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f42.sales-home"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "SES-024 · Open"
+        ],
+        [
+          "Return / exchange credit",
+          "Independent exact-quote approval required"
+        ],
+        [
+          "Returned stock",
+          "Register approved goods into hold only"
+        ],
+        [
+          "General move / release / disposal",
+          "Not permitted"
+        ],
+        [
+          "Current exchange",
+          "Recorded · Replacement awaits handover"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xchg-recorded"
+      }
+    },
+    "xaProfileHandoverUnknown": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f42.sales-home"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "SES-024 · Open"
+        ],
+        [
+          "Return / exchange credit",
+          "Independent exact-quote approval required"
+        ],
+        [
+          "Returned stock",
+          "Register approved goods into hold only"
+        ],
+        [
+          "General move / release / disposal",
+          "Not permitted"
+        ],
+        [
+          "Current exchange",
+          "Handover confirmation unknown"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xchg-handover-unknown-detail"
+      }
+    },
+    "xaProfileDone": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f42.sales-home"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "SES-024 · Open"
+        ],
+        [
+          "Return / exchange credit",
+          "Independent exact-quote approval required"
+        ],
+        [
+          "Returned stock",
+          "Register approved goods into hold only"
+        ],
+        [
+          "General move / release / disposal",
+          "Not permitted"
+        ],
+        [
+          "Current exchange",
+          "Replacement handed over"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xchg-done"
+      }
+    },
+    "xaProfileClosed": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f42.sales-home"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "SES-024 · Closed"
+        ],
+        [
+          "Return / exchange credit",
+          "Independent exact-quote approval required"
+        ],
+        [
+          "Returned stock",
+          "Register approved goods into hold only"
+        ],
+        [
+          "General move / release / disposal",
+          "Not permitted"
+        ],
+        [
+          "Current exchange",
+          "Session closed"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xchg-closed"
+      }
+    },
+    "xaStockPending": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [],
+      "card": "Assigned stock",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026 · BR-001"
+        ],
+        [
+          "Physical shelf quantity",
+          "22 units"
+        ],
+        [
+          "Reserved for this exchange",
+          "0 units"
+        ],
+        [
+          "Available shelf quantity",
+          "22 units"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Returned hold",
+          "0 units"
+        ],
+        [
+          "Branch physical stock",
+          "56 units"
+        ],
+        [
+          "Inventory authority",
+          "View only; no general move, count or release"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xchg-pending-detail"
+      }
+    },
+    "xaStockApproved": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [],
+      "card": "Assigned stock",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026 · BR-001"
+        ],
+        [
+          "Physical shelf quantity",
+          "22 units"
+        ],
+        [
+          "Reserved for this exchange",
+          "0 units"
+        ],
+        [
+          "Available shelf quantity",
+          "22 units"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Returned hold",
+          "0 units"
+        ],
+        [
+          "Branch physical stock",
+          "56 units"
+        ],
+        [
+          "Inventory authority",
+          "View only; no general move, count or release"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xchg-approved-detail"
+      }
+    },
+    "xaStockReceived": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [],
+      "card": "Assigned stock",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026 · BR-001"
+        ],
+        [
+          "Physical shelf quantity",
+          "22 units"
+        ],
+        [
+          "Reserved for this exchange",
+          "0 units"
+        ],
+        [
+          "Available shelf quantity",
+          "22 units"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Returned hold",
+          "1 unit · XRET-024"
+        ],
+        [
+          "Branch physical stock",
+          "57 units"
+        ],
+        [
+          "Inventory authority",
+          "View only; no general move, count or release"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xchg-received"
+      }
+    },
+    "xaStockUnknown": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [],
+      "card": "Assigned stock",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026 · BR-001"
+        ],
+        [
+          "Physical shelf quantity",
+          "22 units"
+        ],
+        [
+          "Reserved for this exchange",
+          "Confirmation unresolved; check XCH-024"
+        ],
+        [
+          "Available shelf quantity",
+          "Last confirmed 22 units · Reservation unresolved"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Returned hold",
+          "1 unit · XRET-024"
+        ],
+        [
+          "Branch physical stock",
+          "57 units"
+        ],
+        [
+          "Inventory authority",
+          "View only; no general move, count or release"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xchg-unknown"
+      }
+    },
+    "xaStockRecorded": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [],
+      "card": "Assigned stock",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026 · BR-001"
+        ],
+        [
+          "Physical shelf quantity",
+          "22 units"
+        ],
+        [
+          "Reserved for this exchange",
+          "1 unit · XRES-024"
+        ],
+        [
+          "Available shelf quantity",
+          "21 units"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Returned hold",
+          "1 unit · XRET-024"
+        ],
+        [
+          "Branch physical stock",
+          "57 units"
+        ],
+        [
+          "Inventory authority",
+          "View only; no general move, count or release"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xchg-recorded"
+      }
+    },
+    "xaStockHandoverUnknown": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [],
+      "card": "Assigned stock",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026 · BR-001"
+        ],
+        [
+          "Physical shelf quantity",
+          "Last confirmed 22 units · Handover unresolved"
+        ],
+        [
+          "Reserved for this exchange",
+          "Last confirmed 1 unit · Handover unresolved"
+        ],
+        [
+          "Available shelf quantity",
+          "21 units"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Returned hold",
+          "1 unit · XRET-024"
+        ],
+        [
+          "Branch physical stock",
+          "Last confirmed 57 units · Handover unresolved"
+        ],
+        [
+          "Inventory authority",
+          "View only; no general move, count or release"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xchg-handover-unknown-detail"
+      }
+    },
+    "xaStockDone": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [],
+      "card": "Assigned stock",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026 · BR-001"
+        ],
+        [
+          "Physical shelf quantity",
+          "21 units"
+        ],
+        [
+          "Reserved for this exchange",
+          "0 units"
+        ],
+        [
+          "Available shelf quantity",
+          "21 units"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Returned hold",
+          "1 unit · XRET-024"
+        ],
+        [
+          "Branch physical stock",
+          "56 units"
+        ],
+        [
+          "Inventory authority",
+          "View only; no general move, count or release"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xchg-done"
+      }
+    },
+    "xaStockClosed": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [],
+      "card": "Assigned stock",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026 · BR-001"
+        ],
+        [
+          "Physical shelf quantity",
+          "21 units"
+        ],
+        [
+          "Reserved for this exchange",
+          "0 units"
+        ],
+        [
+          "Available shelf quantity",
+          "21 units"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Returned hold",
+          "1 unit · XRET-024"
+        ],
+        [
+          "Branch physical stock",
+          "56 units"
+        ],
+        [
+          "Inventory authority",
+          "View only; no general move, count or release"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xchg-closed"
+      }
+    },
+    "xbReceiveError": {
+      "type": "detail",
+      "title": "Confirm returned goods",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xchg-receive-review"
+        },
+        {
+          "label": "Confirm returned goods"
+        }
+      ],
+      "card": "Confirm returned goods",
+      "facts": [
+        [
+          "Approved quote",
+          "XCH-024 · Version 1 · Omar Khaled"
+        ],
+        [
+          "Original purchase",
+          "R-023 · S-023"
+        ],
+        [
+          "Returned item",
+          "P-001 · YOG-1023 · 1 unit"
+        ],
+        [
+          "Condition",
+          "Damaged packaging"
+        ],
+        [
+          "Destination",
+          "Al Olaya · Returns hold"
+        ],
+        [
+          "Replacement",
+          "Not reserved or handed over"
+        ],
+        [
+          "Financial records",
+          "Not posted · No cash moves"
+        ],
+        [
+          "Receipt reference",
+          "XRET-024 · Register once"
+        ]
+      ],
+      "primary": {
+        "label": "Retry goods receipt",
+        "route": "f45.xchg-goods-receipt"
+      },
+      "intro": "Confirm only after receiving the returned unit. Keep it in hold for inspection; never use it as the replacement.",
+      "banner": "Goods receipt was not saved. Keep the unit aside and retry the same XRET-024. No stock was posted.",
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f45.xchg-receive-review"
+        }
+      ]
+    },
+    "xbGoodsReceipt": {
+      "type": "detail",
+      "title": "Returned goods receipt",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xchg-receive-review"
+        },
+        {
+          "label": "Returned goods receipt"
+        }
+      ],
+      "card": "Returned goods receipt",
+      "facts": [
+        [
+          "Approved quote",
+          "XCH-024 · Version 1 · Omar Khaled"
+        ],
+        [
+          "Original purchase",
+          "R-023 · S-023"
+        ],
+        [
+          "Returned item",
+          "P-001 · YOG-1023 · 1 unit"
+        ],
+        [
+          "Condition",
+          "Damaged packaging"
+        ],
+        [
+          "Destination",
+          "Al Olaya · Returns hold"
+        ],
+        [
+          "Recorded",
+          "17 Oct 2026, 10:07 · Mona Hassan Ali"
+        ],
+        [
+          "Posting",
+          "XRET-024 · Hold +1 · Shelf unchanged"
+        ],
+        [
+          "Exchange settlement",
+          "Not recorded"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xchg-receive-review"
+      }
+    },
+    "xbExecuteError": {
+      "type": "detail",
+      "title": "Record approved exchange",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xchg-approved-detail"
+        },
+        {
+          "label": "Record approved exchange"
+        }
+      ],
+      "card": "Approved exchange",
+      "facts": [
+        [
+          "Exact quote",
+          "XCH-024 · Version 1 · Approved by Omar"
+        ],
+        [
+          "Original purchase / return receipt",
+          "R-023 · S-023 · XRET-024"
+        ],
+        [
+          "Returned credit",
+          "1 unit · Saved net SAR 5.00 + tax SAR 0.75"
+        ],
+        [
+          "Replacement source",
+          "1 unit · Shelf A-01 · 22 saleable units"
+        ],
+        [
+          "Price basis",
+          "Before configured 15% tax"
+        ],
+        [
+          "Original credit",
+          "SAR 5.75 gross"
+        ],
+        [
+          "Replacement charge",
+          "SAR 5.75 gross"
+        ],
+        [
+          "Customer pays",
+          "SAR 0.00"
+        ],
+        [
+          "Cash refund",
+          "SAR 0.00"
+        ],
+        [
+          "Drawer after exchange",
+          "SAR 111.50 · Unchanged"
+        ],
+        [
+          "Replacement handling",
+          "Reserve 1 on Shelf A-01; handover pending"
+        ]
+      ],
+      "primary": {
+        "label": "Refresh approved quote",
+        "route": "f45.xchg-approved-detail"
+      },
+      "banner": "Exchange was not recorded. Credit, charge and reservation were not posted. Returned goods remain in hold. Refresh the exact quote before retry.",
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f45.xchg-received"
+        }
+      ]
+    },
+    "xbUnknownDetail": {
+      "type": "detail",
+      "title": "Check exchange XCH-024",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xchg-unknown"
+        },
+        {
+          "label": "Check exchange XCH-024"
+        }
+      ],
+      "card": "Check exchange XCH-024",
+      "facts": [
+        [
+          "Reference",
+          "XCH-024 · Version 1"
+        ],
+        [
+          "Status",
+          "Confirmation unknown"
+        ],
+        [
+          "Financial settlement",
+          "Credit 5.75 / charge 5.75 · Net cash 0.00"
+        ],
+        [
+          "Returned goods",
+          "XRET-024 already saved; do not receive again"
+        ],
+        [
+          "Replacement",
+          "Do not reserve or hand over again while unresolved"
+        ],
+        [
+          "Recovery",
+          "Check the same exchange reference"
+        ]
+      ],
+      "primary": {
+        "label": "Check same exchange",
+        "route": "f45.xchg-recorded-detail"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f45.xchg-unknown"
+        }
+      ]
+    },
+    "xbRecordedDetail": {
+      "type": "detail",
+      "title": "Recorded exchange",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xchg-recorded"
+        },
+        {
+          "label": "Recorded exchange"
+        }
+      ],
+      "card": "Recorded exchange",
+      "facts": [
+        [
+          "Exchange",
+          "XCH-024 · Version 1"
+        ],
+        [
+          "Return credit",
+          "XCR-024 · SAR 5.75"
+        ],
+        [
+          "Replacement sale",
+          "XS-024 · SAR 5.75"
+        ],
+        [
+          "Cash movement",
+          "SAR 0.00"
+        ],
+        [
+          "Returned goods",
+          "XRET-024 · 1 unit in hold"
+        ],
+        [
+          "Reserved replacement",
+          "XRES-024 · 1 unit reserved on Shelf A-01"
+        ],
+        [
+          "Physical handover",
+          "Not yet recorded"
+        ],
+        [
+          "Record time",
+          "17 Oct 2026, 10:08"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xchg-recorded"
+      }
+    },
+    "xbHandoverReview": {
+      "type": "detail",
+      "title": "Record replacement handover",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xchg-recorded-detail"
+        },
+        {
+          "label": "Record replacement handover"
+        }
+      ],
+      "card": "Record replacement handover",
+      "facts": [
+        [
+          "Exchange",
+          "XCH-024 · Version 1 · Recorded"
+        ],
+        [
+          "Replacement",
+          "P-001 · YOG-1023 · 1 unit"
+        ],
+        [
+          "Reserved item",
+          "XRES-024 · Shelf A-01"
+        ],
+        [
+          "Customer settlement",
+          "Fully covered by return credit · No cash due"
+        ],
+        [
+          "Returned item",
+          "Separate damaged unit remains in hold"
+        ],
+        [
+          "Handover reference",
+          "XISS-024 · One unit only"
+        ],
+        [
+          "Reservation after handover",
+          "0 units"
+        ],
+        [
+          "Branch physical after handover",
+          "56 units"
+        ]
+      ],
+      "primary": {
+        "label": "Confirm handed over",
+        "route": "f45.xchg-receipt"
+      },
+      "intro": "Give the reserved replacement unit to the customer once, then record the handover. An unknown confirmation must be checked before another handover.",
+      "secondary": [
+        {
+          "label": "Back to register",
+          "route": "f45.xchg-recorded-detail"
+        }
+      ]
+    },
+    "xbHandoverUnknownDetail": {
+      "type": "detail",
+      "title": "Check handover XISS-024",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xchg-handover-review"
+        },
+        {
+          "label": "Check handover XISS-024"
+        }
+      ],
+      "card": "Check handover XISS-024",
+      "facts": [
+        [
+          "Reference",
+          "XISS-024 · XCH-024"
+        ],
+        [
+          "Status",
+          "Handover confirmation unknown"
+        ],
+        [
+          "Replacement",
+          "1 unit · May already be with customer"
+        ],
+        [
+          "Required action",
+          "Do not hand another unit to the customer"
+        ],
+        [
+          "Exchange credit / charge",
+          "Already recorded; do not record again"
+        ],
+        [
+          "Recovery",
+          "Check the same handover reference"
+        ]
+      ],
+      "primary": {
+        "label": "Check same handover",
+        "route": "f45.xchg-receipt"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f45.xchg-handover-review"
+        }
+      ]
+    },
+    "xbReceipt": {
+      "type": "detail",
+      "title": "Exchange receipt XR-024",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xchg-printed"
+        },
+        {
+          "label": "Exchange receipt XR-024"
+        }
+      ],
+      "card": "Saved exchange",
+      "facts": [
+        [
+          "Exchange / receipt",
+          "XCH-024 v1 · XR-024"
+        ],
+        [
+          "Original purchase",
+          "R-023 · S-023"
+        ],
+        [
+          "Linked financial records",
+          "Return credit XCR-024 · Replacement sale XS-024"
+        ],
+        [
+          "Price basis",
+          "Before configured 15% tax"
+        ],
+        [
+          "Branch / register",
+          "Al Olaya · BR-001 · RG-001"
+        ],
+        [
+          "Cashier / session",
+          "Mona Hassan Ali · SES-024"
+        ],
+        [
+          "Recorded / handed over",
+          "17 Oct 2026, 10:08 / 10:09"
+        ],
+        [
+          "Settlement method",
+          "Return credit · No cash payment or refund"
+        ],
+        [
+          "Return net / saved tax",
+          "SAR 5.00 / SAR 0.75"
+        ],
+        [
+          "Return credit",
+          "SAR 5.75"
+        ],
+        [
+          "Replacement net / tax",
+          "SAR 5.00 / SAR 0.75"
+        ],
+        [
+          "Replacement charge",
+          "SAR 5.75"
+        ],
+        [
+          "Customer pays / receives cash",
+          "SAR 0.00 / SAR 0.00"
+        ],
+        [
+          "Original purchase total",
+          "SAR 11.50 · Unchanged"
+        ],
+        [
+          "Remaining original eligibility",
+          "1 unit"
+        ],
+        [
+          "Handover",
+          "XISS-024 · 1 unit · Recorded"
+        ]
+      ],
+      "primary": {
+        "label": "Print receipt",
+        "route": "f45.xchg-printed"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f45.xchg-printed"
+        }
+      ],
+      "links": [
+        {
+          "label": "Original purchase",
+          "route": "f45.xchg-original",
+          "role": "related"
+        },
+        {
+          "label": "Register cash",
+          "route": "f45.xchg-cash",
+          "role": "related"
+        },
+        {
+          "label": "Stock movements",
+          "route": "f45.xchg-movement",
+          "role": "related"
+        }
+      ]
+    },
+    "xbPrinted": {
+      "type": "detail",
+      "title": "My register",
+      "crumbs": [],
+      "card": "Current exchange",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Exchange",
+          "XCH-024 · Version 1"
+        ],
+        [
+          "Exchange status",
+          "Replacement handed over"
+        ],
+        [
+          "Cash balance",
+          "SAR 111.50 · Exchange moves no cash"
+        ],
+        [
+          "Return credit / replacement",
+          "SAR 5.75 / SAR 5.75 · Customer balance 0.00"
+        ],
+        [
+          "Returned goods",
+          "1 unit held · XRET-024"
+        ],
+        [
+          "Replacement",
+          "1 unit handed over · XISS-024"
+        ],
+        [
+          "Available shelf stock",
+          "21 units"
+        ]
+      ],
+      "primary": {
+        "label": "Close register",
+        "route": "f45.xchg-close-empty"
+      },
+      "links": [
+        {
+          "label": "Exchange receipt",
+          "route": "f45.xchg-receipt",
+          "role": "related"
+        },
+        {
+          "label": "Exchange activity",
+          "route": "f45.xchg-history",
+          "role": "related"
+        },
+        {
+          "label": "Original purchase",
+          "route": "f45.xchg-original",
+          "role": "related"
+        }
+      ],
+      "notice": "Exchange receipt sent to printer."
+    },
+    "xbPrintError": {
+      "type": "detail",
+      "title": "Exchange receipt XR-024",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xchg-printed"
+        },
+        {
+          "label": "Exchange receipt XR-024"
+        }
+      ],
+      "card": "Saved exchange",
+      "facts": [
+        [
+          "Exchange / receipt",
+          "XCH-024 v1 · XR-024"
+        ],
+        [
+          "Original purchase",
+          "R-023 · S-023"
+        ],
+        [
+          "Linked financial records",
+          "Return credit XCR-024 · Replacement sale XS-024"
+        ],
+        [
+          "Price basis",
+          "Before configured 15% tax"
+        ],
+        [
+          "Branch / register",
+          "Al Olaya · BR-001 · RG-001"
+        ],
+        [
+          "Cashier / session",
+          "Mona Hassan Ali · SES-024"
+        ],
+        [
+          "Recorded / handed over",
+          "17 Oct 2026, 10:08 / 10:09"
+        ],
+        [
+          "Settlement method",
+          "Return credit · No cash payment or refund"
+        ],
+        [
+          "Return net / saved tax",
+          "SAR 5.00 / SAR 0.75"
+        ],
+        [
+          "Return credit",
+          "SAR 5.75"
+        ],
+        [
+          "Replacement net / tax",
+          "SAR 5.00 / SAR 0.75"
+        ],
+        [
+          "Replacement charge",
+          "SAR 5.75"
+        ],
+        [
+          "Customer pays / receives cash",
+          "SAR 0.00 / SAR 0.00"
+        ],
+        [
+          "Original purchase total",
+          "SAR 11.50 · Unchanged"
+        ],
+        [
+          "Remaining original eligibility",
+          "1 unit"
+        ],
+        [
+          "Handover",
+          "XISS-024 · 1 unit · Recorded"
+        ]
+      ],
+      "primary": {
+        "label": "Retry print",
+        "route": "f45.xchg-printed"
+      },
+      "banner": "Receipt could not be printed. The exchange and handover are saved. Retry printing only.",
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f45.xchg-printed"
+        }
+      ],
+      "links": [
+        {
+          "label": "Original purchase",
+          "route": "f45.xchg-original",
+          "role": "related"
+        },
+        {
+          "label": "Register cash",
+          "route": "f45.xchg-cash",
+          "role": "related"
+        },
+        {
+          "label": "Stock movements",
+          "route": "f45.xchg-movement",
+          "role": "related"
+        }
+      ]
+    },
+    "xbOriginal": {
+      "type": "detail",
+      "title": "Original receipt R-023",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xchg-printed"
+        },
+        {
+          "label": "Original receipt R-023"
+        }
+      ],
+      "card": "Sale details",
+      "facts": [
+        [
+          "Receipt",
+          "R-023 · Sale S-023"
+        ],
+        [
+          "Paid at",
+          "17 Oct 2026, 10:00"
+        ],
+        [
+          "Branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Register",
+          "Front counter 01 · RG-001"
+        ],
+        [
+          "Cashier",
+          "Mona Hassan Ali"
+        ],
+        [
+          "Payment",
+          "Cash · Paid"
+        ],
+        [
+          "Stock location",
+          "Shelf A-01"
+        ],
+        [
+          "Price basis",
+          "Before tax · configured rate 15%"
+        ],
+        [
+          "Subtotal before tax",
+          "SAR 10.00"
+        ],
+        [
+          "Tax · 15%",
+          "SAR 1.50"
+        ],
+        [
+          "Customer total",
+          "SAR 11.50"
+        ],
+        [
+          "Cash tendered",
+          "SAR 20.00"
+        ],
+        [
+          "Change returned",
+          "SAR 8.50"
+        ],
+        [
+          "Cash retained",
+          "SAR 11.50"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xchg-receipt"
+      },
+      "links": [
+        {
+          "label": "Linked exchange",
+          "route": "f45.xchg-receipt",
+          "role": "related"
+        },
+        {
+          "label": "Register cash",
+          "route": "f45.xchg-cash",
+          "role": "related"
+        },
+        {
+          "label": "Stock movements",
+          "route": "f45.xchg-movement",
+          "role": "related"
+        }
+      ]
+    },
+    "xbCash": {
+      "type": "detail",
+      "title": "Register cash after exchange",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xchg-printed"
+        },
+        {
+          "label": "Register cash after exchange"
+        }
+      ],
+      "card": "Register cash after exchange",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Opening float",
+          "SAR 100.00"
+        ],
+        [
+          "Original cash sale",
+          "+SAR 11.50"
+        ],
+        [
+          "Exchange cash received",
+          "SAR 0.00"
+        ],
+        [
+          "Exchange cash paid out",
+          "SAR 0.00"
+        ],
+        [
+          "Expected cash",
+          "SAR 111.50"
+        ],
+        [
+          "Closing count / difference",
+          "Not yet counted"
+        ],
+        [
+          "Original tender / change",
+          "SAR 20.00 / SAR 8.50 · Unchanged"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xchg-receipt"
+      }
+    },
+    "xbMovement": {
+      "type": "detail",
+      "title": "Exchange stock movements",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xchg-printed"
+        },
+        {
+          "label": "Exchange stock movements"
+        }
+      ],
+      "card": "Exchange stock movements",
+      "facts": [
+        [
+          "Original sale",
+          "S-023 · 2 units already issued"
+        ],
+        [
+          "Returned hold receipt",
+          "XRET-024 · +1 unit held at 10:07"
+        ],
+        [
+          "Replacement reservation",
+          "XRES-024 · Reserve 1 on Shelf A-01 at 10:08"
+        ],
+        [
+          "Handover issue",
+          "XISS-024 · Shelf −1 and reservation −1 at 10:09"
+        ],
+        [
+          "Saleable shelf / backroom",
+          "21 units / 34 units"
+        ],
+        [
+          "Damaged hold / reserved",
+          "1 unit / 0 units"
+        ],
+        [
+          "Branch physical stock",
+          "56 units: 34 backroom + 21 shelf + 1 held"
+        ],
+        [
+          "Authority",
+          "Cashier cannot release, move or dispose held stock"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xchg-receipt"
+      }
+    },
+    "xbHistory": {
+      "type": "detail",
+      "title": "Exchange activity",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xchg-printed"
+        },
+        {
+          "label": "Exchange activity"
+        }
+      ],
+      "card": "Exchange activity",
+      "facts": [
+        [
+          "10:00 · Original sale",
+          "Mona · S-023 · 2 units · Cash SAR 11.50"
+        ],
+        [
+          "10:04 · Requested",
+          "Mona · XCH-024 v1 · Exchange credit SAR 5.75"
+        ],
+        [
+          "10:06 · Approved",
+          "Omar · Exact return credit and replacement"
+        ],
+        [
+          "10:07 · Returned item held",
+          "Mona · XRET-024 · 1 unit"
+        ],
+        [
+          "10:08 · Exchange recorded",
+          "Mona · XCR-024 / XS-024 · Net cash 0.00"
+        ],
+        [
+          "10:08 · Replacement reserved",
+          "Mona · XRES-024 · 1 unit on Shelf A-01"
+        ],
+        [
+          "10:09 · Customer handover",
+          "Mona · XISS-024 · 1 unit issued"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xchg-receipt"
+      }
+    },
+    "xbReceiptClosed": {
+      "type": "detail",
+      "title": "Exchange receipt XR-024",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xchg-printed-closed"
+        },
+        {
+          "label": "Exchange receipt XR-024"
+        }
+      ],
+      "card": "Saved exchange",
+      "facts": [
+        [
+          "Exchange / receipt",
+          "XCH-024 v1 · XR-024"
+        ],
+        [
+          "Original purchase",
+          "R-023 · S-023"
+        ],
+        [
+          "Linked financial records",
+          "Return credit XCR-024 · Replacement sale XS-024"
+        ],
+        [
+          "Price basis",
+          "Before configured 15% tax"
+        ],
+        [
+          "Branch / register",
+          "Al Olaya · BR-001 · RG-001"
+        ],
+        [
+          "Cashier / session",
+          "Mona Hassan Ali · SES-024"
+        ],
+        [
+          "Recorded / handed over",
+          "17 Oct 2026, 10:08 / 10:09"
+        ],
+        [
+          "Settlement method",
+          "Return credit · No cash payment or refund"
+        ],
+        [
+          "Return net / saved tax",
+          "SAR 5.00 / SAR 0.75"
+        ],
+        [
+          "Return credit",
+          "SAR 5.75"
+        ],
+        [
+          "Replacement net / tax",
+          "SAR 5.00 / SAR 0.75"
+        ],
+        [
+          "Replacement charge",
+          "SAR 5.75"
+        ],
+        [
+          "Customer pays / receives cash",
+          "SAR 0.00 / SAR 0.00"
+        ],
+        [
+          "Original purchase total",
+          "SAR 11.50 · Unchanged"
+        ],
+        [
+          "Remaining original eligibility",
+          "1 unit"
+        ],
+        [
+          "Handover",
+          "XISS-024 · 1 unit · Recorded"
+        ]
+      ],
+      "primary": {
+        "label": "Print receipt",
+        "route": "f45.xchg-printed-closed"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f42.sales-home"
+        }
+      ],
+      "links": [
+        {
+          "label": "Original purchase",
+          "route": "f45.xchg-original-closed",
+          "role": "related"
+        },
+        {
+          "label": "Register cash",
+          "route": "f45.xchg-cash-closed",
+          "role": "related"
+        },
+        {
+          "label": "Stock movements",
+          "route": "f45.xchg-movement-closed",
+          "role": "related"
+        }
+      ]
+    },
+    "xbPrintedClosed": {
+      "type": "detail",
+      "title": "My register",
+      "crumbs": [],
+      "card": "Current exchange",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Closed"
+        ],
+        [
+          "Exchange",
+          "XCH-024 · Version 1"
+        ],
+        [
+          "Exchange status",
+          "Session closed"
+        ],
+        [
+          "Cash balance",
+          "SAR 111.50 · Exchange moves no cash"
+        ],
+        [
+          "Return credit / replacement",
+          "SAR 5.75 / SAR 5.75 · Customer balance 0.00"
+        ],
+        [
+          "Returned goods",
+          "1 unit held · XRET-024"
+        ],
+        [
+          "Replacement",
+          "1 unit handed over · XISS-024"
+        ],
+        [
+          "Available shelf stock",
+          "21 units"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f42.sales-home"
+      },
+      "links": [
+        {
+          "label": "Exchange receipt",
+          "route": "f45.xchg-receipt-closed",
+          "role": "related"
+        },
+        {
+          "label": "Exchange activity",
+          "route": "f45.xchg-history-closed",
+          "role": "related"
+        },
+        {
+          "label": "Original purchase",
+          "route": "f45.xchg-original-closed",
+          "role": "related"
+        }
+      ],
+      "notice": "Exchange receipt sent to printer."
+    },
+    "xbPrintErrorClosed": {
+      "type": "detail",
+      "title": "Exchange receipt XR-024",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xchg-printed-closed"
+        },
+        {
+          "label": "Exchange receipt XR-024"
+        }
+      ],
+      "card": "Saved exchange",
+      "facts": [
+        [
+          "Exchange / receipt",
+          "XCH-024 v1 · XR-024"
+        ],
+        [
+          "Original purchase",
+          "R-023 · S-023"
+        ],
+        [
+          "Linked financial records",
+          "Return credit XCR-024 · Replacement sale XS-024"
+        ],
+        [
+          "Price basis",
+          "Before configured 15% tax"
+        ],
+        [
+          "Branch / register",
+          "Al Olaya · BR-001 · RG-001"
+        ],
+        [
+          "Cashier / session",
+          "Mona Hassan Ali · SES-024"
+        ],
+        [
+          "Recorded / handed over",
+          "17 Oct 2026, 10:08 / 10:09"
+        ],
+        [
+          "Settlement method",
+          "Return credit · No cash payment or refund"
+        ],
+        [
+          "Return net / saved tax",
+          "SAR 5.00 / SAR 0.75"
+        ],
+        [
+          "Return credit",
+          "SAR 5.75"
+        ],
+        [
+          "Replacement net / tax",
+          "SAR 5.00 / SAR 0.75"
+        ],
+        [
+          "Replacement charge",
+          "SAR 5.75"
+        ],
+        [
+          "Customer pays / receives cash",
+          "SAR 0.00 / SAR 0.00"
+        ],
+        [
+          "Original purchase total",
+          "SAR 11.50 · Unchanged"
+        ],
+        [
+          "Remaining original eligibility",
+          "1 unit"
+        ],
+        [
+          "Handover",
+          "XISS-024 · 1 unit · Recorded"
+        ]
+      ],
+      "primary": {
+        "label": "Retry print",
+        "route": "f45.xchg-printed-closed"
+      },
+      "banner": "Receipt could not be printed. The exchange and handover are saved. Retry printing only.",
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f42.sales-home"
+        }
+      ],
+      "links": [
+        {
+          "label": "Original purchase",
+          "route": "f45.xchg-original-closed",
+          "role": "related"
+        },
+        {
+          "label": "Register cash",
+          "route": "f45.xchg-cash-closed",
+          "role": "related"
+        },
+        {
+          "label": "Stock movements",
+          "route": "f45.xchg-movement-closed",
+          "role": "related"
+        }
+      ]
+    },
+    "xbOriginalClosed": {
+      "type": "detail",
+      "title": "Original receipt R-023",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xchg-printed-closed"
+        },
+        {
+          "label": "Original receipt R-023"
+        }
+      ],
+      "card": "Sale details",
+      "facts": [
+        [
+          "Receipt",
+          "R-023 · Sale S-023"
+        ],
+        [
+          "Paid at",
+          "17 Oct 2026, 10:00"
+        ],
+        [
+          "Branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Register",
+          "Front counter 01 · RG-001"
+        ],
+        [
+          "Cashier",
+          "Mona Hassan Ali"
+        ],
+        [
+          "Payment",
+          "Cash · Paid"
+        ],
+        [
+          "Stock location",
+          "Shelf A-01"
+        ],
+        [
+          "Price basis",
+          "Before tax · configured rate 15%"
+        ],
+        [
+          "Subtotal before tax",
+          "SAR 10.00"
+        ],
+        [
+          "Tax · 15%",
+          "SAR 1.50"
+        ],
+        [
+          "Customer total",
+          "SAR 11.50"
+        ],
+        [
+          "Cash tendered",
+          "SAR 20.00"
+        ],
+        [
+          "Change returned",
+          "SAR 8.50"
+        ],
+        [
+          "Cash retained",
+          "SAR 11.50"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xchg-receipt-closed"
+      },
+      "links": [
+        {
+          "label": "Linked exchange",
+          "route": "f45.xchg-receipt-closed",
+          "role": "related"
+        },
+        {
+          "label": "Register cash",
+          "route": "f45.xchg-cash-closed",
+          "role": "related"
+        },
+        {
+          "label": "Stock movements",
+          "route": "f45.xchg-movement-closed",
+          "role": "related"
+        }
+      ]
+    },
+    "xbCashClosed": {
+      "type": "detail",
+      "title": "Register cash after exchange",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xchg-printed-closed"
+        },
+        {
+          "label": "Register cash after exchange"
+        }
+      ],
+      "card": "Register cash after exchange",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Closed"
+        ],
+        [
+          "Opening float",
+          "SAR 100.00"
+        ],
+        [
+          "Original cash sale",
+          "+SAR 11.50"
+        ],
+        [
+          "Exchange cash received",
+          "SAR 0.00"
+        ],
+        [
+          "Exchange cash paid out",
+          "SAR 0.00"
+        ],
+        [
+          "Expected cash",
+          "SAR 111.50"
+        ],
+        [
+          "Closing count / difference",
+          "SAR 111.50 / SAR 0.00"
+        ],
+        [
+          "Original tender / change",
+          "SAR 20.00 / SAR 8.50 · Unchanged"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xchg-receipt-closed"
+      }
+    },
+    "xbMovementClosed": {
+      "type": "detail",
+      "title": "Exchange stock movements",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xchg-printed-closed"
+        },
+        {
+          "label": "Exchange stock movements"
+        }
+      ],
+      "card": "Exchange stock movements",
+      "facts": [
+        [
+          "Original sale",
+          "S-023 · 2 units already issued"
+        ],
+        [
+          "Returned hold receipt",
+          "XRET-024 · +1 unit held at 10:07"
+        ],
+        [
+          "Replacement reservation",
+          "XRES-024 · Reserve 1 on Shelf A-01 at 10:08"
+        ],
+        [
+          "Handover issue",
+          "XISS-024 · Shelf −1 and reservation −1 at 10:09"
+        ],
+        [
+          "Saleable shelf / backroom",
+          "21 units / 34 units"
+        ],
+        [
+          "Damaged hold / reserved",
+          "1 unit / 0 units"
+        ],
+        [
+          "Branch physical stock",
+          "56 units: 34 backroom + 21 shelf + 1 held"
+        ],
+        [
+          "Authority",
+          "Cashier cannot release, move or dispose held stock"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xchg-receipt-closed"
+      }
+    },
+    "xbHistoryClosed": {
+      "type": "detail",
+      "title": "Exchange activity",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xchg-printed-closed"
+        },
+        {
+          "label": "Exchange activity"
+        }
+      ],
+      "card": "Exchange activity",
+      "facts": [
+        [
+          "10:00 · Original sale",
+          "Mona · S-023 · 2 units · Cash SAR 11.50"
+        ],
+        [
+          "10:04 · Requested",
+          "Mona · XCH-024 v1 · Exchange credit SAR 5.75"
+        ],
+        [
+          "10:06 · Approved",
+          "Omar · Exact return credit and replacement"
+        ],
+        [
+          "10:07 · Returned item held",
+          "Mona · XRET-024 · 1 unit"
+        ],
+        [
+          "10:08 · Exchange recorded",
+          "Mona · XCR-024 / XS-024 · Net cash 0.00"
+        ],
+        [
+          "10:08 · Replacement reserved",
+          "Mona · XRES-024 · 1 unit on Shelf A-01"
+        ],
+        [
+          "10:09 · Customer handover",
+          "Mona · XISS-024 · 1 unit issued"
+        ],
+        [
+          "10:12 · Register closed",
+          "Mona · Count 111.50 · Difference 0.00"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xchg-receipt-closed"
+      }
+    },
+    "xbClose": {
+      "type": "form",
+      "title": "Count closing cash",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xchg-printed"
+        },
+        {
+          "label": "Count closing cash"
+        }
+      ],
+      "card": "Count the cash in the drawer",
+      "fields": [
+        {
+          "id": "session",
+          "kind": "readonly",
+          "label": "Session",
+          "value": "RG-001 · SES-024"
+        },
+        {
+          "id": "cashier",
+          "kind": "readonly",
+          "label": "Cashier",
+          "value": "Mona Hassan Ali"
+        },
+        {
+          "id": "counted",
+          "kind": "input",
+          "rule": "money",
+          "label": "Counted cash (SAR)",
+          "requiredError": "Enter the counted cash amount.",
+          "error": "Enter zero or a positive amount with up to two decimals."
+        }
+      ],
+      "dialogs": {
+        "discard": {
+          "title": "Discard changes?",
+          "text": "Discard this closing count? The saved exchange and handover remain unchanged.",
+          "keep": {
+            "label": "Keep editing",
+            "route": "f45.xchg-close-ready",
+            "query": true
+          },
+          "discard": {
+            "label": "Discard changes",
+            "route": "f45.xchg-close-empty"
+          }
+        }
+      },
+      "primary": {
+        "label": "Review closing",
+        "route": "f45.xchg-close-review",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f45.xchg-printed"
+        }
+      ]
+    },
+    "xbCloseReview": {
+      "type": "detail",
+      "title": "Review register closing",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xchg-printed"
+        },
+        {
+          "label": "Review register closing"
+        }
+      ],
+      "card": "Review register closing",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024"
+        ],
+        [
+          "Opening float",
+          "SAR 100.00"
+        ],
+        [
+          "Original cash sale",
+          "+SAR 11.50"
+        ],
+        [
+          "Exchange net cash",
+          "SAR 0.00"
+        ],
+        [
+          "Other cash movements",
+          "SAR 0.00"
+        ],
+        [
+          "Expected cash",
+          "SAR 111.50"
+        ],
+        [
+          "Counted cash",
+          "SAR 111.50"
+        ],
+        [
+          "Difference",
+          "SAR 0.00"
+        ]
+      ],
+      "primary": {
+        "label": "Close register",
+        "route": "f45.xchg-cash-closed"
+      },
+      "secondary": [
+        {
+          "label": "Edit count",
+          "route": "f45.xchg-close-ready"
+        }
+      ]
+    },
+    "xbCloseError": {
+      "type": "detail",
+      "title": "Review register closing",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xchg-printed"
+        },
+        {
+          "label": "Review register closing"
+        }
+      ],
+      "card": "Review register closing",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024"
+        ],
+        [
+          "Opening float",
+          "SAR 100.00"
+        ],
+        [
+          "Original cash sale",
+          "+SAR 11.50"
+        ],
+        [
+          "Exchange net cash",
+          "SAR 0.00"
+        ],
+        [
+          "Other cash movements",
+          "SAR 0.00"
+        ],
+        [
+          "Expected cash",
+          "SAR 111.50"
+        ],
+        [
+          "Counted cash",
+          "SAR 111.50"
+        ],
+        [
+          "Difference",
+          "SAR 0.00"
+        ]
+      ],
+      "primary": {
+        "label": "Retry closing",
+        "route": "f45.xchg-cash-closed"
+      },
+      "banner": "Closing was not saved. The session remains open; the exchange and handover are retained.",
+      "secondary": [
+        {
+          "label": "Edit count",
+          "route": "f45.xchg-close-ready"
+        }
+      ]
+    },
+    "xbOmarPending": {
+      "type": "list",
+      "as": "store",
+      "title": "Exchange reviews",
+      "head": [
+        "Request",
+        "Requested by",
+        "Amount",
+        "Action"
+      ],
+      "rows": [
+        {
+          "name": "XCH-024 · Version 1",
+          "cells": [
+            "XCH-024 · Version 1",
+            "Mona Hassan Ali · Al Olaya",
+            "Gross credit SAR 5.75 · Awaiting review",
+            "Review request"
+          ],
+          "action": {
+            "label": "Review request",
+            "route": "f45.xchg-omar-review"
+          }
+        }
+      ]
+    },
+    "xbOmarProfile": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "Exchange reviews",
+          "route": "f45.xchg-omar-pending"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Omar Khaled · EMP-MGR-001"
+        ],
+        [
+          "Role",
+          "Manager"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Assigned authority",
+          "Customer refund and exchange-credit approval"
+        ],
+        [
+          "Gross credit limit",
+          "SAR 100.00 per request before netting"
+        ],
+        [
+          "Self approval",
+          "Denied"
+        ],
+        [
+          "Current quote",
+          "XCH-024 v1 · Credit 5.75 / replacement 5.75"
+        ],
+        [
+          "Approval effect",
+          "No stock, credit, charge or cash posting"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xchg-omar-pending"
+      },
+      "as": "store"
+    },
+    "xbOmarApproved": {
+      "type": "list",
+      "as": "store",
+      "title": "Exchange reviews",
+      "head": [
+        "Request",
+        "Requested by",
+        "Amount",
+        "Action"
+      ],
+      "rows": [
+        {
+          "name": "XCH-024 · Version 1",
+          "cells": [
+            "XCH-024 · Version 1",
+            "Mona Hassan Ali · Al Olaya",
+            "Gross credit SAR 5.75 · Approved; no stock / financial posting",
+            "View decision"
+          ],
+          "action": {
+            "label": "View decision",
+            "route": "f45.xchg-omar-decision"
+          }
+        }
+      ],
+      "footnote": "Exchange quote approved. No stock or financial records posted."
+    },
+    "xbOmarProfileApproved": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "Exchange reviews",
+          "route": "f45.xchg-omar-approved"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Omar Khaled · EMP-MGR-001"
+        ],
+        [
+          "Role",
+          "Manager"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Assigned authority",
+          "Customer refund and exchange-credit approval"
+        ],
+        [
+          "Gross credit limit",
+          "SAR 100.00 per request before netting"
+        ],
+        [
+          "Self approval",
+          "Denied"
+        ],
+        [
+          "Current quote",
+          "XCH-024 v1 · Credit 5.75 / replacement 5.75"
+        ],
+        [
+          "Approval effect",
+          "No stock, credit, charge or cash posting"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xchg-omar-approved"
+      },
+      "as": "store"
+    },
+    "xbOmarReview": {
+      "type": "detail",
+      "title": "Review exchange request",
+      "crumbs": [
+        {
+          "label": "Exchange reviews",
+          "route": "f45.xchg-omar-pending"
+        },
+        {
+          "label": "Review exchange request"
+        }
+      ],
+      "card": "Review exchange request",
+      "facts": [
+        [
+          "Exchange request",
+          "XCH-024 · Version 1"
+        ],
+        [
+          "Original purchase / returned quantity",
+          "R-023 · S-023 · 1 of 2 units"
+        ],
+        [
+          "Condition / reason",
+          "Damaged packaging · Customer requests a replacement for damaged packaging."
+        ],
+        [
+          "Original saved credit",
+          "Net SAR 5.00 + tax SAR 0.75 = SAR 5.75"
+        ],
+        [
+          "Replacement item",
+          "P-001 · YOG-1023 · 1 unit"
+        ],
+        [
+          "Replacement price / tax",
+          "Net SAR 5.00 + tax SAR 0.75 = SAR 5.75"
+        ],
+        [
+          "Customer settlement",
+          "Credit 5.75 · Due 0.00 · Cash refund 0.00"
+        ],
+        [
+          "Stock disposition",
+          "Return to hold · Replacement from Shelf A-01"
+        ]
+      ],
+      "primary": {
+        "label": "Review approval",
+        "route": "f45.xchg-omar-confirm"
+      },
+      "intro": "Mona Hassan Ali requests this exchange. Your Al Olaya authority covers gross return credit up to SAR 100.00 before netting the replacement.",
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f45.xchg-omar-pending"
+        }
+      ],
+      "as": "store"
+    },
+    "xbOmarConfirm": {
+      "type": "detail",
+      "title": "Approve exact exchange",
+      "crumbs": [
+        {
+          "label": "Exchange reviews",
+          "route": "f45.xchg-omar-pending"
+        },
+        {
+          "label": "Approve exact exchange"
+        }
+      ],
+      "card": "Approve exact exchange",
+      "facts": [
+        [
+          "Exchange request",
+          "XCH-024 · Version 1"
+        ],
+        [
+          "Original purchase / returned quantity",
+          "R-023 · S-023 · 1 of 2 units"
+        ],
+        [
+          "Condition / reason",
+          "Damaged packaging · Customer requests a replacement for damaged packaging."
+        ],
+        [
+          "Original saved credit",
+          "Net SAR 5.00 + tax SAR 0.75 = SAR 5.75"
+        ],
+        [
+          "Replacement item",
+          "P-001 · YOG-1023 · 1 unit"
+        ],
+        [
+          "Replacement price / tax",
+          "Net SAR 5.00 + tax SAR 0.75 = SAR 5.75"
+        ],
+        [
+          "Customer settlement",
+          "Credit 5.75 · Due 0.00 · Cash refund 0.00"
+        ],
+        [
+          "Stock disposition",
+          "Return to hold · Replacement from Shelf A-01"
+        ]
+      ],
+      "primary": {
+        "label": "Approve exact quote",
+        "route": "f45.xchg-omar-decision"
+      },
+      "intro": "Approve Mona Hassan Ali’s exact XCH-024 v1 return credit and replacement. No stock, credit, sale or cash is posted by approval.",
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f45.xchg-omar-review"
+        }
+      ],
+      "as": "store"
+    },
+    "xbOmarError": {
+      "type": "detail",
+      "title": "Approve exact exchange",
+      "crumbs": [
+        {
+          "label": "Exchange reviews",
+          "route": "f45.xchg-omar-pending"
+        },
+        {
+          "label": "Approve exact exchange"
+        }
+      ],
+      "card": "Approve exact exchange",
+      "facts": [
+        [
+          "Exchange request",
+          "XCH-024 · Version 1"
+        ],
+        [
+          "Original purchase / returned quantity",
+          "R-023 · S-023 · 1 of 2 units"
+        ],
+        [
+          "Condition / reason",
+          "Damaged packaging · Customer requests a replacement for damaged packaging."
+        ],
+        [
+          "Original saved credit",
+          "Net SAR 5.00 + tax SAR 0.75 = SAR 5.75"
+        ],
+        [
+          "Replacement item",
+          "P-001 · YOG-1023 · 1 unit"
+        ],
+        [
+          "Replacement price / tax",
+          "Net SAR 5.00 + tax SAR 0.75 = SAR 5.75"
+        ],
+        [
+          "Customer settlement",
+          "Credit 5.75 · Due 0.00 · Cash refund 0.00"
+        ],
+        [
+          "Stock disposition",
+          "Return to hold · Replacement from Shelf A-01"
+        ]
+      ],
+      "primary": {
+        "label": "Approve exact quote",
+        "route": "f45.xchg-omar-decision"
+      },
+      "intro": "Approve Mona Hassan Ali’s exact XCH-024 v1 return credit and replacement. No stock, credit, sale or cash is posted by approval.",
+      "banner": "Approval was not saved. The quote remains pending; review the unchanged version and retry.",
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f45.xchg-omar-review"
+        }
+      ],
+      "as": "store"
+    },
+    "xbOmarDecision": {
+      "type": "detail",
+      "title": "Exchange approval record",
+      "crumbs": [
+        {
+          "label": "Exchange reviews",
+          "route": "f45.xchg-omar-approved"
+        },
+        {
+          "label": "Exchange approval record"
+        }
+      ],
+      "card": "Exchange approval record",
+      "facts": [
+        [
+          "Exchange request",
+          "XCH-024 · Version 1"
+        ],
+        [
+          "Original purchase / returned quantity",
+          "R-023 · S-023 · 1 of 2 units"
+        ],
+        [
+          "Condition / reason",
+          "Damaged packaging · Customer requests a replacement for damaged packaging."
+        ],
+        [
+          "Original saved credit",
+          "Net SAR 5.00 + tax SAR 0.75 = SAR 5.75"
+        ],
+        [
+          "Replacement item",
+          "P-001 · YOG-1023 · 1 unit"
+        ],
+        [
+          "Replacement price / tax",
+          "Net SAR 5.00 + tax SAR 0.75 = SAR 5.75"
+        ],
+        [
+          "Customer settlement",
+          "Credit 5.75 · Due 0.00 · Cash refund 0.00"
+        ],
+        [
+          "Stock disposition",
+          "Return to hold · Replacement from Shelf A-01"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xchg-omar-approved"
+      },
+      "intro": "Omar Khaled approved XCH-024 v1 at 10:06. Quantity, price, tax, condition, method or replacement changes require new approval.",
+      "links": [
+        {
+          "label": "Approval activity",
+          "route": "f45.xchg-omar-history",
+          "role": "related"
+        }
+      ],
+      "as": "store"
+    },
+    "xbOmarHistory": {
+      "type": "detail",
+      "title": "Exchange review activity",
+      "crumbs": [
+        {
+          "label": "Exchange reviews",
+          "route": "f45.xchg-omar-approved"
+        },
+        {
+          "label": "Exchange review activity"
+        }
+      ],
+      "card": "Exchange review activity",
+      "facts": [
+        [
+          "10:04 · Requested",
+          "Mona · Gross credit 5.75 · Replacement 5.75"
+        ],
+        [
+          "10:06 · Approved",
+          "Omar · Exact XCH-024 v1"
+        ],
+        [
+          "Explicit authority",
+          "CAP-REFUND-001 · BR-001 · Gross credit limit 100"
+        ],
+        [
+          "Netting rule",
+          "Zero amount due does not bypass gross-credit approval"
+        ],
+        [
+          "Posting effect",
+          "No stock or financial record posted by approval"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f45.xchg-omar-decision"
+      },
+      "as": "store"
+    },
+    "xbDuplicate": {
+      "type": "detail",
+      "title": "Exchange already recorded",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f45.xchg-printed"
+        },
+        {
+          "label": "Exchange already recorded"
+        }
+      ],
+      "card": "Exchange already recorded",
+      "facts": [
+        [
+          "Exchange",
+          "XCH-024 · Version 1"
+        ],
+        [
+          "Credit / replacement sale",
+          "XCR-024 / XS-024 already saved"
+        ],
+        [
+          "Handover",
+          "XISS-024 already recorded"
+        ],
+        [
+          "Required action",
+          "Do not credit, reserve or hand over again"
+        ]
+      ],
+      "primary": {
+        "label": "View saved exchange",
+        "route": "f45.xchg-receipt"
+      },
+      "secondary": [
+        {
+          "label": "Return to register",
+          "route": "f45.xchg-printed"
+        }
+      ]
+    }
+  }
+}

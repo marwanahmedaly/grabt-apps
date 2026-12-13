@@ -1,0 +1,1692 @@
+{
+  "_note": "Payment cancellation, part A (flow 44): the request form for the card portion with nothing retained, SAR 10.00 and SAR 20.00 (empty, required and written reason), the review, pending, denied, approved and execute views, the card reversal checks, the cancelled, printed and closed register views, the cancellation record and activity, the register close count and review, the cashier account and assigned stock, and the store manager authority view. Copied from the 47 frames of flow 44 pc_a (390:638735 to 392:660346), read as text; eight of them (the review, pending, denied, cancelled, closed, print-error and reversal-review frames) were also checked by screenshot. Rules kept: the card reversal is SAR 5.75; the cash remainder is not collected; approval alone moves no money or stock; a reason is required; the drawer is SAR 100.00 and the card portion is excluded. Differences: \"cups\" are units; \"released2\" is \"released 2\"; glued punctuation is spaced; the shell and header text is dropped; the assigned stock link on the records is dropped; the closed register has no button in the frame, so Back is added; the profile and stock screens share one Back to the register; the two 10/20 review screens are split because their routes differ.",
+  "branch": "Al Olaya · BR-001",
+  "crumb": "Al Olaya · RG-001",
+  "user": {
+    "name": "Mona Hassan Ali",
+    "who": "Cashier"
+  },
+  "users": {
+    "store": {
+      "name": "Omar Khaled",
+      "who": "Store manager",
+      "crumb": "Al Olaya · Payment cancellation reviews"
+    }
+  },
+  "screens": {
+    "pcaRequest": {
+      "type": "form",
+      "title": "Request payment cancellation",
+      "crumbs": [],
+      "card": "Explain the cancellation",
+      "fields": [
+        {
+          "id": "split",
+          "kind": "readonly",
+          "label": "Sale / split",
+          "value": "S-023 · SPLIT-023"
+        },
+        {
+          "id": "paid",
+          "kind": "readonly",
+          "label": "Paid card portion",
+          "value": "SAR 5.75 · CARD-SP023 · TX-SP023"
+        },
+        {
+          "id": "collected",
+          "kind": "readonly",
+          "label": "Cash collected",
+          "value": "SAR 0.00"
+        },
+        {
+          "id": "retained",
+          "kind": "readonly",
+          "label": "Retained cash entry",
+          "value": "Not entered"
+        },
+        {
+          "id": "stock",
+          "kind": "readonly",
+          "label": "Stock",
+          "value": "2 units reserved · No handover"
+        },
+        {
+          "id": "requested",
+          "kind": "readonly",
+          "label": "Requested result",
+          "value": "Reverse card SAR 5.75; cancel; release unused reservation"
+        },
+        {
+          "id": "reason",
+          "kind": "input",
+          "rule": "required",
+          "label": "Cancellation reason",
+          "requiredError": "Enter a cancellation reason."
+        }
+      ],
+      "primary": {
+        "label": "Review cancellation",
+        "route": "f44.pay-cancel-review",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f44.pay-split-cash-empty"
+        }
+      ]
+    },
+    "pcaRequest10": {
+      "type": "form",
+      "title": "Request payment cancellation",
+      "crumbs": [],
+      "card": "Explain the cancellation",
+      "fields": [
+        {
+          "id": "split",
+          "kind": "readonly",
+          "label": "Sale / split",
+          "value": "S-023 · SPLIT-023"
+        },
+        {
+          "id": "paid",
+          "kind": "readonly",
+          "label": "Paid card portion",
+          "value": "SAR 5.75 · CARD-SP023 · TX-SP023"
+        },
+        {
+          "id": "collected",
+          "kind": "readonly",
+          "label": "Cash collected",
+          "value": "SAR 0.00"
+        },
+        {
+          "id": "retained",
+          "kind": "readonly",
+          "label": "Retained cash entry",
+          "value": "SAR 10.00 · Not collected"
+        },
+        {
+          "id": "stock",
+          "kind": "readonly",
+          "label": "Stock",
+          "value": "2 units reserved · No handover"
+        },
+        {
+          "id": "requested",
+          "kind": "readonly",
+          "label": "Requested result",
+          "value": "Reverse card SAR 5.75; cancel; release unused reservation"
+        },
+        {
+          "id": "reason",
+          "kind": "input",
+          "rule": "required",
+          "label": "Cancellation reason",
+          "requiredError": "Enter a cancellation reason."
+        }
+      ],
+      "primary": {
+        "label": "Review cancellation",
+        "route": "f44.pca-review-10",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f44.pay-split-cash-empty"
+        }
+      ]
+    },
+    "pcaRequest20": {
+      "type": "form",
+      "title": "Request payment cancellation",
+      "crumbs": [],
+      "card": "Explain the cancellation",
+      "fields": [
+        {
+          "id": "split",
+          "kind": "readonly",
+          "label": "Sale / split",
+          "value": "S-023 · SPLIT-023"
+        },
+        {
+          "id": "paid",
+          "kind": "readonly",
+          "label": "Paid card portion",
+          "value": "SAR 5.75 · CARD-SP023 · TX-SP023"
+        },
+        {
+          "id": "collected",
+          "kind": "readonly",
+          "label": "Cash collected",
+          "value": "SAR 0.00"
+        },
+        {
+          "id": "retained",
+          "kind": "readonly",
+          "label": "Retained cash entry",
+          "value": "SAR 20.00 · Not collected"
+        },
+        {
+          "id": "stock",
+          "kind": "readonly",
+          "label": "Stock",
+          "value": "2 units reserved · No handover"
+        },
+        {
+          "id": "requested",
+          "kind": "readonly",
+          "label": "Requested result",
+          "value": "Reverse card SAR 5.75; cancel; release unused reservation"
+        },
+        {
+          "id": "reason",
+          "kind": "input",
+          "rule": "required",
+          "label": "Cancellation reason",
+          "requiredError": "Enter a cancellation reason."
+        }
+      ],
+      "primary": {
+        "label": "Review cancellation",
+        "route": "f44.pca-review-20",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f44.pay-split-cash-empty"
+        }
+      ]
+    },
+    "pcaReview10": {
+      "type": "detail",
+      "title": "Review cancellation request",
+      "crumbs": [
+        {
+          "label": "Cancellation reason",
+          "route": "f44.pca-reason-10"
+        },
+        {
+          "label": "Review cancellation request"
+        }
+      ],
+      "card": "Review cancellation request",
+      "intro": "Request approval for SAR 5.75 back to the original card. No reversal, cash payout or stock release occurs on submission.",
+      "facts": [
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 · Version 1"
+        ],
+        [
+          "Sale / split",
+          "S-023 · SPLIT-023 · No final sale"
+        ],
+        [
+          "Branch / session",
+          "Al Olaya · BR-001 · RG-001 · SES-024"
+        ],
+        [
+          "Reverse to original card",
+          "SAR 5.75 · CARD-SP023 · TX-SP023"
+        ],
+        [
+          "Cash collected / to return",
+          "SAR 0.00 / SAR 0.00"
+        ],
+        [
+          "Reason",
+          "Customer cancelled before paying the cash remainder."
+        ],
+        [
+          "Requester",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Stock outcome",
+          "2 units reserved; release only after confirmed reversal"
+        ]
+      ],
+      "primary": {
+        "label": "Submit for approval",
+        "route": "f44.pca-pending-10"
+      },
+      "secondary": [
+        {
+          "label": "Edit reason",
+          "route": "f44.pca-reason-10"
+        }
+      ]
+    },
+    "pcaReview20": {
+      "type": "detail",
+      "title": "Review cancellation request",
+      "crumbs": [
+        {
+          "label": "Cancellation reason",
+          "route": "f44.pca-ready-20"
+        },
+        {
+          "label": "Review cancellation request"
+        }
+      ],
+      "card": "Review cancellation request",
+      "intro": "Request approval for SAR 5.75 back to the original card. No reversal, cash payout or stock release occurs on submission.",
+      "facts": [
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 · Version 1"
+        ],
+        [
+          "Sale / split",
+          "S-023 · SPLIT-023 · No final sale"
+        ],
+        [
+          "Branch / session",
+          "Al Olaya · BR-001 · RG-001 · SES-024"
+        ],
+        [
+          "Reverse to original card",
+          "SAR 5.75 · CARD-SP023 · TX-SP023"
+        ],
+        [
+          "Cash collected / to return",
+          "SAR 0.00 / SAR 0.00"
+        ],
+        [
+          "Reason",
+          "Customer cancelled before paying the cash remainder."
+        ],
+        [
+          "Requester",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Stock outcome",
+          "2 units reserved; release only after confirmed reversal"
+        ]
+      ],
+      "primary": {
+        "label": "Submit for approval",
+        "route": "f44.pca-pending-20"
+      },
+      "secondary": [
+        {
+          "label": "Edit reason",
+          "route": "f44.pca-ready-20"
+        }
+      ]
+    },
+    "pcaReversed": {
+      "type": "detail",
+      "title": "My register",
+      "crumbs": [],
+      "card": "My register",
+      "intro": "Provider reversal confirmed. Complete the approved cancellation and release only RES-SP023; no goods were issued.",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 v1 · Card reversed; cancellation not completed"
+        ],
+        [
+          "Original card payment",
+          "SAR 5.75 · CARD-SP023 · TX-SP023"
+        ],
+        [
+          "Card reversal",
+          "SAR 5.75 · REV-SP023 · Provider confirmed"
+        ],
+        [
+          "Cash collected / paid out",
+          "SAR 0.00 / SAR 0.00"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00 · No cash collected or paid out"
+        ],
+        [
+          "Stock",
+          "RES-SP023 · 2 reserved; no issue"
+        ],
+        [
+          "Customer handover",
+          "Blocked; cancellation and monetary outcome must be resolved"
+        ]
+      ],
+      "primary": {
+        "label": "Complete cancellation and release",
+        "route": "f44.pca-cancelled"
+      }
+    },
+    "pcaPending10": {
+      "type": "detail",
+      "title": "My register",
+      "crumbs": [],
+      "card": "My register",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 v1 · Awaiting independent approval"
+        ],
+        [
+          "Original card payment",
+          "SAR 5.75 · CARD-SP023 · TX-SP023"
+        ],
+        [
+          "Card reversal",
+          "Not confirmed · REV-SP023"
+        ],
+        [
+          "Cash entry",
+          "SAR 10.00 · Not collected"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00 · No cash collected or paid out"
+        ],
+        [
+          "Stock",
+          "RES-SP023 · 2 reserved; no issue"
+        ],
+        [
+          "Customer handover",
+          "Blocked; cancellation and monetary outcome must be resolved"
+        ]
+      ],
+      "primary": {
+        "label": "Check review status",
+        "route": "f44.pca-pending-10"
+      },
+      "links": [
+        {
+          "label": "Cancellation request",
+          "route": "f44.pay-cancel-request-10",
+          "role": "related"
+        },
+        {
+          "label": "Withdraw request",
+          "route": "f44.wd-review-10",
+          "role": "related"
+        }
+      ],
+      "toasts": {
+        "requested": "Cancellation requested. Payment collection is paused."
+      }
+    },
+    "pcaDenied10": {
+      "type": "detail",
+      "title": "My register",
+      "crumbs": [],
+      "card": "My register",
+      "intro": "Omar Khaled declined: The customer chose to continue with the purchase. No reversal has started. Resume only the original cash remainder after confirming the payment and reservation are unchanged.",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 v1 · Denied · No reversal started"
+        ],
+        [
+          "Original card payment",
+          "SAR 5.75 · CARD-SP023 · TX-SP023"
+        ],
+        [
+          "Card reversal",
+          "Not confirmed · REV-SP023"
+        ],
+        [
+          "Cash entry",
+          "SAR 10.00 · Not collected"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00 · No cash collected or paid out"
+        ],
+        [
+          "Stock",
+          "RES-SP023 · 2 reserved; no issue"
+        ],
+        [
+          "Customer handover",
+          "Blocked; cancellation and monetary outcome must be resolved"
+        ]
+      ],
+      "primary": {
+        "label": "Resume cash remainder",
+        "route": "f44.pay-split-cash-review-10"
+      },
+      "links": [
+        {
+          "label": "Cancellation request",
+          "route": "f44.pay-cancel-request-10",
+          "role": "related"
+        }
+      ],
+      "toasts": {
+        "denied": "Cancellation denied. The card payment and reservation are unchanged."
+      }
+    },
+    "pcaApproved10": {
+      "type": "detail",
+      "title": "My register",
+      "crumbs": [],
+      "card": "My register",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 v1 · Approved · Not yet reversed"
+        ],
+        [
+          "Original card payment",
+          "SAR 5.75 · CARD-SP023 · TX-SP023"
+        ],
+        [
+          "Card reversal",
+          "Not confirmed · REV-SP023"
+        ],
+        [
+          "Cash entry",
+          "SAR 10.00 · Not collected"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00 · No cash collected or paid out"
+        ],
+        [
+          "Stock",
+          "RES-SP023 · 2 reserved; no issue"
+        ],
+        [
+          "Customer handover",
+          "Blocked; cancellation and monetary outcome must be resolved"
+        ]
+      ],
+      "primary": {
+        "label": "Review card reversal",
+        "route": "f44.pca-execute-10"
+      },
+      "links": [
+        {
+          "label": "Cancellation request",
+          "route": "f44.pay-cancel-request-10",
+          "role": "related"
+        }
+      ],
+      "toasts": {
+        "approved": "Cancellation approved. The card reversal has not started."
+      }
+    },
+    "pcaPending20": {
+      "type": "detail",
+      "title": "My register",
+      "crumbs": [],
+      "card": "My register",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 v1 · Awaiting independent approval"
+        ],
+        [
+          "Original card payment",
+          "SAR 5.75 · CARD-SP023 · TX-SP023"
+        ],
+        [
+          "Card reversal",
+          "Not confirmed · REV-SP023"
+        ],
+        [
+          "Cash entry",
+          "SAR 20.00 · Not collected"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00 · No cash collected or paid out"
+        ],
+        [
+          "Stock",
+          "RES-SP023 · 2 reserved; no issue"
+        ],
+        [
+          "Customer handover",
+          "Blocked; cancellation and monetary outcome must be resolved"
+        ]
+      ],
+      "primary": {
+        "label": "Check review status",
+        "route": "f44.pca-pending-20"
+      },
+      "links": [
+        {
+          "label": "Cancellation request",
+          "route": "f44.pay-cancel-request-20",
+          "role": "related"
+        },
+        {
+          "label": "Withdraw request",
+          "route": "f44.wd-review-20",
+          "role": "related"
+        }
+      ],
+      "toasts": {
+        "requested": "Cancellation requested. Payment collection is paused."
+      }
+    },
+    "pcaDenied20": {
+      "type": "detail",
+      "title": "My register",
+      "crumbs": [],
+      "card": "My register",
+      "intro": "Omar Khaled declined: The customer chose to continue with the purchase. No reversal has started. Resume only the original cash remainder after confirming the payment and reservation are unchanged.",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 v1 · Denied · No reversal started"
+        ],
+        [
+          "Original card payment",
+          "SAR 5.75 · CARD-SP023 · TX-SP023"
+        ],
+        [
+          "Card reversal",
+          "Not confirmed · REV-SP023"
+        ],
+        [
+          "Cash entry",
+          "SAR 20.00 · Not collected"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00 · No cash collected or paid out"
+        ],
+        [
+          "Stock",
+          "RES-SP023 · 2 reserved; no issue"
+        ],
+        [
+          "Customer handover",
+          "Blocked; cancellation and monetary outcome must be resolved"
+        ]
+      ],
+      "primary": {
+        "label": "Resume cash remainder",
+        "route": "f44.pay-split-cash-review-20"
+      },
+      "links": [
+        {
+          "label": "Cancellation request",
+          "route": "f44.pay-cancel-request-20",
+          "role": "related"
+        }
+      ],
+      "toasts": {
+        "denied": "Cancellation denied. The card payment and reservation are unchanged."
+      }
+    },
+    "pcaApproved20": {
+      "type": "detail",
+      "title": "My register",
+      "crumbs": [],
+      "card": "My register",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 v1 · Approved · Not yet reversed"
+        ],
+        [
+          "Original card payment",
+          "SAR 5.75 · CARD-SP023 · TX-SP023"
+        ],
+        [
+          "Card reversal",
+          "Not confirmed · REV-SP023"
+        ],
+        [
+          "Cash entry",
+          "SAR 20.00 · Not collected"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00 · No cash collected or paid out"
+        ],
+        [
+          "Stock",
+          "RES-SP023 · 2 reserved; no issue"
+        ],
+        [
+          "Customer handover",
+          "Blocked; cancellation and monetary outcome must be resolved"
+        ]
+      ],
+      "primary": {
+        "label": "Review card reversal",
+        "route": "f44.pca-execute-20"
+      },
+      "links": [
+        {
+          "label": "Cancellation request",
+          "route": "f44.pay-cancel-request-20",
+          "role": "related"
+        }
+      ],
+      "toasts": {
+        "approved": "Cancellation approved. The card reversal has not started."
+      }
+    },
+    "pcaExecute": {
+      "type": "detail",
+      "title": "Confirm approved card reversal",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Confirm approved card reversal"
+        }
+      ],
+      "card": "Confirm approved card reversal",
+      "intro": "Omar Khaled approved SP-CANCEL-023 v1 for SAR 5.75 to the original card. Confirming starts REV-SP023. Approval alone has not moved money or stock.",
+      "facts": [
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 · Version 1"
+        ],
+        [
+          "Sale / split",
+          "S-023 · SPLIT-023 · No final sale"
+        ],
+        [
+          "Branch / session",
+          "Al Olaya · BR-001 · RG-001 · SES-024"
+        ],
+        [
+          "Reverse to original card",
+          "SAR 5.75 · CARD-SP023 · TX-SP023"
+        ],
+        [
+          "Cash collected / to return",
+          "SAR 0.00 / SAR 0.00"
+        ],
+        [
+          "Reason",
+          "Customer cancelled before paying the cash remainder."
+        ],
+        [
+          "Requester",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Stock outcome",
+          "2 units reserved; release only after confirmed reversal"
+        ]
+      ],
+      "primary": {
+        "label": "Start approved reversal",
+        "route": "f44.pca-reversing"
+      },
+      "secondary": [
+        {
+          "label": "Return to register",
+          "route": "f44.checkout-two"
+        }
+      ]
+    },
+    "pcaReversing": {
+      "type": "detail",
+      "title": "My register",
+      "crumbs": [],
+      "card": "My register",
+      "intro": "Check the existing references. Do not reverse again, collect cash or hand over goods.",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 v1 · Reversal in progress"
+        ],
+        [
+          "Original card payment",
+          "SAR 5.75 · CARD-SP023 · TX-SP023"
+        ],
+        [
+          "Card reversal",
+          "Not confirmed · REV-SP023"
+        ],
+        [
+          "Cash collected / paid out",
+          "SAR 0.00 / SAR 0.00"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00 · No cash collected or paid out"
+        ],
+        [
+          "Stock",
+          "RES-SP023 · 2 reserved; no issue"
+        ],
+        [
+          "Customer handover",
+          "Blocked; cancellation and monetary outcome must be resolved"
+        ]
+      ],
+      "primary": {
+        "label": "Check REV-SP023",
+        "route": "f44.pca-reversing"
+      }
+    },
+    "pcaReversalReview": {
+      "type": "detail",
+      "title": "My register",
+      "crumbs": [],
+      "card": "My register",
+      "intro": "Check the existing references. Do not reverse again, collect cash or hand over goods.",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 v1 · Reversal review requested · PC-REC-REV"
+        ],
+        [
+          "Original card payment",
+          "SAR 5.75 · CARD-SP023 · TX-SP023"
+        ],
+        [
+          "Card reversal",
+          "Not confirmed · REV-SP023"
+        ],
+        [
+          "Cash collected / paid out",
+          "SAR 0.00 / SAR 0.00"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00 · No cash collected or paid out"
+        ],
+        [
+          "Stock",
+          "RES-SP023 · 2 reserved; no issue"
+        ],
+        [
+          "Customer handover",
+          "Blocked; cancellation and monetary outcome must be resolved"
+        ]
+      ],
+      "primary": {
+        "label": "Check existing reversal",
+        "route": "f44.pca-reversal-review"
+      },
+      "toasts": {
+        "reconcile": "Reconciliation requested. Further payment and handover remain blocked."
+      }
+    },
+    "pcaCancelReconcile": {
+      "type": "detail",
+      "title": "My register",
+      "crumbs": [],
+      "card": "My register",
+      "intro": "Check the existing references. Do not reverse again, collect cash or hand over goods.",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 v1 · Cancellation reconciliation · PC-REC-CANCEL"
+        ],
+        [
+          "Original card payment",
+          "SAR 5.75 · CARD-SP023 · TX-SP023"
+        ],
+        [
+          "Card reversal",
+          "SAR 5.75 · REV-SP023 · Provider confirmed"
+        ],
+        [
+          "Cash collected / paid out",
+          "SAR 0.00 / SAR 0.00"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00 · No cash collected or paid out"
+        ],
+        [
+          "Stock",
+          "RES-SP023 · 2 reserved; no issue"
+        ],
+        [
+          "Customer handover",
+          "Blocked; cancellation and monetary outcome must be resolved"
+        ]
+      ],
+      "primary": {
+        "label": "Check cancellation record",
+        "route": "f44.pca-record"
+      },
+      "toasts": {
+        "reconcile": "Reconciliation requested. Further payment and handover remain blocked."
+      }
+    },
+    "pcaCancelled": {
+      "type": "detail",
+      "title": "My register",
+      "crumbs": [],
+      "card": "My register",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 v1 · Cancelled"
+        ],
+        [
+          "Original card payment",
+          "SAR 5.75 · CARD-SP023 · TX-SP023"
+        ],
+        [
+          "Card reversal",
+          "SAR 5.75 · REV-SP023 · Provider confirmed"
+        ],
+        [
+          "Cash collected / paid out",
+          "SAR 0.00 / SAR 0.00"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00 · No cash collected or paid out"
+        ],
+        [
+          "Stock",
+          "2-unit reservation released; no issue"
+        ],
+        [
+          "Customer handover",
+          "Cancelled · No goods handed over"
+        ]
+      ],
+      "primary": {
+        "label": "Count closing cash",
+        "route": "f44.pca-close-empty"
+      },
+      "links": [
+        {
+          "label": "Cancellation record",
+          "route": "f44.pca-record",
+          "role": "related"
+        },
+        {
+          "label": "Payment activity",
+          "route": "f44.pca-history",
+          "role": "related"
+        }
+      ],
+      "toasts": {
+        "recorded": "Cancellation recorded. No sale or stock issue was created.",
+        "printed": "Cancellation record SP-CANCEL-023 printed."
+      }
+    },
+    "pcaClosed": {
+      "type": "detail",
+      "title": "My register",
+      "crumbs": [],
+      "card": "My register",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Closed"
+        ],
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 v1 · Closed"
+        ],
+        [
+          "Original card payment",
+          "SAR 5.75 · CARD-SP023 · TX-SP023"
+        ],
+        [
+          "Card reversal",
+          "SAR 5.75 · REV-SP023 · Provider confirmed"
+        ],
+        [
+          "Cash collected / paid out",
+          "SAR 0.00 / SAR 0.00"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00 · No cash collected or paid out"
+        ],
+        [
+          "Stock",
+          "2-unit reservation released; no issue"
+        ],
+        [
+          "Customer handover",
+          "Cancelled · No goods handed over"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f42.sales-home"
+      },
+      "links": [
+        {
+          "label": "Cancellation record",
+          "route": "f44.pca-record-closed",
+          "role": "related"
+        },
+        {
+          "label": "Payment activity",
+          "route": "f44.pca-history-closed",
+          "role": "related"
+        }
+      ],
+      "toasts": {
+        "closed": "Register closed at SAR 100.00; no cash difference.",
+        "printed": "Cancellation record SP-CANCEL-023 printed."
+      }
+    },
+    "pcaRecord": {
+      "type": "detail",
+      "title": "Cancellation record",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Cancellation record"
+        }
+      ],
+      "card": "Cancellation record",
+      "intro": "This is a payment-cancellation record, not a completed sale receipt or customer-return credit.",
+      "facts": [
+        [
+          "Cancellation",
+          "SP-CANCEL-023 v1 · Cancelled"
+        ],
+        [
+          "Basket / split",
+          "S-023 · SPLIT-023 · Gross SAR 11.50; no completed sale"
+        ],
+        [
+          "Card payment",
+          "CARD-SP023 · TX-SP023 · SAR 5.75"
+        ],
+        [
+          "Confirmed card reversal",
+          "REV-SP023 · SAR 5.75 · Original card"
+        ],
+        [
+          "Net retained / cash",
+          "SAR 0.00 / SAR 0.00"
+        ],
+        [
+          "Independent approval",
+          "Omar Khaled · EMP-MGR-001 · Exact v1 quote"
+        ],
+        [
+          "Reason",
+          "Customer cancelled before paying the cash remainder."
+        ],
+        [
+          "Stock / sales documents",
+          "RES-SP023 released 2; no issue, sale receipt or tax credit"
+        ]
+      ],
+      "primary": {
+        "label": "Print cancellation record",
+        "route": "f44.pca-printed"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.pca-cancelled"
+        }
+      ],
+      "links": [
+        {
+          "label": "Payment activity",
+          "route": "f44.pca-history",
+          "role": "related"
+        }
+      ]
+    },
+    "pcaRecordClosed": {
+      "type": "detail",
+      "title": "Cancellation record",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Cancellation record"
+        }
+      ],
+      "card": "Cancellation record",
+      "intro": "This is a payment-cancellation record, not a completed sale receipt or customer-return credit.",
+      "facts": [
+        [
+          "Cancellation",
+          "SP-CANCEL-023 v1 · Cancelled"
+        ],
+        [
+          "Basket / split",
+          "S-023 · SPLIT-023 · Gross SAR 11.50; no completed sale"
+        ],
+        [
+          "Card payment",
+          "CARD-SP023 · TX-SP023 · SAR 5.75"
+        ],
+        [
+          "Confirmed card reversal",
+          "REV-SP023 · SAR 5.75 · Original card"
+        ],
+        [
+          "Net retained / cash",
+          "SAR 0.00 / SAR 0.00"
+        ],
+        [
+          "Independent approval",
+          "Omar Khaled · EMP-MGR-001 · Exact v1 quote"
+        ],
+        [
+          "Reason",
+          "Customer cancelled before paying the cash remainder."
+        ],
+        [
+          "Stock / sales documents",
+          "RES-SP023 released 2; no issue, sale receipt or tax credit"
+        ]
+      ],
+      "primary": {
+        "label": "Print cancellation record",
+        "route": "f44.pca-printed-closed"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.pca-closed"
+        }
+      ],
+      "links": [
+        {
+          "label": "Payment activity",
+          "route": "f44.pca-history-closed",
+          "role": "related"
+        }
+      ]
+    },
+    "pcaPrintErrorClosed": {
+      "type": "detail",
+      "title": "Cancellation record",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Cancellation record"
+        }
+      ],
+      "card": "Cancellation record",
+      "intro": "This is a payment-cancellation record, not a completed sale receipt or customer-return credit.",
+      "facts": [
+        [
+          "Cancellation",
+          "SP-CANCEL-023 v1 · Cancelled"
+        ],
+        [
+          "Basket / split",
+          "S-023 · SPLIT-023 · Gross SAR 11.50; no completed sale"
+        ],
+        [
+          "Card payment",
+          "CARD-SP023 · TX-SP023 · SAR 5.75"
+        ],
+        [
+          "Confirmed card reversal",
+          "REV-SP023 · SAR 5.75 · Original card"
+        ],
+        [
+          "Net retained / cash",
+          "SAR 0.00 / SAR 0.00"
+        ],
+        [
+          "Independent approval",
+          "Omar Khaled · EMP-MGR-001 · Exact v1 quote"
+        ],
+        [
+          "Reason",
+          "Customer cancelled before paying the cash remainder."
+        ],
+        [
+          "Stock / sales documents",
+          "RES-SP023 released 2; no issue, sale receipt or tax credit"
+        ]
+      ],
+      "footnote": "Cancellation is saved. Printing failed; retrying cannot reverse the card or release stock again.",
+      "primary": {
+        "label": "Retry print",
+        "route": "f44.pca-printed-closed"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.pca-closed"
+        }
+      ],
+      "links": [
+        {
+          "label": "Payment activity",
+          "route": "f44.pca-history-closed",
+          "role": "related"
+        }
+      ]
+    },
+    "pcaHistory": {
+      "type": "detail",
+      "title": "Cancellation activity",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Cancellation activity"
+        }
+      ],
+      "card": "Cancellation activity",
+      "facts": [
+        [
+          "09:59 · Card paid",
+          "CARD-SP023 · TX-SP023 · SAR 5.75"
+        ],
+        [
+          "10:00 · Request",
+          "Mona Hassan Ali · SP-CANCEL-023 v1"
+        ],
+        [
+          "10:02 · Independent approval",
+          "Omar Khaled · Exact original-card reversal SAR 5.75"
+        ],
+        [
+          "10:03 · Provider reversal",
+          "REV-SP023 · SAR 5.75 confirmed"
+        ],
+        [
+          "10:04 · Cancellation",
+          "SP-CANCEL-023 v1 recorded"
+        ],
+        [
+          "10:04 · Reservation release",
+          "RES-SP023 · 2 units; no physical issue"
+        ],
+        [
+          "Drawer / sales",
+          "SAR 100.00; no cash; no completed sale"
+        ],
+        [
+          "Net card retained",
+          "5.75 paid − 5.75 reversed = SAR 0.00"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.pca-cancelled"
+      }
+    },
+    "pcaHistoryClosed": {
+      "type": "detail",
+      "title": "Cancellation activity",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Cancellation activity"
+        }
+      ],
+      "card": "Cancellation activity",
+      "facts": [
+        [
+          "09:59 · Card paid",
+          "CARD-SP023 · TX-SP023 · SAR 5.75"
+        ],
+        [
+          "10:00 · Request",
+          "Mona Hassan Ali · SP-CANCEL-023 v1"
+        ],
+        [
+          "10:02 · Independent approval",
+          "Omar Khaled · Exact original-card reversal SAR 5.75"
+        ],
+        [
+          "10:03 · Provider reversal",
+          "REV-SP023 · SAR 5.75 confirmed"
+        ],
+        [
+          "10:04 · Cancellation",
+          "SP-CANCEL-023 v1 recorded"
+        ],
+        [
+          "10:04 · Reservation release",
+          "RES-SP023 · 2 units; no physical issue"
+        ],
+        [
+          "Drawer / sales",
+          "SAR 100.00; no cash; no completed sale"
+        ],
+        [
+          "Net card retained",
+          "5.75 paid − 5.75 reversed = SAR 0.00"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.pca-closed"
+      }
+    },
+    "pcaCloseCount": {
+      "type": "form",
+      "title": "Count closing cash",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Count closing cash"
+        }
+      ],
+      "card": "Count the cash in the drawer",
+      "fields": [
+        {
+          "id": "session",
+          "kind": "readonly",
+          "label": "Session",
+          "value": "RG-001 · SES-024"
+        },
+        {
+          "id": "counted",
+          "kind": "input",
+          "rule": "money",
+          "label": "Counted cash (SAR)",
+          "requiredError": "Enter the counted cash."
+        }
+      ],
+      "primary": {
+        "label": "Review closing",
+        "route": "f44.pca-close-review",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f44.pca-cancelled"
+        }
+      ],
+      "dialogs": {
+        "discard": {
+          "title": "Discard changes?",
+          "text": "Discard only the closing count? The completed cancellation and card reversal remain unchanged.",
+          "keep": {
+            "label": "Keep editing",
+            "route": "f44.pca-close-ready",
+            "query": true
+          },
+          "discard": {
+            "label": "Discard changes",
+            "route": "f44.pca-cancelled"
+          }
+        }
+      }
+    },
+    "pcaCloseReview": {
+      "type": "detail",
+      "title": "Review register closing",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Review register closing"
+        }
+      ],
+      "card": "Review register closing",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024"
+        ],
+        [
+          "Opening float",
+          "SAR 100.00"
+        ],
+        [
+          "Cash sales / payouts",
+          "SAR 0.00 / SAR 0.00"
+        ],
+        [
+          "Card paid / reversed",
+          "SAR 5.75 / SAR 5.75 · Excluded from drawer"
+        ],
+        [
+          "Expected cash",
+          "SAR 100.00"
+        ],
+        [
+          "Counted cash",
+          "SAR 100.00"
+        ],
+        [
+          "Difference",
+          "SAR 0.00"
+        ],
+        [
+          "Outstanding cancellation",
+          "None · SP-CANCEL-023 completed"
+        ]
+      ],
+      "primary": {
+        "label": "Close register",
+        "route": "f44.pca-closed"
+      },
+      "secondary": [
+        {
+          "label": "Edit count",
+          "route": "f44.pca-close-ready"
+        }
+      ]
+    },
+    "pcaAuthority": {
+      "type": "detail",
+      "as": "store",
+      "title": "Payment cancellation authority",
+      "crumbs": [
+        {
+          "label": "Cancellation reviews",
+          "route": "f44.pay-omar-pending"
+        },
+        {
+          "label": "Payment cancellation authority"
+        }
+      ],
+      "card": "Payment cancellation authority",
+      "facts": [
+        [
+          "Capability / policy",
+          "CAP-PAYREV-001 · POL-PAYREV-001"
+        ],
+        [
+          "Assigned reviewer",
+          "Omar Khaled · EMP-MGR-001"
+        ],
+        [
+          "Scope / gross limit",
+          "BR-001 · Pre-sale payment reversal · SAR 100.00"
+        ],
+        [
+          "Exact approval binds",
+          "Request/version, actor, branch/session, reason, method, amount and provider reference"
+        ],
+        [
+          "Independence",
+          "Self approval denied; current scope and grant required"
+        ],
+        [
+          "Cashier execution",
+          "Only exact approved reversal; restricted unused-reservation release after confirmed money outcome"
+        ],
+        [
+          "Separate capabilities",
+          "Not customer refund CAP-REFUND-001 or cash difference CAP-DIFF-001"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.pay-omar-pending"
+      }
+    },
+    "pcaProfile": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role / branch",
+          "Cashier · Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 v1"
+        ],
+        [
+          "Card paid / reversed",
+          "SAR 5.75 / SAR 0.00"
+        ],
+        [
+          "Cash entry",
+          "Not entered · Not collected"
+        ],
+        [
+          "Cancellation authority",
+          "Request approval; execute exact approved cancellation only"
+        ],
+        [
+          "General inventory / other registers",
+          "No access"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.checkout-two"
+      }
+    },
+    "pcaStock": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [],
+      "card": "Assigned stock",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026 · Shelf A-01"
+        ],
+        [
+          "Physical shelf quantity",
+          "24 units"
+        ],
+        [
+          "Reserved for this sale",
+          "2 units · RES-SP023"
+        ],
+        [
+          "Available shelf quantity",
+          "22 units"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Branch physical stock",
+          "58 units"
+        ],
+        [
+          "Posting",
+          "No stock issue or release"
+        ],
+        [
+          "Inventory authority",
+          "View only; approved cancellation may release only its unused reservation"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.checkout-two"
+      }
+    },
+    "pcaReversalMissing": {
+      "type": "detail",
+      "title": "Reversal result unavailable",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Reversal result unavailable"
+        }
+      ],
+      "card": "Reversal result unavailable",
+      "facts": [
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 v1"
+        ],
+        [
+          "Original card",
+          "CARD-SP023 · TX-SP023 · SAR 5.75"
+        ],
+        [
+          "Reversal reference",
+          "REV-SP023 · SAR 5.75"
+        ],
+        [
+          "Lookup result",
+          "No final result; this does not mean the reversal failed"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00 · No payout"
+        ],
+        [
+          "Stock",
+          "2 units reserved; no issue"
+        ],
+        [
+          "Required action",
+          "Reconcile this same reference; do not submit another reversal"
+        ]
+      ],
+      "primary": {
+        "label": "Request payment reconciliation",
+        "route": "f44.pca-reversal-review"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.pca-reversing"
+        }
+      ]
+    },
+    "pcaCancelMissing": {
+      "type": "detail",
+      "title": "Cancellation needs reconciliation",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Cancellation needs reconciliation"
+        }
+      ],
+      "card": "Cancellation needs reconciliation",
+      "facts": [
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 v1"
+        ],
+        [
+          "Original card",
+          "CARD-SP023 · TX-SP023 · SAR 5.75"
+        ],
+        [
+          "Confirmed reversal",
+          "REV-SP023 · SAR 5.75"
+        ],
+        [
+          "Cancellation record",
+          "Not confirmed"
+        ],
+        [
+          "Reservation release",
+          "Not confirmed · RES-SP023 · 2 units"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00"
+        ],
+        [
+          "Safety",
+          "Reconcile existing cancellation/release; do not reverse or release again"
+        ]
+      ],
+      "primary": {
+        "label": "Request record reconciliation",
+        "route": "f44.pca-cancel-reconcile"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.pca-reversed"
+        }
+      ]
+    }
+  }
+}

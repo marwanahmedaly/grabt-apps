@@ -1,0 +1,148 @@
+{
+  "_note": "Expected deliveries and receipts (flow 32, Figma 282:416616 to 282:420051 at 1440). Stock is counted in units (the frames say cups). The order is 120 units (10 cases of 12, PO-024). Business rules: accepted, inspection hold and rejected units must add up to the counted units; the value is the counted units times SAR 2.50; remaining = ordered minus (received before plus counted minus rejected); only accepted stock is eligible for putaway; a lot and an expiry date are required.",
+  "user": "Manager",
+  "crumb": "Central warehouse",
+  "company": "Al Noor Markets",
+  "scope": "Central warehouse",
+  "ordered": 120,
+  "unitCost": 2.5,
+  "list": {
+    "title": "Expected deliveries",
+    "crumbs": [
+      "Deliveries",
+      "Expected deliveries"
+    ],
+    "card": {
+      "name": "PO-024",
+      "meta": "Fresh Dairy Supply · Central warehouse",
+      "summary": "120 units inbound · 0 received",
+      "action": "Receive delivery"
+    }
+  },
+  "detail": {
+    "title": "PO-024 · Expected delivery",
+    "crumbs": [
+      "Deliveries",
+      "Receipt"
+    ],
+    "card": "Delivery details",
+    "facts": [
+      {
+        "label": "Supplier",
+        "value": "Fresh Dairy Supply"
+      },
+      {
+        "label": "Receive at",
+        "value": "Central warehouse · Receiving bay"
+      },
+      {
+        "label": "Product",
+        "value": "Fresh yogurt · P-001"
+      },
+      {
+        "label": "Ordered / received",
+        "value": "120 / 0 units"
+      },
+      {
+        "label": "Outstanding",
+        "value": "120 units"
+      },
+      {
+        "label": "Dispatch",
+        "value": "Confirmed"
+      },
+      {
+        "label": "First delivery reference",
+        "value": "DN-024"
+      }
+    ],
+    "back": "Back to deliveries",
+    "start": "Start receipt"
+  },
+  "count": {
+    "title": "Receive delivery",
+    "crumbs": [
+      "Deliveries",
+      "Receipt"
+    ],
+    "card": "Count this delivery",
+    "po": "Purchase order",
+    "receive": "Receive at",
+    "receiveValue": "Central warehouse · Receiving bay",
+    "poValue": "PO-024",
+    "ref": "Delivery reference (required)",
+    "counted": "Counted quantity (units)",
+    "refError": "Enter a delivery reference.",
+    "countedError": "Enter the quantity physically counted.",
+    "banner": "Record this delivery reference and counted quantity.",
+    "cancel": "Cancel",
+    "inspect": "Inspect received stock"
+  },
+  "inspection": {
+    "title": "Inspect received stock",
+    "crumbs": [
+      "PO-024",
+      "Receipt"
+    ],
+    "card": "Batch and inspection",
+    "po": "Purchase order",
+    "product": "Product",
+    "productValue": "Fresh yogurt · P-001",
+    "counted": "Counted quantity (units)",
+    "lot": "Supplier lot (required)",
+    "expiry": "Expiry date (required)",
+    "accepted": "Accepted (units)",
+    "hold": "Inspection hold (units)",
+    "rejected": "Rejected at receipt (units)",
+    "sumError": "Accepted, hold and rejected must add up to the counted quantity.",
+    "lotError": "Enter the supplier lot.",
+    "expiryError": "Enter the expiry date.",
+    "banner": "Record the lot and the expiry date before the review.",
+    "errorBanner": "Receipt was not posted. The lot, expiry and quantities are retained.",
+    "linesTitle": "This delivery",
+    "lineHead": [
+      "Product",
+      "Quantity",
+      "Unit",
+      "Price / unit",
+      "Line total"
+    ],
+    "unit": "Unit",
+    "quantitiesTitle": "Receipt quantities",
+    "cancel": "Cancel",
+    "review": "Review receipt",
+    "retry": "Retry review"
+  },
+  "review": {
+    "title": "Review receipt",
+    "crumbs": [
+      "PO-024",
+      "Receipt"
+    ],
+    "card": "Quantities to post",
+    "batchCard": "Batch and inspection",
+    "back": "Back to inspection",
+    "confirm": "Confirm receipt",
+    "posting": "Posting…"
+  },
+  "labels": {
+    "reference": "Delivery reference",
+    "thisReceipt": "This receipt",
+    "accepted": "Accepted to receiving",
+    "hold": "Inspection hold",
+    "rejected": "Rejected at receipt",
+    "afterPosting": "Order received after posting",
+    "remaining": "Remaining after posting",
+    "availability": "Availability"
+  },
+  "availability": "Only accepted stock is eligible for putaway",
+  "toasts": {
+    "posted": "Receipt posted. Accepted stock is ready for putaway."
+  },
+  "discard": {
+    "title": "Discard changes?",
+    "text": "The unsaved changes in this task will be discarded.",
+    "keep": "Keep editing",
+    "discard": "Discard changes"
+  }
+}

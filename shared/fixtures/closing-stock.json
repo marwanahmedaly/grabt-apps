@@ -1,0 +1,32 @@
+{
+  "_note": "Closing stock (flow 9). The batch count for Fresh yogurt (Figma 50:182512, 'close20_26') is copied; the difference, invalid count and saving states are designed. Each batch's starting stock is its units in discount-shared.json. Its recorded sales are in sales below: YOG-018 is from the frame, BAN-009's sales are example data. A closed batch goes back to the Discounts list with a toast (flow 8) that names the batch.",
+  "branch": "Al Olaya branch",
+  "user": "Manager",
+  "crumbs": [
+    {"label": "Discounts"},
+    {"label": "{code}"},
+    {"label": "Closing stock"}
+  ],
+  "title": "Closing stock",
+  "sub": "{product} · {code} · Al Olaya · {expires} 2026",
+  "cardTitle": "Batch closing stock",
+  "cardText": "Count the physical units remaining in this batch.",
+  "sales": {"YOG-018": 14, "BAN-009": 35},
+  "startingLabel": "Starting stock",
+  "salesLabel": "Recorded sales",
+  "expectedLabel": "Expected remaining",
+  "countLabel": "Physical count",
+  "countHelp": "Whole units · minimum 0 · maximum {max}",
+  "minusLabel": "Remove one unit",
+  "plusLabel": "Add one unit",
+  "differenceLabel": "Difference from expected count",
+  "countedLabel": "Counted remaining",
+  "reconciled": "Stock reconciles: {starting} − {sales} = {expected}. Save to close this batch.",
+  "mismatch": "Stock does not reconcile by {units} units. Give a reason before you close this batch.",
+  "reasonLabel": "Reason for the difference (required)",
+  "reasonHelp": "The store team and the manager see this reason with the batch.",
+  "invalidCount": "Enter a whole number from 0 to {max}.",
+  "back": "Back to discounts",
+  "save": "Save & close batch",
+  "saving": "Saving…"
+}

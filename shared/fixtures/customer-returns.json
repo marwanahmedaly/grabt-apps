@@ -1,0 +1,164 @@
+{
+  "_note": "Customer returns and exchanges (flow 45, Sales). Copied from Figma for 12 of the 73 return frames read (363:684 find, 363:1050 find ready, 363:1324 not found, 363:2167 eligible, 363:2734 quantity ready, 363:2416 setup, 363:3896 quantity excess, 363:4190 reason required, 363:4484 review, 363:5315 pending, 363:6058 approved, 363:10271 self-approval denied); the received state is designed. Money is in SAR. The refund for a unit is its price plus its tax: SAR 5.00 + SAR 0.75 = SAR 5.75 (15%), so the refund is quantity times SAR 5.75. A return cannot exceed the quantity still eligible on the receipt. A return needs a reason. Submitting requests approval: no stock or money is posted until the refund is approved. The requester cannot approve their own request. Frames say cups; the page says units.",
+  "company": "Al Noor Markets",
+  "branch": "Al Olaya · BR-001",
+  "crumb": "Al Olaya · RG-001",
+  "user": {
+    "name": "Mona Hassan Ali",
+    "who": "Cashier"
+  },
+  "session": "RG-001 · SES-024",
+  "receipt": "R-023",
+  "sale": "S-023",
+  "unitPrice": "5.00",
+  "unitTax": "0.75",
+  "eligibleQty": 2,
+  "cashBalance": "SAR 111.50",
+  "find": {
+    "title": "Find original purchase",
+    "crumbs": [
+      "My register",
+      "Find original purchase"
+    ],
+    "card": "Receipt lookup",
+    "field": "Receipt reference",
+    "facts": [
+      [
+        "Branch",
+        "Al Olaya · BR-001"
+      ]
+    ],
+    "hint": "Use the reference printed on the receipt.",
+    "cancel": "Cancel",
+    "find": "Find receipt",
+    "notFound": "No receipt found in Al Olaya. Check the reference and try again.",
+    "needRef": "Enter the receipt reference to find the receipt."
+  },
+  "eligible": {
+    "title": "Return original purchase",
+    "crumbs": [
+      "Find original purchase",
+      "Return original purchase"
+    ],
+    "card": "Original receipt",
+    "intro": "Select the quantity actually returned. The original sale, price and tax remain unchanged.",
+    "back": "Back",
+    "primary": "Return for refund",
+    "exchange": "Exchange item",
+    "exchangeReason": "Exchange is not built yet."
+  },
+  "setup": {
+    "title": "Prepare customer return",
+    "crumbs": [
+      "Original purchase",
+      "Prepare customer return"
+    ],
+    "card": "Returned item",
+    "qtyField": "Return quantity (units)",
+    "reason": "Reason",
+    "reasonHint": "Describe why the customer is returning the item.",
+    "reasonRequired": "Enter a reason for the return.",
+    "excess": "Only {eligible} units remain eligible for this purchase.",
+    "facts": [
+      [
+        "Original purchase",
+        "R-023 · S-023"
+      ],
+      [
+        "Product / lot",
+        "P-001 · YOG-1023 · unit"
+      ],
+      [
+        "Available to return",
+        "2 units"
+      ],
+      [
+        "Reported condition",
+        "Damaged packaging"
+      ],
+      [
+        "Stock destination",
+        "Al Olaya · Returns hold"
+      ]
+    ],
+    "cancel": "Cancel",
+    "review": "Review request",
+    "needReason": "Choose a valid quantity and a reason to continue."
+  },
+  "review": {
+    "title": "Review return request",
+    "crumbs": [
+      "Prepare customer return",
+      "Review return request"
+    ],
+    "card": "Review return request",
+    "intro": "Submission requests approval. No stock or money is posted. The original purchase is retained.",
+    "back": "Back",
+    "primary": "Request approval"
+  },
+  "pending": {
+    "title": "Customer return",
+    "crumbs": [
+      "My register",
+      "Customer return"
+    ],
+    "card": "Customer return",
+    "intro": "Review this record and its current status.",
+    "notice": "Return request submitted. No refund has been paid.",
+    "refresh": "Refresh review status",
+    "back": "Back"
+  },
+  "approved": {
+    "title": "Customer return",
+    "crumbs": [
+      "My register",
+      "Customer return"
+    ],
+    "card": "Customer return",
+    "intro": "Review this record and its current status.",
+    "back": "Back",
+    "primary": "Register returned goods"
+  },
+  "received": {
+    "title": "Customer return",
+    "crumbs": [
+      "My register",
+      "Customer return"
+    ],
+    "card": "Customer return",
+    "intro": "The returned goods are registered to the returns hold. The refund is still not paid.",
+    "back": "Back"
+  },
+  "denied": {
+    "title": "Independent approval required",
+    "crumbs": [
+      "My register",
+      "Independent approval required"
+    ],
+    "card": "Request",
+    "intro": "Review this record and its current status.",
+    "facts": [
+      [
+        "Request",
+        "RMA-024 · Version 1"
+      ],
+      [
+        "Requester",
+        "Mona Hassan Ali"
+      ],
+      [
+        "Your authority",
+        "Request refunds; cannot approve own requests"
+      ],
+      [
+        "Branch",
+        "Al Olaya · BR-001"
+      ],
+      [
+        "Stock / refund",
+        "Not posted"
+      ]
+    ],
+    "back": "Return to register"
+  }
+}

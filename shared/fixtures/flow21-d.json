@@ -1,0 +1,84 @@
+{
+  "_note": "Flow 21: imported product details, Figma 228:415204 (oat drink) and 228:415205 (wholegrain bread), read 7 Nov 2026. Not the same screen as f12.view-product-details (different text and layout). Engine limits: the sub line under the title shows the branch (Figma shows Product catalog); the fact labels Category, Stock and Barcode are the Figma layer names, because the frame shows only the values. The bread button is outlined in Figma but is the state's one primary here. The oat frame has no button, so it has no primary. Values match fixtures/import-products.json (P-012, P-013) and fixtures/units-pricing.json (P-013).",
+  "branch": "Al Olaya · BR-001",
+  "crumb": "Al Olaya · RG-001",
+  "user": {
+    "name": "Mona Hassan Ali",
+    "who": "Cashier"
+  },
+  "users": {
+    "store": {
+      "name": "Omar Khaled",
+      "who": "Manager",
+      "crumb": "Riyadh / Al Olaya branch"
+    }
+  },
+  "screens": {
+    "f21dOatDrink": {
+      "as": "store",
+      "type": "detail",
+      "title": "Product details",
+      "crumbs": [
+        {
+          "label": "Products",
+          "route": "f12.browse-products"
+        },
+        {
+          "label": "Product details"
+        }
+      ],
+      "card": "Oat drink",
+      "facts": [
+        [
+          "Category",
+          "Drinks · P-012"
+        ],
+        [
+          "Stock",
+          "0 batches · 0 units"
+        ],
+        [
+          "Barcode",
+          "6281000000011"
+        ]
+      ],
+      "primary": {
+        "label": "Back to products",
+        "route": "f12.browse-products"
+      }
+    },
+    "f21dBread": {
+      "as": "store",
+      "type": "detail",
+      "title": "Product details",
+      "crumbs": [
+        {
+          "label": "Products",
+          "route": "f12.browse-products"
+        },
+        {
+          "label": "Product details"
+        }
+      ],
+      "card": "Wholegrain bread",
+      "facts": [
+        [
+          "Category",
+          "Bakery · P-013"
+        ],
+        [
+          "Stock",
+          "0 batches · 0 units"
+        ],
+        [
+          "Barcode",
+          "6281000000028"
+        ]
+      ],
+      "primary": {
+        "label": "Edit product",
+        "route": "f13.edit-product-details"
+      }
+    }
+  }
+}

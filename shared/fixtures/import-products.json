@@ -1,0 +1,75 @@
+{
+  "_note": "Illustrative example data, fixed for the prototype. Copy and values are the ones shown in the Figma product import screens (read 6 Nov 2026). The two detail screens of flow 21 (228:415204, 228:415205) are deferred; their Figma layout needs a separate check.",
+  "branch": "Al Olaya branch",
+  "date": "18 Oct 2026",
+  "onboard": {
+    "title": "Add your products",
+    "sub": "Optional account setup. You can import your products later.",
+    "skip": "Skip for now"
+  },
+  "import": {
+    "title": "Import products",
+    "sub": "Add catalog records. Receive stock separately."
+  },
+  "uploadDesc": "CSV with product name, category and optional barcode. Stock quantities and expiry dates are added separately.",
+  "downloadTemplate": "Download CSV template",
+  "rows": [
+    {
+      "name": "Oat drink",
+      "barcode": "6281000000011",
+      "category": "Drinks"
+    },
+    {
+      "name": "Wholegrain bread",
+      "barcode": "6281000000028",
+      "category": "Bakery"
+    }
+  ],
+  "file": "products.csv",
+  "errors": {
+    "format": "This file type is not supported. Choose a CSV file.",
+    "formatFile": "retailer-products.xlsx",
+    "empty": "The CSV file has no product rows. Add products and choose the file again.",
+    "emptyFile": "empty-products.csv",
+    "columns": "Required columns are missing: Product name and Category. Use the CSV template.",
+    "name": "Row 2 needs a product name.",
+    "nameField": "Enter a product name.",
+    "category": "Row 2 category 'Bakry' is not recognized. Choose Bakery.",
+    "categoryField": "Choose Bakery for 'Bakry'.",
+    "duplicate": "Row 2 barcode already belongs to another product. Correct the barcode before importing.",
+    "duplicateField": "Barcode already belongs to Fresh yogurt.",
+    "duplicateBarcode": "6281005566778",
+    "failed": "No products were added. Your reviewed file is preserved. Try importing again."
+  },
+  "saving": "Importing 2 products. Please wait.",
+  "latest": {
+    "title": "Latest import",
+    "sub": "Latest product import · Catalog records only",
+    "summary": "Latest import · 2 products · No stock received",
+    "rows": [
+      {
+        "name": "Oat drink",
+        "code": "P-012",
+        "image": "milk",
+        "barcode": "6281000000011",
+        "category": "Drinks",
+        "batches": "0",
+        "onHand": 0,
+        "price": null
+      },
+      {
+        "name": "Wholegrain bread",
+        "code": "P-013",
+        "image": "bread",
+        "barcode": "6281000000028",
+        "category": "Bakery",
+        "batches": "0",
+        "onHand": 0,
+        "price": null
+      }
+    ]
+  },
+  "importing": "Importing 2 products. Please wait.",
+  "reviewHelp": "Check both rows before importing. No products have been added yet.",
+  "toast": "2 products imported"
+}

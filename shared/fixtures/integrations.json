@@ -1,0 +1,125 @@
+{
+  "company": "Al Noor Markets",
+  "scope": "All assigned locations",
+  "user": "Manager",
+  "crumbRoot": "Settings",
+  "title": "Connections",
+  "sub": "Al Noor Markets · Workspace connections",
+  "toasts": {
+    "syncRetried": "Sync retried. Only the failed records were sent."
+  },
+  "connections": [
+    {
+      "id": "pos",
+      "name": "POS sales import",
+      "kind": "POS",
+      "connectedBy": "Connected by Sara Ali (Owner)",
+      "status": "Connected",
+      "tone": "success",
+      "lastSynced": "16 Oct 2026, 09:40",
+      "sent": 42,
+      "synced": 42,
+      "failed": 0,
+      "conflicts": 0,
+      "action": "View status"
+    },
+    {
+      "id": "accounting",
+      "name": "Accounting export",
+      "kind": "Accounting",
+      "connectedBy": "Connected by Sara Ali (Owner)",
+      "status": "3 sync errors",
+      "tone": "danger",
+      "lastSynced": "16 Oct 2026, 08:15",
+      "sent": 15,
+      "synced": 12,
+      "failed": 3,
+      "conflicts": 0,
+      "action": "Review errors"
+    },
+    {
+      "id": "payroll",
+      "name": "Payroll export",
+      "kind": "Payroll",
+      "connectedBy": "Connected by Sara Ali (Owner)",
+      "status": "2 conflicts",
+      "tone": "warning",
+      "lastSynced": "15 Oct 2026, 18:05",
+      "sent": 8,
+      "synced": 6,
+      "failed": 0,
+      "conflicts": 2,
+      "action": "Review conflicts"
+    }
+  ],
+  "countLabels": {
+    "sent": "Sent",
+    "synced": "Synced",
+    "failed": "Failed",
+    "conflicts": "In conflict",
+    "lastSynced": "Last synced"
+  },
+  "denyNote": "Ask the owner to change this.",
+  "errorsPage": {
+    "title": "Accounting export: sync errors",
+    "text": "Retry sends only the 3 failed records, once each. Synced records are not sent again.",
+    "retry": "Retry sync",
+    "back": "Back to integrations",
+    "records": [
+      {
+        "id": "Sale 1048",
+        "date": "15 Oct 2026",
+        "problem": "Account code missing for dairy products."
+      },
+      {
+        "id": "Sale 1052",
+        "date": "15 Oct 2026",
+        "problem": "Batch YOG-018 (Fresh yogurt, 40 units, expires 21 Oct) is not mapped to an accounting item, so the sale is held."
+      },
+      {
+        "id": "Refund R-0031",
+        "date": "16 Oct 2026",
+        "problem": "Account code missing for refunds."
+      }
+    ]
+  },
+  "noErrors": {
+    "title": "No sync errors",
+    "text": "Every record from this source has synced.",
+    "back": "Back to integrations"
+  },
+  "conflictsPage": {
+    "title": "Payroll export: conflicts",
+    "text": "The payroll system has different hours for these shifts. Keep the Grabt values and send them again.",
+    "primary": "Keep Grabt values and retry",
+    "back": "Back to integrations",
+    "conflicts": [
+      {
+        "title": "Shift 12 · Ali Hassan",
+        "grabt": "Hours 8.0",
+        "payroll": "Hours 7.5"
+      },
+      {
+        "title": "Shift 14 · Sara Ali",
+        "grabt": "Hours 6.0",
+        "payroll": "Hours 6.5"
+      }
+    ],
+    "grabtLabel": "Grabt value",
+    "payrollLabel": "Payroll value"
+  },
+  "retrying": {
+    "title": "Retrying the sync",
+    "text": "Only the failed records are sent again.",
+    "primary": "Retrying…"
+  },
+  "errors": {
+    "title": "Integrations could not load.",
+    "text": "Check the connection, then try again.",
+    "retry": "Retry"
+  },
+  "loadingLabel": "Loading integrations",
+  "statusLabels": {
+    "action": "Action"
+  }
+}

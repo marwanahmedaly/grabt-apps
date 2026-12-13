@@ -1,0 +1,40 @@
+{
+  "_note": "Promotions and offers (flow 53). No Figma frame: designed from the shared discount parts. Sending a promotion for approval never activates a price; a finished send returns to the Discounts list with a toast (flow 8).",
+  "branch": "Al Olaya branch",
+  "branchShort": "Al Olaya",
+  "user": "Manager",
+  "crumbs": [
+    {"label": "Discounts"},
+    {"label": "New promotion"}
+  ],
+  "title": "New promotion",
+  "sub": "Al Olaya branch · 18 Oct 2026",
+  "productsTitle": "Products and branch",
+  "productLine": "Fresh yogurt · YOG-018 · 40 units",
+  "branchLine": "Al Olaya branch",
+  "scheduleTitle": "Schedule",
+  "startLabel": "Start date",
+  "endLabel": "End date",
+  "datesError": "The end date must be on or after the start date.",
+  "discountTitle": "Discount",
+  "summaryTitle": "Promotion",
+  "overlapTitle": "Overlap with active discounts",
+  "existing": {"rate": 10, "until": "21 Oct 2026", "until_iso": "2026-10-21"},
+  "overlapNotice": {
+    "title": "This promotion overlaps an active discount",
+    "text": "YOG-018 at Al Olaya has 10% until 21 Oct. Both would apply to the same batch."
+  },
+  "noOverlapNotice": {
+    "title": "No overlap with active discounts",
+    "text": "Nothing else applies to YOG-018 at Al Olaya in these dates."
+  },
+  "failedNotice": {
+    "title": "The promotion was not sent",
+    "text": "Nothing changed. Try again."
+  },
+  "cancel": "Cancel",
+  "check": "Check overlaps",
+  "change": "Change the dates",
+  "send": "Send for approval",
+  "sending": "Sending…"
+}

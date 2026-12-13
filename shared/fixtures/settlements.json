@@ -1,0 +1,146 @@
+{
+  "branch": "Al Olaya · BR-001",
+  "crumb": "Al Olaya · RG-001",
+  "user": {
+    "name": "Rana Adel",
+    "who": "Accountant"
+  },
+  "_note": "Payment settlements (flow 58, Finance). Designed from the plan's rules, not from Figma (no frames). Rules: a pending payment is kept apart from a failed or a settled one; gross, fees and net are shown as separate figures; a difference between the net and the bank is kept open until it is explained. Net is gross minus fees.",
+  "screens": {
+    "list": {
+      "type": "list",
+      "title": "Payment settlements",
+      "sub": "Al Olaya branch · card settlements",
+      "head": [
+        "Settlement",
+        "Period",
+        "Status",
+        "Net",
+        "Action"
+      ],
+      "rows": [
+        {
+          "name": "STL-07",
+          "cells": [
+            "STL-07",
+            "11 to 17 Oct 2026",
+            "Pending match",
+            "SAR 405.82",
+            "Open"
+          ],
+          "action": {
+            "label": "Open",
+            "route": "f58.settlement-open"
+          }
+        },
+        {
+          "name": "STL-06",
+          "cells": [
+            "STL-06",
+            "4 to 10 Oct 2026",
+            "Settled",
+            "SAR 293.53",
+            "Open"
+          ],
+          "action": {
+            "label": "Open",
+            "route": "f58.settlement-settled"
+          }
+        }
+      ],
+      "sectionNav": "finance",
+      "sectionActive": "settlements"
+    },
+    "open": {
+      "type": "detail",
+      "title": "Settlement STL-07",
+      "crumbs": [
+        {
+          "label": "Payment settlements",
+          "route": "f58.settlements"
+        },
+        {
+          "label": "STL-07"
+        }
+      ],
+      "card": "Gross, fees and net",
+      "intro": "The bank has not yet matched the net amount. The difference stays open until it is explained.",
+      "banner": "Unexplained difference: SAR 5.82 remains open.",
+      "facts": [
+        [
+          "Gross",
+          "SAR 412.00"
+        ],
+        [
+          "Fees",
+          "SAR 6.18"
+        ],
+        [
+          "Net",
+          "SAR 405.82"
+        ],
+        [
+          "Matched to bank",
+          "SAR 400.00"
+        ],
+        [
+          "Difference",
+          "SAR 5.82 open"
+        ]
+      ],
+      "primary": {
+        "label": "Match settlement",
+        "route": "f58.settlement-open",
+        "disabled": true,
+        "reason": "The difference must be explained first."
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f58.settlements"
+        }
+      ]
+    },
+    "settled": {
+      "type": "detail",
+      "title": "Settlement STL-06",
+      "crumbs": [
+        {
+          "label": "Payment settlements",
+          "route": "f58.settlements"
+        },
+        {
+          "label": "STL-06"
+        }
+      ],
+      "card": "Gross, fees and net",
+      "intro": "Matched to the bank. No difference is open.",
+      "facts": [
+        [
+          "Gross",
+          "SAR 298.00"
+        ],
+        [
+          "Fees",
+          "SAR 4.47"
+        ],
+        [
+          "Net",
+          "SAR 293.53"
+        ],
+        [
+          "Matched to bank",
+          "SAR 293.53"
+        ],
+        [
+          "Difference",
+          "SAR 0.00"
+        ]
+      ],
+      "primary": {
+        "label": "Back to settlements",
+        "route": "f58.settlements"
+      }
+    }
+  }
+}

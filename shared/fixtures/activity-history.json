@@ -1,0 +1,95 @@
+{
+  "company": "Al Noor Markets",
+  "scope": "All assigned locations",
+  "user": "Manager",
+  "title": "Activity history",
+  "sub": "Al Noor Markets · All assigned locations",
+  "crumbRoot": "Settings",
+  "searchLabel": "Search",
+  "toasts": {"permissionsChanged": "Permissions change recorded"},
+  "items": [
+    {"id": "updated", "recent": true, "title": "Cashier permissions updated", "meta": "Sara Ali · 16 Oct 2026, 11:25", "summary": "Refunds: Approval required → Denied", "action": "View details"},
+    {"id": "reviewed", "title": "Cashier permissions reviewed", "meta": "Sara Ali · 16 Oct 2026, 11:20", "summary": "Role reviewed · No permissions changed", "action": "View details"}
+  ],
+  "noResults": {
+    "events": {"title": "No matching activity", "text": "Try another record, employee or date range."},
+    "records": {"title": "No matching records", "text": "Try another name or clear the search to return to your current list."},
+    "searchLabel": "Search",
+    "matchesLabel": "Matches",
+    "back": "Back",
+    "clear": "Clear search",
+    "defaultSearch": "Unknown reference"
+  },
+  "error": {"title": "Activity could not load", "text": "No activity has been changed. Check the connection and retry.", "back": "Back", "retry": "Try again"},
+  "detailCardTitle": "Event details",
+  "detailText": "Review this record and its current status.",
+  "back": "Back",
+  "backToActivity": "Back to activity history",
+  "details": {
+    "reviewed": {
+      "title": "Permission review activity",
+      "sub": "Al Noor Markets · All assigned locations",
+      "crumb": "Permission review activity",
+      "facts": [
+        {"label": "Actor", "value": "Sara Ali"},
+        {"label": "Time", "value": "16 Oct 2026, 11:20 · Asia/Riyadh"},
+        {"label": "Action", "value": "Reviewed cashier permissions"},
+        {"label": "Record", "value": "Cashier role · Al Olaya branch"},
+        {"label": "Changes", "value": "None"},
+        {"label": "Sensitive values", "value": "Displayed only within the viewer's access"}
+      ],
+      "primary": "View role"
+    },
+    "updated": {
+      "title": "Permission change activity",
+      "sub": "Al Noor Markets · All assigned locations",
+      "crumb": "Permission change activity",
+      "facts": [
+        {"label": "Actor", "value": "Sara Ali"},
+        {"label": "Time", "value": "16 Oct 2026, 11:25 · Asia/Riyadh"},
+        {"label": "Record", "value": "Cashier role · Al Olaya branch"},
+        {"label": "Before", "value": "Refunds: Approval required"},
+        {"label": "After", "value": "Refunds: Denied"},
+        {"label": "Reason", "value": "Restrict cashier refund authority"}
+      ],
+      "primary": "View updated role"
+    },
+    "scope": {
+      "title": "Returns approval scope updated",
+      "sub": "Al Noor Markets · Permission history",
+      "crumb": "Scope assignment",
+      "cardTitle": "Scope assignment",
+      "cardText": "Review this record and its current status.",
+      "facts": [
+        {"label": "Employee", "value": "Amina Saleh · EMP-APR-001"},
+        {"label": "Role", "value": "Returns approver · ROLE-APR-001"},
+        {"label": "Previous locations", "value": "Central warehouse · WH-001"},
+        {"label": "Assigned locations", "value": "Central warehouse WH-001 and Al Olaya BR-001"},
+        {"label": "Authorized by", "value": "Retailer owner · 16 Oct 2026"},
+        {"label": "Purpose", "value": "Independent approval and logistics for branch supplier returns"},
+        {"label": "Unchanged restrictions", "value": "No own approval, staff administration or financial credit posting"},
+        {"label": "History policy", "value": "Scope changes do not rewrite original request or approval records"}
+      ],
+      "primary": null
+    },
+    "count": {
+      "title": "Count access granted",
+      "sub": "Al Noor Markets · CAP-Y001",
+      "crumb": "Count access granted",
+      "cardTitle": "Access event",
+      "cardText": "",
+      "facts": [
+        {"label": "Event", "value": "CAP-Y001 · Individual capability grant"},
+        {"label": "Employee", "value": "Youssef Samir · EMP-WH-001"},
+        {"label": "Authorized by", "value": "Sara Ali · Business owner"},
+        {"label": "Recorded at", "value": "17 Oct 2026, 08:45"},
+        {"label": "Action scope", "value": "Record and submit own assigned stock counts"},
+        {"label": "Location scope", "value": "Central warehouse · WH-001 only"},
+        {"label": "Excluded", "value": "Adjustment approval, costs, payments and staff administration"},
+        {"label": "Other receivers", "value": "Unchanged; no inherited grant"}
+      ],
+      "primary": "View employee access"
+    }
+  },
+  "teamReason": "Team screens are not built in this prototype yet."
+}

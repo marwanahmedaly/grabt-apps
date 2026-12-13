@@ -1,0 +1,208 @@
+{
+  "_note": "Sales history (flow 42, Figma 343:784056 to 343:789804 at 1440; 10 frames copied). Money is in SAR; the stock is counted in units (the frames say cups). Business rules: a receipt is a record of a paid sale; printing a copy takes no new payment; a refunded sale stays in the history; the tax is 15% of the price before tax; the stock posted by a sale is shown with its sign (minus is out of stock).",
+  "company": "Al Noor Markets",
+  "branch": "Al Olaya branch",
+  "crumb": "Al Olaya branch",
+  "user": "Manager",
+  "list": {
+    "title": "Sales",
+    "subtitle": "{branch}",
+    "search": "Search",
+    "searchPlaceholder": "Receipt or sale reference",
+    "payment": "Payment",
+    "payments": [
+      [
+        "all",
+        "All payments"
+      ],
+      [
+        "paid",
+        "Paid"
+      ],
+      [
+        "refunded",
+        "Refunded"
+      ]
+    ],
+    "head": [
+      "Sale",
+      "Register",
+      "Cashier",
+      "Total",
+      "Payment",
+      "Action"
+    ],
+    "row": {
+      "sale": "S-023 · Receipt R-023",
+      "saleMeta": "17 Oct 2026, 10:00 · Al Olaya",
+      "register": "RG-001",
+      "cashier": "Mona Hassan Ali",
+      "total": "SAR 11.50",
+      "payment": "Paid · Cash",
+      "action": "View receipt"
+    },
+    "noResults": {
+      "title": "No matching sales",
+      "text": "Try another receipt reference or clear your search."
+    },
+    "noRefunds": {
+      "title": "No refunded sales",
+      "text": "No sales match this payment status."
+    },
+    "error": {
+      "title": "Sales could not be loaded",
+      "text": "Your recorded transactions have not changed. Try again.",
+      "retry": "Retry"
+    },
+    "clear": "Clear search",
+    "clearFilters": "Clear filters",
+    "registers": "Registers",
+    "checkout": "Checkout",
+    "returns": "Customer returns",
+    "customers": "Customers",
+    "orders": "Customer orders"
+  },
+  "receipt": {
+    "title": "Receipt R-023",
+    "crumbs": [
+      "Sales",
+      "Receipt R-023"
+    ],
+    "sale": {
+      "title": "Sale details",
+      "facts": [
+        [
+          "Receipt",
+          "R-023 · Sale S-023"
+        ],
+        [
+          "Paid at",
+          "17 Oct 2026, 10:00"
+        ],
+        [
+          "Branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Register",
+          "Front counter 01 · RG-001"
+        ],
+        [
+          "Cashier",
+          "Mona Hassan Ali"
+        ],
+        [
+          "Payment",
+          "Cash · Paid"
+        ],
+        [
+          "Stock location",
+          "Shelf A-01"
+        ],
+        [
+          "Price basis",
+          "Before tax · configured rate 15%"
+        ]
+      ]
+    },
+    "items": {
+      "title": "Purchased items",
+      "head": [
+        "Product",
+        "Quantity",
+        "Unit",
+        "Price / unit",
+        "Line total"
+      ],
+      "row": [
+        "Fresh yogurt · P-001",
+        "2",
+        "unit",
+        "SAR 5.00",
+        "SAR 10.00"
+      ]
+    },
+    "payment": {
+      "title": "Payment",
+      "facts": [
+        [
+          "Subtotal before tax",
+          "SAR 10.00"
+        ],
+        [
+          "Tax · 15%",
+          "SAR 1.50"
+        ],
+        [
+          "Customer total",
+          "SAR 11.50"
+        ],
+        [
+          "Cash tendered",
+          "SAR 20.00"
+        ],
+        [
+          "Change returned",
+          "SAR 8.50"
+        ],
+        [
+          "Cash retained",
+          "SAR 11.50"
+        ]
+      ]
+    },
+    "back": "Back",
+    "print": "Print receipt",
+    "printAgain": "Print another copy",
+    "links": {
+      "stock": "Stock movement",
+      "cash": "Register cash",
+      "activity": "Activity"
+    },
+    "toast": "Receipt sent to printer.",
+    "relatedTitle": "Related records"
+  },
+  "activity": {
+    "title": "Activity for S-023",
+    "crumbs": [
+      "Sales",
+      "Activity for S-023"
+    ],
+    "card": "Sale history",
+    "facts": [
+      [
+        "Sale",
+        "S-023 · Receipt R-023"
+      ],
+      [
+        "Employee",
+        "Mona Hassan Ali"
+      ],
+      [
+        "Location",
+        "Al Olaya · RG-001"
+      ],
+      [
+        "Payment posted",
+        "17 Oct 2026, 10:00 · SAR 11.50"
+      ],
+      [
+        "Stock posted",
+        "−2 units · YOG-1023 · Shelf A-01"
+      ],
+      [
+        "Tax basis saved",
+        "15% of SAR 10.00 · SAR 1.50"
+      ],
+      [
+        "Receipt retry",
+        "Print copy only; no new payment"
+      ],
+      [
+        "Historical values",
+        "Saved prices and quantities retained"
+      ]
+    ],
+    "back": "Back"
+  }
+}

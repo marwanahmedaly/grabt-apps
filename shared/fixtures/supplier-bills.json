@@ -1,0 +1,205 @@
+{
+  "branch": "Al Olaya · BR-001",
+  "crumb": "Al Olaya · RG-001",
+  "user": {
+    "name": "Rana Adel",
+    "who": "Accountant"
+  },
+  "_note": "Supplier bills and credits (flow 55, Finance). Designed from the plan's rules, not from Figma (no frames). Rules: ordered, received and billed quantities are kept apart; a bill that does not match is not payable until the difference is explained; a supplier credit is requested for the difference and the bill stays unpaid until the credit is approved. The figures add up: 9 cases received at SAR 30.00 is SAR 270.00; billed 10 cases is SAR 300.00; the difference is SAR 30.00.",
+  "screens": {
+    "list": {
+      "type": "list",
+      "title": "Supplier bills",
+      "sub": "Al Olaya branch · bills to match",
+      "head": [
+        "Bill",
+        "Supplier",
+        "Match",
+        "Billed",
+        "Action"
+      ],
+      "rows": [
+        {
+          "name": "SB-112",
+          "cells": [
+            "SB-112",
+            "Dairy supplier",
+            "Discrepancy",
+            "SAR 300.00",
+            "Review"
+          ],
+          "action": {
+            "label": "Review",
+            "route": "f55.bill-discrepancy"
+          }
+        },
+        {
+          "name": "SB-113",
+          "cells": [
+            "SB-113",
+            "Bakery supplier",
+            "Matched",
+            "SAR 180.00",
+            "Review"
+          ],
+          "action": {
+            "label": "Review",
+            "route": "f55.bill-matched"
+          }
+        }
+      ],
+      "toasts": {
+        "requested": "Credit requested. The bill stays unpaid until the credit is approved."
+      },
+      "sectionNav": "finance",
+      "sectionActive": "bills"
+    },
+    "discrepancy": {
+      "type": "detail",
+      "title": "Bill SB-112 · discrepancy",
+      "crumbs": [
+        {
+          "label": "Supplier bills",
+          "route": "f55.bills"
+        },
+        {
+          "label": "SB-112"
+        }
+      ],
+      "card": "Quantities",
+      "intro": "Ordered, received and billed quantities are different figures. A bill that does not match is not payable until it is explained.",
+      "facts": [
+        [
+          "Ordered",
+          "10 cases of 12 units"
+        ],
+        [
+          "Received",
+          "9 cases"
+        ],
+        [
+          "Billed",
+          "10 cases · SAR 300.00"
+        ],
+        [
+          "Unit cost",
+          "SAR 30.00 per case"
+        ],
+        [
+          "Matched amount",
+          "SAR 270.00 (9 cases)"
+        ],
+        [
+          "Difference",
+          "SAR 30.00 over-billed"
+        ]
+      ],
+      "toasts": {
+        "requested": "Credit requested. The bill stays unpaid until the credit is approved."
+      },
+      "primary": {
+        "label": "Request supplier credit",
+        "route": "f55.credit-form"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f55.bills"
+        }
+      ]
+    },
+    "matched": {
+      "type": "detail",
+      "title": "Bill SB-113 · matched",
+      "crumbs": [
+        {
+          "label": "Supplier bills",
+          "route": "f55.bills"
+        },
+        {
+          "label": "SB-113"
+        }
+      ],
+      "card": "Match",
+      "intro": "Ordered, received and billed quantities agree. The bill can go to payables.",
+      "facts": [
+        [
+          "Ordered",
+          "15 loaves"
+        ],
+        [
+          "Received",
+          "15 loaves"
+        ],
+        [
+          "Billed",
+          "SAR 180.00"
+        ],
+        [
+          "Difference",
+          "SAR 0.00"
+        ]
+      ],
+      "primary": {
+        "label": "Send to payables",
+        "route": "f56.due-bills"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f55.bills"
+        }
+      ]
+    },
+    "credit": {
+      "type": "form",
+      "title": "Request supplier credit",
+      "crumbs": [
+        {
+          "label": "Supplier bills",
+          "route": "f55.bills"
+        },
+        {
+          "label": "SB-112",
+          "route": "f55.bill-discrepancy"
+        },
+        {
+          "label": "Request credit"
+        }
+      ],
+      "card": "Credit for the difference",
+      "fields": [
+        {
+          "id": "amount",
+          "label": "Credit amount (SAR)",
+          "kind": "input",
+          "rule": "money",
+          "value": "30.00",
+          "max": 30,
+          "maxError": "The credit cannot be more than the difference of SAR 30.00."
+        },
+        {
+          "id": "reason",
+          "label": "Reason",
+          "kind": "input",
+          "rule": "required"
+        }
+      ],
+      "text": "The credit cannot be more than the difference of SAR 30.00. A credit is requested, not applied, until the supplier confirms it.",
+      "primary": {
+        "label": "Request credit",
+        "route": "f55.bill-discrepancy",
+        "needsValid": true,
+        "extraQuery": {
+          "toast": "requested"
+        }
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f55.bill-discrepancy"
+        }
+      ]
+    }
+  }
+}

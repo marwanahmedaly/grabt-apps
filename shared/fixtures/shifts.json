@@ -1,0 +1,75 @@
+{
+  "_note": "Shift scheduling (flow 48). No Figma frame: designed from the shared patterns (list, form, saving, toast, dialog). Each roster row has Edit, Remove and Request swap. Conflicts are checked against the roster: the same employee on the same day at the same start time; an edited shift is not checked against itself. Remove asks first. Publishing sends no input, so it goes straight to the published state.",
+  "user": "Manager",
+  "crumb": "All assigned locations",
+  "company": "Al Noor Markets",
+  "scope": "All assigned locations",
+  "title": "Team",
+  "week": "Week of 19 Oct 2026",
+  "add": "Add shift",
+  "edit": "Edit",
+  "remove": "Remove",
+  "publish": "Publish schedule",
+  "swap": "Request swap",
+  "rowFor": "for {employee}, {day}",
+  "shifts": [
+    {"id": "s1", "day": "Monday 19 Oct", "employee": "Youssef Samir", "role": "Warehouse receiver", "location": "Central warehouse", "time": "08:00", "end": "16:00", "status": "published"},
+    {"id": "s2", "day": "Tuesday 20 Oct", "employee": "Mona Hassan", "role": "Cashier", "location": "Al Olaya branch", "time": "10:00", "end": "18:00", "status": "draft"},
+    {"id": "s3", "day": "Tuesday 20 Oct", "employee": "Omar Khaled", "role": "Manager", "location": "Al Olaya branch", "time": "09:00", "end": "17:00", "status": "draft"}
+  ],
+  "statuses": {
+    "published": {"label": "Published", "tone": "success"},
+    "draft": {"label": "Draft", "tone": "warning"}
+  },
+  "emptyTitle": "No shifts this week.",
+  "emptyText": "Add a shift to start the schedule.",
+  "toasts": {
+    "added": "Shift added to the draft.",
+    "updated": "Shift updated.",
+    "removed": "Shift removed from the roster.",
+    "published": "Schedule published. Staff are notified.",
+    "swap": "Swap request sent to the manager."
+  },
+  "removeDialog": {
+    "title": "Remove this shift?",
+    "text": "{employee}, {day}, {time}–{end}. The roster no longer shows this shift.",
+    "confirm": "Remove shift",
+    "keep": "Keep shift"
+  },
+  "form": {
+    "title": "Add shift",
+    "editTitle": "Edit shift",
+    "crumbs": ["Shifts", "Add shift"],
+    "editCrumb": "Edit shift",
+    "employee": "Employee",
+    "day": "Day",
+    "start": "Start time (required)",
+    "end": "End time (required)",
+    "location": "Location",
+    "employees": ["Youssef Samir", "Mona Hassan", "Omar Khaled"],
+    "days": ["Monday 19 Oct", "Tuesday 20 Oct", "Wednesday 21 Oct"],
+    "locations": ["Central warehouse", "Al Olaya branch"],
+    "helper": "Use 24-hour time, for example 08:00.",
+    "endError": "The end time must be after the start time.",
+    "timeError": "Enter a time as HH:MM.",
+    "conflictTitle": "This employee already has a shift at this time.",
+    "conflictText": "Change the time or the employee. The draft keeps your entries.",
+    "needTimes": "Enter a start and end time, with the end after the start, to save.",
+    "conflictReason": "Change the time or the employee to save.",
+    "save": "Save shift",
+    "editSave": "Save changes",
+    "saving": "Saving…",
+    "cancel": "Cancel"
+  },
+  "swapForm": {
+    "title": "Request a swap",
+    "crumbs": ["Shifts", "Request a swap"],
+    "shift": "Shift to swap",
+    "reason": "Reason (required)",
+    "reasonHelp": "The manager sees this reason.",
+    "needReason": "Write a reason to send the request.",
+    "send": "Send swap request",
+    "sending": "Sending…",
+    "cancel": "Cancel"
+  }
+}

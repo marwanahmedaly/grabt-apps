@@ -1,0 +1,234 @@
+{
+  "branch": "Al Olaya · BR-001",
+  "crumb": "Al Olaya · RG-001",
+  "user": {
+    "name": "Rana Adel",
+    "who": "Accountant"
+  },
+  "_note": "Payables and payments (flow 56, Finance). Designed from the plan's rules, not from Figma (no frames). Rules: a bill is paid once: an active payment blocks a second one, and a failed payment is checked in the bank file before any retry (no automatic duplicate retry); the amount is more than zero and no more than the bill balance; bank details are shown to the accountant role only. A payment is paid only when it is confirmed.",
+  "screens": {
+    "due": {
+      "type": "list",
+      "title": "Payables",
+      "sub": "Al Olaya branch · bills due",
+      "head": [
+        "Bill",
+        "Supplier",
+        "Due",
+        "Balance",
+        "Action"
+      ],
+      "rows": [
+        {
+          "name": "SB-112",
+          "cells": [
+            "SB-112",
+            "Dairy supplier",
+            "12 Nov 2026",
+            "SAR 270.00",
+            "Schedule"
+          ],
+          "action": {
+            "label": "Schedule",
+            "route": "f56.schedule-form"
+          }
+        },
+        {
+          "name": "SB-113",
+          "cells": [
+            "SB-113",
+            "Bakery supplier",
+            "15 Nov 2026",
+            "SAR 180.00",
+            "Schedule"
+          ],
+          "action": {
+            "label": "Schedule",
+            "route": "f56.schedule-form"
+          }
+        }
+      ],
+      "toasts": {
+        "scheduled": "Payment scheduled. It is not paid until it is confirmed."
+      },
+      "sectionNav": "finance",
+      "sectionActive": "payables"
+    },
+    "schedule": {
+      "type": "form",
+      "title": "Schedule payment · SB-112",
+      "crumbs": [
+        {
+          "label": "Payables",
+          "route": "f56.due-bills"
+        },
+        {
+          "label": "SB-112"
+        }
+      ],
+      "card": "Payment",
+      "fields": [
+        {
+          "id": "amount",
+          "label": "Amount (SAR)",
+          "kind": "input",
+          "rule": "money",
+          "value": "270.00",
+          "max": 270,
+          "maxError": "The amount cannot be more than the balance of SAR 270.00."
+        },
+        {
+          "id": "method",
+          "label": "Method",
+          "kind": "input",
+          "rule": "required",
+          "value": "Bank transfer"
+        },
+        {
+          "id": "date",
+          "label": "Pay on",
+          "kind": "input",
+          "rule": "date",
+          "value": "12 Nov 2026",
+          "helper": "Type a date such as 12 Nov 2026."
+        }
+      ],
+      "text": "The amount cannot be more than the balance of SAR 270.00. One active payment is allowed per bill.",
+      "primary": {
+        "label": "Schedule payment",
+        "route": "f56.due-bills",
+        "needsValid": true,
+        "extraQuery": {
+          "toast": "scheduled"
+        }
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f56.due-bills"
+        }
+      ]
+    },
+    "scheduled": {
+      "type": "detail",
+      "title": "Payment scheduled · SB-112",
+      "crumbs": [
+        {
+          "label": "Payables",
+          "route": "f56.due-bills"
+        },
+        {
+          "label": "SB-112"
+        }
+      ],
+      "card": "Payment",
+      "intro": "Scheduled. Not paid until it is confirmed.",
+      "facts": [
+        [
+          "Amount",
+          "SAR 270.00"
+        ],
+        [
+          "Status",
+          "Scheduled, not paid"
+        ],
+        [
+          "Method",
+          "Bank transfer"
+        ],
+        [
+          "Duplicate check",
+          "One active payment for this bill"
+        ]
+      ],
+      "toasts": {
+        "scheduled": "Payment scheduled. It is not paid until it is confirmed."
+      },
+      "primary": {
+        "label": "Confirm payment",
+        "route": "f56.payment-confirmed"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f56.due-bills"
+        }
+      ]
+    },
+    "confirmed": {
+      "type": "detail",
+      "title": "Payment confirmed · SB-112",
+      "crumbs": [
+        {
+          "label": "Payables",
+          "route": "f56.due-bills"
+        },
+        {
+          "label": "SB-112"
+        }
+      ],
+      "card": "Payment",
+      "intro": "The bank confirmed the payment. The bill is paid.",
+      "facts": [
+        [
+          "Status",
+          "Paid · confirmed"
+        ],
+        [
+          "Bill balance",
+          "SAR 0.00"
+        ],
+        [
+          "Payment history",
+          "1 payment"
+        ]
+      ],
+      "secondary": [
+        {
+          "label": "Back to payables",
+          "route": "f56.due-bills"
+        }
+      ]
+    },
+    "failed": {
+      "type": "detail",
+      "title": "Payment not confirmed · SB-112",
+      "crumbs": [
+        {
+          "label": "Payables",
+          "route": "f56.due-bills"
+        },
+        {
+          "label": "SB-112"
+        }
+      ],
+      "card": "Payment",
+      "intro": "The bank did not confirm the payment.",
+      "banner": "Retry is not automatic. Check the bank file first, so the bill is not paid twice.",
+      "facts": [
+        [
+          "Status",
+          "Not confirmed"
+        ],
+        [
+          "Bill balance",
+          "SAR 270.00"
+        ],
+        [
+          "Active payments",
+          "0 after the check"
+        ]
+      ],
+      "primary": {
+        "label": "Check bank file",
+        "route": "f56.payment-scheduled"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f56.due-bills"
+        }
+      ]
+    }
+  }
+}

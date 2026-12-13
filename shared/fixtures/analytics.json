@@ -1,0 +1,126 @@
+{
+  "_note": "Analytics (flow 10). The empty state (f10.analytics-empty) copies Figma 45:170302; its copy is not changed. Closed-batch arithmetic: remaining units = starting units minus units sold; revenue = units sold times the price; cost of stock sold = units sold times the unit cost; gross profit = revenue minus cost. Rows are per closed batch and are summed for the cards and the reconciliation. The data is demo data (the shell says so). Money is in SAR. Copy marked (proposed) in reports/analytics/README.md is not from Figma or the flow spec.",
+  "title": "Analytics",
+  "asOf": "18 Oct 2026",
+  "periodLabel": "Period",
+  "branchLabel": "Branch",
+  "periods": [
+    {"value": "this-month", "label": "This month", "range": "1–18 Oct 2026"},
+    {"value": "last-month", "label": "Last month", "range": "1–30 Sep 2026"}
+  ],
+  "branches": [
+    {"value": "al-olaya", "label": "Al Olaya", "name": "Al Olaya branch"},
+    {"value": "north", "label": "North branch", "name": "North branch"}
+  ],
+  "subTemplate": "{branch} · {asOf}",
+  "snapshotTemplate": "{range} · Snapshot",
+  "empty": {
+    "title": "No completed batch outcomes",
+    "text": "Recorded sales and closing counts will appear after a batch is closed.",
+    "lastTitle": "No completed batch outcomes last month",
+    "lastText": "No batch was closed in September at this branch."
+  },
+  "emptyOther": {
+    "title": "No completed batch outcomes at this branch",
+    "text": "No batch was closed at this branch in this period."
+  },
+  "viewDiscounts": "View discounts",
+  "reportsButton": "Business reports",
+  "metrics": {
+    "completedBatches": "Completed batches",
+    "units": "Units sold",
+    "discountSales": "Discount sales",
+    "revenue": "Revenue",
+    "cost": "Cost of stock sold",
+    "profit": "Gross profit"
+  },
+  "outcomesTitle": "Closed batches",
+  "batchTable": {
+    "label": "Closed batches",
+    "batch": "Batch",
+    "sold": "Units sold",
+    "counted": "Counted",
+    "check": "Check against remaining",
+    "price": "Price",
+    "unitCost": "Unit cost",
+    "profit": "Gross profit per unit",
+    "match": "Matches remaining",
+    "short": "{n} short of remaining",
+    "over": "{n} over remaining",
+    "discountOff": "{discount}% off",
+    "gain": "gross profit",
+    "loss": "loss",
+    "closed": "Closed",
+    "fullPrice": "Full price"
+  },
+  "chart": {
+    "title": "Units sold by week",
+    "text": "Units sold, grouped by the week each batch closed. A batch counts in that week with all its units.",
+    "units": "{units} units",
+    "batchesOne": "1 batch",
+    "batchesMany": "{n} batches",
+    "noBatches": "No batch closed",
+    "ariaRow": "{week}: {units} units sold, {batches}"
+  },
+  "chartWeeks": {
+    "this-month": [
+      {"label": "1–4 Oct", "from": 1, "to": 4},
+      {"label": "5–11 Oct", "from": 5, "to": 11},
+      {"label": "12–18 Oct", "from": 12, "to": 18}
+    ],
+    "last-month": [
+      {"label": "1–7 Sep", "from": 1, "to": 7},
+      {"label": "8–14 Sep", "from": 8, "to": 14},
+      {"label": "15–21 Sep", "from": 15, "to": 21},
+      {"label": "22–30 Sep", "from": 22, "to": 30}
+    ]
+  },
+  "reconcile": {
+    "title": "Remaining units",
+    "text": "{start} starting units − {sold} recorded sales = {remaining} remaining units",
+    "sold": "Sold: {units} units ({pct}%)",
+    "left": "Remaining: {units} units ({pct}%)"
+  },
+  "measure": {
+    "title": "How these numbers are measured",
+    "rows": [
+      {"term": "Scope", "text": "Only closed batches are counted."},
+      {"term": "Units sold", "text": "Units recorded as sold from the batch in the period."},
+      {"term": "Remaining units", "text": "Starting units minus units sold. The counted units at closing should match it; a difference is shown for each batch."},
+      {"term": "Revenue", "text": "Units sold times the selling price."},
+      {"term": "Cost of stock sold", "text": "Units sold times the unit cost."},
+      {"term": "Gross profit", "text": "Revenue minus cost of stock sold. A negative figure is a loss."},
+      {"term": "Completed batches", "text": "The number of batches closed in the period."},
+      {"term": "Discount sales", "text": "Revenue from units sold at a discount preset (10%, 20%, 30% or custom). A batch sold at full price has none."},
+      {"term": "Units sold by week", "text": "Each batch counts in the week it closed, with all its units."}
+    ]
+  },
+  "loading": "Loading analytics",
+  "error": {
+    "title": "Could not load analytics.",
+    "text": "Try again.",
+    "retry": "Retry",
+    "stale": "Could not load analytics. The figures below were loaded earlier."
+  },
+  "denied": {
+    "title": "Analytics is not available for your role",
+    "text": "Ask an owner or manager for analytics access."
+  },
+  "longProduct": "Fresh full-fat yogurt with honey and nuts, family pack 1 kg",
+  "scopes": {
+    "this-month": {
+      "al-olaya": [
+        {"product": "Fresh yogurt", "code": "YOG-018", "start": 40, "sold": 14, "price": 4.5, "cost": 2.5, "discount": 10, "counted": 26, "closedDay": 3, "closed": "3 Oct"},
+        {"product": "Whole milk 1 L", "code": "MLK-004", "start": 60, "sold": 33, "price": 6, "cost": 4.2, "discount": 20, "counted": 25, "closedDay": 9, "closed": "9 Oct"},
+        {"product": "Sourdough loaf", "code": "BRD-021", "start": 24, "sold": 18, "price": 9, "cost": 5.4, "discount": 0, "counted": 6, "closedDay": 14, "closed": "14 Oct"},
+        {"product": "Cheddar block 350 g", "code": "CHE-007", "start": 30, "sold": 12, "price": 9.5, "cost": 13.5, "discount": 30, "counted": 19, "closedDay": 16, "closed": "16 Oct"}
+      ],
+      "north": []
+    },
+    "last-month": {
+      "al-olaya": [],
+      "north": []
+    }
+  },
+  "user": "Manager"
+}

@@ -1,0 +1,1143 @@
+{
+  "_note": "Checkout split payment, part B (flow 44): the cashier's My account and Assigned stock views during a split payment, read as text from 54 Figma frames (388:529794 to 388:542885). Covers the allocation, card result, cash draft (10.00, 20.00, 5.00, 0.00, not entered, 'abc'), reconciliation, paid and closed-register states. Rules kept: customer total SAR 11.50 = subtotal 10.00 + tax 1.50; card 5.75 + cash remainder 5.75 = 11.50; stock adds up (24 = 2 reserved + 22 available; after the sale 22 = 0 + 22, branch 58 to 56 with 2 issued). Differences: 'cups' written as 'units'; shell dropped; the frames have no card title, so the card repeats the page title; stock frames have no 'My register' crumb; part A's intro line is not in these frames and is not copied; Back is the only button and the primary, routed to f44.checkout-two as in part A because the frames name no Back target; 'abc' copied as shown; no sale table or second case row in these frames.",
+  "branch": "Al Olaya · BR-001",
+  "crumb": "Al Olaya · RG-001",
+  "user": {
+    "name": "Mona Hassan Ali",
+    "who": "Cashier"
+  },
+  "screens": {
+    "spbProfileExcessTender": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Split status",
+          "Allocation needs correction"
+        ],
+        [
+          "Card portion",
+          "Not confirmed"
+        ],
+        [
+          "Cash draft (SAR)",
+          "20.00 · Not collected"
+        ],
+        [
+          "Other employees / costs",
+          "Not available"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.checkout-two"
+      }
+    },
+    "spbProfileAllocationShort": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Split status",
+          "Allocate card and cash"
+        ],
+        [
+          "Card portion",
+          "Not confirmed"
+        ],
+        [
+          "Cash draft (SAR)",
+          "10.00 · Not collected"
+        ],
+        [
+          "Other employees / costs",
+          "Not available"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.checkout-two"
+      }
+    },
+    "spbProfileCardPendingShort": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Split status",
+          "Waiting for card result"
+        ],
+        [
+          "Card portion",
+          "Not confirmed"
+        ],
+        [
+          "Cash draft (SAR)",
+          "10.00 · Not collected"
+        ],
+        [
+          "Other employees / costs",
+          "Not available"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.checkout-two"
+      }
+    },
+    "spbProfileCardUnknownShort": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Split status",
+          "Card result unknown"
+        ],
+        [
+          "Card portion",
+          "Not confirmed"
+        ],
+        [
+          "Cash draft (SAR)",
+          "10.00 · Not collected"
+        ],
+        [
+          "Other employees / costs",
+          "Not available"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.checkout-two"
+      }
+    },
+    "spbProfileCardNochargeShort": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Split status",
+          "Card declined; no charge"
+        ],
+        [
+          "Card portion",
+          "Not confirmed"
+        ],
+        [
+          "Cash draft (SAR)",
+          "10.00 · Not collected"
+        ],
+        [
+          "Other employees / costs",
+          "Not available"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.checkout-two"
+      }
+    },
+    "spbProfileExcessShort": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Split status",
+          "Allocation needs correction"
+        ],
+        [
+          "Card portion",
+          "Not confirmed"
+        ],
+        [
+          "Cash draft (SAR)",
+          "10.00 · Not collected"
+        ],
+        [
+          "Other employees / costs",
+          "Not available"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.checkout-two"
+      }
+    },
+    "spbProfileRequired": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Split status",
+          "Allocation needs correction"
+        ],
+        [
+          "Card portion",
+          "Not confirmed"
+        ],
+        [
+          "Cash draft (SAR)",
+          "Not entered"
+        ],
+        [
+          "Other employees / costs",
+          "Not available"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.checkout-two"
+      }
+    },
+    "spbProfileCashEmpty": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Split status",
+          "Card paid; cash remaining"
+        ],
+        [
+          "Card portion",
+          "SAR 5.75 confirmed"
+        ],
+        [
+          "Cash draft (SAR)",
+          "Not entered"
+        ],
+        [
+          "Other employees / costs",
+          "Not available"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.checkout-two"
+      }
+    },
+    "spbProfileCash10": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Split status",
+          "Card paid; cash remaining"
+        ],
+        [
+          "Card portion",
+          "SAR 5.75 confirmed"
+        ],
+        [
+          "Cash draft (SAR)",
+          "10.00 · Not collected"
+        ],
+        [
+          "Other employees / costs",
+          "Not available"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.checkout-two"
+      }
+    },
+    "spbProfileCash20": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Split status",
+          "Card paid; cash remaining"
+        ],
+        [
+          "Card portion",
+          "SAR 5.75 confirmed"
+        ],
+        [
+          "Cash draft (SAR)",
+          "20.00 · Not collected"
+        ],
+        [
+          "Other employees / costs",
+          "Not available"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.checkout-two"
+      }
+    },
+    "spbProfileCashZero": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Split status",
+          "Card paid; cash remaining"
+        ],
+        [
+          "Card portion",
+          "SAR 5.75 confirmed"
+        ],
+        [
+          "Cash draft (SAR)",
+          "0.00 · Not collected"
+        ],
+        [
+          "Other employees / costs",
+          "Not available"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.checkout-two"
+      }
+    },
+    "spbProfileCashShort": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Split status",
+          "Card paid; cash remaining"
+        ],
+        [
+          "Card portion",
+          "SAR 5.75 confirmed"
+        ],
+        [
+          "Cash draft (SAR)",
+          "5.00 · Not collected"
+        ],
+        [
+          "Other employees / costs",
+          "Not available"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.checkout-two"
+      }
+    },
+    "spbProfileCashInvalid": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Split status",
+          "Card paid; cash remaining"
+        ],
+        [
+          "Card portion",
+          "SAR 5.75 confirmed"
+        ],
+        [
+          "Cash draft (SAR)",
+          "abc · Not collected"
+        ],
+        [
+          "Other employees / costs",
+          "Not available"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.checkout-two"
+      }
+    },
+    "spbProfileCardReview": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Split status",
+          "Payment review requested"
+        ],
+        [
+          "Card portion",
+          "Not confirmed"
+        ],
+        [
+          "Cash draft (SAR)",
+          "Not entered"
+        ],
+        [
+          "Other employees / costs",
+          "Not available"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.checkout-two"
+      }
+    },
+    "spbProfileCardUnposted": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Split status",
+          "Card paid; record needs checking"
+        ],
+        [
+          "Card portion",
+          "SAR 5.75 confirmed"
+        ],
+        [
+          "Cash draft (SAR)",
+          "Not entered"
+        ],
+        [
+          "Other employees / costs",
+          "Not available"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.checkout-two"
+      }
+    },
+    "spbProfileCashUnknown": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Split status",
+          "Cash confirmation unknown"
+        ],
+        [
+          "Card portion",
+          "SAR 5.75 confirmed"
+        ],
+        [
+          "Cash draft (SAR)",
+          "See the existing collection record"
+        ],
+        [
+          "Other employees / costs",
+          "Not available"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.checkout-two"
+      }
+    },
+    "spbProfileSaleUnposted": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Split status",
+          "Paid; sale needs checking"
+        ],
+        [
+          "Card portion",
+          "SAR 5.75 confirmed"
+        ],
+        [
+          "Cash draft (SAR)",
+          "See the existing collection record"
+        ],
+        [
+          "Other employees / costs",
+          "Not available"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.checkout-two"
+      }
+    },
+    "spbProfilePaid": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Split status",
+          "Fully paid"
+        ],
+        [
+          "Card portion",
+          "SAR 5.75 confirmed"
+        ],
+        [
+          "Cash draft (SAR)",
+          "See the existing collection record"
+        ],
+        [
+          "Other employees / costs",
+          "Not available"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.checkout-two"
+      }
+    },
+    "spbProfilePaidClosed": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role",
+          "Cashier"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024 · Closed"
+        ],
+        [
+          "Split status",
+          "Session closed"
+        ],
+        [
+          "Card portion",
+          "SAR 5.75 confirmed"
+        ],
+        [
+          "Cash draft (SAR)",
+          "See the existing collection record"
+        ],
+        [
+          "Other employees / costs",
+          "Not available"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.checkout-two"
+      }
+    },
+    "spbStockFree": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [
+        {
+          "label": "Assigned stock"
+        }
+      ],
+      "card": "Assigned stock",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026 · Shelf A-01"
+        ],
+        [
+          "Physical shelf quantity",
+          "24 units"
+        ],
+        [
+          "Reserved for this sale",
+          "0 units"
+        ],
+        [
+          "Available shelf quantity",
+          "24 units"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Branch physical stock",
+          "58 units"
+        ],
+        [
+          "Posting",
+          "No stock issue"
+        ],
+        [
+          "Inventory authority",
+          "BR-001 view only; no general move, count or release"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.checkout-two"
+      }
+    },
+    "spbStockReserved": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [
+        {
+          "label": "Assigned stock"
+        }
+      ],
+      "card": "Assigned stock",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026 · Shelf A-01"
+        ],
+        [
+          "Physical shelf quantity",
+          "24 units"
+        ],
+        [
+          "Reserved for this sale",
+          "2 units · RES-SP023"
+        ],
+        [
+          "Available shelf quantity",
+          "22 units"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Branch physical stock",
+          "58 units"
+        ],
+        [
+          "Posting",
+          "No stock issue"
+        ],
+        [
+          "Inventory authority",
+          "BR-001 view only; no general move, count or release"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.checkout-two"
+      }
+    },
+    "spbStockPaid": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [
+        {
+          "label": "Assigned stock"
+        }
+      ],
+      "card": "Assigned stock",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026 · Shelf A-01"
+        ],
+        [
+          "Physical shelf quantity",
+          "22 units"
+        ],
+        [
+          "Reserved for this sale",
+          "0 units"
+        ],
+        [
+          "Available shelf quantity",
+          "22 units"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Branch physical stock",
+          "56 units"
+        ],
+        [
+          "Posting",
+          "STK-SP023 · 2 issued; reservation released"
+        ],
+        [
+          "Inventory authority",
+          "BR-001 view only; no general move, count or release"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.checkout-two"
+      }
+    }
+  }
+}

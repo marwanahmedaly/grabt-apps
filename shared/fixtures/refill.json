@@ -1,0 +1,350 @@
+{
+  "_note": "Shelf replenishment (flow 37, Figma 296:598598 to 296:602213 at 1440). Stock is counted in units (the frames say cups). Business rules: only eligible backroom stock refills a shelf (held and expired units are never picked); the refill quantity is whole units, above zero, at most the backroom stock and at most the free places of the shelf; the source and the shelf are scanned and the shelf scan must match the selected shelf; a refill is posted once it is confirmed. Placeholders in braces are filled by refill.js.",
+  "company": "Al Noor Markets",
+  "scope": "Al Olaya branch",
+  "crumb": "Al Olaya branch",
+  "user": "Manager",
+  "task": "REF-024",
+  "product": "Fresh yogurt",
+  "productCode": "P-001",
+  "lot": "YOG-1023",
+  "expiry": "23 Oct 2026",
+  "backroom": 58,
+  "shelfCapacity": 24,
+  "shelfName": "Shelf A-01 · BR-001/floor/A/01",
+  "shelfTitle": "Shelf A-01",
+  "shelfCode": "BR-001/floor/A/01",
+  "sourceName": "Al Olaya backroom · BR-001/backroom",
+  "sourceCode": "BR-001/backroom",
+  "branchTotal": 58,
+  "home": {
+    "title": "Shelf refill",
+    "card": {
+      "name": "REF-024 · Shelf A-01",
+      "meta": "Al Olaya · Aisle A",
+      "summary": "Shelf empty · 24 places free · Backroom 58 units",
+      "action": "Review task"
+    },
+    "table": {
+      "heads": [
+        "Task",
+        "Shelf",
+        "Needs",
+        "Backroom stock",
+        "Status",
+        "Action"
+      ],
+      "options": [
+        {
+          "value": "open",
+          "label": "Open"
+        },
+        {
+          "value": "done",
+          "label": "Done"
+        },
+        {
+          "value": "all",
+          "label": "All"
+        }
+      ],
+      "empty": {
+        "title": "No refill tasks",
+        "text": "Shelves that need stock appear here."
+      },
+      "rows": [
+        {
+          "status": "open",
+          "task": "REF-024",
+          "sub": "Fresh yogurt",
+          "shelf": "Shelf A-01",
+          "shelfSub": "Al Olaya · Aisle A",
+          "needs": "24 places free",
+          "stock": "58 units",
+          "chip": [
+            "warning",
+            "Open"
+          ],
+          "action": "Review task",
+          "aisle": "Aisle A"
+        },
+        {
+          "status": "done",
+          "task": "REF-023",
+          "sub": "Fresh milk",
+          "shelf": "Shelf B-02",
+          "shelfSub": "Al Olaya · Aisle B",
+          "needs": "Refilled",
+          "stock": "0 units",
+          "chip": [
+            "success",
+            "Done"
+          ],
+          "note": "Refilled on 17 Oct",
+          "aisle": "Aisle B",
+          "rec": {
+            "task": "REF-023",
+            "shelf": "Shelf B-02",
+            "product": "Fresh milk",
+            "qty": "24 units",
+            "when": "17 Oct 2026"
+          }
+        },
+        {
+          "status": "done",
+          "task": "REF-022",
+          "sub": "Bananas",
+          "shelf": "Shelf A-02",
+          "shelfSub": "Al Olaya · Aisle A",
+          "needs": "Refilled",
+          "stock": "0 units",
+          "chip": [
+            "success",
+            "Done"
+          ],
+          "note": "Refilled on 15 Oct",
+          "aisle": "Aisle A",
+          "rec": {
+            "task": "REF-022",
+            "shelf": "Shelf A-02",
+            "product": "Bananas",
+            "qty": "24 units",
+            "when": "15 Oct 2026"
+          }
+        }
+      ],
+      "filters": [
+        {
+          "id": "aisle",
+          "label": "Aisle",
+          "param": "aisle",
+          "field": "aisle",
+          "options": [
+            [
+              "all",
+              "All aisles"
+            ],
+            [
+              "Aisle A",
+              "Aisle A"
+            ],
+            [
+              "Aisle B",
+              "Aisle B"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "detail": {
+    "title": "REF-024 · Refill shelf A-01",
+    "crumbs": [
+      "Shelf refill",
+      "REF-024 · Refill shelf A-01"
+    ],
+    "card": "Shelf refill",
+    "facts": [
+      [
+        "Product / batch",
+        "Fresh yogurt · YOG-1023"
+      ],
+      [
+        "Backroom available",
+        "58 units"
+      ],
+      [
+        "Shelf on hand",
+        "0 units"
+      ],
+      [
+        "Shelf capacity",
+        "24 units"
+      ],
+      [
+        "Minimum level",
+        "8 units"
+      ],
+      [
+        "Refill quantity",
+        "24 units"
+      ],
+      [
+        "Pick priority",
+        "Earliest eligible expiry first; held and expired excluded"
+      ],
+      [
+        "Expiry",
+        "23 Oct 2026"
+      ]
+    ],
+    "back": "Back to refill tasks",
+    "primary": "Prepare refill"
+  },
+  "form": {
+    "card": "Movement details",
+    "title": "Refill shelf",
+    "crumbs": [
+      "Shelf refill",
+      "Refill shelf"
+    ],
+    "task": "Task",
+    "productLot": "Product / batch",
+    "source": "Source location",
+    "destination": "Destination location",
+    "qty": "Quantity (units)",
+    "scanSource": "Scanned source code",
+    "scanDest": "Scanned destination code",
+    "expiry": "Expiry",
+    "sourceHelp": "Verify the backroom source first.",
+    "destHelp": "Scan the selected shelf before continuing.",
+    "excess": "Only {backroom} backroom units are available; shelf capacity is {capacity}.",
+    "notWhole": "Enter a positive whole number of units.",
+    "capacity": "{shelf} has only {free} free places.",
+    "wrongScan": "Scan selected {shelf}, not another shelf.",
+    "errorBanner": "Refill was not posted. Quantity and location scans are retained.",
+    "cancel": "Cancel",
+    "review": "Review refill",
+    "retry": "Retry review"
+  },
+  "review": {
+    "title": "Review shelf refill",
+    "crumbs": [
+      "Shelf refill",
+      "Review shelf refill"
+    ],
+    "card": "Movement to post",
+    "facts": [
+      [
+        "Task",
+        "REF-024"
+      ],
+      [
+        "Product / batch",
+        "Fresh yogurt · YOG-1023"
+      ],
+      [
+        "Move from / to",
+        "Backroom → Shelf A-01"
+      ],
+      [
+        "Refill quantity",
+        "{qty} units"
+      ],
+      [
+        "Backroom after refill",
+        "{backAfter} units"
+      ],
+      [
+        "Shelf after refill / capacity",
+        "{qty} / 24 units"
+      ],
+      [
+        "Branch total",
+        "{total} units"
+      ],
+      [
+        "Expiry",
+        "23 Oct 2026"
+      ]
+    ],
+    "back": "Back to refill draft",
+    "primary": "Confirm refill",
+    "saving": "Refilling…"
+  },
+  "saved": {
+    "title": "Shelf refill",
+    "crumbs": [
+      "Shelf refill",
+      "Shelf refill"
+    ],
+    "card": {
+      "name": "REF-024",
+      "meta": "Completed · Shelf {qty} / capacity 24",
+      "summary": "Backroom {backAfter} · Branch total {total}",
+      "action": "View details"
+    },
+    "toast": "{qty} units placed on shelf A-01"
+  },
+  "record": {
+    "title": "REF-024 · Complete",
+    "crumbs": [
+      "Shelf refill",
+      "REF-024 · Complete"
+    ],
+    "card": "Posted refill movement",
+    "facts": [
+      [
+        "Task",
+        "REF-024"
+      ],
+      [
+        "Product / batch",
+        "Fresh yogurt · YOG-1023"
+      ],
+      [
+        "Move from / to",
+        "Backroom → Shelf A-01"
+      ],
+      [
+        "Refill quantity",
+        "{qty} units"
+      ],
+      [
+        "Backroom after refill",
+        "{backAfter} units"
+      ],
+      [
+        "Shelf after refill / capacity",
+        "{qty} / 24 units"
+      ],
+      [
+        "Branch total",
+        "{total} units"
+      ],
+      [
+        "Expiry",
+        "23 Oct 2026"
+      ]
+    ],
+    "back": "Back to refill tasks"
+  },
+  "unavailable": {
+    "title": "No eligible stock for refill",
+    "crumbs": [
+      "Shelf refill",
+      "No eligible stock for refill"
+    ],
+    "card": "Shelf refill",
+    "facts": [
+      [
+        "Task",
+        "Alternative empty-stock example"
+      ],
+      [
+        "Eligible backroom stock",
+        "0 units"
+      ],
+      [
+        "Shelf stock",
+        "0 units"
+      ],
+      [
+        "Required quantity",
+        "24 units"
+      ],
+      [
+        "Next action",
+        "Request eligible stock; do not pick held or expired units"
+      ]
+    ],
+    "back": "Back to refill tasks",
+    "primary": "View transfer requests"
+  },
+  "discard": {
+    "title": "Discard changes?",
+    "text": "Only the unsaved changes will be discarded. Posted stock movements remain recorded.",
+    "keep": "Keep editing",
+    "discard": "Discard changes"
+  }
+}

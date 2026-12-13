@@ -1,0 +1,268 @@
+{
+  "_note": "Register sessions (flow 46, Sales). Copied from Figma 345:850071 to 346:863719 at 1440 for opening_ready, opening_empty, opening_invalid, opening_review, mona_closed, closing_ready, closing_mismatch and closing_payment_guard; the other states are designed from the same components. Money is in SAR. The expected closing cash is the opening float plus the cash sales (SAR 100.00 + SAR 11.50 = SAR 111.50). A count that differs from the expected cash needs a recount, then a cash difference request (flow 47). A session cannot close while a payment is unresolved. Frames show 'cups' for stock; the page counts units.",
+  "company": "Al Noor Markets",
+  "branch": "Al Olaya · BR-001",
+  "branchShort": "Al Olaya branch",
+  "register": "Front counter 01 · RG-001",
+  "session": "SES-024",
+  "crumb": "Al Olaya · RG-001",
+  "user": {
+    "name": "Mona Hassan Ali",
+    "who": "Cashier"
+  },
+  "expectedCash": "111.50",
+  "openingFloat": "100.00",
+  "opening": {
+    "title": "Open register",
+    "crumbs": [
+      "Register session",
+      "Open register"
+    ],
+    "card": "Count the opening cash",
+    "field": "Opening cash (SAR)",
+    "facts": [
+      [
+        "Branch",
+        "Al Olaya · BR-001"
+      ],
+      [
+        "Register",
+        "Front counter 01 · RG-001"
+      ],
+      [
+        "Cashier",
+        "Mona Hassan Ali"
+      ]
+    ],
+    "cancel": "Cancel",
+    "review": "Review opening",
+    "invalid": "Enter zero or a positive amount with up to two decimals.",
+    "error": "Opening could not be saved. No session was opened. Your counted cash is retained."
+  },
+  "openingReview": {
+    "title": "Review opening cash",
+    "crumbs": [
+      "Register session",
+      "Review opening cash"
+    ],
+    "card": "Review opening cash",
+    "facts": [
+      [
+        "Branch",
+        "Al Olaya · BR-001"
+      ],
+      [
+        "Register",
+        "Front counter 01 · RG-001"
+      ],
+      [
+        "Counted opening cash",
+        "SAR 100.00"
+      ],
+      [
+        "Sales revenue",
+        "SAR 0.00"
+      ],
+      [
+        "Stock movement",
+        "None"
+      ],
+      [
+        "Attendance record",
+        "Not created"
+      ]
+    ],
+    "back": "Back",
+    "primary": "Open register"
+  },
+  "opened": {
+    "title": "Register open",
+    "crumbs": [
+      "Register session",
+      "Register open"
+    ],
+    "card": "Session open",
+    "facts": [
+      [
+        "Register",
+        "Front counter 01 · RG-001"
+      ],
+      [
+        "Session",
+        "SES-024"
+      ],
+      [
+        "Opening float",
+        "SAR 100.00"
+      ],
+      [
+        "Status",
+        "Open"
+      ]
+    ],
+    "primary": "Count closing cash",
+    "toast": "Register opened."
+  },
+  "discardOpen": {
+    "title": "Discard changes?",
+    "text": "Your unconfirmed opening cash will be discarded. No register session has been opened.",
+    "keep": "Keep editing",
+    "discard": "Discard changes"
+  },
+  "closing": {
+    "title": "Count closing cash",
+    "crumbs": [
+      "My register",
+      "Count closing cash"
+    ],
+    "card": "Count the cash in the drawer",
+    "field": "Counted cash (SAR)",
+    "facts": [
+      [
+        "Register",
+        "RG-001 · SES-024"
+      ],
+      [
+        "Cashier",
+        "Mona Hassan Ali"
+      ]
+    ],
+    "cancel": "Cancel",
+    "review": "Review closing",
+    "recount": "Recount cash",
+    "difference": "Review cash difference",
+    "mismatch": "Counted SAR {counted} differs from expected SAR {expected} by −SAR {diff}. Recount before submitting a cash difference for review.",
+    "invalid": "Enter zero or a positive amount with up to two decimals.",
+    "empty": "Enter the counted cash to continue.",
+    "error": "Closing could not be saved. The session remains open and your counted cash is retained."
+  },
+  "closingReview": {
+    "title": "Review register closing",
+    "crumbs": [
+      "My register",
+      "Review closing"
+    ],
+    "card": "Close SES-024",
+    "facts": [
+      [
+        "Register",
+        "RG-001 · Al Olaya"
+      ],
+      [
+        "Opening float",
+        "SAR 100.00"
+      ],
+      [
+        "Net cash sales",
+        "SAR 11.50"
+      ],
+      [
+        "Other cash movements",
+        "SAR 0.00"
+      ],
+      [
+        "Expected cash",
+        "SAR 111.50"
+      ],
+      [
+        "Counted cash",
+        "SAR 111.50"
+      ],
+      [
+        "Difference",
+        "SAR 0.00"
+      ]
+    ],
+    "back": "Back",
+    "primary": "Close register",
+    "saving": "Closing…"
+  },
+  "discardClose": {
+    "title": "Discard changes?",
+    "text": "The closing count will be discarded. The session remains open.",
+    "keep": "Keep editing",
+    "discard": "Discard changes"
+  },
+  "closed": {
+    "title": "Register session closed",
+    "crumbs": [
+      "My register",
+      "Session closed"
+    ],
+    "card": "Session closed",
+    "facts": [
+      [
+        "Branch",
+        "Al Olaya · BR-001"
+      ],
+      [
+        "Register",
+        "Front counter 01 · RG-001"
+      ],
+      [
+        "Session",
+        "SES-024"
+      ],
+      [
+        "Status",
+        "Closed"
+      ],
+      [
+        "Opening float",
+        "SAR 100.00"
+      ],
+      [
+        "Cash balance",
+        "SAR 111.50 counted"
+      ],
+      [
+        "Stock and sales",
+        "No change from register closure"
+      ]
+    ],
+    "back": "Back",
+    "toast": "Register session closed."
+  },
+  "guard": {
+    "title": "Payment must be checked first",
+    "crumbs": [
+      "My register",
+      "Register closing blocked"
+    ],
+    "card": "Register closing blocked",
+    "intro": "Review this record and its current status.",
+    "facts": [
+      [
+        "Register",
+        "RG-001 · SES-024"
+      ],
+      [
+        "Unresolved payment reference",
+        "CARD-023"
+      ],
+      [
+        "Payment result",
+        "Unknown"
+      ],
+      [
+        "Reserved stock",
+        "RES-S023 · 2 units; no final issue"
+      ],
+      [
+        "Cash drawer",
+        "SAR 100.00 · No cash collected"
+      ],
+      [
+        "Required action",
+        "Check this payment before closing"
+      ]
+    ],
+    "back": "Back",
+    "primary": "Check payment",
+    "reason": "The payment check is not built yet."
+  },
+  "home": {
+    "title": "Register session",
+    "cashierTitle": "My register"
+  }
+}

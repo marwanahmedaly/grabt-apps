@@ -1,0 +1,32 @@
+{
+  "_note": "Shift handovers (flow 51). No Figma frame: designed from the shared patterns. A handover is signed with a note for the next shift; signing saves and returns to the list with a toast. 24 Nov 2026 (UX audit): the next shift acknowledges a handover (who and when are kept with it), and the page links to the open tasks.",
+  "user": "Manager",
+  "branchName": "Al Olaya branch",
+  "crumbs": [{"label": "Dashboard"}, {"label": "Handovers"}],
+  "title": "Shift handovers",
+  "sub": "Al Olaya branch · 18 Oct 2026",
+  "handovers": [
+    {"id": "h1", "date": "17 Oct 2026", "shift": "Evening", "by": "Omar Khaled", "note": "Chiller door closed late; yogurt shelf restocked.", "ack": null},
+    {"id": "h0", "date": "17 Oct 2026", "shift": "Morning", "by": "Sara Ali", "note": "Bread delivery checked; two trays set aside.", "ack": "Omar Khaled · 17 Oct 2026, 14:05"}
+  ],
+  "ackNow": "Manager · 18 Oct 2026, 09:10",
+  "notAcked": "Not yet acknowledged by the next shift",
+  "ackedBy": "Acknowledged by",
+  "acknowledge": "Acknowledge",
+  "openTasks": "See today's tasks",
+  "shiftLabel": "Shift",
+  "shifts": [
+    {"value": "morning", "label": "Morning"},
+    {"value": "evening", "label": "Evening"}
+  ],
+  "noteLabel": "Note for the next shift (required)",
+  "noteHelp": "Say what the next shift must check. It is kept with the handover.",
+  "add": "New handover",
+  "sign": "Sign handover",
+  "signing": "Signing…",
+  "cancel": "Cancel",
+  "empty": {"title": "No handovers yet", "text": "Sign a handover at the end of each shift."},
+  "formTitle": "New handover",
+  "toast": "Handover signed. The next shift can read it.",
+  "ackToast": "Handover acknowledged."
+}

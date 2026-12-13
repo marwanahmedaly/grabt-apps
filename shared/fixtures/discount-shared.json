@@ -1,0 +1,830 @@
+{
+  "_note": "Discount copy and batch data shared by the request (flow 5), the manager approval (flow 6), the Discounts list (flow 8), the return form (flow 7) and the marketplace listing (flow 64). Each batch has its own record; a screen that names no batch shows defaultBatch. Prices: original minus the percentage; gross profit = price minus unit cost. YOG-018 is from Figma 43:144682 and 50:181097. BAN-009, its cost, its request code and its original price are example data for the prototype. The marketplace listing details (the pickup windows, the description limit, an example listing for each batch and the placeholder picture) are example data too. The shop listings MLK-021, EGG-012, APL-004, ORA-007, LAB-005, CHE-002 and GRA-011 are example data for the prototype, as BAN-009 is. The four batches PAS-016 (Supermarket), CHO-013 (Sweets), BRD-006 (Bakery) and ICE-003 (Ice cream) are also example data: their products, costs, units and expiry dates are made up for the prototype, and each expiry date is after the prototype date, 18 Oct 2026.",
+  "defaultBatch": "YOG-018",
+  "batches": {
+    "YOG-018": {
+      "product": "Fresh yogurt",
+      "code": "YOG-018",
+      "units": 40,
+      "original": 5,
+      "cost": 2.5,
+      "expires": "21 Oct",
+      "status": "Expiring soon",
+      "requestCode": "REQ-018",
+      "batchDates": "YOG-018 · Starts on approval · Ends 21 Oct",
+      "reason": "Reason: Near expiry · 3 days remaining",
+      "listingExample": {
+        "description": "Plain strained yogurt in 500 g tubs. Best used within three days.",
+        "pickup": "morning",
+        "qty": 20
+      }
+    },
+    "BAN-009": {
+      "product": "Bananas",
+      "code": "BAN-009",
+      "units": 50,
+      "original": 6,
+      "cost": 3.5,
+      "expires": "20 Oct",
+      "status": "Expiring soon",
+      "requestCode": "REQ-019",
+      "batchDates": "BAN-009 · Starts on approval · Ends 20 Oct",
+      "reason": "Reason: Near expiry · 2 days remaining",
+      "listingExample": {
+        "description": "Ripe bananas in a bag. Best used within two days.",
+        "pickup": "afternoon",
+        "qty": 30
+      }
+    },
+    "MLK-021": {
+      "product": "Full-fat milk",
+      "code": "MLK-021",
+      "units": 30,
+      "original": 4,
+      "cost": 2.4,
+      "expires": "24 Oct",
+      "status": "Approved",
+      "requestCode": "REQ-021",
+      "batchDates": "MLK-021 · Starts on approval · Ends 24 Oct",
+      "reason": "Reason: Example listing for the prototype",
+      "listingExample": {
+        "description": "Full-fat milk in a 1 litre carton. Keep chilled.",
+        "pickup": "morning",
+        "qty": 12
+      }
+    },
+    "EGG-012": {
+      "product": "Free-range eggs",
+      "code": "EGG-012",
+      "units": 25,
+      "original": 12,
+      "cost": 8.5,
+      "expires": "26 Oct",
+      "status": "Approved",
+      "requestCode": "REQ-022",
+      "batchDates": "EGG-012 · Starts on approval · Ends 26 Oct",
+      "reason": "Reason: Example listing for the prototype",
+      "listingExample": {
+        "description": "A tray of 12 free-range eggs. Keep chilled.",
+        "pickup": "midday",
+        "qty": 10
+      }
+    },
+    "APL-004": {
+      "product": "Apples",
+      "code": "APL-004",
+      "units": 40,
+      "original": 5,
+      "cost": 2.6,
+      "expires": "29 Oct",
+      "status": "Approved",
+      "requestCode": "REQ-023",
+      "batchDates": "APL-004 · Starts on approval · Ends 29 Oct",
+      "reason": "Reason: Example listing for the prototype",
+      "listingExample": {
+        "description": "Red apples, sold in a 1 kg bag.",
+        "pickup": "midday",
+        "qty": 18
+      }
+    },
+    "ORA-007": {
+      "product": "Oranges",
+      "code": "ORA-007",
+      "units": 35,
+      "original": 4,
+      "cost": 2.1,
+      "expires": "27 Oct",
+      "status": "Approved",
+      "requestCode": "REQ-024",
+      "batchDates": "ORA-007 · Starts on approval · Ends 27 Oct",
+      "reason": "Reason: Example listing for the prototype",
+      "listingExample": {
+        "description": "Juicy oranges, sold in a 1 kg bag.",
+        "pickup": "afternoon",
+        "qty": 16
+      }
+    },
+    "LAB-005": {
+      "product": "Labneh",
+      "code": "LAB-005",
+      "units": 14,
+      "original": 7,
+      "cost": 4,
+      "expires": "23 Oct",
+      "status": "Approved",
+      "requestCode": "REQ-025",
+      "batchDates": "LAB-005 · Starts on approval · Ends 23 Oct",
+      "reason": "Reason: Example listing for the prototype",
+      "listingExample": {
+        "description": "Thick labneh in a 400 g tub.",
+        "pickup": "evening",
+        "qty": 8
+      }
+    },
+    "CHE-002": {
+      "product": "Cheddar cheese",
+      "code": "CHE-002",
+      "units": 12,
+      "original": 9,
+      "cost": 5.5,
+      "expires": "30 Oct",
+      "status": "Approved",
+      "requestCode": "REQ-026",
+      "batchDates": "CHE-002 · Starts on approval · Ends 30 Oct",
+      "reason": "Reason: Example listing for the prototype",
+      "listingExample": {
+        "description": "Cheddar cheese in a 200 g block.",
+        "pickup": "evening",
+        "qty": 6
+      }
+    },
+    "GRA-011": {
+      "product": "Green grapes",
+      "code": "GRA-011",
+      "units": 20,
+      "original": 8,
+      "cost": 4.5,
+      "expires": "25 Oct",
+      "status": "Approved",
+      "requestCode": "REQ-027",
+      "batchDates": "GRA-011 · Starts on approval · Ends 25 Oct",
+      "reason": "Reason: Example listing for the prototype",
+      "listingExample": {
+        "description": "Green grapes on the stem, 500 g.",
+        "pickup": "afternoon",
+        "qty": 10
+      }
+    },
+    "PAS-016": {
+      "product": "Spaghetti",
+      "code": "PAS-016",
+      "units": 30,
+      "original": 7,
+      "cost": 3,
+      "expires": "30 Nov",
+      "status": "Approved",
+      "requestCode": "REQ-028",
+      "batchDates": "PAS-016 · Starts on approval · Ends 30 Nov",
+      "reason": "Reason: Example listing for the prototype",
+      "listingExample": {
+        "description": "Spaghetti in a 500 g pack. Keep dry.",
+        "pickup": "midday",
+        "qty": 12
+      }
+    },
+    "CHO-013": {
+      "product": "Milk chocolate bar",
+      "code": "CHO-013",
+      "units": 24,
+      "original": 9,
+      "cost": 4,
+      "expires": "15 Dec",
+      "status": "Approved",
+      "requestCode": "REQ-029",
+      "batchDates": "CHO-013 · Starts on approval · Ends 15 Dec",
+      "reason": "Reason: Example listing for the prototype",
+      "listingExample": {
+        "description": "Milk chocolate bar, 100 g. Keep in a cool, dry place.",
+        "pickup": "afternoon",
+        "qty": 10
+      }
+    },
+    "BRD-006": {
+      "product": "White bread loaf",
+      "code": "BRD-006",
+      "units": 16,
+      "original": 5,
+      "cost": 1.8,
+      "expires": "19 Oct",
+      "status": "Expiring soon",
+      "requestCode": "REQ-030",
+      "batchDates": "BRD-006 · Starts on approval · Ends 19 Oct",
+      "reason": "Reason: Near expiry · 1 day remaining",
+      "listingExample": {
+        "description": "A white sliced loaf, 600 g. Best used within one day.",
+        "pickup": "morning",
+        "qty": 8
+      }
+    },
+    "ICE-003": {
+      "product": "Vanilla ice cream",
+      "code": "ICE-003",
+      "units": 20,
+      "original": 16,
+      "cost": 8,
+      "expires": "28 Dec",
+      "status": "Approved",
+      "requestCode": "REQ-031",
+      "batchDates": "ICE-003 · Starts on approval · Ends 28 Dec",
+      "reason": "Reason: Example listing for the prototype",
+      "listingExample": {
+        "description": "Vanilla ice cream in a 750 ml tub. Keep frozen.",
+        "pickup": "evening",
+        "qty": 6
+      }
+    },
+    "BAN-109": {
+      "product": "Bananas",
+      "code": "BAN-109",
+      "units": 50,
+      "original": 6,
+      "cost": 3.5,
+      "expires": "20 Oct",
+      "status": "Expiring soon",
+      "requestCode": "REQ-109",
+      "batchDates": "BAN-109 · Starts on approval · Ends 20 Oct",
+      "reason": "Reason: Near expiry · 2 days remaining",
+      "listingExample": {
+        "description": "Ripe bananas in a bag. Best used within two days.",
+        "pickup": "afternoon",
+        "qty": 30
+      }
+    },
+    "MLK-121": {
+      "product": "Full-fat milk",
+      "code": "MLK-121",
+      "units": 30,
+      "original": 4,
+      "cost": 2.4,
+      "expires": "24 Oct",
+      "status": "Approved",
+      "requestCode": "REQ-121",
+      "batchDates": "MLK-121 · Starts on approval · Ends 24 Oct",
+      "reason": "Reason: Example listing for the prototype",
+      "listingExample": {
+        "description": "Full-fat milk in a 1 litre carton. Keep chilled.",
+        "pickup": "morning",
+        "qty": 12
+      }
+    },
+    "EGG-112": {
+      "product": "Free-range eggs",
+      "code": "EGG-112",
+      "units": 25,
+      "original": 12,
+      "cost": 8.5,
+      "expires": "26 Oct",
+      "status": "Approved",
+      "requestCode": "REQ-112",
+      "batchDates": "EGG-112 · Starts on approval · Ends 26 Oct",
+      "reason": "Reason: Example listing for the prototype",
+      "listingExample": {
+        "description": "A tray of 12 free-range eggs. Keep chilled.",
+        "pickup": "midday",
+        "qty": 10
+      }
+    },
+    "APL-104": {
+      "product": "Apples",
+      "code": "APL-104",
+      "units": 40,
+      "original": 5,
+      "cost": 2.6,
+      "expires": "29 Oct",
+      "status": "Approved",
+      "requestCode": "REQ-104",
+      "batchDates": "APL-104 · Starts on approval · Ends 29 Oct",
+      "reason": "Reason: Example listing for the prototype",
+      "listingExample": {
+        "description": "Red apples, sold in a 1 kg bag.",
+        "pickup": "midday",
+        "qty": 18
+      }
+    },
+    "CRF-01": {
+      "product": "Frozen mixed vegetables (500 g)",
+      "code": "CRF-01",
+      "units": 40,
+      "original": 15,
+      "cost": 9,
+      "expires": "30 Nov",
+      "status": "Good",
+      "requestCode": "REQ-CRF-01",
+      "batchDates": "CRF-01 · Starts on approval · Ends 30 Nov",
+      "reason": "Reason: Example listing",
+      "listingExample": {
+        "description": "Listed by the store.",
+        "pickup": "morning",
+        "qty": 20
+      }
+    },
+    "CRF-02": {
+      "product": "Frozen green peas (1 kg)",
+      "code": "CRF-02",
+      "units": 30,
+      "original": 28,
+      "cost": 16,
+      "expires": "30 Nov",
+      "status": "Good",
+      "requestCode": "REQ-CRF-02",
+      "batchDates": "CRF-02 · Starts on approval · Ends 30 Nov",
+      "reason": "Reason: Example listing",
+      "listingExample": {
+        "description": "Listed by the store.",
+        "pickup": "morning",
+        "qty": 15
+      }
+    },
+    "ALC-01": {
+      "product": "Frozen berry mix, twin pack (2 × 400 g)",
+      "code": "ALC-01",
+      "units": 30,
+      "original": 16,
+      "cost": 9.5,
+      "expires": "30 Nov",
+      "status": "Good",
+      "requestCode": "REQ-ALC-01",
+      "batchDates": "ALC-01 · Starts on approval · Ends 30 Nov",
+      "reason": "Reason: Example listing",
+      "listingExample": {
+        "description": "Listed by the store.",
+        "pickup": "morning",
+        "qty": 15
+      }
+    },
+    "ALC-02": {
+      "product": "Frozen berry mix, triple pack (3 × 400 g)",
+      "code": "ALC-02",
+      "units": 30,
+      "original": 24,
+      "cost": 14,
+      "expires": "30 Nov",
+      "status": "Good",
+      "requestCode": "REQ-ALC-02",
+      "batchDates": "ALC-02 · Starts on approval · Ends 30 Nov",
+      "reason": "Reason: Example listing",
+      "listingExample": {
+        "description": "Listed by the store.",
+        "pickup": "morning",
+        "qty": 15
+      }
+    },
+    "ALC-03": {
+      "product": "Frozen fruit bars, 4-pack (4 × 60 g)",
+      "code": "ALC-03",
+      "units": 30,
+      "original": 12,
+      "cost": 7,
+      "expires": "30 Nov",
+      "status": "Good",
+      "requestCode": "REQ-ALC-03",
+      "batchDates": "ALC-03 · Starts on approval · Ends 30 Nov",
+      "reason": "Reason: Example listing",
+      "listingExample": {
+        "description": "Listed by the store.",
+        "pickup": "morning",
+        "qty": 15
+      }
+    },
+    "ALC-05": {
+      "product": "Frozen brownie bites (465 g)",
+      "code": "ALC-05",
+      "units": 30,
+      "original": 8.99,
+      "cost": 5.5,
+      "expires": "30 Nov",
+      "status": "Good",
+      "requestCode": "REQ-ALC-05",
+      "batchDates": "ALC-05 · Starts on approval · Ends 30 Nov",
+      "reason": "Reason: Example listing",
+      "listingExample": {
+        "description": "Listed by the store.",
+        "pickup": "morning",
+        "qty": 15
+      }
+    },
+    "ALC-06": {
+      "product": "Frozen cookie dough bites (465 g)",
+      "code": "ALC-06",
+      "units": 30,
+      "original": 9.99,
+      "cost": 6,
+      "expires": "30 Nov",
+      "status": "Good",
+      "requestCode": "REQ-ALC-06",
+      "batchDates": "ALC-06 · Starts on approval · Ends 30 Nov",
+      "reason": "Reason: Example listing",
+      "listingExample": {
+        "description": "Listed by the store.",
+        "pickup": "morning",
+        "qty": 15
+      }
+    },
+    "ALC-09": {
+      "product": "Frozen sweet potato fries (427 g)",
+      "code": "ALC-09",
+      "units": 30,
+      "original": 9.99,
+      "cost": 6,
+      "expires": "30 Nov",
+      "status": "Good",
+      "requestCode": "REQ-ALC-09",
+      "batchDates": "ALC-09 · Starts on approval · Ends 30 Nov",
+      "reason": "Reason: Example listing",
+      "listingExample": {
+        "description": "Listed by the store.",
+        "pickup": "morning",
+        "qty": 15
+      }
+    },
+    "ALC-07": {
+      "product": "Frozen banana slices (465 g)",
+      "code": "ALC-07",
+      "units": 30,
+      "original": 8.99,
+      "cost": 5.5,
+      "expires": "30 Nov",
+      "status": "Good",
+      "requestCode": "REQ-ALC-07",
+      "batchDates": "ALC-07 · Starts on approval · Ends 30 Nov",
+      "reason": "Reason: Example listing",
+      "listingExample": {
+        "description": "Listed by the store.",
+        "pickup": "morning",
+        "qty": 15
+      }
+    },
+    "ALC-08": {
+      "product": "Frozen mango chunks (465 g)",
+      "code": "ALC-08",
+      "units": 30,
+      "original": 8.99,
+      "cost": 5.5,
+      "expires": "30 Nov",
+      "status": "Good",
+      "requestCode": "REQ-ALC-08",
+      "batchDates": "ALC-08 · Starts on approval · Ends 30 Nov",
+      "reason": "Reason: Example listing",
+      "listingExample": {
+        "description": "Listed by the store.",
+        "pickup": "morning",
+        "qty": 15
+      }
+    },
+    "CRF-03": {
+      "product": "Frozen sweet corn (450 g)",
+      "code": "CRF-03",
+      "units": 40,
+      "original": 1,
+      "cost": 0.55,
+      "expires": "30 Nov",
+      "status": "Good",
+      "requestCode": "REQ-CRF-03",
+      "batchDates": "CRF-03 · Starts on approval · Ends 30 Nov",
+      "reason": "Reason: Example listing",
+      "listingExample": {
+        "description": "Listed by the store.",
+        "pickup": "morning",
+        "qty": 20
+      }
+    },
+    "CRF-04": {
+      "product": "Frozen spinach (450 g)",
+      "code": "CRF-04",
+      "units": 60,
+      "original": 0.6,
+      "cost": 0.3,
+      "expires": "30 Nov",
+      "status": "Good",
+      "requestCode": "REQ-CRF-04",
+      "batchDates": "CRF-04 · Starts on approval · Ends 30 Nov",
+      "reason": "Reason: Example listing",
+      "listingExample": {
+        "description": "Listed by the store.",
+        "pickup": "morning",
+        "qty": 30
+      }
+    },
+    "CRF-05": {
+      "product": "Frozen french fries (1 kg)",
+      "code": "CRF-05",
+      "units": 25,
+      "original": 1.5,
+      "cost": 0.8,
+      "expires": "30 Nov",
+      "status": "Good",
+      "requestCode": "REQ-CRF-05",
+      "batchDates": "CRF-05 · Starts on approval · Ends 30 Nov",
+      "reason": "Reason: Example listing",
+      "listingExample": {
+        "description": "Listed by the store.",
+        "pickup": "morning",
+        "qty": 10
+      }
+    },
+    "ALC-04": {
+      "product": "Frozen chocolate bonbons",
+      "code": "ALC-04",
+      "units": 30,
+      "original": 4.49,
+      "cost": 2.6,
+      "expires": "30 Nov",
+      "status": "Good",
+      "requestCode": "REQ-ALC-04",
+      "batchDates": "ALC-04 · Starts on approval · Ends 30 Nov",
+      "reason": "Reason: Example listing",
+      "listingExample": {
+        "description": "Listed by the store.",
+        "pickup": "morning",
+        "qty": 10
+      }
+    },
+    "ALC-10": {
+      "product": "Frozen mixed vegetables, mini pack (100 g)",
+      "code": "ALC-10",
+      "units": 30,
+      "original": 4.49,
+      "cost": 2.6,
+      "expires": "30 Nov",
+      "status": "Good",
+      "requestCode": "REQ-ALC-10",
+      "batchDates": "ALC-10 · Starts on approval · Ends 30 Nov",
+      "reason": "Reason: Example listing",
+      "listingExample": {
+        "description": "Listed by the store.",
+        "pickup": "morning",
+        "qty": 10
+      }
+    },
+    "ALC-11": {
+      "product": "Frozen broccoli florets (100 g)",
+      "code": "ALC-11",
+      "units": 30,
+      "original": 3.99,
+      "cost": 2.4,
+      "expires": "30 Nov",
+      "status": "Good",
+      "requestCode": "REQ-ALC-11",
+      "batchDates": "ALC-11 · Starts on approval · Ends 30 Nov",
+      "reason": "Reason: Example listing",
+      "listingExample": {
+        "description": "Listed by the store.",
+        "pickup": "morning",
+        "qty": 10
+      }
+    },
+    "ALC-12": {
+      "product": "Frozen spinach, mini pack (100 g)",
+      "code": "ALC-12",
+      "units": 30,
+      "original": 3.99,
+      "cost": 2.4,
+      "expires": "30 Nov",
+      "status": "Good",
+      "requestCode": "REQ-ALC-12",
+      "batchDates": "ALC-12 · Starts on approval · Ends 30 Nov",
+      "reason": "Reason: Example listing",
+      "listingExample": {
+        "description": "Listed by the store.",
+        "pickup": "morning",
+        "qty": 10
+      }
+    },
+    "ALC-13": {
+      "product": "Frozen strawberries (100 g)",
+      "code": "ALC-13",
+      "units": 30,
+      "original": 3.99,
+      "cost": 2.4,
+      "expires": "30 Nov",
+      "status": "Good",
+      "requestCode": "REQ-ALC-13",
+      "batchDates": "ALC-13 · Starts on approval · Ends 30 Nov",
+      "reason": "Reason: Example listing",
+      "listingExample": {
+        "description": "Listed by the store.",
+        "pickup": "morning",
+        "qty": 10
+      }
+    },
+    "ALC-14": {
+      "product": "Frozen mango slices (440 g)",
+      "code": "ALC-14",
+      "units": 30,
+      "original": 9.99,
+      "cost": 6,
+      "expires": "30 Nov",
+      "status": "Good",
+      "requestCode": "REQ-ALC-14",
+      "batchDates": "ALC-14 · Starts on approval · Ends 30 Nov",
+      "reason": "Reason: Example listing",
+      "listingExample": {
+        "description": "Listed by the store.",
+        "pickup": "morning",
+        "qty": 10
+      }
+    },
+    "ALC-15": {
+      "product": "Frozen fish fillets",
+      "code": "ALC-15",
+      "units": 30,
+      "original": 6.99,
+      "cost": 4.2,
+      "expires": "30 Nov",
+      "status": "Good",
+      "requestCode": "REQ-ALC-15",
+      "batchDates": "ALC-15 · Starts on approval · Ends 30 Nov",
+      "reason": "Reason: Example listing",
+      "listingExample": {
+        "description": "Listed by the store.",
+        "pickup": "morning",
+        "qty": 10
+      }
+    },
+    "ALC-16": {
+      "product": "Frozen corn on the cob (4 pack)",
+      "code": "ALC-16",
+      "units": 30,
+      "original": 6.99,
+      "cost": 4.2,
+      "expires": "30 Nov",
+      "status": "Good",
+      "requestCode": "REQ-ALC-16",
+      "batchDates": "ALC-16 · Starts on approval · Ends 30 Nov",
+      "reason": "Reason: Example listing",
+      "listingExample": {
+        "description": "Listed by the store.",
+        "pickup": "morning",
+        "qty": 10
+      }
+    },
+    "YOG-118": {
+      "product": "Fresh yogurt",
+      "code": "YOG-118",
+      "units": 30,
+      "original": 5.5,
+      "cost": 2.6,
+      "expires": "21 Oct",
+      "status": "Expiring soon",
+      "requestCode": "REQ-118",
+      "batchDates": "YOG-118 · Starts on approval · Ends 21 Oct",
+      "reason": "Reason: Near expiry · 3 days remaining",
+      "listingExample": {
+        "description": "Plain strained yogurt in 500 g tubs. Best used within three days.",
+        "pickup": "morning",
+        "qty": 8
+      }
+    },
+    "LAB-105": {
+      "product": "Labneh",
+      "code": "LAB-105",
+      "units": 14,
+      "original": 7.5,
+      "cost": 4,
+      "expires": "23 Oct",
+      "status": "Approved",
+      "requestCode": "REQ-105",
+      "batchDates": "LAB-105 · Starts on approval · Ends 23 Oct",
+      "reason": "Reason: Example listing for the prototype",
+      "listingExample": {
+        "description": "Thick labneh in a 400 g tub.",
+        "pickup": "evening",
+        "qty": 6
+      }
+    },
+    "GRA-111": {
+      "product": "Green grapes",
+      "code": "GRA-111",
+      "units": 20,
+      "original": 7.25,
+      "cost": 4.1,
+      "expires": "25 Oct",
+      "status": "Approved",
+      "requestCode": "REQ-111",
+      "batchDates": "GRA-111 · Starts on approval · Ends 25 Oct",
+      "reason": "Reason: Example listing for the prototype",
+      "listingExample": {
+        "description": "Green grapes on the stem, 500 g.",
+        "pickup": "afternoon",
+        "qty": 8
+      }
+    },
+    "CHE-102": {
+      "product": "Cheddar cheese",
+      "code": "CHE-102",
+      "units": 12,
+      "original": 9.5,
+      "cost": 5.6,
+      "expires": "30 Oct",
+      "status": "Approved",
+      "requestCode": "REQ-102",
+      "batchDates": "CHE-102 · Starts on approval · Ends 30 Oct",
+      "reason": "Reason: Example listing for the prototype",
+      "listingExample": {
+        "description": "Cheddar cheese in a 200 g block.",
+        "pickup": "evening",
+        "qty": 5
+      }
+    },
+    "PAS-116": {
+      "product": "Spaghetti",
+      "code": "PAS-116",
+      "units": 30,
+      "original": 6.75,
+      "cost": 3,
+      "expires": "30 Nov",
+      "status": "Approved",
+      "requestCode": "REQ-116",
+      "batchDates": "PAS-116 · Starts on approval · Ends 30 Nov",
+      "reason": "Reason: Example listing for the prototype",
+      "listingExample": {
+        "description": "Spaghetti in a 500 g pack. Keep dry.",
+        "pickup": "midday",
+        "qty": 10
+      }
+    },
+    "ORA-107": {
+      "product": "Oranges",
+      "code": "ORA-107",
+      "units": 35,
+      "original": 4.2,
+      "cost": 2.2,
+      "expires": "27 Oct",
+      "status": "Approved",
+      "requestCode": "REQ-107",
+      "batchDates": "ORA-107 · Starts on approval · Ends 27 Oct",
+      "reason": "Reason: Example listing for the prototype",
+      "listingExample": {
+        "description": "Juicy oranges, sold in a 1 kg bag.",
+        "pickup": "afternoon",
+        "qty": 12
+      }
+    },
+    "HLT-031": {
+      "product": "Vitamin C tablets",
+      "code": "HLT-031",
+      "units": 40,
+      "original": 30,
+      "cost": 14,
+      "expires": "12 Nov",
+      "status": "Approved",
+      "requestCode": "REQ-101",
+      "batchDates": "HLT-031 · Starts on approval · Ends 12 Nov",
+      "reason": "Reason: Example listing for the prototype",
+      "listingExample": {
+        "description": "Vitamin C tablets, 20 in a pack. Over the counter. Keep in a cool, dry place.",
+        "pickup": "midday",
+        "qty": 20
+      }
+    },
+    "PRC-032": {
+      "product": "Hand soap bar",
+      "code": "PRC-032",
+      "units": 60,
+      "original": 12,
+      "cost": 5,
+      "expires": "20 Nov",
+      "status": "Approved",
+      "requestCode": "REQ-102",
+      "batchDates": "PRC-032 · Starts on approval · Ends 20 Nov",
+      "reason": "Reason: Example listing for the prototype",
+      "listingExample": {
+        "description": "Hand soap bar, 125 g. Gentle on skin.",
+        "pickup": "midday",
+        "qty": 24
+      }
+    }
+  },
+  "requestedRate": 10,
+  "presets": [
+    10,
+    20,
+    30
+  ],
+  "customTitle": "Custom discount",
+  "customCardPrice": "Enter a percentage",
+  "customCardNote": "Set your own rate",
+  "customLabel": "Custom percentage",
+  "customHelp": "Enter a percentage above 0 and up to 100, with up to two decimals.",
+  "customInvalid": "Enter a percentage above 0 and up to 100, with up to two decimals.",
+  "requestSent": "Discount request sent. No price is active until it is approved.",
+  "requestedBy": "Requested by store team",
+  "requestedBySelf": "Requested by you",
+  "belowCostLabel": "Reason for selling below cost",
+  "belowCostHelp": "Selling below cost needs a reason and approval before the price can be used.",
+  "listingDescriptionMax": 200,
+  "pickupWindows": [
+    {
+      "value": "morning",
+      "label": "Morning · 08:00–11:00"
+    },
+    {
+      "value": "midday",
+      "label": "Midday · 11:00–14:00"
+    },
+    {
+      "value": "afternoon",
+      "label": "Afternoon · 14:00–17:00"
+    },
+    {
+      "value": "evening",
+      "label": "Evening · 17:00–20:00"
+    }
+  ],
+  "samplePicture": "listing-sample.png",
+  "listingPictureAlt": "Product picture",
+  "listingSampleAlt": "Placeholder product picture",
+  "listingPictureEmpty": "No product picture added",
+  "offered": "{qty} of {units} units offered",
+  "pickupLine": "Pickup: {window}"
+}

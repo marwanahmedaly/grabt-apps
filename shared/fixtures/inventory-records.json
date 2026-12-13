@@ -1,0 +1,1136 @@
+{
+  "branch": "Al Olaya branch",
+  "crumb": "Riyadh / Al Olaya branch",
+  "user": {
+    "name": "Manager",
+    "who": "Store manager"
+  },
+  "_note": "Inventory record screens (owner, 25 Nov 2026, checks 17 and 18): the batch record and its edit form, and the done records of Putaway, Refill, Transfers, Counts, Losses and Holds. Values come from the row the user opened (URL params); defaults are the example record.",
+  "screens": {
+    "batch": {
+      "type": "detail",
+      "title": "{name} · {batch}",
+      "crumbs": [
+        {
+          "label": "Stock list",
+          "route": "f2.view-inventory"
+        },
+        {
+          "label": "{batch}"
+        }
+      ],
+      "card": "Batch",
+      "intro": "Where this batch is and how much is left.",
+      "facts": [
+        [
+          "Product",
+          "{name}"
+        ],
+        [
+          "Batch",
+          "{batch}"
+        ],
+        [
+          "Location",
+          "{location}"
+        ],
+        [
+          "On hand",
+          "{qty} units"
+        ],
+        [
+          "Expiry date",
+          "{expiry}"
+        ],
+        [
+          "Cost per unit",
+          "SAR {cost}"
+        ],
+        [
+          "Status",
+          "{status}"
+        ]
+      ],
+      "footnote": "Changing the quantity, expiry date or cost is recorded with a reason. A moved batch changes its location through a movement, not here.",
+      "toasts": {
+        "updated": "Batch updated."
+      },
+      "secondary": [
+        {
+          "label": "Back to stock list",
+          "route": "f2.view-inventory"
+        }
+      ],
+      "primary": {
+        "label": "Edit batch",
+        "route": "f2.edit-batch"
+      },
+      "defaults": {
+        "name": "Fresh yogurt",
+        "batch": "YOG-018",
+        "location": "Cold room",
+        "qty": "40",
+        "expiry": "21 Oct 2026",
+        "cost": "2.50",
+        "status": "Expiring soon"
+      },
+      "carry": [
+        "name",
+        "batch",
+        "location",
+        "qty",
+        "expiry",
+        "cost",
+        "status"
+      ]
+    },
+    "batch-edit": {
+      "type": "form",
+      "title": "Edit batch {batch}",
+      "crumbs": [
+        {
+          "label": "Stock list",
+          "route": "f2.view-inventory"
+        },
+        {
+          "label": "Edit batch"
+        }
+      ],
+      "card": "Batch details",
+      "fields": [
+        {
+          "kind": "readonly",
+          "label": "Product",
+          "value": "{name}"
+        },
+        {
+          "kind": "readonly",
+          "label": "Batch",
+          "value": "{batch}"
+        },
+        {
+          "kind": "readonly",
+          "label": "Location",
+          "value": "{location}"
+        },
+        {
+          "id": "qty",
+          "label": "On hand (units)",
+          "kind": "input",
+          "rule": "count",
+          "value": "{qty}",
+          "helper": "Whole units counted now"
+        },
+        {
+          "id": "expiry",
+          "label": "Expiry date",
+          "kind": "input",
+          "rule": "date",
+          "value": "{expiry}",
+          "helper": "For example 21 Oct 2026"
+        },
+        {
+          "id": "cost",
+          "label": "Cost per unit (SAR)",
+          "kind": "input",
+          "rule": "money",
+          "value": "{cost}"
+        },
+        {
+          "id": "reason",
+          "label": "Reason for the change",
+          "kind": "input",
+          "rule": "required",
+          "value": "",
+          "helper": "For example: counted again, supplier invoice corrected"
+        }
+      ],
+      "text": "The old values stay in the batch history.",
+      "primary": {
+        "label": "Save changes",
+        "route": "f2.batch-record",
+        "needsValid": true,
+        "extraQuery": {
+          "toast": "updated"
+        },
+        "help": "Enter a reason for the change to save."
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f2.batch-record"
+        }
+      ],
+      "defaults": {
+        "name": "Fresh yogurt",
+        "batch": "YOG-018",
+        "location": "Cold room",
+        "qty": "40",
+        "expiry": "21 Oct 2026",
+        "cost": "2.50",
+        "status": "Expiring soon"
+      },
+      "carry": [
+        "name",
+        "batch",
+        "location",
+        "status"
+      ]
+    },
+    "putaway-record": {
+      "type": "detail",
+      "title": "{task} · Putaway done",
+      "crumbs": [
+        {
+          "label": "Putaway tasks",
+          "route": "f34.putaway-queue"
+        },
+        {
+          "label": "{task}"
+        }
+      ],
+      "card": "Putaway",
+      "facts": [
+        [
+          "Product",
+          "{product}"
+        ],
+        [
+          "Batch",
+          "{batch}"
+        ],
+        [
+          "Quantity placed",
+          "{qty}"
+        ],
+        [
+          "From",
+          "{from}"
+        ],
+        [
+          "To",
+          "{to}"
+        ],
+        [
+          "Placed on",
+          "{when}"
+        ],
+        [
+          "Placed by",
+          "Clerk"
+        ]
+      ],
+      "footnote": "A posted putaway cannot be edited. If the stock is in the wrong place, move it with a movement.",
+      "secondary": [
+        {
+          "label": "Back to putaway tasks",
+          "route": "f34.putaway-queue"
+        }
+      ],
+      "defaults": {
+        "task": "PUT-023",
+        "product": "Fresh milk",
+        "batch": "MIL-1019",
+        "qty": "60 units",
+        "from": "Receiving bay",
+        "to": "Cold room",
+        "when": "17 Oct 2026"
+      },
+      "carry": []
+    },
+    "refill-record": {
+      "type": "detail",
+      "title": "{task} · Refill done",
+      "crumbs": [
+        {
+          "label": "Shelf replenishment",
+          "route": "f37.refill-home"
+        },
+        {
+          "label": "{task}"
+        }
+      ],
+      "card": "Shelf refill",
+      "facts": [
+        [
+          "Shelf",
+          "{shelf}"
+        ],
+        [
+          "Product",
+          "{product}"
+        ],
+        [
+          "Refilled",
+          "{qty}"
+        ],
+        [
+          "From",
+          "Backroom"
+        ],
+        [
+          "Done on",
+          "{when}"
+        ],
+        [
+          "Done by",
+          "Clerk"
+        ]
+      ],
+      "footnote": "A finished refill cannot be edited. If the shelf is wrong, start a movement.",
+      "secondary": [
+        {
+          "label": "Back to refill tasks",
+          "route": "f37.refill-home"
+        }
+      ],
+      "defaults": {
+        "task": "REF-023",
+        "shelf": "Shelf B-02",
+        "product": "Fresh milk",
+        "qty": "24 units",
+        "when": "17 Oct 2026"
+      },
+      "carry": []
+    },
+    "transfer-record": {
+      "type": "detail",
+      "title": "{code} · Transfer received",
+      "crumbs": [
+        {
+          "label": "Transfers",
+          "route": "f36.transfer-home"
+        },
+        {
+          "label": "{code}"
+        }
+      ],
+      "card": "Transfer",
+      "facts": [
+        [
+          "Product",
+          "{product}"
+        ],
+        [
+          "Quantity",
+          "{qty}"
+        ],
+        [
+          "From and to",
+          "Central warehouse → Al Olaya"
+        ],
+        [
+          "Received on",
+          "{when}"
+        ],
+        [
+          "Status",
+          "Received"
+        ]
+      ],
+      "footnote": "A received transfer is closed. If the count was wrong, a stock count adjustment corrects it.",
+      "secondary": [
+        {
+          "label": "Back to transfers",
+          "route": "f36.transfer-home"
+        }
+      ],
+      "defaults": {
+        "code": "TR-011",
+        "product": "Fresh milk",
+        "qty": "36 units",
+        "when": "12 Oct 2026"
+      },
+      "carry": []
+    },
+    "count-record": {
+      "type": "detail",
+      "title": "{id} · Count posted",
+      "crumbs": [
+        {
+          "label": "Stock counts",
+          "route": "f38.count-home"
+        },
+        {
+          "label": "{id}"
+        }
+      ],
+      "card": "Stock count",
+      "facts": [
+        [
+          "Count type",
+          "{type}"
+        ],
+        [
+          "Where",
+          "{where}"
+        ],
+        [
+          "Scope",
+          "{scope}"
+        ],
+        [
+          "Counted",
+          "{counted}"
+        ],
+        [
+          "Difference",
+          "{diff}"
+        ],
+        [
+          "Posted on",
+          "{when}"
+        ]
+      ],
+      "footnote": "A posted count is closed. A later difference is a new count.",
+      "secondary": [
+        {
+          "label": "Back to stock counts",
+          "route": "f38.count-home"
+        }
+      ],
+      "defaults": {
+        "id": "CNT-023",
+        "type": "Cycle count",
+        "where": "Cold room",
+        "scope": "Fresh milk",
+        "counted": "60 units",
+        "diff": "None",
+        "when": "16 Oct 2026"
+      },
+      "carry": []
+    },
+    "loss-record": {
+      "type": "detail",
+      "title": "{id} · Write-off posted",
+      "crumbs": [
+        {
+          "label": "Stock losses",
+          "route": "f40.loss-home"
+        },
+        {
+          "label": "{id}"
+        }
+      ],
+      "card": "Write-off",
+      "facts": [
+        [
+          "Reason",
+          "{reason}"
+        ],
+        [
+          "Product",
+          "{stock}"
+        ],
+        [
+          "Batch",
+          "{batch}"
+        ],
+        [
+          "Quantity",
+          "{qty}"
+        ],
+        [
+          "Posted on",
+          "{when}"
+        ],
+        [
+          "Approved by",
+          "Store manager"
+        ]
+      ],
+      "footnote": "A posted write-off cannot be edited. A mistake is corrected with a stock count adjustment.",
+      "secondary": [
+        {
+          "label": "Back to stock losses",
+          "route": "f40.loss-home"
+        }
+      ],
+      "defaults": {
+        "id": "WO-D023",
+        "reason": "Damaged return",
+        "stock": "Fresh milk",
+        "batch": "MIL-1019",
+        "qty": "2 units",
+        "when": "15 Oct 2026"
+      },
+      "carry": []
+    },
+    "hold-record": {
+      "type": "detail",
+      "title": "{id} · Released",
+      "crumbs": [
+        {
+          "label": "Holds and recalls",
+          "route": "f41.condition-home"
+        },
+        {
+          "label": "{id}"
+        }
+      ],
+      "card": "Hold",
+      "facts": [
+        [
+          "Type",
+          "{type}"
+        ],
+        [
+          "Product",
+          "{stock}"
+        ],
+        [
+          "Batch",
+          "{batch}"
+        ],
+        [
+          "Quantity",
+          "{qty}"
+        ],
+        [
+          "Released on",
+          "{when}"
+        ],
+        [
+          "Released by",
+          "Store manager"
+        ]
+      ],
+      "footnote": "A released hold is closed. To block the stock again, record a new hold.",
+      "secondary": [
+        {
+          "label": "Back to holds and recalls",
+          "route": "f41.condition-home"
+        }
+      ],
+      "defaults": {
+        "id": "HOL-023",
+        "type": "Temporary hold",
+        "stock": "Fresh milk",
+        "batch": "MIL-1019",
+        "qty": "6 units",
+        "when": "14 Oct 2026"
+      },
+      "carry": []
+    },
+    "transfer-edit": {
+      "type": "form",
+      "title": "Edit transfer request {code}",
+      "crumbs": [
+        {
+          "label": "Transfers",
+          "route": "f36.transfer-home"
+        },
+        {
+          "label": "Edit request"
+        }
+      ],
+      "card": "Request details",
+      "fields": [
+        {
+          "kind": "readonly",
+          "label": "Transfer",
+          "value": "{code}"
+        },
+        {
+          "kind": "readonly",
+          "label": "Product",
+          "value": "{product}"
+        },
+        {
+          "kind": "readonly",
+          "label": "From",
+          "value": "Central warehouse · WH-001"
+        },
+        {
+          "kind": "readonly",
+          "label": "To",
+          "value": "Al Olaya backroom · BR-001/backroom"
+        },
+        {
+          "id": "qty",
+          "label": "Quantity (units)",
+          "kind": "input",
+          "rule": "whole",
+          "value": "{qty}",
+          "max": 108,
+          "maxError": "Only 108 units are available at the warehouse.",
+          "helper": "Whole units, at most 108"
+        },
+        {
+          "id": "reason",
+          "label": "Reason",
+          "kind": "input",
+          "rule": "required",
+          "value": "Shelf replenishment"
+        }
+      ],
+      "text": "A changed quantity needs a new approval. The request goes back to Awaiting approval.",
+      "primary": {
+        "label": "Save changes",
+        "route": "f36.transfer-pending",
+        "needsValid": true,
+        "extraQuery": {
+          "toast": "edited"
+        },
+        "help": "Enter a quantity and a reason to save."
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f36.transfer-pending"
+        }
+      ],
+      "defaults": {
+        "code": "TR-012",
+        "product": "Fresh yogurt",
+        "qty": "60"
+      },
+      "carry": [
+        "code",
+        "product"
+      ]
+    },
+    "transfer-cancel": {
+      "type": "form",
+      "title": "Cancel transfer request {code}",
+      "crumbs": [
+        {
+          "label": "Transfers",
+          "route": "f36.transfer-home"
+        },
+        {
+          "label": "Cancel request"
+        }
+      ],
+      "card": "Cancel request",
+      "fields": [
+        {
+          "kind": "readonly",
+          "label": "Transfer",
+          "value": "{code}"
+        },
+        {
+          "kind": "readonly",
+          "label": "Product",
+          "value": "{product}"
+        },
+        {
+          "kind": "readonly",
+          "label": "Quantity",
+          "value": "{qty} units"
+        },
+        {
+          "id": "reason",
+          "label": "Reason for cancelling",
+          "kind": "input",
+          "rule": "required",
+          "value": "",
+          "helper": "For example: no longer needed, entered by mistake"
+        }
+      ],
+      "text": "Nothing has been picked or moved. Cancelling cannot be undone; the branch must make a new request.",
+      "primary": {
+        "label": "Cancel request",
+        "route": "f36.request-cancelled",
+        "needsValid": true,
+        "help": "Enter a reason to cancel."
+      },
+      "secondary": [
+        {
+          "label": "Keep request",
+          "route": "f36.transfer-pending"
+        }
+      ],
+      "defaults": {
+        "code": "TR-012",
+        "product": "Fresh yogurt",
+        "qty": "60"
+      },
+      "carry": [
+        "code",
+        "product",
+        "qty"
+      ]
+    },
+    "transfer-cancelled": {
+      "type": "detail",
+      "title": "{code} · Cancelled",
+      "crumbs": [
+        {
+          "label": "Transfers",
+          "route": "f36.transfer-home"
+        },
+        {
+          "label": "{code}"
+        }
+      ],
+      "card": "Transfer",
+      "intro": "This request was cancelled before approval.",
+      "facts": [
+        [
+          "Product",
+          "{product}"
+        ],
+        [
+          "Quantity",
+          "{qty} units"
+        ],
+        [
+          "Status",
+          "Cancelled"
+        ],
+        [
+          "Reason",
+          "{reason}"
+        ],
+        [
+          "Cancelled on",
+          "18 Oct 2026"
+        ],
+        [
+          "Stock",
+          "Nothing was reserved or moved"
+        ]
+      ],
+      "footnote": "A cancelled request is closed. To send the stock, request a new transfer.",
+      "secondary": [
+        {
+          "label": "Back to transfers",
+          "route": "f36.transfer-home"
+        }
+      ],
+      "defaults": {
+        "code": "TR-012",
+        "product": "Fresh yogurt",
+        "qty": "60",
+        "reason": "No longer needed"
+      },
+      "carry": []
+    },
+    "count-open-cycle": {
+      "type": "detail",
+      "title": "CNT-024 · Cycle count",
+      "crumbs": [
+        {
+          "label": "Stock counts",
+          "route": "f38.count-home"
+        },
+        {
+          "label": "CNT-024"
+        }
+      ],
+      "card": "Stock count",
+      "intro": "Waiting to be counted.",
+      "facts": [
+        [
+          "Count type",
+          "Cycle count"
+        ],
+        [
+          "Where",
+          "Cold room"
+        ],
+        [
+          "Scope",
+          "Assigned product and location"
+        ],
+        [
+          "Status",
+          "Open"
+        ],
+        [
+          "Created by",
+          "Manager"
+        ]
+      ],
+      "footnote": "The stock does not change until a difference is approved. Cancelling an open count loses no stock data.",
+      "primary": {
+        "label": "Start count",
+        "route": "f38.count-cycle"
+      },
+      "secondary": [
+        {
+          "label": "Back to stock counts",
+          "route": "f38.count-home"
+        },
+        {
+          "label": "Cancel count",
+          "route": "f38.cancel-count"
+        }
+      ],
+      "defaults": {
+        "id": "CNT-024",
+        "type": "Cycle count",
+        "where": "Cold room",
+        "scope": "Assigned product and location"
+      },
+      "carry": [
+        "id",
+        "type",
+        "where",
+        "scope"
+      ]
+    },
+    "count-open-full": {
+      "type": "detail",
+      "title": "FULL-024 · Full warehouse count",
+      "crumbs": [
+        {
+          "label": "Stock counts",
+          "route": "f38.count-home"
+        },
+        {
+          "label": "FULL-024"
+        }
+      ],
+      "card": "Stock count",
+      "intro": "Waiting to be counted.",
+      "facts": [
+        [
+          "Count type",
+          "Full warehouse count"
+        ],
+        [
+          "Where",
+          "Central warehouse"
+        ],
+        [
+          "Scope",
+          "Receiving, cold room, cold shelf, inspection hold"
+        ],
+        [
+          "Status",
+          "Open"
+        ],
+        [
+          "Created by",
+          "Manager"
+        ]
+      ],
+      "footnote": "The stock does not change until a difference is approved. Cancelling an open count loses no stock data.",
+      "primary": {
+        "label": "Start count",
+        "route": "f38.full-start"
+      },
+      "secondary": [
+        {
+          "label": "Back to stock counts",
+          "route": "f38.count-home"
+        },
+        {
+          "label": "Cancel count",
+          "route": "f38.cancel-count"
+        }
+      ],
+      "defaults": {
+        "id": "FULL-024",
+        "type": "Full warehouse count",
+        "where": "Central warehouse",
+        "scope": "Receiving, cold room, cold shelf, inspection hold"
+      },
+      "carry": [
+        "id",
+        "type",
+        "where",
+        "scope"
+      ]
+    },
+    "count-open-shelf": {
+      "type": "detail",
+      "title": "SHELF-024 · Shelf count",
+      "crumbs": [
+        {
+          "label": "Stock counts",
+          "route": "f38.count-home"
+        },
+        {
+          "label": "SHELF-024"
+        }
+      ],
+      "card": "Stock count",
+      "intro": "Waiting to be counted.",
+      "facts": [
+        [
+          "Count type",
+          "Shelf count"
+        ],
+        [
+          "Where",
+          "Al Olaya"
+        ],
+        [
+          "Scope",
+          "Shelf A-01, separate from backroom"
+        ],
+        [
+          "Status",
+          "Open"
+        ],
+        [
+          "Created by",
+          "Manager"
+        ]
+      ],
+      "footnote": "The stock does not change until a difference is approved. Cancelling an open count loses no stock data.",
+      "primary": {
+        "label": "Start count",
+        "route": "f38.count-home",
+        "disabled": true,
+        "help": "Shelf counts open in a later build."
+      },
+      "secondary": [
+        {
+          "label": "Back to stock counts",
+          "route": "f38.count-home"
+        },
+        {
+          "label": "Cancel count",
+          "route": "f38.cancel-count"
+        }
+      ],
+      "defaults": {
+        "id": "SHELF-024",
+        "type": "Shelf count",
+        "where": "Al Olaya",
+        "scope": "Shelf A-01, separate from backroom"
+      },
+      "carry": [
+        "id",
+        "type",
+        "where",
+        "scope"
+      ]
+    },
+    "count-cancel": {
+      "type": "form",
+      "title": "Cancel count {id}",
+      "crumbs": [
+        {
+          "label": "Stock counts",
+          "route": "f38.count-home"
+        },
+        {
+          "label": "Cancel count"
+        }
+      ],
+      "card": "Cancel count",
+      "fields": [
+        {
+          "kind": "readonly",
+          "label": "Count",
+          "value": "{id} · {type}"
+        },
+        {
+          "kind": "readonly",
+          "label": "Where",
+          "value": "{where}"
+        },
+        {
+          "id": "reason",
+          "label": "Reason for cancelling",
+          "kind": "input",
+          "rule": "required",
+          "value": "",
+          "helper": "For example: no longer needed, entered by mistake"
+        }
+      ],
+      "text": "Nobody has counted yet, so no stock changes. Cancelling cannot be undone.",
+      "primary": {
+        "label": "Cancel count",
+        "route": "f38.count-cancelled",
+        "needsValid": true,
+        "help": "Enter a reason to cancel."
+      },
+      "secondary": [
+        {
+          "label": "Keep count",
+          "route": "f38.count-home"
+        }
+      ],
+      "defaults": {
+        "id": "CNT-024",
+        "type": "Cycle count",
+        "where": "Cold room",
+        "scope": ""
+      },
+      "carry": [
+        "id",
+        "type",
+        "where",
+        "scope"
+      ]
+    },
+    "count-cancelled": {
+      "type": "detail",
+      "title": "{id} · Cancelled",
+      "crumbs": [
+        {
+          "label": "Stock counts",
+          "route": "f38.count-home"
+        },
+        {
+          "label": "{id}"
+        }
+      ],
+      "card": "Stock count",
+      "intro": "This count was cancelled before it started.",
+      "facts": [
+        [
+          "Count type",
+          "{type}"
+        ],
+        [
+          "Where",
+          "{where}"
+        ],
+        [
+          "Status",
+          "Cancelled"
+        ],
+        [
+          "Reason",
+          "{reason}"
+        ],
+        [
+          "Cancelled on",
+          "18 Oct 2026"
+        ],
+        [
+          "Stock",
+          "Unchanged"
+        ]
+      ],
+      "footnote": "A cancelled count is closed. Create a new count to check this stock.",
+      "secondary": [
+        {
+          "label": "Back to stock counts",
+          "route": "f38.count-home"
+        }
+      ],
+      "defaults": {
+        "id": "CNT-024",
+        "type": "Cycle count",
+        "where": "Cold room",
+        "reason": "Entered by mistake"
+      },
+      "carry": []
+    },
+    "refill-skip": {
+      "type": "form",
+      "title": "Skip refill {task}",
+      "crumbs": [
+        {
+          "label": "Shelf replenishment",
+          "route": "f37.refill-home"
+        },
+        {
+          "label": "Skip task"
+        }
+      ],
+      "card": "Skip task",
+      "fields": [
+        {
+          "kind": "readonly",
+          "label": "Task",
+          "value": "{task}"
+        },
+        {
+          "kind": "readonly",
+          "label": "Shelf",
+          "value": "{shelf}"
+        },
+        {
+          "kind": "readonly",
+          "label": "Product",
+          "value": "{product}"
+        },
+        {
+          "id": "reason",
+          "label": "Reason for cancelling",
+          "kind": "input",
+          "rule": "required",
+          "value": "",
+          "helper": "For example: no longer needed, entered by mistake"
+        }
+      ],
+      "text": "The shelf stays empty until the task is created again. Nothing is moved.",
+      "primary": {
+        "label": "Skip task",
+        "route": "f37.task-skipped",
+        "needsValid": true,
+        "help": "Enter a reason to cancel."
+      },
+      "secondary": [
+        {
+          "label": "Keep task",
+          "route": "f37.refill-home"
+        }
+      ],
+      "defaults": {
+        "task": "REF-024",
+        "shelf": "Shelf A-01",
+        "product": "Fresh yogurt"
+      },
+      "carry": [
+        "task",
+        "shelf",
+        "product"
+      ]
+    },
+    "refill-skipped": {
+      "type": "detail",
+      "title": "{task} · Skipped",
+      "crumbs": [
+        {
+          "label": "Shelf replenishment",
+          "route": "f37.refill-home"
+        },
+        {
+          "label": "{task}"
+        }
+      ],
+      "card": "Shelf refill",
+      "intro": "This refill was skipped.",
+      "facts": [
+        [
+          "Shelf",
+          "{shelf}"
+        ],
+        [
+          "Product",
+          "{product}"
+        ],
+        [
+          "Status",
+          "Skipped"
+        ],
+        [
+          "Reason",
+          "{reason}"
+        ],
+        [
+          "Skipped on",
+          "18 Oct 2026"
+        ],
+        [
+          "Stock",
+          "Unchanged"
+        ]
+      ],
+      "footnote": "A skipped task is closed. The system creates a new one when the shelf is still low.",
+      "secondary": [
+        {
+          "label": "Back to refill tasks",
+          "route": "f37.refill-home"
+        }
+      ],
+      "defaults": {
+        "task": "REF-024",
+        "shelf": "Shelf A-01",
+        "product": "Fresh yogurt",
+        "reason": "Backroom stock is on hold"
+      },
+      "carry": []
+    }
+  }
+}

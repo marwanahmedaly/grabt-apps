@@ -1,0 +1,5905 @@
+{
+  "_note": "Checkout payment (flow 44, Sales): the payment method, card payment and split payment. Copied from 13 Figma frames (345:858985 to 387:505853, read once; see the scratchpad capture). Money adds up: change is the cash tendered less the amount due; a split's cash remainder is the total less the card portion (SAR 5.75 + SAR 5.75 = SAR 11.50). A card payment is never started twice: while a payment is in progress the basket and the reservation are kept. An unknown result is checked before any other method. A split's card portion goes first; the cash is collected after the card is confirmed. A sale that is paid but not recorded is not handed over. Cash review, the record check, the reprint and the cancellation of a payment are not built in this pass.",
+  "branch": "Al Olaya · BR-001",
+  "crumb": "Al Olaya · RG-001",
+  "user": {
+    "name": "Mona Hassan Ali",
+    "who": "Cashier"
+  },
+  "screens": {
+    "method": {
+      "type": "form",
+      "title": "Take payment",
+      "crumbs": [
+        {
+          "label": "Register session",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Take payment"
+        }
+      ],
+      "card": "Cash payment",
+      "fields": [
+        {
+          "id": "sale",
+          "kind": "readonly",
+          "label": "Sale reference",
+          "value": "S-023 · Draft"
+        },
+        {
+          "id": "due",
+          "kind": "readonly",
+          "label": "Amount due",
+          "value": "SAR 11.50"
+        },
+        {
+          "id": "tendered",
+          "kind": "input",
+          "rule": "money",
+          "label": "Cash tendered (SAR)",
+          "min": 11.5,
+          "minError": "Cash tendered must cover SAR 11.50."
+        }
+      ],
+      "change": {
+        "label": "Change due",
+        "from": "tendered",
+        "due": 11.5
+      },
+      "text": "Enter the cash tendered to pay by cash, or choose another method.",
+      "primary": {
+        "label": "Review payment",
+        "disabled": true,
+        "reason": "The cash review is not built yet."
+      },
+      "secondary": [
+        {
+          "label": "Back to basket",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Card terminal",
+          "route": "f44.pay-card-ready"
+        },
+        {
+          "label": "Split card and cash",
+          "route": "f44.pay-split"
+        }
+      ]
+    },
+    "cardReady": {
+      "type": "detail",
+      "title": "Card payment",
+      "crumbs": [
+        {
+          "label": "Register session",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Take payment"
+        }
+      ],
+      "card": "Card payment",
+      "intro": "Pay the full SAR 11.50 by card. The cash entry is retained for returning to cash; it is not collected or applied to this card payment.",
+      "facts": [
+        [
+          "Sale / payment reference",
+          "S-023 · CARD-023"
+        ],
+        [
+          "Amount due",
+          "SAR 11.50 · Card"
+        ],
+        [
+          "Basket",
+          "2 units · P-001 · YOG-1023"
+        ],
+        [
+          "Payment status",
+          "Ready · No payment started"
+        ],
+        [
+          "Retained cash entry",
+          "No cash amount entered"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00 · Card does not add cash"
+        ],
+        [
+          "Stock handling",
+          "Reserve 2 before starting payment"
+        ],
+        [
+          "Register / terminal",
+          "RG-001 · SES-024 · Configured card terminal"
+        ]
+      ],
+      "primary": {
+        "label": "Start card payment",
+        "route": "f44.pay-card-pending"
+      },
+      "secondary": [
+        {
+          "label": "Back to cash",
+          "route": "f44.pay-method"
+        }
+      ]
+    },
+    "cardPending": {
+      "type": "detail",
+      "title": "Waiting for terminal",
+      "crumbs": [
+        {
+          "label": "Register session",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Take payment"
+        }
+      ],
+      "card": "Waiting for terminal",
+      "intro": "Payment CARD-023 is in progress. Keep the basket and reservation. Do not start another payment or hand over goods until the sale is confirmed.",
+      "facts": [
+        [
+          "Sale / payment reference",
+          "S-023 · CARD-023"
+        ],
+        [
+          "Amount due",
+          "SAR 11.50 · Card"
+        ],
+        [
+          "Basket",
+          "2 units · P-001 · YOG-1023"
+        ],
+        [
+          "Payment status",
+          "Waiting for terminal result"
+        ],
+        [
+          "Retained cash entry",
+          "No cash amount entered"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00 · Card does not add cash"
+        ],
+        [
+          "Stock handling",
+          "RES-S023 · 2 units reserved; not issued"
+        ],
+        [
+          "Register / terminal",
+          "RG-001 · SES-024 · Configured card terminal"
+        ]
+      ],
+      "primary": {
+        "label": "Check terminal status",
+        "disabled": true,
+        "reason": "The terminal has not returned a result yet."
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.pay-card-ready"
+        }
+      ]
+    },
+    "cardUnknown": {
+      "type": "detail",
+      "title": "Check the terminal payment",
+      "crumbs": [
+        {
+          "label": "Register session",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Take payment"
+        }
+      ],
+      "card": "Check the terminal payment",
+      "intro": "The terminal result is unknown. Check this payment reference before trying another method.",
+      "facts": [
+        [
+          "Sale / payment reference",
+          "S-023 · CARD-023"
+        ],
+        [
+          "Amount due",
+          "SAR 11.50 · Card"
+        ],
+        [
+          "Payment status",
+          "Payment confirmation unknown"
+        ],
+        [
+          "Retained cash entry",
+          "No cash amount entered"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00 · Card does not add cash"
+        ],
+        [
+          "Stock handling",
+          "RES-S023 · Keep 2 reserved until the result is confirmed"
+        ],
+        [
+          "Register / terminal",
+          "RG-001 · SES-024 · Configured card terminal"
+        ]
+      ],
+      "primary": {
+        "label": "Check payment status",
+        "route": "f44.pay-card-pending"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.pay-card-ready"
+        }
+      ]
+    },
+    "cardNocharge": {
+      "type": "detail",
+      "title": "No charge confirmed",
+      "crumbs": [
+        {
+          "label": "Register session",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Take payment"
+        }
+      ],
+      "card": "No charge confirmed",
+      "intro": "The terminal confirmed a decline with no charge. The reservation is released and the two-unit basket is retained. You may return to cash payment.",
+      "facts": [
+        [
+          "Sale / payment reference",
+          "S-023 · CARD-023"
+        ],
+        [
+          "Amount due",
+          "SAR 11.50 · Card"
+        ],
+        [
+          "Basket",
+          "2 units · P-001 · YOG-1023"
+        ],
+        [
+          "Payment status",
+          "Declined · Confirmed not charged"
+        ],
+        [
+          "Retained cash entry",
+          "No cash amount entered"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00 · Card does not add cash"
+        ],
+        [
+          "Stock handling",
+          "RES-S023 released · No stock issued"
+        ],
+        [
+          "Register / terminal",
+          "RG-001 · SES-024 · Configured card terminal"
+        ]
+      ],
+      "primary": {
+        "label": "Return to cash payment",
+        "route": "f44.pay-method"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.pay-card-ready"
+        }
+      ]
+    },
+    "split": {
+      "type": "form",
+      "title": "Split payment",
+      "crumbs": [
+        {
+          "label": "Register session",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Take payment"
+        }
+      ],
+      "card": "Allocate card and cash",
+      "fields": [
+        {
+          "id": "card",
+          "kind": "input",
+          "rule": "money",
+          "label": "Card portion (SAR)",
+          "min": 0.01,
+          "minError": "More than 0 and less than 11.50; up to two decimals.",
+          "max": 11.49,
+          "maxError": "More than 0 and less than 11.50; up to two decimals.",
+          "requiredError": "Enter the card portion."
+        },
+        {
+          "id": "total",
+          "kind": "readonly",
+          "label": "Sale / total",
+          "value": "S-023 · SAR 11.50"
+        },
+        {
+          "id": "order",
+          "kind": "readonly",
+          "label": "Payment order",
+          "value": "Card first; cash after card confirmation"
+        },
+        {
+          "id": "stock",
+          "kind": "readonly",
+          "label": "Stock handling",
+          "value": "Reserve 2 units before the first payment"
+        }
+      ],
+      "remainder": {
+        "label": "Cash remainder",
+        "total": 11.5,
+        "from": "card",
+        "unavailable": "Unavailable until the allocation is valid"
+      },
+      "primary": {
+        "label": "Start card portion",
+        "route": "f44.pay-split-card-pending",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Back to payment",
+          "route": "f44.pay-method"
+        }
+      ]
+    },
+    "splitCardPending": {
+      "type": "detail",
+      "title": "Waiting for card portion",
+      "crumbs": [
+        {
+          "label": "Register session",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Take payment"
+        }
+      ],
+      "card": "Waiting for card portion",
+      "intro": "Card first. Do not collect the cash portion or hand over goods until this result is confirmed.",
+      "facts": [
+        [
+          "Sale / split reference",
+          "S-023 · SPLIT-023"
+        ],
+        [
+          "Allocation",
+          "Card SAR 5.75 · Cash SAR 5.75"
+        ],
+        [
+          "Card reference",
+          "CARD-SP023"
+        ],
+        [
+          "Card status",
+          "Waiting for terminal result"
+        ],
+        [
+          "Cash collected",
+          "SAR 0.00"
+        ],
+        [
+          "Stock",
+          "2 units reserved · RES-SP023"
+        ]
+      ],
+      "primary": {
+        "label": "Check card portion",
+        "disabled": true,
+        "reason": "The terminal has not returned a result yet."
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.pay-split"
+        }
+      ]
+    },
+    "splitCash": {
+      "type": "form",
+      "title": "Complete split payment",
+      "crumbs": [
+        {
+          "label": "Register session",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Take payment"
+        }
+      ],
+      "card": "Collect the cash remainder",
+      "fields": [
+        {
+          "id": "tendered",
+          "kind": "input",
+          "rule": "money",
+          "label": "Cash tendered (SAR)",
+          "min": 5.75,
+          "minError": "Cash must cover the remaining SAR 5.75.",
+          "requiredError": "Enter the cash tendered.",
+          "error": "Enter a positive amount with up to two decimals."
+        },
+        {
+          "id": "total",
+          "kind": "readonly",
+          "label": "Customer total",
+          "value": "SAR 11.50"
+        },
+        {
+          "id": "confirmed",
+          "kind": "readonly",
+          "label": "Confirmed card portion",
+          "value": "SAR 5.75 · CARD-SP023 · TX-SP023"
+        },
+        {
+          "id": "remaining",
+          "kind": "readonly",
+          "label": "Cash remaining",
+          "value": "SAR 5.75"
+        },
+        {
+          "id": "drawer",
+          "kind": "readonly",
+          "label": "Drawer before collection",
+          "value": "SAR 100.00"
+        }
+      ],
+      "change": {
+        "label": "Change due",
+        "from": "tendered",
+        "due": 5.75,
+        "unavailable": "Unavailable until cash entry is valid"
+      },
+      "text": "Collect the cash remainder. The change is unavailable until the cash entry is valid.",
+      "primary": {
+        "label": "Review cash portion",
+        "route": "f44.pay-split-unposted",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.pay-split"
+        },
+        {
+          "label": "Request payment cancellation",
+          "route": "f44.pay-cancel"
+        }
+      ]
+    },
+    "splitUnposted": {
+      "type": "detail",
+      "title": "Sale record not found",
+      "crumbs": [
+        {
+          "label": "Register session",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Take payment"
+        }
+      ],
+      "card": "Sale record not found",
+      "intro": "Both portions paid; the sale record is unresolved. Do not collect or charge again.",
+      "banner": "Check the existing references before any new payment or handover.",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Sale / split reference",
+          "S-023 · SPLIT-023"
+        ],
+        [
+          "Payment status",
+          "Both portions paid; sale record unresolved"
+        ],
+        [
+          "Settlement",
+          "Card 5.75 + cash 5.75 confirmed"
+        ],
+        [
+          "Cash drawer",
+          "SAR 105.75"
+        ],
+        [
+          "Stock",
+          "RES-SP023 · 2 reserved; no issue"
+        ],
+        [
+          "Customer handover",
+          "Blocked until all portions and the final sale are confirmed"
+        ]
+      ],
+      "primary": {
+        "label": "Check existing records",
+        "disabled": true,
+        "reason": "The record check is not built yet."
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.checkout-two"
+        }
+      ]
+    },
+    "splitPrintError": {
+      "type": "detail",
+      "title": "Split receipt R-023",
+      "crumbs": [
+        {
+          "label": "Register session",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Take payment"
+        }
+      ],
+      "card": "Sale details",
+      "intro": "Receipt R-023 for sale S-023, paid by card and cash.",
+      "banner": "The split sale is saved. Printing failed; retrying does not collect either portion or issue stock again.",
+      "facts": [
+        [
+          "Receipt",
+          "R-023 · Sale S-023"
+        ],
+        [
+          "Paid at",
+          "17 Oct 2026, 10:00"
+        ],
+        [
+          "Payment",
+          "Card 5.75 · Cash 5.75 · SPLIT-023 · Paid"
+        ],
+        [
+          "Purchased",
+          "Fresh yogurt · P-001 · 2 unit · SAR 10.00"
+        ],
+        [
+          "Subtotal before tax",
+          "SAR 10.00"
+        ],
+        [
+          "Tax · configured 15%",
+          "SAR 1.50"
+        ],
+        [
+          "Customer total",
+          "SAR 11.50"
+        ],
+        [
+          "Cash tendered",
+          "SAR 10.00"
+        ],
+        [
+          "Change returned",
+          "SAR 4.25"
+        ],
+        [
+          "Remaining due",
+          "SAR 0.00"
+        ]
+      ],
+      "primary": {
+        "label": "Retry print",
+        "disabled": true,
+        "reason": "Printing is not built yet."
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.checkout-two"
+        }
+      ]
+    },
+    "cancel": {
+      "type": "form",
+      "title": "Request payment cancellation",
+      "crumbs": [
+        {
+          "label": "Take payment",
+          "route": "f44.pay-split-cash-empty"
+        },
+        {
+          "label": "Request payment cancellation"
+        }
+      ],
+      "card": "Explain the cancellation",
+      "fields": [
+        {
+          "id": "split",
+          "kind": "readonly",
+          "label": "Sale / split",
+          "value": "S-023 · SPLIT-023"
+        },
+        {
+          "id": "paid",
+          "kind": "readonly",
+          "label": "Paid card portion",
+          "value": "SAR 5.75 · CARD-SP023 · TX-SP023"
+        },
+        {
+          "id": "collected",
+          "kind": "readonly",
+          "label": "Cash collected",
+          "value": "SAR 0.00"
+        },
+        {
+          "id": "retained",
+          "kind": "readonly",
+          "label": "Retained cash entry",
+          "value": "Not entered"
+        },
+        {
+          "id": "stockrow",
+          "kind": "readonly",
+          "label": "Stock",
+          "value": "2 units reserved · No handover"
+        },
+        {
+          "id": "reason",
+          "kind": "input",
+          "rule": "required",
+          "label": "Cancellation reason",
+          "error": "Enter a cancellation reason."
+        }
+      ],
+      "text": "Reverse card SAR 5.75; cancel; release unused reservation. No payment is reversed until the request is approved.",
+      "error": "The request was not saved. Your reason and cash entry are retained; retry this same request.",
+      "primary": {
+        "label": "Review cancellation",
+        "route": "f44.pay-cancel-review",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f44.pay-split-card-pending"
+        }
+      ]
+    },
+    "cancelReview": {
+      "type": "detail",
+      "title": "Review cancellation request",
+      "crumbs": [
+        {
+          "label": "Take payment",
+          "route": "f44.pay-split-cash-empty"
+        },
+        {
+          "label": "Request payment cancellation"
+        }
+      ],
+      "card": "Review cancellation request",
+      "intro": "Request approval for SAR 5.75 back to the original card. No reversal, cash payout or stock release occurs on submission.",
+      "facts": [
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 · Version 1"
+        ],
+        [
+          "Sale / split",
+          "S-023 · SPLIT-023 · No final sale"
+        ],
+        [
+          "Branch / session",
+          "Al Olaya · BR-001 · RG-001 · SES-024"
+        ],
+        [
+          "Reverse to original card",
+          "SAR 5.75 · CARD-SP023 · TX-SP023"
+        ],
+        [
+          "Cash collected / to return",
+          "SAR 0.00 / SAR 0.00"
+        ],
+        [
+          "Reason",
+          "Customer cancelled before paying the cash remainder."
+        ],
+        [
+          "Requester",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Stock outcome",
+          "2 units reserved; release only after confirmed reversal"
+        ]
+      ],
+      "primary": {
+        "label": "Submit for approval",
+        "route": "f44.pay-cancel-pending"
+      },
+      "secondary": [
+        {
+          "label": "Edit reason",
+          "route": "f44.pay-cancel-ready"
+        }
+      ]
+    },
+    "cancelPending": {
+      "type": "detail",
+      "title": "Cancellation request",
+      "crumbs": [
+        {
+          "label": "Take payment",
+          "route": "f44.pay-split-cash-empty"
+        },
+        {
+          "label": "Request payment cancellation"
+        }
+      ],
+      "card": "Cancellation request",
+      "intro": "Review this record and its current status.",
+      "notice": "Cancellation requested. Payment collection is paused.",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 v1 · Awaiting independent approval"
+        ],
+        [
+          "Original card payment",
+          "SAR 5.75 · CARD-SP023 · TX-SP023"
+        ],
+        [
+          "Card reversal",
+          "Not confirmed · REV-SP023"
+        ],
+        [
+          "Cash entry",
+          "Not entered · Not collected"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00 · No cash collected or paid out"
+        ],
+        [
+          "Stock",
+          "RES-SP023 · 2 reserved; no issue"
+        ],
+        [
+          "Customer handover",
+          "Blocked; cancellation and monetary outcome must be resolved"
+        ]
+      ],
+      "primary": {
+        "label": "Check review status",
+        "route": "f44.pay-cancel-pending"
+      },
+      "secondary": [
+        {
+          "label": "Withdraw request",
+          "route": "f44.pay-split-card-pending"
+        },
+        {
+          "label": "Back",
+          "route": "f44.pay-split-card-pending"
+        }
+      ]
+    },
+    "cancelDenied": {
+      "type": "detail",
+      "title": "Cancellation denied",
+      "crumbs": [
+        {
+          "label": "Take payment",
+          "route": "f44.pay-split-cash-empty"
+        },
+        {
+          "label": "Request payment cancellation"
+        }
+      ],
+      "card": "Cancellation request",
+      "intro": "Omar Khaled declined: the customer chose to continue with the purchase. No reversal has started. Resume only the original cash remainder after confirming the payment and reservation are unchanged.",
+      "banner": "Cancellation denied. The card payment and reservation are unchanged.",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 v1 · Denied · No reversal started"
+        ],
+        [
+          "Original card payment",
+          "SAR 5.75 · CARD-SP023 · TX-SP023"
+        ],
+        [
+          "Card reversal",
+          "Not confirmed · REV-SP023"
+        ],
+        [
+          "Cash entry",
+          "Not entered · Not collected"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00 · No cash collected or paid out"
+        ],
+        [
+          "Stock",
+          "RES-SP023 · 2 reserved; no issue"
+        ],
+        [
+          "Customer handover",
+          "Blocked; cancellation and monetary outcome must be resolved"
+        ]
+      ],
+      "primary": {
+        "label": "Resume cash remainder",
+        "route": "f44.pay-split-cash-empty"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.pay-split-card-pending"
+        }
+      ]
+    },
+    "cancelApproved": {
+      "type": "detail",
+      "title": "Cancellation approved",
+      "crumbs": [
+        {
+          "label": "Take payment",
+          "route": "f44.pay-split-cash-empty"
+        },
+        {
+          "label": "Request payment cancellation"
+        }
+      ],
+      "card": "Cancellation request",
+      "intro": "Cancellation approved. The card reversal has not started.",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 v1 · Approved · Not yet reversed"
+        ],
+        [
+          "Original card payment",
+          "SAR 5.75 · CARD-SP023 · TX-SP023"
+        ],
+        [
+          "Card reversal",
+          "Not confirmed · REV-SP023"
+        ],
+        [
+          "Cash entry",
+          "Not entered · Not collected"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00 · No cash collected or paid out"
+        ],
+        [
+          "Stock",
+          "RES-SP023 · 2 reserved; no issue"
+        ],
+        [
+          "Customer handover",
+          "Blocked; cancellation and monetary outcome must be resolved"
+        ]
+      ],
+      "primary": {
+        "label": "Review card reversal",
+        "route": "f44.pay-cancel-execute"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.pay-cancel-pending"
+        }
+      ]
+    },
+    "cancelExecute": {
+      "type": "detail",
+      "title": "Confirm approved card reversal",
+      "crumbs": [
+        {
+          "label": "Take payment",
+          "route": "f44.pay-split-cash-empty"
+        },
+        {
+          "label": "Request payment cancellation"
+        }
+      ],
+      "card": "Confirm approved card reversal",
+      "intro": "Omar Khaled approved SP-CANCEL-023 v1 for SAR 5.75 to the original card. Confirming starts REV-SP023. Approval alone has not moved money or stock.",
+      "facts": [
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 · Version 1"
+        ],
+        [
+          "Sale / split",
+          "S-023 · SPLIT-023 · No final sale"
+        ],
+        [
+          "Reverse to original card",
+          "SAR 5.75 · CARD-SP023 · TX-SP023"
+        ],
+        [
+          "Cash collected / to return",
+          "SAR 0.00 / SAR 0.00"
+        ],
+        [
+          "Reason",
+          "Customer cancelled before paying the cash remainder."
+        ],
+        [
+          "Requester",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Stock outcome",
+          "2 units reserved; release only after confirmed reversal"
+        ]
+      ],
+      "primary": {
+        "label": "Start approved reversal",
+        "route": "f44.pay-cancel-unposted"
+      },
+      "secondary": [
+        {
+          "label": "Return to register",
+          "route": "f44.pay-cancel-approved"
+        }
+      ]
+    },
+    "cancelReversalUnknown": {
+      "type": "detail",
+      "title": "Reversal result unavailable",
+      "crumbs": [
+        {
+          "label": "Take payment",
+          "route": "f44.pay-split-cash-empty"
+        },
+        {
+          "label": "Request payment cancellation"
+        }
+      ],
+      "card": "Cancellation request",
+      "intro": "Check the existing references. Do not reverse again, collect cash or hand over goods.",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 v1 · Card reversal outcome unknown"
+        ],
+        [
+          "Original card payment",
+          "SAR 5.75 · CARD-SP023 · TX-SP023"
+        ],
+        [
+          "Card reversal",
+          "Not confirmed · REV-SP023"
+        ],
+        [
+          "Cash collected / paid out",
+          "SAR 0.00 / SAR 0.00"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00 · No cash collected or paid out"
+        ],
+        [
+          "Stock",
+          "RES-SP023 · 2 reserved; no issue"
+        ],
+        [
+          "Customer handover",
+          "Blocked; cancellation and monetary outcome must be resolved"
+        ]
+      ],
+      "primary": {
+        "label": "Check same reversal reference",
+        "disabled": true,
+        "reason": "The reversal result is not available yet."
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.pay-cancel-execute"
+        }
+      ]
+    },
+    "cancelUnposted": {
+      "type": "detail",
+      "title": "Cancellation record not found",
+      "crumbs": [
+        {
+          "label": "Take payment",
+          "route": "f44.pay-split-cash-empty"
+        },
+        {
+          "label": "Request payment cancellation"
+        }
+      ],
+      "card": "Cancellation request",
+      "intro": "Check the existing references. Do not reverse again, collect cash or hand over goods.",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 v1 · Card reversed; cancellation record unresolved"
+        ],
+        [
+          "Card reversal",
+          "SAR 5.75 · REV-SP023 · Provider confirmed"
+        ],
+        [
+          "Cash collected / paid out",
+          "SAR 0.00 / SAR 0.00"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00 · No cash collected or paid out"
+        ],
+        [
+          "Stock",
+          "RES-SP023 · 2 reserved; no issue"
+        ],
+        [
+          "Customer handover",
+          "Blocked; cancellation and monetary outcome must be resolved"
+        ]
+      ],
+      "primary": {
+        "label": "Check cancellation and reservation",
+        "disabled": true,
+        "reason": "The record check is not built yet."
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.pay-cancel-execute"
+        }
+      ]
+    },
+    "cancelPrintError": {
+      "type": "detail",
+      "title": "Cancellation record",
+      "crumbs": [
+        {
+          "label": "Take payment",
+          "route": "f44.pay-split-cash-empty"
+        },
+        {
+          "label": "Request payment cancellation"
+        }
+      ],
+      "card": "Cancellation record",
+      "intro": "This is a payment-cancellation record, not a completed sale receipt or customer-return credit.",
+      "banner": "Cancellation is saved. Printing failed; retrying cannot reverse the card or release stock again.",
+      "facts": [
+        [
+          "Cancellation",
+          "SP-CANCEL-023 v1 · Cancelled"
+        ],
+        [
+          "Basket / split",
+          "S-023 · SPLIT-023 · Gross SAR 11.50; no completed sale"
+        ],
+        [
+          "Card payment",
+          "CARD-SP023 · TX-SP023 · SAR 5.75"
+        ],
+        [
+          "Confirmed card reversal",
+          "REV-SP023 · SAR 5.75 · Original card"
+        ],
+        [
+          "Net retained / cash",
+          "SAR 0.00 / SAR 0.00"
+        ],
+        [
+          "Independent approval",
+          "Omar Khaled · EMP-MGR-001 · Exact v1 quote"
+        ],
+        [
+          "Reason",
+          "Customer cancelled before paying the cash remainder."
+        ],
+        [
+          "Stock / sales documents",
+          "RES-SP023 released; no issue, sale receipt or tax credit"
+        ]
+      ],
+      "primary": {
+        "label": "Retry print",
+        "disabled": true,
+        "reason": "Printing is not built yet."
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.pay-cancel-unposted"
+        }
+      ]
+    },
+    "cardPrintError": {
+      "type": "detail",
+      "title": "Card receipt R-023",
+      "crumbs": [
+        {
+          "label": "Register session",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Card payment"
+        }
+      ],
+      "card": "Sale details",
+      "intro": "Receipt R-023 for sale S-023, paid by card.",
+      "banner": "The card sale is saved. Printing failed; retrying does not charge the customer or issue stock again.",
+      "facts": [
+        [
+          "Receipt",
+          "R-023 · Sale S-023 · 17 Oct 2026, 10:00"
+        ],
+        [
+          "Payment",
+          "Card · CARD-023 · TX-023 · Paid"
+        ],
+        [
+          "Subtotal before tax",
+          "SAR 10.00"
+        ],
+        [
+          "Tax · configured 15%",
+          "SAR 1.50"
+        ],
+        [
+          "Customer total",
+          "SAR 11.50"
+        ],
+        [
+          "Paid by card",
+          "SAR 11.50"
+        ],
+        [
+          "Cash collected",
+          "SAR 0.00"
+        ],
+        [
+          "Change returned",
+          "SAR 0.00"
+        ]
+      ],
+      "primary": {
+        "label": "Retry print",
+        "disabled": true,
+        "reason": "Printing is not built yet."
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.checkout-two"
+        }
+      ]
+    },
+    "cardPrinted": {
+      "type": "detail",
+      "title": "Sale S-023 recorded",
+      "crumbs": [
+        {
+          "label": "Register session",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Card payment"
+        }
+      ],
+      "card": "My register",
+      "intro": "Review this record and its current status.",
+      "notice": "Card receipt R-023 printed.",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Sale / payment reference",
+          "S-023 · CARD-023"
+        ],
+        [
+          "Card amount",
+          "SAR 11.50 · TX-023 confirmed"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00 · No cash collected"
+        ],
+        [
+          "Stock",
+          "2 units issued · STK-S023"
+        ],
+        [
+          "Customer handover",
+          "Sale confirmed; purchase may be handed over"
+        ],
+        [
+          "Reconciliation",
+          "Not required"
+        ]
+      ],
+      "primary": {
+        "label": "Close register",
+        "route": "f46.closing-empty"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.checkout-two"
+        }
+      ],
+      "links": [
+        {
+          "label": "My receipt",
+          "route": "f42.sale-receipt",
+          "role": "related"
+        }
+      ]
+    },
+    "cardClosed": {
+      "type": "detail",
+      "title": "Session closed",
+      "crumbs": [
+        {
+          "label": "Register session",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Card payment"
+        }
+      ],
+      "card": "My register",
+      "intro": "Review this record and its current status.",
+      "notice": "Register closed at SAR 100.00; no cash difference.",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Closed"
+        ],
+        [
+          "Sale / payment reference",
+          "S-023 · CARD-023"
+        ],
+        [
+          "Card amount",
+          "SAR 11.50 · TX-023 confirmed"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00 · No cash collected"
+        ],
+        [
+          "Stock",
+          "2 units issued · STK-S023"
+        ],
+        [
+          "Customer handover",
+          "Sale confirmed; purchase may be handed over"
+        ],
+        [
+          "Reconciliation",
+          "Not required"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f42.sales-home"
+      },
+      "links": [
+        {
+          "label": "My receipt",
+          "route": "f42.sale-receipt",
+          "role": "related"
+        }
+      ]
+    },
+    "terminalOffline": {
+      "type": "detail",
+      "title": "Card payment",
+      "crumbs": [
+        {
+          "label": "Register session",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Card payment"
+        }
+      ],
+      "card": "Card payment",
+      "intro": "Pay the full SAR 11.50 by card. The cash entry is retained for returning to cash; it is not collected or applied to this card payment.",
+      "banner": "The terminal is disconnected. No card payment or reservation has started.",
+      "facts": [
+        [
+          "Sale / payment reference",
+          "S-023 · CARD-023"
+        ],
+        [
+          "Amount due",
+          "SAR 11.50 · Card"
+        ],
+        [
+          "Basket",
+          "2 units · P-001 · YOG-1023"
+        ],
+        [
+          "Payment status",
+          "Blocked · Terminal disconnected"
+        ],
+        [
+          "Retained cash entry",
+          "No cash amount entered"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00 · Card does not add cash"
+        ],
+        [
+          "Stock handling",
+          "Reserve 2 before starting payment"
+        ],
+        [
+          "Register / terminal",
+          "RG-001 · SES-024 · Configured card terminal"
+        ]
+      ],
+      "primary": {
+        "label": "Check terminal connection",
+        "disabled": true,
+        "reason": "The terminal connection check is not built yet."
+      },
+      "secondary": [
+        {
+          "label": "Back to cash",
+          "route": "f44.pay-method"
+        }
+      ]
+    },
+    "reservationError": {
+      "type": "detail",
+      "title": "Card payment",
+      "crumbs": [
+        {
+          "label": "Register session",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Card payment"
+        }
+      ],
+      "card": "Card payment",
+      "intro": "Pay the full SAR 11.50 by card. The cash entry is retained for returning to cash; it is not collected or applied to this card payment.",
+      "banner": "Stock could not be reserved. No terminal payment was started. Recheck availability before continuing.",
+      "facts": [
+        [
+          "Sale / payment reference",
+          "S-023 · CARD-023"
+        ],
+        [
+          "Amount due",
+          "SAR 11.50 · Card"
+        ],
+        [
+          "Basket",
+          "2 units · P-001 · YOG-1023"
+        ],
+        [
+          "Payment status",
+          "Blocked · Stock not reserved"
+        ],
+        [
+          "Retained cash entry",
+          "No cash amount entered"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00 · Card does not add cash"
+        ],
+        [
+          "Stock handling",
+          "Reserve 2 before starting payment"
+        ],
+        [
+          "Register / terminal",
+          "RG-001 · SES-024 · Configured card terminal"
+        ]
+      ],
+      "primary": {
+        "label": "Recheck stock",
+        "route": "f44.checkout-two"
+      },
+      "secondary": [
+        {
+          "label": "Back to cash",
+          "route": "f44.pay-method"
+        }
+      ]
+    },
+    "profileReady": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Assigned location",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024"
+        ],
+        [
+          "Own sales",
+          "Allowed"
+        ],
+        [
+          "Payment status",
+          "Ready · No payment started"
+        ],
+        [
+          "Other employees and costs",
+          "Not available"
+        ],
+        [
+          "Cash draft",
+          "No cash amount entered"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.checkout-two"
+      }
+    },
+    "stockAssigned": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Assigned stock"
+        }
+      ],
+      "card": "Assigned stock",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026"
+        ],
+        [
+          "Location",
+          "Al Olaya · Shelf A-01"
+        ],
+        [
+          "Physical shelf quantity",
+          "24 units"
+        ],
+        [
+          "Reserved for this sale",
+          "0 units"
+        ],
+        [
+          "Available shelf quantity",
+          "24 units"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Branch physical stock",
+          "58 units"
+        ],
+        [
+          "Inventory authority",
+          "View only; no general move, count or release"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.checkout-two"
+      }
+    },
+    "cashPreflightError": {
+      "type": "detail",
+      "title": "Review remaining cash",
+      "crumbs": [
+        {
+          "label": "Register session",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Card payment"
+        }
+      ],
+      "card": "Review remaining cash",
+      "intro": "Receive this cash and return the displayed change once, then confirm. The card portion is already paid and must not be charged again.",
+      "banner": "Cash collection could not be prepared. No cash has been collected; the card portion remains paid.",
+      "facts": [
+        [
+          "Sale / split reference",
+          "S-023 · SPLIT-023"
+        ],
+        [
+          "Already paid by card",
+          "SAR 5.75 · TX-SP023"
+        ],
+        [
+          "Cash remaining",
+          "SAR 5.75"
+        ],
+        [
+          "Cash tendered",
+          "SAR 10.00"
+        ],
+        [
+          "Change to return",
+          "SAR 4.25"
+        ],
+        [
+          "Cash retained",
+          "SAR 5.75"
+        ],
+        [
+          "Drawer after collection",
+          "SAR 105.75"
+        ],
+        [
+          "Posting",
+          "Record remaining cash and final sale once; issue 2 units"
+        ]
+      ],
+      "primary": {
+        "label": "Recheck cash portion",
+        "route": "f44.pay-split-cash-empty"
+      },
+      "secondary": [
+        {
+          "label": "Edit cash entry",
+          "route": "f44.pay-split-cash-empty"
+        }
+      ]
+    },
+    "reconcile": {
+      "type": "detail",
+      "title": "Sale reconciliation",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Sale reconciliation"
+        }
+      ],
+      "card": "Sale reconciliation",
+      "intro": "Review this record and its current status.",
+      "notice": "Reconciliation requested. Another payment remains blocked.",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Sale / split reference",
+          "S-023 · SPLIT-023"
+        ],
+        [
+          "Payment status",
+          "Sale reconciliation requested · SP-REC-SALE"
+        ],
+        [
+          "Settlement",
+          "Card 5.75 + cash 5.75 confirmed"
+        ],
+        [
+          "Cash drawer",
+          "SAR 105.75"
+        ],
+        [
+          "Stock",
+          "RES-SP023 · 2 reserved; no issue"
+        ],
+        [
+          "Customer handover",
+          "Blocked until all portions and the final sale are confirmed"
+        ]
+      ],
+      "primary": {
+        "label": "Check existing records",
+        "disabled": true,
+        "reason": "The record check is not built yet."
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.checkout-two"
+        }
+      ]
+    },
+    "omarList": {
+      "type": "list",
+      "as": "store",
+      "title": "Payment cancellation reviews",
+      "sub": "Al Olaya · RG-001 · SES-024",
+      "head": [
+        "Request",
+        "Requested by",
+        "Amount",
+        "Status",
+        "Action"
+      ],
+      "rows": [
+        {
+          "name": "SP-CANCEL-023",
+          "cells": [
+            "SP-CANCEL-023 · Version 1",
+            "Mona Hassan Ali · Al Olaya",
+            "SAR 5.75",
+            "Awaiting approval",
+            "Review"
+          ],
+          "action": {
+            "label": "Review",
+            "route": "f44.pay-omar-review"
+          }
+        }
+      ]
+    },
+    "omarApprovedList": {
+      "type": "list",
+      "as": "store",
+      "title": "Payment cancellation reviews",
+      "sub": "Al Olaya · RG-001 · SES-024",
+      "head": [
+        "Request",
+        "Requested by",
+        "Amount",
+        "Status",
+        "Action"
+      ],
+      "rows": [
+        {
+          "name": "SP-CANCEL-023",
+          "cells": [
+            "SP-CANCEL-023 · Version 1",
+            "Mona Hassan Ali · Al Olaya",
+            "SAR 5.75",
+            "Approved · Not reversed",
+            "View decision"
+          ],
+          "action": {
+            "label": "View decision",
+            "route": "f44.pay-omar-decision"
+          }
+        }
+      ]
+    },
+    "omarReview": {
+      "type": "detail",
+      "as": "store",
+      "title": "Review payment cancellation",
+      "crumbs": [
+        {
+          "label": "Payment cancellation reviews",
+          "route": "f44.pay-omar-pending"
+        },
+        {
+          "label": "Review"
+        }
+      ],
+      "card": "Review payment cancellation",
+      "intro": "You are assigned Al Olaya payment-cancellation approvals up to SAR 100.00 gross. This is not a product return. Verify that no cash was collected and no goods were handed over.",
+      "facts": [
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 · Version 1"
+        ],
+        [
+          "Sale / split",
+          "S-023 · SPLIT-023 · No final sale"
+        ],
+        [
+          "Branch / session",
+          "Al Olaya · BR-001 · RG-001 · SES-024"
+        ],
+        [
+          "Reverse to original card",
+          "SAR 5.75 · CARD-SP023 · TX-SP023"
+        ],
+        [
+          "Cash collected / to return",
+          "SAR 0.00 / SAR 0.00"
+        ],
+        [
+          "Reason",
+          "Customer cancelled before paying the cash remainder."
+        ],
+        [
+          "Requester",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Stock outcome",
+          "2 units reserved; release only after confirmed reversal"
+        ]
+      ],
+      "primary": {
+        "label": "Review exact approval",
+        "route": "f44.pay-omar-confirm"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.pay-omar-pending"
+        },
+        {
+          "label": "Decline request",
+          "route": "f44.pa-deny-empty"
+        }
+      ]
+    },
+    "omarConfirm": {
+      "type": "detail",
+      "as": "store",
+      "title": "Approve exact cancellation",
+      "crumbs": [
+        {
+          "label": "Payment cancellation reviews",
+          "route": "f44.pay-omar-pending"
+        },
+        {
+          "label": "Review"
+        }
+      ],
+      "card": "Approve exact cancellation",
+      "intro": "Approve SP-CANCEL-023 v1: reverse SAR 5.75 to TX-SP023 on the original card, then release unused RES-SP023 only after monetary confirmation. No cash payout or tax credit.",
+      "facts": [
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 · Version 1"
+        ],
+        [
+          "Sale / split",
+          "S-023 · SPLIT-023 · No final sale"
+        ],
+        [
+          "Branch / session",
+          "Al Olaya · BR-001 · RG-001 · SES-024"
+        ],
+        [
+          "Reverse to original card",
+          "SAR 5.75 · CARD-SP023 · TX-SP023"
+        ],
+        [
+          "Cash collected / to return",
+          "SAR 0.00 / SAR 0.00"
+        ],
+        [
+          "Reason",
+          "Customer cancelled before paying the cash remainder."
+        ],
+        [
+          "Requester",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Stock outcome",
+          "2 units reserved; release only after confirmed reversal"
+        ]
+      ],
+      "primary": {
+        "label": "Approve exact request",
+        "route": "f44.pay-omar-decision"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.pay-omar-review"
+        }
+      ]
+    },
+    "omarError": {
+      "type": "detail",
+      "as": "store",
+      "title": "Approve exact cancellation",
+      "crumbs": [
+        {
+          "label": "Payment cancellation reviews",
+          "route": "f44.pay-omar-pending"
+        },
+        {
+          "label": "Review"
+        }
+      ],
+      "card": "Approve exact cancellation",
+      "intro": "Approve SP-CANCEL-023 v1: reverse SAR 5.75 to TX-SP023 on the original card, then release unused RES-SP023 only after monetary confirmation. No cash payout or tax credit.",
+      "banner": "The decision was not saved. No reversal or release occurred. Retry approval of this exact version.",
+      "facts": [
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 · Version 1"
+        ],
+        [
+          "Sale / split",
+          "S-023 · SPLIT-023 · No final sale"
+        ],
+        [
+          "Branch / session",
+          "Al Olaya · BR-001 · RG-001 · SES-024"
+        ],
+        [
+          "Reverse to original card",
+          "SAR 5.75 · CARD-SP023 · TX-SP023"
+        ],
+        [
+          "Cash collected / to return",
+          "SAR 0.00 / SAR 0.00"
+        ],
+        [
+          "Reason",
+          "Customer cancelled before paying the cash remainder."
+        ],
+        [
+          "Requester",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Stock outcome",
+          "2 units reserved; release only after confirmed reversal"
+        ]
+      ],
+      "primary": {
+        "label": "Approve exact request",
+        "route": "f44.pay-omar-decision"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.pay-omar-review"
+        }
+      ]
+    },
+    "omarDecision": {
+      "type": "detail",
+      "as": "store",
+      "title": "Cancellation approval record",
+      "crumbs": [
+        {
+          "label": "Payment cancellation reviews",
+          "route": "f44.pay-omar-pending"
+        },
+        {
+          "label": "Review"
+        }
+      ],
+      "card": "Cancellation approval record",
+      "intro": "Omar Khaled approved this exact v1 quote at 10:02, 17 Oct 2026. A changed reference, amount, method, reason or request version requires a new review.",
+      "facts": [
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 · Version 1"
+        ],
+        [
+          "Sale / split",
+          "S-023 · SPLIT-023 · No final sale"
+        ],
+        [
+          "Branch / session",
+          "Al Olaya · BR-001 · RG-001 · SES-024"
+        ],
+        [
+          "Reverse to original card",
+          "SAR 5.75 · CARD-SP023 · TX-SP023"
+        ],
+        [
+          "Cash collected / to return",
+          "SAR 0.00 / SAR 0.00"
+        ],
+        [
+          "Reason",
+          "Customer cancelled before paying the cash remainder."
+        ],
+        [
+          "Requester",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Stock outcome",
+          "2 units reserved; release only after confirmed reversal"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.pay-omar-approved"
+      },
+      "secondary": [
+        {
+          "label": "Review activity",
+          "route": "f44.pay-omar-history"
+        }
+      ]
+    },
+    "omarHistory": {
+      "type": "detail",
+      "as": "store",
+      "title": "Cancellation review activity",
+      "crumbs": [
+        {
+          "label": "Payment cancellation reviews",
+          "route": "f44.pay-omar-pending"
+        },
+        {
+          "label": "Review"
+        }
+      ],
+      "card": "Cancellation review activity",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Request",
+          "SP-CANCEL-023 v1"
+        ],
+        [
+          "10:00 · Submitted",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Branch / register",
+          "BR-001 · RG-001 · SES-024"
+        ],
+        [
+          "Gross reversal reviewed",
+          "SAR 5.75 to original TX-SP023"
+        ],
+        [
+          "10:02 · Decision",
+          "Omar Khaled · EMP-MGR-001 · Approved"
+        ],
+        [
+          "Decision scope",
+          "Exact v1 request and original-card payment"
+        ],
+        [
+          "Money / stock at decision",
+          "No reversal; 2 units remain reserved"
+        ],
+        [
+          "Later execution",
+          "Not included in this approval-time snapshot"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.pay-omar-decision"
+      }
+    },
+    "omarProfile": {
+      "type": "detail",
+      "as": "store",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "Payment cancellation reviews",
+          "route": "f44.pay-omar-pending"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Omar Khaled · EMP-MGR-001"
+        ],
+        [
+          "Role",
+          "Manager"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Cancellation approval limit",
+          "SAR 100.00 gross reversal per request"
+        ],
+        [
+          "Review authority",
+          "Assigned pre-sale payment cancellation approval"
+        ],
+        [
+          "Self approval",
+          "Denied"
+        ],
+        [
+          "Approval effect",
+          "Exact quote only; no automatic reversal or stock release"
+        ],
+        [
+          "Current request",
+          "SP-CANCEL-023 v1 · Awaiting review"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.pay-omar-pending"
+      }
+    },
+    "omarProfileApproved": {
+      "type": "detail",
+      "as": "store",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "Payment cancellation reviews",
+          "route": "f44.pay-omar-approved"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Omar Khaled · EMP-MGR-001"
+        ],
+        [
+          "Role",
+          "Manager"
+        ],
+        [
+          "Assigned branch",
+          "Al Olaya · BR-001"
+        ],
+        [
+          "Cancellation approval limit",
+          "SAR 100.00 gross reversal per request"
+        ],
+        [
+          "Review authority",
+          "Assigned pre-sale payment cancellation approval"
+        ],
+        [
+          "Self approval",
+          "Denied"
+        ],
+        [
+          "Approval effect",
+          "Exact quote only; no automatic reversal or stock release"
+        ],
+        [
+          "Current request",
+          "SP-CANCEL-023 v1 · Approved; not reversed"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.pay-omar-approved"
+      }
+    },
+    "preflight": {
+      "type": "detail",
+      "title": "Confirm approved card reversal",
+      "crumbs": [
+        {
+          "label": "Take payment",
+          "route": "f44.pay-split-cash-empty"
+        },
+        {
+          "label": "Confirm approved card reversal"
+        }
+      ],
+      "card": "Confirm approved card reversal",
+      "intro": "Omar Khaled approved SP-CANCEL-023 v1 for SAR 5.75 to the original card. Confirming starts REV-SP023. Approval alone has not moved money or stock.",
+      "banner": "The reversal was not started. Approval and the same REV-SP023 reference are retained; recheck the provider connection.",
+      "facts": [
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 · Version 1"
+        ],
+        [
+          "Sale / split",
+          "S-023 · SPLIT-023 · No final sale"
+        ],
+        [
+          "Branch / session",
+          "Al Olaya · BR-001 · RG-001 · SES-024"
+        ],
+        [
+          "Reverse to original card",
+          "SAR 5.75 · CARD-SP023 · TX-SP023"
+        ],
+        [
+          "Cash collected / to return",
+          "SAR 0.00 / SAR 0.00"
+        ],
+        [
+          "Reason",
+          "Customer cancelled before paying the cash remainder."
+        ],
+        [
+          "Requester",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Stock outcome",
+          "2 units reserved; release only after confirmed reversal"
+        ]
+      ],
+      "primary": {
+        "label": "Recheck approved reversal",
+        "route": "f44.pay-cancel-preflight"
+      },
+      "secondary": [
+        {
+          "label": "Return to register",
+          "route": "f44.pay-cancel-approved"
+        }
+      ]
+    },
+    "cancelTen": {
+      "type": "form",
+      "title": "Request payment cancellation",
+      "crumbs": [
+        {
+          "label": "Take payment",
+          "route": "f44.pay-split-cash-empty"
+        },
+        {
+          "label": "Request payment cancellation"
+        }
+      ],
+      "card": "Explain the cancellation",
+      "fields": [
+        {
+          "id": "split",
+          "kind": "readonly",
+          "label": "Sale / split",
+          "value": "S-023 · SPLIT-023"
+        },
+        {
+          "id": "paid",
+          "kind": "readonly",
+          "label": "Paid card portion",
+          "value": "SAR 5.75 · CARD-SP023 · TX-SP023"
+        },
+        {
+          "id": "collected",
+          "kind": "readonly",
+          "label": "Cash collected",
+          "value": "SAR 0.00"
+        },
+        {
+          "id": "retained",
+          "kind": "readonly",
+          "label": "Retained cash entry",
+          "value": "SAR 10.00 · Not collected"
+        },
+        {
+          "id": "stockrow",
+          "kind": "readonly",
+          "label": "Stock",
+          "value": "2 units reserved · No handover"
+        },
+        {
+          "id": "reason",
+          "kind": "input",
+          "rule": "required",
+          "label": "Cancellation reason",
+          "error": "Enter a cancellation reason."
+        }
+      ],
+      "text": "Reverse card SAR 5.75; cancel; release unused reservation. No payment is reversed until the request is approved.",
+      "error": "The request was not saved. Your reason and cash entry are retained; retry this same request.",
+      "primary": {
+        "label": "Review cancellation",
+        "route": "f44.pay-cancel-review",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f44.pay-split-card-pending"
+        }
+      ]
+    },
+    "cancelTwenty": {
+      "type": "form",
+      "title": "Request payment cancellation",
+      "crumbs": [
+        {
+          "label": "Take payment",
+          "route": "f44.pay-split-cash-empty"
+        },
+        {
+          "label": "Request payment cancellation"
+        }
+      ],
+      "card": "Explain the cancellation",
+      "fields": [
+        {
+          "id": "split",
+          "kind": "readonly",
+          "label": "Sale / split",
+          "value": "S-023 · SPLIT-023"
+        },
+        {
+          "id": "paid",
+          "kind": "readonly",
+          "label": "Paid card portion",
+          "value": "SAR 5.75 · CARD-SP023 · TX-SP023"
+        },
+        {
+          "id": "collected",
+          "kind": "readonly",
+          "label": "Cash collected",
+          "value": "SAR 0.00"
+        },
+        {
+          "id": "retained",
+          "kind": "readonly",
+          "label": "Retained cash entry",
+          "value": "SAR 20.00 · Not collected"
+        },
+        {
+          "id": "stockrow",
+          "kind": "readonly",
+          "label": "Stock",
+          "value": "2 units reserved · No handover"
+        },
+        {
+          "id": "reason",
+          "kind": "input",
+          "rule": "required",
+          "label": "Cancellation reason",
+          "error": "Enter a cancellation reason."
+        }
+      ],
+      "text": "Reverse card SAR 5.75; cancel; release unused reservation. No payment is reversed until the request is approved.",
+      "error": "The request was not saved. Your reason and cash entry are retained; retry this same request.",
+      "primary": {
+        "label": "Review cancellation",
+        "route": "f44.pay-cancel-review",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f44.pay-split-card-pending"
+        }
+      ]
+    },
+    "cancelTenDiscard": {
+      "type": "form",
+      "title": "Request payment cancellation",
+      "crumbs": [
+        {
+          "label": "Take payment",
+          "route": "f44.pay-split-cash-empty"
+        },
+        {
+          "label": "Request payment cancellation"
+        }
+      ],
+      "card": "Explain the cancellation",
+      "fields": [
+        {
+          "id": "split",
+          "kind": "readonly",
+          "label": "Sale / split",
+          "value": "S-023 · SPLIT-023"
+        },
+        {
+          "id": "paid",
+          "kind": "readonly",
+          "label": "Paid card portion",
+          "value": "SAR 5.75 · CARD-SP023 · TX-SP023"
+        },
+        {
+          "id": "collected",
+          "kind": "readonly",
+          "label": "Cash collected",
+          "value": "SAR 0.00"
+        },
+        {
+          "id": "retained",
+          "kind": "readonly",
+          "label": "Retained cash entry",
+          "value": "SAR 10.00 · Not collected"
+        },
+        {
+          "id": "stockrow",
+          "kind": "readonly",
+          "label": "Stock",
+          "value": "2 units reserved · No handover"
+        },
+        {
+          "id": "reason",
+          "kind": "input",
+          "rule": "required",
+          "label": "Cancellation reason",
+          "error": "Enter a cancellation reason."
+        }
+      ],
+      "text": "Reverse card SAR 5.75; cancel; release unused reservation. No payment is reversed until the request is approved.",
+      "primary": {
+        "label": "Review cancellation",
+        "route": "f44.pay-cancel-review",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f44.pay-split-card-pending"
+        }
+      ],
+      "dialogs": {
+        "discard": {
+          "title": "Discard changes?",
+          "text": "Discard the cancellation reason? The paid card portion, original cash entry and reservation remain unchanged.",
+          "keep": {
+            "label": "Keep editing",
+            "route": "f44.pay-cancel-ready",
+            "query": true
+          },
+          "discard": {
+            "label": "Discard changes",
+            "route": "f44.pay-split-cash-empty"
+          }
+        }
+      }
+    },
+    "cancelTwentyDiscard": {
+      "type": "form",
+      "title": "Request payment cancellation",
+      "crumbs": [
+        {
+          "label": "Take payment",
+          "route": "f44.pay-split-cash-empty"
+        },
+        {
+          "label": "Request payment cancellation"
+        }
+      ],
+      "card": "Explain the cancellation",
+      "fields": [
+        {
+          "id": "split",
+          "kind": "readonly",
+          "label": "Sale / split",
+          "value": "S-023 · SPLIT-023"
+        },
+        {
+          "id": "paid",
+          "kind": "readonly",
+          "label": "Paid card portion",
+          "value": "SAR 5.75 · CARD-SP023 · TX-SP023"
+        },
+        {
+          "id": "collected",
+          "kind": "readonly",
+          "label": "Cash collected",
+          "value": "SAR 0.00"
+        },
+        {
+          "id": "retained",
+          "kind": "readonly",
+          "label": "Retained cash entry",
+          "value": "SAR 20.00 · Not collected"
+        },
+        {
+          "id": "stockrow",
+          "kind": "readonly",
+          "label": "Stock",
+          "value": "2 units reserved · No handover"
+        },
+        {
+          "id": "reason",
+          "kind": "input",
+          "rule": "required",
+          "label": "Cancellation reason",
+          "error": "Enter a cancellation reason."
+        }
+      ],
+      "text": "Reverse card SAR 5.75; cancel; release unused reservation. No payment is reversed until the request is approved.",
+      "primary": {
+        "label": "Review cancellation",
+        "route": "f44.pay-cancel-review",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f44.pay-split-card-pending"
+        }
+      ],
+      "dialogs": {
+        "discard": {
+          "title": "Discard changes?",
+          "text": "Discard the cancellation reason? The paid card portion, original cash entry and reservation remain unchanged.",
+          "keep": {
+            "label": "Keep editing",
+            "route": "f44.pay-cancel-ready",
+            "query": true
+          },
+          "discard": {
+            "label": "Discard changes",
+            "route": "f44.pay-split-cash-empty"
+          }
+        }
+      }
+    },
+    "cancelDiscard": {
+      "type": "form",
+      "title": "Request payment cancellation",
+      "crumbs": [
+        {
+          "label": "Take payment",
+          "route": "f44.pay-split-cash-empty"
+        },
+        {
+          "label": "Request payment cancellation"
+        }
+      ],
+      "card": "Explain the cancellation",
+      "fields": [
+        {
+          "id": "split",
+          "kind": "readonly",
+          "label": "Sale / split",
+          "value": "S-023 · SPLIT-023"
+        },
+        {
+          "id": "paid",
+          "kind": "readonly",
+          "label": "Paid card portion",
+          "value": "SAR 5.75 · CARD-SP023 · TX-SP023"
+        },
+        {
+          "id": "collected",
+          "kind": "readonly",
+          "label": "Cash collected",
+          "value": "SAR 0.00"
+        },
+        {
+          "id": "retained",
+          "kind": "readonly",
+          "label": "Retained cash entry",
+          "value": "Not entered"
+        },
+        {
+          "id": "stockrow",
+          "kind": "readonly",
+          "label": "Stock",
+          "value": "2 units reserved · No handover"
+        },
+        {
+          "id": "reason",
+          "kind": "input",
+          "rule": "required",
+          "label": "Cancellation reason",
+          "error": "Enter a cancellation reason."
+        }
+      ],
+      "text": "Reverse card SAR 5.75; cancel; release unused reservation. No payment is reversed until the request is approved.",
+      "primary": {
+        "label": "Review cancellation",
+        "route": "f44.pay-cancel-review",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Cancel",
+          "route": "f44.pay-split-card-pending"
+        }
+      ],
+      "dialogs": {
+        "discard": {
+          "title": "Discard changes?",
+          "text": "Discard the cancellation reason? The paid card portion, original cash entry and reservation remain unchanged.",
+          "keep": {
+            "label": "Keep editing",
+            "route": "f44.pay-cancel-ready",
+            "query": true
+          },
+          "discard": {
+            "label": "Discard changes",
+            "route": "f44.pay-split-cash-empty"
+          }
+        }
+      }
+    },
+    "cancelRequest": {
+      "type": "detail",
+      "title": "Cancellation request",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.pay-split-card-pending"
+        },
+        {
+          "label": "Cancellation request"
+        }
+      ],
+      "card": "Cancellation request",
+      "intro": "Awaiting independent review. No new collection, reversal, release or customer handover is allowed.",
+      "facts": [
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 · Version 1"
+        ],
+        [
+          "Sale / split",
+          "S-023 · SPLIT-023 · No final sale"
+        ],
+        [
+          "Branch / session",
+          "Al Olaya · BR-001 · RG-001 · SES-024"
+        ],
+        [
+          "Reverse to original card",
+          "SAR 5.75 · CARD-SP023 · TX-SP023"
+        ],
+        [
+          "Cash collected / to return",
+          "SAR 0.00 / SAR 0.00"
+        ],
+        [
+          "Reason",
+          "Customer cancelled before paying the cash remainder."
+        ],
+        [
+          "Requester",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Stock outcome",
+          "2 units reserved; release only after confirmed reversal"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.pay-cancel-pending"
+      }
+    },
+    "cancelProfile": {
+      "type": "detail",
+      "title": "My account",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "My account"
+        }
+      ],
+      "card": "My account",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Employee",
+          "Mona Hassan Ali · EMP-CASH-001"
+        ],
+        [
+          "Role / branch",
+          "Cashier · Al Olaya · BR-001"
+        ],
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Cancellation request",
+          "SP-CANCEL-023 v1"
+        ],
+        [
+          "Card paid / reversed",
+          "SAR 5.75 / SAR 0.00"
+        ],
+        [
+          "Cash entry",
+          "Not entered · Not collected"
+        ],
+        [
+          "Cancellation authority",
+          "Request approval; execute exact approved cancellation only"
+        ],
+        [
+          "General inventory / other registers",
+          "No access"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.pay-cancel-ready"
+      }
+    },
+    "cancelStock": {
+      "type": "detail",
+      "title": "Assigned stock",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Assigned stock"
+        }
+      ],
+      "card": "Assigned stock",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Product / lot / expiry",
+          "P-001 · YOG-1023 · 24 Oct 2026 · Shelf A-01"
+        ],
+        [
+          "Physical shelf quantity",
+          "24 units"
+        ],
+        [
+          "Reserved for this sale",
+          "2 units · RES-SP023"
+        ],
+        [
+          "Available shelf quantity",
+          "22 units"
+        ],
+        [
+          "Backroom quantity",
+          "34 units"
+        ],
+        [
+          "Branch physical stock",
+          "58 units"
+        ],
+        [
+          "Posting",
+          "No stock issue or release"
+        ],
+        [
+          "Inventory authority",
+          "View only; an approved cancellation may release only its unused reservation"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.pay-cancel-ready"
+      }
+    },
+    "splitExcess": {
+      "type": "form",
+      "title": "Split payment",
+      "crumbs": [
+        {
+          "label": "Register session",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Take payment"
+        }
+      ],
+      "card": "Allocate card and cash",
+      "fields": [
+        {
+          "id": "card",
+          "kind": "input",
+          "rule": "money",
+          "label": "Card portion (SAR)",
+          "min": 0.01,
+          "minError": "More than 0 and less than 11.50; up to two decimals.",
+          "max": 11.49,
+          "maxError": "Enter a card portion below SAR 11.50.",
+          "requiredError": "Enter the card portion."
+        },
+        {
+          "id": "total",
+          "kind": "readonly",
+          "label": "Sale / total",
+          "value": "S-023 · SAR 11.50"
+        },
+        {
+          "id": "order",
+          "kind": "readonly",
+          "label": "Payment order",
+          "value": "Card first; cash after card confirmation"
+        },
+        {
+          "id": "stock",
+          "kind": "readonly",
+          "label": "Stock handling",
+          "value": "Reserve 2 units before the first payment"
+        }
+      ],
+      "remainder": {
+        "label": "Cash remainder",
+        "total": 11.5,
+        "from": "card",
+        "unavailable": "Unavailable until the allocation is valid"
+      },
+      "primary": {
+        "label": "Start card portion",
+        "route": "f44.pay-split-card-pending",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Back to payment",
+          "route": "f44.pay-method"
+        }
+      ]
+    },
+    "splitDiscard": {
+      "type": "form",
+      "title": "Split payment",
+      "crumbs": [
+        {
+          "label": "Register session",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Take payment"
+        }
+      ],
+      "card": "Allocate card and cash",
+      "fields": [
+        {
+          "id": "card",
+          "kind": "input",
+          "rule": "money",
+          "label": "Card portion (SAR)",
+          "min": 0.01,
+          "minError": "More than 0 and less than 11.50; up to two decimals.",
+          "max": 11.49,
+          "maxError": "Enter a card portion below SAR 11.50.",
+          "requiredError": "Enter the card portion."
+        },
+        {
+          "id": "total",
+          "kind": "readonly",
+          "label": "Sale / total",
+          "value": "S-023 · SAR 11.50"
+        },
+        {
+          "id": "order",
+          "kind": "readonly",
+          "label": "Payment order",
+          "value": "Card first; cash after card confirmation"
+        },
+        {
+          "id": "stock",
+          "kind": "readonly",
+          "label": "Stock handling",
+          "value": "Reserve 2 units before the first payment"
+        }
+      ],
+      "remainder": {
+        "label": "Cash remainder",
+        "total": 11.5,
+        "from": "card",
+        "unavailable": "Unavailable until the allocation is valid"
+      },
+      "primary": {
+        "label": "Start card portion",
+        "route": "f44.pay-split-card-pending",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Back to payment",
+          "route": "f44.pay-method"
+        }
+      ],
+      "dialogs": {
+        "discard": {
+          "title": "Discard changes?",
+          "text": "Discard this allocation? No payment has started; the original cash entry remains unchanged.",
+          "keep": {
+            "label": "Keep editing",
+            "route": "f44.pay-split",
+            "query": true
+          },
+          "discard": {
+            "label": "Discard changes",
+            "route": "f44.pay-method"
+          }
+        }
+      }
+    },
+    "splitZero": {
+      "type": "form",
+      "title": "Split payment",
+      "crumbs": [
+        {
+          "label": "Register session",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Take payment"
+        }
+      ],
+      "card": "Allocate card and cash",
+      "fields": [
+        {
+          "id": "card",
+          "kind": "input",
+          "rule": "money",
+          "label": "Card portion (SAR)",
+          "min": 0.01,
+          "minError": "Enter a positive card portion.",
+          "max": 11.49,
+          "maxError": "More than 0 and less than 11.50; up to two decimals.",
+          "requiredError": "Enter the card portion."
+        },
+        {
+          "id": "total",
+          "kind": "readonly",
+          "label": "Sale / total",
+          "value": "S-023 · SAR 11.50"
+        },
+        {
+          "id": "order",
+          "kind": "readonly",
+          "label": "Payment order",
+          "value": "Card first; cash after card confirmation"
+        },
+        {
+          "id": "stock",
+          "kind": "readonly",
+          "label": "Stock handling",
+          "value": "Reserve 2 units before the first payment"
+        }
+      ],
+      "remainder": {
+        "label": "Cash remainder",
+        "total": 11.5,
+        "from": "card",
+        "unavailable": "Unavailable until the allocation is valid"
+      },
+      "primary": {
+        "label": "Start card portion",
+        "route": "f44.pay-split-card-pending",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Back to payment",
+          "route": "f44.pay-method"
+        }
+      ]
+    },
+    "splitPrecision": {
+      "type": "form",
+      "title": "Split payment",
+      "crumbs": [
+        {
+          "label": "Register session",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Take payment"
+        }
+      ],
+      "card": "Allocate card and cash",
+      "fields": [
+        {
+          "id": "card",
+          "kind": "input",
+          "rule": "money",
+          "label": "Card portion (SAR)",
+          "min": 0.01,
+          "minError": "More than 0 and less than 11.50; up to two decimals.",
+          "max": 11.49,
+          "maxError": "More than 0 and less than 11.50; up to two decimals.",
+          "requiredError": "Enter the card portion.",
+          "error": "Use no more than two decimals."
+        },
+        {
+          "id": "total",
+          "kind": "readonly",
+          "label": "Sale / total",
+          "value": "S-023 · SAR 11.50"
+        },
+        {
+          "id": "order",
+          "kind": "readonly",
+          "label": "Payment order",
+          "value": "Card first; cash after card confirmation"
+        },
+        {
+          "id": "stock",
+          "kind": "readonly",
+          "label": "Stock handling",
+          "value": "Reserve 2 units before the first payment"
+        }
+      ],
+      "remainder": {
+        "label": "Cash remainder",
+        "total": 11.5,
+        "from": "card",
+        "unavailable": "Unavailable until the allocation is valid"
+      },
+      "primary": {
+        "label": "Start card portion",
+        "route": "f44.pay-split-card-pending",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Back to payment",
+          "route": "f44.pay-method"
+        }
+      ]
+    },
+    "splitCashRequired": {
+      "type": "form",
+      "title": "Complete split payment",
+      "crumbs": [
+        {
+          "label": "Register session",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Take payment"
+        }
+      ],
+      "card": "Collect the cash remainder",
+      "fields": [
+        {
+          "id": "tendered",
+          "kind": "input",
+          "rule": "money",
+          "label": "Cash tendered (SAR)",
+          "min": 5.75,
+          "minError": "Cash must cover the remaining SAR 5.75.",
+          "requiredError": "Enter the cash tendered.",
+          "error": "Enter a positive amount with up to two decimals."
+        },
+        {
+          "id": "total",
+          "kind": "readonly",
+          "label": "Customer total",
+          "value": "SAR 11.50"
+        },
+        {
+          "id": "confirmed",
+          "kind": "readonly",
+          "label": "Confirmed card portion",
+          "value": "SAR 5.75 · CARD-SP023 · TX-SP023"
+        },
+        {
+          "id": "remaining",
+          "kind": "readonly",
+          "label": "Cash remaining",
+          "value": "SAR 5.75"
+        },
+        {
+          "id": "drawer",
+          "kind": "readonly",
+          "label": "Drawer before collection",
+          "value": "SAR 100.00"
+        }
+      ],
+      "change": {
+        "label": "Change due",
+        "from": "tendered",
+        "due": 5.75,
+        "unavailable": "Unavailable until cash entry is valid"
+      },
+      "text": "Collect the cash remainder. The change is unavailable until the cash entry is valid.",
+      "primary": {
+        "label": "Review cash portion",
+        "route": "f44.pay-split-unposted",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.pay-split"
+        },
+        {
+          "label": "Request payment cancellation",
+          "route": "f44.pay-cancel"
+        }
+      ]
+    },
+    "splitCashZero": {
+      "type": "form",
+      "title": "Complete split payment",
+      "crumbs": [
+        {
+          "label": "Register session",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Take payment"
+        }
+      ],
+      "card": "Collect the cash remainder",
+      "fields": [
+        {
+          "id": "tendered",
+          "kind": "input",
+          "rule": "money",
+          "label": "Cash tendered (SAR)",
+          "min": 5.75,
+          "minError": "Cash must cover the remaining SAR 5.75.",
+          "requiredError": "Enter the cash tendered.",
+          "error": "Enter a positive amount with up to two decimals."
+        },
+        {
+          "id": "total",
+          "kind": "readonly",
+          "label": "Customer total",
+          "value": "SAR 11.50"
+        },
+        {
+          "id": "confirmed",
+          "kind": "readonly",
+          "label": "Confirmed card portion",
+          "value": "SAR 5.75 · CARD-SP023 · TX-SP023"
+        },
+        {
+          "id": "remaining",
+          "kind": "readonly",
+          "label": "Cash remaining",
+          "value": "SAR 5.75"
+        },
+        {
+          "id": "drawer",
+          "kind": "readonly",
+          "label": "Drawer before collection",
+          "value": "SAR 100.00"
+        }
+      ],
+      "change": {
+        "label": "Change due",
+        "from": "tendered",
+        "due": 5.75,
+        "unavailable": "Unavailable until cash entry is valid"
+      },
+      "text": "Collect the cash remainder. The change is unavailable until the cash entry is valid.",
+      "primary": {
+        "label": "Review cash portion",
+        "route": "f44.pay-split-unposted",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.pay-split"
+        },
+        {
+          "label": "Request payment cancellation",
+          "route": "f44.pay-cancel"
+        }
+      ]
+    },
+    "splitCashShort": {
+      "type": "form",
+      "title": "Complete split payment",
+      "crumbs": [
+        {
+          "label": "Register session",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Take payment"
+        }
+      ],
+      "card": "Collect the cash remainder",
+      "fields": [
+        {
+          "id": "tendered",
+          "kind": "input",
+          "rule": "money",
+          "label": "Cash tendered (SAR)",
+          "min": 5.75,
+          "minError": "Cash must cover the remaining SAR 5.75.",
+          "requiredError": "Enter the cash tendered.",
+          "error": "Enter a positive amount with up to two decimals."
+        },
+        {
+          "id": "total",
+          "kind": "readonly",
+          "label": "Customer total",
+          "value": "SAR 11.50"
+        },
+        {
+          "id": "confirmed",
+          "kind": "readonly",
+          "label": "Confirmed card portion",
+          "value": "SAR 5.75 · CARD-SP023 · TX-SP023"
+        },
+        {
+          "id": "remaining",
+          "kind": "readonly",
+          "label": "Cash remaining",
+          "value": "SAR 5.75"
+        },
+        {
+          "id": "drawer",
+          "kind": "readonly",
+          "label": "Drawer before collection",
+          "value": "SAR 100.00"
+        }
+      ],
+      "change": {
+        "label": "Change due",
+        "from": "tendered",
+        "due": 5.75,
+        "unavailable": "Unavailable until cash entry is valid"
+      },
+      "text": "Collect the cash remainder. The change is unavailable until the cash entry is valid.",
+      "primary": {
+        "label": "Review cash portion",
+        "route": "f44.pay-split-unposted",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.pay-split"
+        },
+        {
+          "label": "Request payment cancellation",
+          "route": "f44.pay-cancel"
+        }
+      ]
+    },
+    "splitCashInvalid": {
+      "type": "form",
+      "title": "Complete split payment",
+      "crumbs": [
+        {
+          "label": "Register session",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Take payment"
+        }
+      ],
+      "card": "Collect the cash remainder",
+      "fields": [
+        {
+          "id": "tendered",
+          "kind": "input",
+          "rule": "money",
+          "label": "Cash tendered (SAR)",
+          "min": 5.75,
+          "minError": "Cash must cover the remaining SAR 5.75.",
+          "requiredError": "Enter the cash tendered.",
+          "error": "Enter a positive amount with up to two decimals."
+        },
+        {
+          "id": "total",
+          "kind": "readonly",
+          "label": "Customer total",
+          "value": "SAR 11.50"
+        },
+        {
+          "id": "confirmed",
+          "kind": "readonly",
+          "label": "Confirmed card portion",
+          "value": "SAR 5.75 · CARD-SP023 · TX-SP023"
+        },
+        {
+          "id": "remaining",
+          "kind": "readonly",
+          "label": "Cash remaining",
+          "value": "SAR 5.75"
+        },
+        {
+          "id": "drawer",
+          "kind": "readonly",
+          "label": "Drawer before collection",
+          "value": "SAR 100.00"
+        }
+      ],
+      "change": {
+        "label": "Change due",
+        "from": "tendered",
+        "due": 5.75,
+        "unavailable": "Unavailable until cash entry is valid"
+      },
+      "text": "Collect the cash remainder. The change is unavailable until the cash entry is valid.",
+      "primary": {
+        "label": "Review cash portion",
+        "route": "f44.pay-split-unposted",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.pay-split"
+        },
+        {
+          "label": "Request payment cancellation",
+          "route": "f44.pay-cancel"
+        }
+      ]
+    },
+    "cashReview10": {
+      "type": "detail",
+      "title": "Review remaining cash",
+      "crumbs": [
+        {
+          "label": "Take payment",
+          "route": "f44.pay-split-cash-empty"
+        },
+        {
+          "label": "Review remaining cash"
+        }
+      ],
+      "card": "Review remaining cash",
+      "intro": "Receive this cash and return the displayed change once, then confirm. The card portion is already paid and must not be charged again.",
+      "facts": [
+        [
+          "Sale / split reference",
+          "S-023 · SPLIT-023"
+        ],
+        [
+          "Already paid by card",
+          "SAR 5.75 · TX-SP023"
+        ],
+        [
+          "Cash remaining",
+          "SAR 5.75"
+        ],
+        [
+          "Cash tendered",
+          "SAR 10.00"
+        ],
+        [
+          "Change to return",
+          "SAR 4.25"
+        ],
+        [
+          "Cash retained",
+          "SAR 5.75"
+        ],
+        [
+          "Drawer after collection",
+          "SAR 105.75"
+        ],
+        [
+          "Posting",
+          "Record remaining cash and final sale once; issue 2 units"
+        ]
+      ],
+      "primary": {
+        "label": "Confirm cash received",
+        "route": "f44.pay-split-unposted"
+      },
+      "secondary": [
+        {
+          "label": "Edit cash entry",
+          "route": "f44.pay-split-cash-empty"
+        }
+      ]
+    },
+    "cashReview20": {
+      "type": "detail",
+      "title": "Review remaining cash",
+      "crumbs": [
+        {
+          "label": "Take payment",
+          "route": "f44.pay-split-cash-empty"
+        },
+        {
+          "label": "Review remaining cash"
+        }
+      ],
+      "card": "Review remaining cash",
+      "intro": "Receive this cash and return the displayed change once, then confirm. The card portion is already paid and must not be charged again.",
+      "facts": [
+        [
+          "Sale / split reference",
+          "S-023 · SPLIT-023"
+        ],
+        [
+          "Already paid by card",
+          "SAR 5.75 · TX-SP023"
+        ],
+        [
+          "Cash remaining",
+          "SAR 5.75"
+        ],
+        [
+          "Cash tendered",
+          "SAR 20.00"
+        ],
+        [
+          "Change to return",
+          "SAR 14.25"
+        ],
+        [
+          "Cash retained",
+          "SAR 5.75"
+        ],
+        [
+          "Drawer after collection",
+          "SAR 105.75"
+        ],
+        [
+          "Posting",
+          "Record remaining cash and final sale once; issue 2 units"
+        ]
+      ],
+      "primary": {
+        "label": "Confirm cash received",
+        "route": "f44.pay-split-unposted"
+      },
+      "secondary": [
+        {
+          "label": "Edit cash entry",
+          "route": "f44.pay-split-cash-empty"
+        }
+      ]
+    },
+    "cardMissing": {
+      "type": "detail",
+      "title": "Card result unavailable",
+      "crumbs": [
+        {
+          "label": "Take payment",
+          "route": "f44.pay-split-cash-empty"
+        },
+        {
+          "label": "Check card portion"
+        }
+      ],
+      "card": "Check card portion",
+      "intro": "Review this record and its current status.",
+      "notice": "No final provider result was found. This does not prove that the card was not charged.",
+      "facts": [
+        [
+          "Sale / split reference",
+          "S-023 · SPLIT-023"
+        ],
+        [
+          "Allocation",
+          "Card SAR 5.75 · Cash SAR 5.75"
+        ],
+        [
+          "Card reference",
+          "CARD-SP023"
+        ],
+        [
+          "Card status",
+          "Outcome unresolved; check this reference"
+        ],
+        [
+          "Cash collected",
+          "SAR 0.00"
+        ],
+        [
+          "Retained cash entry",
+          "Not entered"
+        ],
+        [
+          "Stock",
+          "2 units reserved · RES-SP023"
+        ],
+        [
+          "Drawer cash",
+          "SAR 100.00"
+        ]
+      ],
+      "primary": {
+        "label": "Request payment review",
+        "disabled": true,
+        "reason": "The payment review is not built yet."
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.pay-split-card-pending"
+        }
+      ]
+    },
+    "splitRequired": {
+      "type": "form",
+      "title": "Split payment",
+      "crumbs": [
+        {
+          "label": "Register session",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Take payment"
+        }
+      ],
+      "card": "Allocate card and cash",
+      "fields": [
+        {
+          "id": "card",
+          "kind": "input",
+          "rule": "money",
+          "label": "Card portion (SAR)",
+          "min": 0.01,
+          "minError": "More than 0 and less than 11.50; up to two decimals.",
+          "max": 11.49,
+          "maxError": "More than 0 and less than 11.50; up to two decimals.",
+          "requiredError": "Enter the card portion."
+        },
+        {
+          "id": "total",
+          "kind": "readonly",
+          "label": "Sale / total",
+          "value": "S-023 · SAR 11.50"
+        },
+        {
+          "id": "order",
+          "kind": "readonly",
+          "label": "Payment order",
+          "value": "Card first; cash after card confirmation"
+        },
+        {
+          "id": "stock",
+          "kind": "readonly",
+          "label": "Stock handling",
+          "value": "Reserve 2 units before the first payment"
+        }
+      ],
+      "remainder": {
+        "label": "Cash remainder",
+        "total": 11.5,
+        "from": "card",
+        "unavailable": "Unavailable until the allocation is valid"
+      },
+      "primary": {
+        "label": "Start card portion",
+        "route": "f44.pay-split-card-pending",
+        "needsValid": true
+      },
+      "secondary": [
+        {
+          "label": "Back to payment",
+          "route": "f44.pay-method"
+        }
+      ]
+    },
+    "cardUnknownPaid": {
+      "type": "detail",
+      "title": "Check card portion",
+      "crumbs": [
+        {
+          "label": "Take payment",
+          "route": "f44.pay-split-cash-empty"
+        },
+        {
+          "label": "Split payment record"
+        }
+      ],
+      "card": "Check card portion",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Sale / split reference",
+          "S-023 · SPLIT-023"
+        ],
+        [
+          "Allocation",
+          "Card SAR 5.75 · Cash SAR 5.75"
+        ],
+        [
+          "Card reference",
+          "CARD-SP023"
+        ],
+        [
+          "Card status",
+          "Outcome unresolved; check this reference"
+        ],
+        [
+          "Cash collected",
+          "SAR 0.00"
+        ],
+        [
+          "Retained cash entry",
+          "Not entered"
+        ],
+        [
+          "Stock",
+          "RES-SP023 · 2 reserved; no issue"
+        ],
+        [
+          "Drawer cash",
+          "SAR 100.00"
+        ]
+      ],
+      "primary": {
+        "label": "Check same card reference",
+        "disabled": true,
+        "reason": "The provider check is not built yet."
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.pay-split-card-pending"
+        }
+      ],
+      "banner": "The card result is unknown. Do not charge again or change payment method."
+    },
+    "cardReviewRequested": {
+      "type": "detail",
+      "title": "My register",
+      "crumbs": [
+        {
+          "label": "Take payment",
+          "route": "f44.pay-split-cash-empty"
+        },
+        {
+          "label": "Split payment record"
+        }
+      ],
+      "card": "My register",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Sale / split reference",
+          "S-023 · SPLIT-023"
+        ],
+        [
+          "Payment status",
+          "Card review requested · SP-REC-CARD"
+        ],
+        [
+          "Settlement",
+          "Card outcome unresolved"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00"
+        ],
+        [
+          "Stock",
+          "RES-SP023 · 2 reserved; no issue"
+        ],
+        [
+          "Customer handover",
+          "Blocked until all portions and final sale are confirmed"
+        ],
+        [
+          "Safety",
+          "Check existing references; do not collect or charge again"
+        ]
+      ],
+      "primary": {
+        "label": "Check existing records",
+        "disabled": true,
+        "reason": "The record check is not built yet."
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.checkout-two"
+        }
+      ],
+      "notice": "Reconciliation requested. Another payment remains blocked."
+    },
+    "cardUnposted": {
+      "type": "detail",
+      "title": "Card record not found",
+      "crumbs": [
+        {
+          "label": "Take payment",
+          "route": "f44.pay-split-cash-empty"
+        },
+        {
+          "label": "Split payment record"
+        }
+      ],
+      "card": "My register",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Sale / split reference",
+          "S-023 · SPLIT-023"
+        ],
+        [
+          "Payment status",
+          "Card paid; portion record needs checking"
+        ],
+        [
+          "Settlement",
+          "Card SAR 5.75 confirmed · TX-SP023"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00"
+        ],
+        [
+          "Stock",
+          "RES-SP023 · 2 reserved; no issue"
+        ],
+        [
+          "Customer handover",
+          "Blocked until all portions and final sale are confirmed"
+        ],
+        [
+          "Safety",
+          "Check existing references; do not collect or charge again"
+        ]
+      ],
+      "primary": {
+        "label": "Check existing records",
+        "disabled": true,
+        "reason": "The record check is not built yet."
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.checkout-two"
+        }
+      ],
+      "banner": "Card record not found."
+    },
+    "cardRecordReconcile": {
+      "type": "detail",
+      "title": "My register",
+      "crumbs": [
+        {
+          "label": "Take payment",
+          "route": "f44.pay-split-cash-empty"
+        },
+        {
+          "label": "Split payment record"
+        }
+      ],
+      "card": "My register",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Sale / split reference",
+          "S-023 · SPLIT-023"
+        ],
+        [
+          "Payment status",
+          "Card record reconciliation · SP-REC-CARD-LEDGER"
+        ],
+        [
+          "Settlement",
+          "Card SAR 5.75 confirmed · TX-SP023"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00"
+        ],
+        [
+          "Stock",
+          "RES-SP023 · 2 reserved; no issue"
+        ],
+        [
+          "Customer handover",
+          "Blocked until all portions and final sale are confirmed"
+        ],
+        [
+          "Safety",
+          "Check existing references; do not collect or charge again"
+        ]
+      ],
+      "primary": {
+        "label": "Check existing records",
+        "disabled": true,
+        "reason": "The record check is not built yet."
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.checkout-two"
+        }
+      ],
+      "notice": "Reconciliation requested. Another payment remains blocked."
+    },
+    "cashUnknown": {
+      "type": "detail",
+      "title": "My register",
+      "crumbs": [
+        {
+          "label": "Take payment",
+          "route": "f44.pay-split-cash-empty"
+        },
+        {
+          "label": "Split payment record"
+        }
+      ],
+      "card": "My register",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Sale / split reference",
+          "S-023 · SPLIT-023"
+        ],
+        [
+          "Payment status",
+          "Cash confirmation unknown"
+        ],
+        [
+          "Settlement",
+          "Card SAR 5.75 confirmed; cash outcome unresolved"
+        ],
+        [
+          "Cash drawer",
+          "Last confirmed SAR 100.00 · Expected SAR 105.75 if recorded"
+        ],
+        [
+          "Stock",
+          "RES-SP023 · 2 reserved; no issue"
+        ],
+        [
+          "Customer handover",
+          "Blocked until all portions and final sale are confirmed"
+        ],
+        [
+          "Safety",
+          "Check existing references; do not collect or charge again"
+        ]
+      ],
+      "primary": {
+        "label": "Check existing records",
+        "disabled": true,
+        "reason": "The record check is not built yet."
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.checkout-two"
+        }
+      ]
+    },
+    "cashReconcile": {
+      "type": "detail",
+      "title": "My register",
+      "crumbs": [
+        {
+          "label": "Take payment",
+          "route": "f44.pay-split-cash-empty"
+        },
+        {
+          "label": "Split payment record"
+        }
+      ],
+      "card": "My register",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Sale / split reference",
+          "S-023 · SPLIT-023"
+        ],
+        [
+          "Payment status",
+          "Cash reconciliation requested · SP-REC-CASH"
+        ],
+        [
+          "Settlement",
+          "Card confirmed; net cash SAR 5.75 unresolved"
+        ],
+        [
+          "Cash drawer",
+          "Last confirmed SAR 100.00 · Expected SAR 105.75 if recorded"
+        ],
+        [
+          "Stock",
+          "RES-SP023 · 2 reserved; no issue"
+        ],
+        [
+          "Customer handover",
+          "Blocked until all portions and final sale are confirmed"
+        ],
+        [
+          "Safety",
+          "Check existing references; do not collect or charge again"
+        ]
+      ],
+      "primary": {
+        "label": "Check existing records",
+        "disabled": true,
+        "reason": "The record check is not built yet."
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.checkout-two"
+        }
+      ],
+      "notice": "Reconciliation requested. Another payment remains blocked."
+    },
+    "cardRecordMissing": {
+      "type": "detail",
+      "title": "Card paid; portion record missing",
+      "crumbs": [
+        {
+          "label": "Take payment",
+          "route": "f44.pay-split-cash-empty"
+        },
+        {
+          "label": "Split payment record"
+        }
+      ],
+      "card": "Card paid; portion record missing",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Split / card reference",
+          "SPLIT-023 · CARD-SP023"
+        ],
+        [
+          "Provider result",
+          "TX-SP023 · SAR 5.75 paid"
+        ],
+        [
+          "Local portion record",
+          "No final record found; outcome unresolved"
+        ],
+        [
+          "Cash collected",
+          "SAR 0.00"
+        ],
+        [
+          "Reserved stock",
+          "2 units · RES-SP023"
+        ],
+        [
+          "Required action",
+          "Reconcile this card payment; do not charge again"
+        ]
+      ],
+      "primary": {
+        "label": "Request reconciliation",
+        "disabled": true,
+        "reason": "Reconciliation requests are not built yet."
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.checkout-two"
+        }
+      ]
+    },
+    "cashCheck": {
+      "type": "detail",
+      "title": "Check cash portion",
+      "crumbs": [
+        {
+          "label": "Take payment",
+          "route": "f44.pay-split-cash-empty"
+        },
+        {
+          "label": "Split payment record"
+        }
+      ],
+      "card": "Check cash portion",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Split / cash reference",
+          "SPLIT-023 · CASH-SP023"
+        ],
+        [
+          "Card portion",
+          "SAR 5.75 confirmed · TX-SP023"
+        ],
+        [
+          "Cash acknowledgement",
+          "SAR 10.00 received; SAR 4.25 change returned"
+        ],
+        [
+          "Net cash",
+          "SAR 5.75 · Posting unresolved"
+        ],
+        [
+          "Last confirmed drawer",
+          "SAR 100.00"
+        ],
+        [
+          "Expected if recorded",
+          "SAR 105.75"
+        ],
+        [
+          "Stock",
+          "2 units reserved; no final issue"
+        ],
+        [
+          "Safety",
+          "Check this same cash reference; do not collect again"
+        ]
+      ],
+      "primary": {
+        "label": "Check CASH-SP023",
+        "disabled": true,
+        "reason": "The cash record check is not built yet."
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.checkout-two"
+        }
+      ]
+    },
+    "cashMissing": {
+      "type": "detail",
+      "title": "Cash portion needs reconciliation",
+      "crumbs": [
+        {
+          "label": "Take payment",
+          "route": "f44.pay-split-cash-empty"
+        },
+        {
+          "label": "Split payment record"
+        }
+      ],
+      "card": "Cash portion needs reconciliation",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Cash reference",
+          "CASH-SP023 · SPLIT-023"
+        ],
+        [
+          "Lookup result",
+          "No final record found; outcome unresolved"
+        ],
+        [
+          "Cash acknowledged",
+          "SAR 10.00 received; SAR 4.25 returned"
+        ],
+        [
+          "Card portion",
+          "SAR 5.75 remains confirmed"
+        ],
+        [
+          "Required action",
+          "Reconcile the existing cash collection without another collection"
+        ],
+        [
+          "Customer handover",
+          "Blocked until final settlement and sale are confirmed"
+        ]
+      ],
+      "primary": {
+        "label": "Request reconciliation",
+        "disabled": true,
+        "reason": "Reconciliation requests are not built yet."
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.checkout-two"
+        }
+      ]
+    },
+    "saleMissing": {
+      "type": "detail",
+      "title": "Split paid; sale record missing",
+      "crumbs": [
+        {
+          "label": "Take payment",
+          "route": "f44.pay-split-cash-empty"
+        },
+        {
+          "label": "Split payment record"
+        }
+      ],
+      "card": "Split paid; sale record missing",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Sale / split reference",
+          "S-023 · SPLIT-023"
+        ],
+        [
+          "Card paid",
+          "SAR 5.75 · TX-SP023"
+        ],
+        [
+          "Cash retained",
+          "SAR 5.75 · CASH-SP023"
+        ],
+        [
+          "Sale lookup",
+          "No final S-023 record found; posting unresolved"
+        ],
+        [
+          "Cash drawer",
+          "SAR 105.75"
+        ],
+        [
+          "Reserved stock",
+          "RES-SP023 · 2 units; no issue"
+        ],
+        [
+          "Safety",
+          "Reconcile existing payments and sale; do not collect again"
+        ]
+      ],
+      "primary": {
+        "label": "Request reconciliation",
+        "disabled": true,
+        "reason": "Reconciliation requests are not built yet."
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.checkout-two"
+        }
+      ]
+    },
+    "receipt10": {
+      "type": "detail",
+      "title": "Split receipt R-023",
+      "crumbs": [
+        {
+          "label": "Take payment",
+          "route": "f44.pay-split-cash-empty"
+        },
+        {
+          "label": "Split payment record"
+        }
+      ],
+      "card": "Sale details",
+      "intro": "Receipt R-023 for sale S-023, paid by card and cash.",
+      "facts": [
+        [
+          "Receipt",
+          "R-023 · Sale S-023"
+        ],
+        [
+          "Paid at",
+          "17 Oct 2026, 10:00"
+        ],
+        [
+          "Payment",
+          "Card 5.75 · Cash 5.75 · SPLIT-023 · Paid"
+        ],
+        [
+          "Purchased",
+          "Fresh yogurt · P-001 · 2 unit · SAR 10.00"
+        ],
+        [
+          "Subtotal before tax",
+          "SAR 10.00"
+        ],
+        [
+          "Tax · configured 15%",
+          "SAR 1.50"
+        ],
+        [
+          "Customer total",
+          "SAR 11.50"
+        ],
+        [
+          "Cash tendered",
+          "SAR 10.00"
+        ],
+        [
+          "Change returned",
+          "SAR 4.25"
+        ],
+        [
+          "Remaining due",
+          "SAR 0.00"
+        ]
+      ],
+      "primary": {
+        "label": "Print receipt",
+        "disabled": true,
+        "reason": "Printing is not built yet."
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.checkout-two"
+        }
+      ]
+    },
+    "printed10": {
+      "type": "detail",
+      "title": "Sale S-023 and receipt R-023",
+      "crumbs": [
+        {
+          "label": "Take payment",
+          "route": "f44.pay-split-cash-empty"
+        },
+        {
+          "label": "Split payment record"
+        }
+      ],
+      "card": "My register",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Sale / receipt",
+          "S-023 · R-023 · Fully paid"
+        ],
+        [
+          "Card confirmed",
+          "SAR 5.75 · CARD-SP023 · TX-SP023"
+        ],
+        [
+          "Cash retained",
+          "SAR 5.75 · CASH-SP023"
+        ],
+        [
+          "Cash tendered / change",
+          "SAR 10.00 / SAR 4.25"
+        ],
+        [
+          "Opening float",
+          "SAR 100.00"
+        ],
+        [
+          "Expected drawer cash",
+          "SAR 105.75 · Card excluded"
+        ],
+        [
+          "Stock posting",
+          "STK-SP023 · 2 issued; reservation released"
+        ]
+      ],
+      "primary": {
+        "label": "Close register",
+        "route": "f46.closing-empty"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.checkout-two"
+        }
+      ],
+      "notice": "Split receipt R-023 printed.",
+      "links": [
+        {
+          "label": "My receipt",
+          "route": "f42.sale-receipt",
+          "role": "related"
+        }
+      ]
+    },
+    "splitTerminalOffline": {
+      "type": "form",
+      "title": "Split payment",
+      "crumbs": [
+        {
+          "label": "Register session",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Take payment"
+        }
+      ],
+      "card": "Allocate card and cash",
+      "fields": [
+        {
+          "id": "card",
+          "kind": "input",
+          "rule": "money",
+          "label": "Card portion (SAR)",
+          "min": 0.01,
+          "minError": "More than 0 and less than 11.50; up to two decimals.",
+          "max": 11.49,
+          "maxError": "More than 0 and less than 11.50; up to two decimals.",
+          "requiredError": "Enter the card portion."
+        },
+        {
+          "id": "total",
+          "kind": "readonly",
+          "label": "Sale / total",
+          "value": "S-023 · SAR 11.50"
+        },
+        {
+          "id": "order",
+          "kind": "readonly",
+          "label": "Payment order",
+          "value": "Card first; cash after card confirmation"
+        },
+        {
+          "id": "stock",
+          "kind": "readonly",
+          "label": "Stock handling",
+          "value": "Reserve 2 units before the first payment"
+        }
+      ],
+      "remainder": {
+        "label": "Cash remainder",
+        "total": 11.5,
+        "from": "card",
+        "unavailable": "Unavailable until the allocation is valid"
+      },
+      "primary": {
+        "label": "Check terminal connection",
+        "disabled": true,
+        "reason": "The terminal connection check is not built yet."
+      },
+      "secondary": [
+        {
+          "label": "Back to payment",
+          "route": "f44.pay-method"
+        }
+      ],
+      "error": "The terminal is disconnected. No reservation or payment has started."
+    },
+    "splitReservationError": {
+      "type": "form",
+      "title": "Split payment",
+      "crumbs": [
+        {
+          "label": "Register session",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Take payment"
+        }
+      ],
+      "card": "Allocate card and cash",
+      "fields": [
+        {
+          "id": "card",
+          "kind": "input",
+          "rule": "money",
+          "label": "Card portion (SAR)",
+          "min": 0.01,
+          "minError": "More than 0 and less than 11.50; up to two decimals.",
+          "max": 11.49,
+          "maxError": "More than 0 and less than 11.50; up to two decimals.",
+          "requiredError": "Enter the card portion."
+        },
+        {
+          "id": "total",
+          "kind": "readonly",
+          "label": "Sale / total",
+          "value": "S-023 · SAR 11.50"
+        },
+        {
+          "id": "order",
+          "kind": "readonly",
+          "label": "Payment order",
+          "value": "Card first; cash after card confirmation"
+        },
+        {
+          "id": "stock",
+          "kind": "readonly",
+          "label": "Stock handling",
+          "value": "Reserve 2 units before the first payment"
+        }
+      ],
+      "remainder": {
+        "label": "Cash remainder",
+        "total": 11.5,
+        "from": "card",
+        "unavailable": "Unavailable until the allocation is valid"
+      },
+      "primary": {
+        "label": "Recheck availability",
+        "route": "f44.checkout-two"
+      },
+      "secondary": [
+        {
+          "label": "Back to payment",
+          "route": "f44.pay-method"
+        }
+      ],
+      "error": "Stock reservation failed. No payment has started. Recheck availability."
+    },
+    "splitPaid10": {
+      "type": "detail",
+      "title": "Sale S-023 recorded",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Split payment record"
+        }
+      ],
+      "card": "My register",
+      "intro": "Review this record and its current status.",
+      "notice": "Split sale S-023 recorded. No further payment is due.",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Sale / receipt",
+          "S-023 · R-023 · Fully paid"
+        ],
+        [
+          "Card confirmed",
+          "SAR 5.75 · CARD-SP023 · TX-SP023"
+        ],
+        [
+          "Cash retained",
+          "SAR 5.75 · CASH-SP023"
+        ],
+        [
+          "Cash tendered / change",
+          "SAR 10.00 / SAR 4.25"
+        ],
+        [
+          "Opening float",
+          "SAR 100.00"
+        ],
+        [
+          "Expected drawer cash",
+          "SAR 105.75 · Card excluded"
+        ],
+        [
+          "Stock posting",
+          "STK-SP023 · 2 issued; reservation released"
+        ]
+      ],
+      "primary": {
+        "label": "Close register",
+        "route": "f46.closing-empty"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.checkout-two"
+        }
+      ],
+      "links": [
+        {
+          "label": "My receipt",
+          "route": "f42.sale-receipt",
+          "role": "related"
+        },
+        {
+          "label": "Payment activity",
+          "route": "f44.pay-split-history",
+          "role": "related"
+        }
+      ]
+    },
+    "splitHistory10": {
+      "type": "detail",
+      "title": "Split payment activity",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Split payment record"
+        }
+      ],
+      "card": "Split payment activity",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Sale / split reference",
+          "S-023 · SPLIT-023"
+        ],
+        [
+          "09:58 · Reservation",
+          "RES-SP023 · 2 units"
+        ],
+        [
+          "09:59 · Card confirmed",
+          "CARD-SP023 · TX-SP023 · SAR 5.75"
+        ],
+        [
+          "10:00 · Cash acknowledged",
+          "Tender 10.00 − change 4.25 = SAR 5.75"
+        ],
+        [
+          "10:00 · Final sale posted",
+          "Net 10.00 + tax 1.50 = SAR 11.50"
+        ],
+        [
+          "10:00 · Stock issue",
+          "STK-SP023 · 2 units; reservation released"
+        ],
+        [
+          "Drawer equation",
+          "Float 100.00 + cash 5.75 = 105.75; card excluded"
+        ],
+        [
+          "Repeat query / print",
+          "Read existing records; no new charge or issue"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.pay-split-paid"
+      }
+    },
+    "splitPaid10Closed": {
+      "type": "detail",
+      "title": "Sale S-023 recorded",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Split payment record"
+        }
+      ],
+      "card": "My register",
+      "intro": "Review this record and its current status.",
+      "notice": "Register closed at SAR 105.75; no cash difference.",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Closed"
+        ],
+        [
+          "Sale / receipt",
+          "S-023 · R-023 · Fully paid"
+        ],
+        [
+          "Card confirmed",
+          "SAR 5.75 · CARD-SP023 · TX-SP023"
+        ],
+        [
+          "Cash retained",
+          "SAR 5.75 · CASH-SP023"
+        ],
+        [
+          "Cash tendered / change",
+          "SAR 10.00 / SAR 4.25"
+        ],
+        [
+          "Opening float",
+          "SAR 100.00"
+        ],
+        [
+          "Expected drawer cash",
+          "SAR 105.75 · Card excluded"
+        ],
+        [
+          "Stock posting",
+          "STK-SP023 · 2 issued; reservation released"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f42.sales-home"
+      },
+      "links": [
+        {
+          "label": "My receipt",
+          "route": "f42.sale-receipt",
+          "role": "related"
+        },
+        {
+          "label": "Payment activity",
+          "route": "f44.pay-split-history",
+          "role": "related"
+        }
+      ]
+    },
+    "splitPrintError10Closed": {
+      "type": "detail",
+      "title": "Split receipt R-023",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Split payment record"
+        }
+      ],
+      "card": "Sale details",
+      "intro": "Receipt R-023 for sale S-023, paid by card and cash.",
+      "banner": "The split sale is saved. Printing failed; retrying does not collect either portion or issue stock again.",
+      "facts": [
+        [
+          "Receipt",
+          "R-023 · Sale S-023"
+        ],
+        [
+          "Paid at",
+          "17 Oct 2026, 10:00"
+        ],
+        [
+          "Payment",
+          "Card 5.75 · Cash 5.75 · SPLIT-023 · Paid"
+        ],
+        [
+          "Subtotal before tax",
+          "SAR 10.00"
+        ],
+        [
+          "Tax · configured 15%",
+          "SAR 1.50"
+        ],
+        [
+          "Customer total",
+          "SAR 11.50"
+        ],
+        [
+          "Cash tendered",
+          "SAR 10.00"
+        ],
+        [
+          "Change returned",
+          "SAR 4.25"
+        ],
+        [
+          "Remaining due",
+          "SAR 0.00"
+        ]
+      ],
+      "primary": {
+        "label": "Retry print",
+        "disabled": true,
+        "reason": "Printing is not built yet."
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.pay-split-paid-closed"
+        }
+      ]
+    },
+    "splitPrinted10Closed": {
+      "type": "detail",
+      "title": "Sale S-023 recorded",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Split payment record"
+        }
+      ],
+      "card": "My register",
+      "intro": "Review this record and its current status.",
+      "notice": "Split receipt R-023 printed.",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Closed"
+        ],
+        [
+          "Sale / receipt",
+          "S-023 · R-023 · Fully paid"
+        ],
+        [
+          "Card confirmed",
+          "SAR 5.75 · CARD-SP023 · TX-SP023"
+        ],
+        [
+          "Cash retained",
+          "SAR 5.75 · CASH-SP023"
+        ],
+        [
+          "Cash tendered / change",
+          "SAR 10.00 / SAR 4.25"
+        ],
+        [
+          "Opening float",
+          "SAR 100.00"
+        ],
+        [
+          "Expected drawer cash",
+          "SAR 105.75 · Card excluded"
+        ],
+        [
+          "Stock posting",
+          "STK-SP023 · 2 issued; reservation released"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f42.sales-home"
+      },
+      "links": [
+        {
+          "label": "My receipt",
+          "route": "f42.sale-receipt",
+          "role": "related"
+        },
+        {
+          "label": "Payment activity",
+          "route": "f44.pay-split-history",
+          "role": "related"
+        }
+      ]
+    },
+    "splitHistory10Closed": {
+      "type": "detail",
+      "title": "Split payment activity",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Split payment record"
+        }
+      ],
+      "card": "Split payment activity",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Sale / split reference",
+          "S-023 · SPLIT-023"
+        ],
+        [
+          "09:58 · Reservation",
+          "RES-SP023 · 2 units"
+        ],
+        [
+          "09:59 · Card confirmed",
+          "CARD-SP023 · TX-SP023 · SAR 5.75"
+        ],
+        [
+          "10:00 · Cash acknowledged",
+          "Tender 10.00 − change 4.25 = SAR 5.75"
+        ],
+        [
+          "10:00 · Final sale posted",
+          "Net 10.00 + tax 1.50 = SAR 11.50"
+        ],
+        [
+          "10:00 · Stock issue",
+          "STK-SP023 · 2 units; reservation released"
+        ],
+        [
+          "Drawer equation",
+          "Float 100.00 + cash 5.75 = 105.75; card excluded"
+        ],
+        [
+          "Repeat query / print",
+          "Read existing records; no new charge or issue"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.pay-split-paid-closed"
+      }
+    },
+    "splitReceipt20": {
+      "type": "detail",
+      "title": "Split receipt R-023",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Split payment record"
+        }
+      ],
+      "card": "Sale details",
+      "intro": "Receipt R-023 for sale S-023, paid by card and cash.",
+      "facts": [
+        [
+          "Receipt",
+          "R-023 · Sale S-023"
+        ],
+        [
+          "Paid at",
+          "17 Oct 2026, 10:00"
+        ],
+        [
+          "Payment",
+          "Card 5.75 · Cash 5.75 · SPLIT-023 · Paid"
+        ],
+        [
+          "Subtotal before tax",
+          "SAR 10.00"
+        ],
+        [
+          "Tax · configured 15%",
+          "SAR 1.50"
+        ],
+        [
+          "Customer total",
+          "SAR 11.50"
+        ],
+        [
+          "Cash tendered",
+          "SAR 20.00"
+        ],
+        [
+          "Change returned",
+          "SAR 14.25"
+        ],
+        [
+          "Remaining due",
+          "SAR 0.00"
+        ]
+      ],
+      "primary": {
+        "label": "Print receipt",
+        "disabled": true,
+        "reason": "Printing is not built yet."
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.checkout-two"
+        }
+      ]
+    },
+    "splitPrintError20": {
+      "type": "detail",
+      "title": "Split receipt R-023",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Split payment record"
+        }
+      ],
+      "card": "Sale details",
+      "intro": "Receipt R-023 for sale S-023, paid by card and cash.",
+      "facts": [
+        [
+          "Receipt",
+          "R-023 · Sale S-023"
+        ],
+        [
+          "Paid at",
+          "17 Oct 2026, 10:00"
+        ],
+        [
+          "Payment",
+          "Card 5.75 · Cash 5.75 · SPLIT-023 · Paid"
+        ],
+        [
+          "Subtotal before tax",
+          "SAR 10.00"
+        ],
+        [
+          "Tax · configured 15%",
+          "SAR 1.50"
+        ],
+        [
+          "Customer total",
+          "SAR 11.50"
+        ],
+        [
+          "Cash tendered",
+          "SAR 20.00"
+        ],
+        [
+          "Change returned",
+          "SAR 14.25"
+        ],
+        [
+          "Remaining due",
+          "SAR 0.00"
+        ]
+      ],
+      "primary": {
+        "label": "Retry print",
+        "disabled": true,
+        "reason": "Printing is not built yet."
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.checkout-two"
+        }
+      ],
+      "banner": "The split sale is saved. Printing failed; retrying does not collect either portion or issue stock again."
+    },
+    "splitHistory20": {
+      "type": "detail",
+      "title": "Split payment activity",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Split payment record"
+        }
+      ],
+      "card": "Split payment activity",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Sale / split reference",
+          "S-023 · SPLIT-023"
+        ],
+        [
+          "09:58 · Reservation",
+          "RES-SP023 · 2 units"
+        ],
+        [
+          "09:59 · Card confirmed",
+          "CARD-SP023 · TX-SP023 · SAR 5.75"
+        ],
+        [
+          "10:00 · Cash acknowledged",
+          "Tender 20.00 − change 14.25 = SAR 5.75"
+        ],
+        [
+          "10:00 · Final sale posted",
+          "Net 10.00 + tax 1.50 = SAR 11.50"
+        ],
+        [
+          "10:00 · Stock issue",
+          "STK-SP023 · 2 units; reservation released"
+        ],
+        [
+          "Drawer equation",
+          "Float 100.00 + cash 5.75 = 105.75; card excluded"
+        ],
+        [
+          "Repeat query / print",
+          "Read existing records; no new charge or issue"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.pay-split-receipt-20"
+      }
+    },
+    "cardLookupMissing": {
+      "type": "detail",
+      "title": "Payment needs checking",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Card payment record"
+        }
+      ],
+      "card": "Payment needs checking",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Sale / payment reference",
+          "S-023 · CARD-023"
+        ],
+        [
+          "Amount due",
+          "SAR 11.50 · Card"
+        ],
+        [
+          "Basket",
+          "2 units · P-001 · YOG-1023"
+        ],
+        [
+          "Payment status",
+          "Payment confirmation unknown"
+        ],
+        [
+          "Retained cash entry",
+          "No cash amount entered"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00 · Card does not add cash"
+        ],
+        [
+          "Stock handling",
+          "RES-S023 · Keep 2 reserved until result confirmed"
+        ],
+        [
+          "Register / terminal",
+          "RG-001 · SES-024 · Configured card terminal"
+        ]
+      ],
+      "primary": {
+        "label": "Request payment review",
+        "disabled": true,
+        "reason": "The payment review is not built yet."
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.pay-card-ready"
+        }
+      ],
+      "notice": "No final terminal result was found. This does not confirm that the customer was not charged."
+    },
+    "cardPaid": {
+      "type": "detail",
+      "title": "My register",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Card payment record"
+        }
+      ],
+      "card": "My register",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Sale / payment reference",
+          "S-023 · CARD-023"
+        ],
+        [
+          "Payment status",
+          "Paid · Sale S-023 recorded"
+        ],
+        [
+          "Card amount",
+          "SAR 11.50 · TX-023 confirmed"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00 · No cash collected"
+        ],
+        [
+          "Stock",
+          "2 units issued · STK-S023"
+        ],
+        [
+          "Customer handover",
+          "Sale confirmed; purchase may be handed over"
+        ],
+        [
+          "Reconciliation",
+          "Not required"
+        ]
+      ],
+      "primary": {
+        "label": "Close register",
+        "route": "f46.closing-empty"
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.checkout-two"
+        }
+      ],
+      "notice": "Card sale S-023 recorded. No cash collected.",
+      "links": [
+        {
+          "label": "My receipt",
+          "route": "f42.sale-receipt",
+          "role": "related"
+        },
+        {
+          "label": "Payment activity",
+          "route": "f44.pay-card-history",
+          "role": "related"
+        }
+      ]
+    },
+    "cardUnposted2": {
+      "type": "detail",
+      "title": "Sale record not found",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Card payment record"
+        }
+      ],
+      "card": "My register",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Sale / payment reference",
+          "S-023 · CARD-023"
+        ],
+        [
+          "Payment status",
+          "Card paid · Sale confirmation unresolved"
+        ],
+        [
+          "Card amount",
+          "SAR 11.50 · TX-023 confirmed"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00 · No cash collected"
+        ],
+        [
+          "Stock",
+          "2 units reserved · RES-S023 · Not issued"
+        ],
+        [
+          "Customer handover",
+          "Wait until payment and sale are confirmed"
+        ],
+        [
+          "Reconciliation",
+          "Do not charge again; check the existing sale"
+        ]
+      ],
+      "primary": {
+        "label": "Check sale record",
+        "disabled": true,
+        "reason": "The sale record check is not built yet."
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.checkout-two"
+        }
+      ],
+      "banner": "Sale record not found"
+    },
+    "cardReconcile": {
+      "type": "detail",
+      "title": "My register",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Card payment record"
+        }
+      ],
+      "card": "My register",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Sale / payment reference",
+          "S-023 · CARD-023"
+        ],
+        [
+          "Payment status",
+          "Sale reconciliation requested · REC-030"
+        ],
+        [
+          "Card amount",
+          "SAR 11.50 · TX-023 confirmed"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00 · No cash collected"
+        ],
+        [
+          "Stock",
+          "2 units reserved · RES-S023 · Not issued"
+        ],
+        [
+          "Customer handover",
+          "Wait until payment and sale are confirmed"
+        ],
+        [
+          "Reconciliation",
+          "REC-030 · Do not charge again"
+        ]
+      ],
+      "primary": {
+        "label": "Check sale record",
+        "disabled": true,
+        "reason": "The sale record check is not built yet."
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.checkout-two"
+        }
+      ],
+      "notice": "Sale reconciliation requested. Another charge is blocked."
+    },
+    "cardProviderReconcile": {
+      "type": "detail",
+      "title": "My register",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Card payment record"
+        }
+      ],
+      "card": "My register",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Sale / payment reference",
+          "S-023 · CARD-023"
+        ],
+        [
+          "Payment status",
+          "Payment review requested · REC-029"
+        ],
+        [
+          "Card amount",
+          "SAR 11.50 · Outcome unresolved"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00 · No cash collected"
+        ],
+        [
+          "Stock",
+          "2 units reserved · RES-S023 · Not issued"
+        ],
+        [
+          "Customer handover",
+          "Wait until payment and sale are confirmed"
+        ],
+        [
+          "Reconciliation",
+          "REC-029 · Do not change method yet"
+        ]
+      ],
+      "primary": {
+        "label": "Check payment status",
+        "disabled": true,
+        "reason": "The payment status check is not built yet."
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.checkout-two"
+        }
+      ],
+      "notice": "Payment review requested. Another payment is blocked."
+    },
+    "cardSaleMissing": {
+      "type": "detail",
+      "title": "Card paid; sale needs reconciliation",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Card payment record"
+        }
+      ],
+      "card": "Card paid; sale needs reconciliation",
+      "intro": "A confirmed terminal payment and a missing sale record are different outcomes. Reconcile this existing payment and sale; do not take another payment.",
+      "facts": [
+        [
+          "Sale / payment reference",
+          "S-023 · CARD-023"
+        ],
+        [
+          "Terminal result",
+          "TX-023 · SAR 11.50 paid"
+        ],
+        [
+          "Sale lookup",
+          "No final S-023 record found; posting unresolved"
+        ],
+        [
+          "Reserved stock",
+          "RES-S023 · 2 units remain reserved"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00 · No cash collected"
+        ],
+        [
+          "Customer handover",
+          "Blocked until sale is confirmed"
+        ],
+        [
+          "Required action",
+          "Request record reconciliation; do not charge again"
+        ]
+      ],
+      "primary": {
+        "label": "Request reconciliation",
+        "disabled": true,
+        "reason": "Reconciliation requests are not built yet."
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.checkout-two"
+        }
+      ]
+    },
+    "cardReceipt": {
+      "type": "detail",
+      "title": "Card receipt R-023",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Card payment record"
+        }
+      ],
+      "card": "Sale details",
+      "intro": "Receipt R-023 for sale S-023, paid by card.",
+      "facts": [
+        [
+          "Receipt",
+          "R-023 · Sale S-023"
+        ],
+        [
+          "Paid at",
+          "17 Oct 2026, 10:00"
+        ],
+        [
+          "Payment",
+          "Card · CARD-023 · TX-023 · Paid"
+        ],
+        [
+          "Subtotal before tax",
+          "SAR 10.00"
+        ],
+        [
+          "Tax · configured 15%",
+          "SAR 1.50"
+        ],
+        [
+          "Customer total",
+          "SAR 11.50"
+        ],
+        [
+          "Paid by card",
+          "SAR 11.50"
+        ],
+        [
+          "Cash collected",
+          "SAR 0.00"
+        ],
+        [
+          "Change returned",
+          "SAR 0.00"
+        ]
+      ],
+      "primary": {
+        "label": "Print receipt",
+        "disabled": true,
+        "reason": "Printing is not built yet."
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f44.checkout-two"
+        }
+      ],
+      "links": [
+        {
+          "label": "Stock movement",
+          "route": "f35.move-stock",
+          "role": "related"
+        }
+      ]
+    },
+    "cardReceiptClosed": {
+      "type": "detail",
+      "title": "Card receipt R-023",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Card payment record"
+        }
+      ],
+      "card": "Sale details",
+      "intro": "Receipt R-023 for sale S-023, paid by card.",
+      "facts": [
+        [
+          "Receipt",
+          "R-023 · Sale S-023"
+        ],
+        [
+          "Paid at",
+          "17 Oct 2026, 10:00"
+        ],
+        [
+          "Payment",
+          "Card · CARD-023 · TX-023 · Paid"
+        ],
+        [
+          "Subtotal before tax",
+          "SAR 10.00"
+        ],
+        [
+          "Tax · configured 15%",
+          "SAR 1.50"
+        ],
+        [
+          "Customer total",
+          "SAR 11.50"
+        ],
+        [
+          "Paid by card",
+          "SAR 11.50"
+        ],
+        [
+          "Cash collected",
+          "SAR 0.00"
+        ],
+        [
+          "Change returned",
+          "SAR 0.00"
+        ]
+      ],
+      "primary": {
+        "label": "Print receipt",
+        "disabled": true,
+        "reason": "Printing is not built yet."
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f42.sales-home"
+        }
+      ],
+      "links": [
+        {
+          "label": "Stock movement",
+          "route": "f35.move-stock",
+          "role": "related"
+        }
+      ]
+    },
+    "cardCash": {
+      "type": "detail",
+      "title": "Register cash after card sale",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Card payment record"
+        }
+      ],
+      "card": "My register",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Open"
+        ],
+        [
+          "Opening float",
+          "SAR 100.00"
+        ],
+        [
+          "Cash sales",
+          "SAR 0.00"
+        ],
+        [
+          "Card sales",
+          "SAR 11.50 · Not drawer cash"
+        ],
+        [
+          "Other cash movements",
+          "SAR 0.00"
+        ],
+        [
+          "Expected drawer cash",
+          "SAR 100.00"
+        ],
+        [
+          "Closing count / difference",
+          "Not yet counted"
+        ],
+        [
+          "Payment reference",
+          "CARD-023 · TX-023"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.checkout-two"
+      },
+      "secondary": []
+    },
+    "cardMovement": {
+      "type": "detail",
+      "title": "Card sale stock movement",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Card payment record"
+        }
+      ],
+      "card": "My register",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Sale",
+          "S-023 · Receipt R-023"
+        ],
+        [
+          "Product / lot",
+          "P-001 · YOG-1023 · Unit"
+        ],
+        [
+          "Before payment",
+          "Shelf 24 · Backroom 34 · Branch physical 58"
+        ],
+        [
+          "Reservation",
+          "RES-S023 · 2 units before terminal request"
+        ],
+        [
+          "Final issue",
+          "STK-S023 · Shelf −2 and reservation −2"
+        ],
+        [
+          "After confirmed sale",
+          "Shelf 22 · Reserved 0 · Available 22"
+        ],
+        [
+          "Branch physical stock",
+          "56 units · 22 shelf + 34 backroom"
+        ],
+        [
+          "Posting rule",
+          "One issue for S-023; do not issue again on status check"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.checkout-two"
+      },
+      "secondary": []
+    },
+    "cardHistory": {
+      "type": "detail",
+      "title": "Card payment activity",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Card payment record"
+        }
+      ],
+      "card": "My register",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Payment reference",
+          "CARD-023 · Sale S-023"
+        ],
+        [
+          "09:59 · Stock reserved",
+          "RES-S023 · 2 units"
+        ],
+        [
+          "09:59 · Terminal request",
+          "Card SAR 11.50 · Same payment reference"
+        ],
+        [
+          "10:00 · Payment confirmed",
+          "TX-023 · SAR 11.50"
+        ],
+        [
+          "10:00 · Sale recorded",
+          "S-023 · R-023 · No cash collected"
+        ],
+        [
+          "10:00 · Stock issued",
+          "STK-S023 · 2 units · Reservation released"
+        ],
+        [
+          "Status check / print",
+          "Reads existing records; no new charge or issue"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f44.pay-card-printed"
+      },
+      "secondary": []
+    },
+    "cardPrintErrorClosed": {
+      "type": "detail",
+      "title": "Card receipt R-023",
+      "crumbs": [
+        {
+          "label": "Register session",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Card payment"
+        }
+      ],
+      "card": "Sale details",
+      "intro": "Receipt R-023 for sale S-023, paid by card.",
+      "banner": "The card sale is saved. Printing failed; retrying does not charge the customer or issue stock again.",
+      "facts": [
+        [
+          "Receipt",
+          "R-023 · Sale S-023 · 17 Oct 2026, 10:00"
+        ],
+        [
+          "Payment",
+          "Card · CARD-023 · TX-023 · Paid"
+        ],
+        [
+          "Subtotal before tax",
+          "SAR 10.00"
+        ],
+        [
+          "Tax · configured 15%",
+          "SAR 1.50"
+        ],
+        [
+          "Customer total",
+          "SAR 11.50"
+        ],
+        [
+          "Paid by card",
+          "SAR 11.50"
+        ],
+        [
+          "Cash collected",
+          "SAR 0.00"
+        ],
+        [
+          "Change returned",
+          "SAR 0.00"
+        ]
+      ],
+      "primary": {
+        "label": "Retry print",
+        "disabled": true,
+        "reason": "Printing is not built yet."
+      },
+      "secondary": [
+        {
+          "label": "Back",
+          "route": "f42.sales-home"
+        }
+      ],
+      "links": [
+        {
+          "label": "Stock movement",
+          "route": "f35.move-stock",
+          "role": "related"
+        },
+        {
+          "label": "Payment activity",
+          "route": "f44.pay-card-history",
+          "role": "related"
+        }
+      ]
+    },
+    "cardPrintedClosed": {
+      "type": "detail",
+      "title": "My register",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Card payment record"
+        }
+      ],
+      "card": "My register",
+      "intro": "Review this record and its current status.",
+      "notice": "Card receipt R-023 printed.",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Closed"
+        ],
+        [
+          "Sale / payment reference",
+          "S-023 · CARD-023"
+        ],
+        [
+          "Payment status",
+          "Session closed"
+        ],
+        [
+          "Card amount",
+          "SAR 11.50 · TX-023 confirmed"
+        ],
+        [
+          "Cash drawer",
+          "SAR 100.00 · No cash collected"
+        ],
+        [
+          "Stock",
+          "2 units issued · STK-S023"
+        ],
+        [
+          "Customer handover",
+          "Sale confirmed; purchase may be handed over"
+        ],
+        [
+          "Reconciliation",
+          "Not required"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f42.sales-home"
+      },
+      "links": [
+        {
+          "label": "My receipt",
+          "route": "f42.sale-receipt",
+          "role": "related"
+        },
+        {
+          "label": "Payment activity",
+          "route": "f44.pay-card-history",
+          "role": "related"
+        }
+      ]
+    },
+    "cardCashClosed": {
+      "type": "detail",
+      "title": "Register cash after card sale",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Card payment record"
+        }
+      ],
+      "card": "My register",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Session",
+          "RG-001 · SES-024 · Closed"
+        ],
+        [
+          "Opening float",
+          "SAR 100.00"
+        ],
+        [
+          "Cash sales",
+          "SAR 0.00"
+        ],
+        [
+          "Card sales",
+          "SAR 11.50 · Not drawer cash"
+        ],
+        [
+          "Other cash movements",
+          "SAR 0.00"
+        ],
+        [
+          "Expected drawer cash",
+          "SAR 100.00"
+        ],
+        [
+          "Closing count / difference",
+          "SAR 100.00 / SAR 0.00"
+        ],
+        [
+          "Payment reference",
+          "CARD-023 · TX-023"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f42.sales-home"
+      },
+      "secondary": []
+    },
+    "cardMovementClosed": {
+      "type": "detail",
+      "title": "Card sale stock movement",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Card payment record"
+        }
+      ],
+      "card": "My register",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Sale",
+          "S-023 · Receipt R-023"
+        ],
+        [
+          "Product / lot",
+          "P-001 · YOG-1023 · Unit"
+        ],
+        [
+          "Before payment",
+          "Shelf 24 · Backroom 34 · Branch physical 58"
+        ],
+        [
+          "Reservation",
+          "RES-S023 · 2 units before terminal request"
+        ],
+        [
+          "Final issue",
+          "STK-S023 · Shelf −2 and reservation −2"
+        ],
+        [
+          "After confirmed sale",
+          "Shelf 22 · Reserved 0 · Available 22"
+        ],
+        [
+          "Branch physical stock",
+          "56 units · 22 shelf + 34 backroom"
+        ],
+        [
+          "Posting rule",
+          "One issue for S-023; do not issue again on status check"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f42.sales-home"
+      },
+      "secondary": []
+    },
+    "cardHistoryClosed": {
+      "type": "detail",
+      "title": "Card payment activity",
+      "crumbs": [
+        {
+          "label": "My register",
+          "route": "f44.checkout-two"
+        },
+        {
+          "label": "Card payment record"
+        }
+      ],
+      "card": "My register",
+      "intro": "Review this record and its current status.",
+      "facts": [
+        [
+          "Payment reference",
+          "CARD-023 · Sale S-023"
+        ],
+        [
+          "09:59 · Stock reserved",
+          "RES-S023 · 2 units"
+        ],
+        [
+          "09:59 · Terminal request",
+          "Card SAR 11.50 · Same payment reference"
+        ],
+        [
+          "10:00 · Payment confirmed",
+          "TX-023 · SAR 11.50"
+        ],
+        [
+          "10:00 · Sale recorded",
+          "S-023 · R-023 · No cash collected"
+        ],
+        [
+          "10:00 · Stock issued",
+          "STK-S023 · 2 units · Reservation released"
+        ],
+        [
+          "Status check / print",
+          "Reads existing records; no new charge or issue"
+        ]
+      ],
+      "primary": {
+        "label": "Back",
+        "route": "f42.sales-home"
+      },
+      "secondary": []
+    }
+  },
+  "users": {
+    "store": {
+      "name": "Omar Khaled",
+      "who": "Store manager",
+      "crumb": "Al Olaya · Payment cancellation reviews"
+    }
+  }
+}
