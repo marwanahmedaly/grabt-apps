@@ -13,8 +13,8 @@ import {head, section, tabRow, listOf, mainButton, textLink, confirmWindow, toFo
 // The same place the store sees. For a store whose app has not worked it out, the ratings Grabt holds are used.
 const rankText = s => {
   if (s.id === B.ERP_STORE && grabtRank()) return `${grabtRank().pos} of ${grabtRank().of} in ${grabtRank().city}`;
-  const scores = B.ratingsOf(s.id), liked = scores.filter(r => r.score >= 4).length;
-  const r = rankIn(s.type, s.city, {percent: scores.length ? Math.round(liked / scores.length * 100) : 0, count: scores.length});
+  const scores = B.ratingsOf(s.id), stars = scores.reduce((n, r) => n + r.stars, 0);
+  const r = rankIn(s.type, s.city, {average: scores.length ? (stars / scores.length).toFixed(1) : 0, count: scores.length});
   return r.pos ? `${r.text} in ${s.city}` : `${r.text}, ${scores.length} of ${MIN_VOTES} ratings`;
 };
 const TABS = {all: () => true, trial: s => B.statusOf(s) === 'trial', paying: s => ['active', 'owes', 'failed'].includes(B.statusOf(s)), owes: s => B.owedBy(s) > 0, closed: s => ['closed', 'suspended'].includes(B.statusOf(s))};

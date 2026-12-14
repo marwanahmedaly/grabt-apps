@@ -47,11 +47,11 @@ export function marketPage(params) {
       empty: {title: 'No offer yet', text: 'Fire offers, bundles and group orders show here.', lead: 'percent'}});
   } else if (tab === 'ratings') {
     const ratings = B.ratings().filter(inScope);
-    body = listOf({...base, label: 'Ratings', search: 'Search product or store', noun: ['rating', 'ratings'], filters: [{id: 'v', label: 'Rating', all: 'All ratings', options: [['up', 'Liked'], ['down', 'Not liked']]}, {id: 'st', label: 'Status', all: 'All statuses', options: [['showing', 'Showing'], ['hidden', 'Hidden']]}, storeFilter(ratings)],
+    body = listOf({...base, label: 'Ratings', search: 'Search product or store', noun: ['rating', 'ratings'], filters: [{id: 'v', label: 'Rating', all: 'All ratings', options: [['5', '5 stars'], ['4', '4 stars'], ['3', '3 stars'], ['2', '2 stars'], ['1', '1 star']]}, {id: 'st', label: 'Status', all: 'All statuses', options: [['showing', 'Showing'], ['hidden', 'Hidden']]}, storeFilter(ratings)],
       cols: [['Product', 'minmax(0,1.8fr)'], ['Store', 'minmax(0,1.3fr)'], ['Rating', 'minmax(0,0.8fr)'], ['Status', 'minmax(0,0.8fr)'], ['', 'var(--rt-control)']],
-      rows: ratings.map(r => ({text: `${r.product} ${B.nameOfStore(r.store)}`, f: {st: r.status, s: r.store, v: r.liked ? 'up' : 'down'}, cells: [textCell(r.product, `${B.shopperOf(r.shopper).name} · ${B.day(r.on)}`), textCell(B.nameOfStore(r.store)), textCell(r.liked ? 'Liked' : 'Not liked'), statusCell(r.status === 'showing' ? ['success', 'Showing'] : ['warning', 'Hidden']),
+      rows: ratings.map(r => ({text: `${r.product} ${B.nameOfStore(r.store)}`, f: {st: r.status, s: r.store, v: String(r.stars)}, cells: [textCell(r.product, `${B.shopperOf(r.shopper).name} · ${B.day(r.on)}`), textCell(B.nameOfStore(r.store)), textCell(`${r.stars} of 5`), statusCell(r.status === 'showing' ? ['success', 'Showing'] : ['warning', 'Hidden']),
         menuCell(`rating-${r.id}`, `Actions for rating ${r.id}`, may ? [{label: r.status === 'showing' ? 'Hide rating' : 'Show rating', icon: r.status === 'showing' ? 'x' : 'check', route: 'b.market', query: {tab, do: 'rating', id: r.id, to: r.status === 'showing' ? 'hidden' : 'showing'}}] : [])]})),
-      empty: {title: 'No rating yet', text: 'What shoppers liked shows here.', lead: 'checkCircle'}});
+      empty: {title: 'No rating yet', text: 'What shoppers rated shows here.', lead: 'checkCircle'}});
   } else {
     body = listOf({...base, label: 'Photos to check', search: 'Search product or store', noun: ['photo', 'photos'], filters: [{id: 'r', label: 'Risk', all: 'All', options: ['High', 'Medium']}],
       cols: [['Product', 'minmax(0,1.8fr)'], ['Store', 'minmax(0,1.3fr)'], ['Why', 'minmax(0,2.2fr)'], ['Risk', 'minmax(0,0.9fr)']],

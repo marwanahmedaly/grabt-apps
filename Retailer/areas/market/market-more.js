@@ -448,7 +448,7 @@ export function moneyTab(ctx, params, f) {
 // Under a sold count: one place is named alone.
 const soldWhere = out => (out.till && out.market ? where(out) : out.till ? 'All at the till' : out.market ? 'All in the marketplace' : '');
 const where = out => `${out.till} at the till · ${out.market} in the marketplace`;
-const lowRating = rt => !!rt && rt.count >= 2 && rt.percent < 60;
+const lowRating = rt => !!rt && rt.count >= 2 && Number(rt.average) < 3;
 const resultState = r => (r.offer.status === 'ended' ? ['neutral', 'Ended'] : X.VERDICT[r.verdict]);
 const VERDICTS = [['soldout', 'Sold out'], ['well', 'Selling well'], ['slow', 'Slow'], ['paused', 'Paused'], ['over', 'To close']];
 export function storeTab(ctx, params, f) {
@@ -489,7 +489,7 @@ export function resultPage(ctx, params) {
     notice({title: 'What it means', text: read, tone: out.units ? 'info' : 'warning'}),
     part('decision', 'The decision', '', factsPanel([['Discount', `${o.rate}% off, ${money(O.priceAt(o.original, o.rate))} instead of ${money(o.original)}`], ['Asked by', o.by], ['Approved by', o.decidedBy || ''], ['Approved on', showDate(o.decidedOn)], o.startUnits != null ? ['Units when approved', String(o.startUnits)] : null])),
     part('sold', 'What sold', '', factsPanel([['Units sold on offer', String(out.units)], ['At the till', String(out.till)], ['In the marketplace', String(out.market)], ['Sales', String(out.sales)], ['Revenue before tax', money(out.revenue)], ['Same units at full price', money(out.fullPrice)], ['Given up', money(out.given)], ['Cost of those units', money(out.cost)], ['Margin made', `<strong>${money(out.margin)}</strong>`, 'html']])),
-    part('stands', r.open ? 'Where it stands' : 'How it finished', '', factsPanel([...now, rt ? ['Customer rating', `${rt.percent}% liked, ${n1(rt.count, 'rating', 'ratings')}`] : null])));
+    part('stands', r.open ? 'Where it stands' : 'How it finished', '', factsPanel([...now, rt ? ['Customer rating', `${rt.average} of 5, ${n1(rt.count, 'rating', 'ratings')}`] : null])));
 }
 
 // ---------- writes (url routes that change data, then go back to a list) ----------

@@ -32,8 +32,8 @@ const mayEdit = (ctx, o) => !!o && O.mayChangeOffer(ctx.T, by(), o);
 
 function figures0(ctx) {
   const S = loadSales(), live = ctx.O.offers.filter(o => O.isLive(o, ctx.demo)), shown = live.filter(o => !hiddenReason(o, ctx.demo)), orders = marketOrders(S);
-  const rates = shown.map(o => ratingOfBatch(o.batch, S)).filter(Boolean), votes = rates.reduce((n, r) => n + r.count, 0), up = rates.reduce((n, r) => n + r.up, 0);
-  return {S, live, shown, orders, open: orders.filter(o => o.status === 'open'), reports: marketReports(S), rating: votes ? {percent: Math.round(up * 100 / votes), count: votes} : null};
+  const rates = shown.map(o => ratingOfBatch(o.batch, S)).filter(Boolean), votes = rates.reduce((n, r) => n + r.count, 0), stars = rates.reduce((n, r) => n + r.sum, 0);
+  return {S, live, shown, orders, open: orders.filter(o => o.status === 'open'), reports: marketReports(S), rating: votes ? {average: (stars / votes).toFixed(1), count: votes} : null};
 }
 
 // ---------- the page: every Marketplace tab except At risk and Offers ----------
@@ -54,7 +54,7 @@ function feedbackBody(ctx, params, f) {
   const q = params.get('q') || '', fst = params.get('fst') || 'all';
   const open = f.reports.filter(r => r.status === 'open');
   const rank = shareRank(rankIn(businessOf().type, businessOf().city || 'Riyadh', f.rating));
-  const sum = figures('Feedback', [{name: 'Customer rating', value: f.rating ? f.rating.percent + '%' : '—', note: f.rating ? n1(f.rating.count, 'rating', 'ratings') : 'No ratings yet'},
+  const sum = figures('Feedback', [{name: 'Customer rating', value: f.rating ? `${f.rating.average} of 5` : '—', note: f.rating ? n1(f.rating.count, 'rating', 'ratings') : 'No ratings yet'},
     {name: 'Rank in your area', value: rank.text, note: rank.note}, {name: 'Reports to answer', value: String(open.length), note: 'From customers'}, {name: 'Reports handled', value: String(f.reports.length - open.length), note: 'Answered by the store'}]);
   const sorted = [...f.reports].sort((a, b) => (a.status === 'open' ? 0 : 1) - (b.status === 'open' ? 0 : 1));
   const reportRows = sorted.map(r => { const so = f.orders.find(o => shopOrderIdOf(o) === r.order), waiting = r.status === 'open';
@@ -65,8 +65,8 @@ function feedbackBody(ctx, params, f) {
     rows: shownRows(reportRows, {q, picked: {fst}}), page: params.get('page'), noun: ['report', 'reports'], empty: f.reports.length ? noRows('feedback') : {title: 'No report yet', text: 'When a customer reports a problem with an order, it appears here.', lead: 'inbox'}}));
   const rated = f.live.concat(ctx.O.offers.filter(o => o.listed && !O.isLive(o, ctx.demo))).filter((o, i, a) => a.findIndex(x => x.batch === o.batch) === i);
   const ratingRows = rated.map(o => { const r = ratingOfBatch(o.batch, f.S); return {text: `${o.product} ${o.batch}`, f: {},
-    cells: [nameCell({title: o.product, sub: o.batch, image: photoOf(ctx, o.productCode), route: 'f12.view-product-details', query: {product: o.productCode}, sr: o.batch}), numCell(r ? r.percent + '%' : '—'), numCell(r ? `${r.up} up, ${r.down} down` : 'None yet')]}; });
-  const ratings = wide('ratings', 'Ratings by product', '', pagedTable({label: 'Ratings by product', cols: [['Product', 'minmax(0,2.4fr)'], ['Liked', 'minmax(0,0.8fr)'], ['Ratings', 'minmax(0,1fr)']],
+    cells: [nameCell({title: o.product, sub: o.batch, image: photoOf(ctx, o.productCode), route: 'f12.view-product-details', query: {product: o.productCode}, sr: o.batch}), numCell(r ? `${r.average} of 5` : '—'), numCell(r ? String(r.count) : 'None yet')]}; });
+  const ratings = wide('ratings', 'Ratings by product', '', pagedTable({label: 'Ratings by product', cols: [['Product', 'minmax(0,2.4fr)'], ['Average', 'minmax(0,0.8fr)'], ['Ratings', 'minmax(0,1fr)']],
     rows: shownRows(ratingRows, {q}), page: params.get('rp'), param: 'rp', noun: ['product', 'products'], empty: rated.length ? noRows('feedback') : {title: 'No product to rate yet', text: 'Products on offer in the marketplace show here.', lead: 'box'}}));
   return sum + filterBar({q, search: 'Search product, order or report', filters: [{id: 'fst', label: 'Report status', value: fst, options: optionsOf('All reports', [{value: 'open', label: 'To answer'}, {value: 'handled', label: 'Handled'}])}]}) + reports + ratings;
 }

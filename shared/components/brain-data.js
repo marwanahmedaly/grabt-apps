@@ -17,7 +17,7 @@ import {peekDemo, loadDemo} from './demo-data.js';
 import {grabtSuspended, grabtHolds, suspendByGrabt, reopenByGrabt, holdOffer, releaseOffer, deliverMessage, takeRefund, grabtDrives, setDriversBy, setGrabtRates, grabtTerms, setGrabtTerms, yearlyBill, commissionRate, serviceFeeRate, hiddenVotes, hideVote, showVote} from './grabt-link.js';
 import {marketReports} from './market-feedback.js';
 import {shopOrderIdOf, pushShopStatus, groupCodeOf, buyerOf} from './market-data.js';
-import {resolveReport, allVotesOf, allOrders} from './shop-data.js';
+import {resolveReport, allVotesOf, voteDetail, allOrders} from './shop-data.js';
 import {loadMessaging, BUNDLES} from './messaging-data.js';
 import {loadChannels, APPS, APP_STATUS} from './channels-data.js';
 import * as OG from './org-data.js';
@@ -231,13 +231,13 @@ function seed() {
     {id: 'OF-78', store: 'S-105', kind: 'Fire offer', title: 'Cheese, last hours', price: 7, sold: 2, qty: 8, ends: '2026-10-18', status: 'paused'},
     {id: 'OF-77', store: 'S-102', kind: 'Group order', title: 'Fruit box together', price: 25, sold: 12, qty: 12, ends: '2026-10-10', status: 'ended'},
   ];
-  // The shop asks one thing after an order: liked or not liked.
+  // The shop asks for 1 to 5 stars after an order.
   const ratings = [
-    {id: 'R-64', store: 'S-102', shopper: 'C-303', on: '2026-10-17', product: 'Greek yogurt 500 g', liked: true, status: 'showing'},
-    {id: 'R-63', store: 'S-105', shopper: 'C-303', on: '2026-10-16', product: 'Cheddar cheese 200 g', liked: false, status: 'showing'},
-    {id: 'R-62', store: 'S-201', shopper: 'C-304', on: '2026-10-15', product: 'Bananas 1 kg', liked: true, status: 'showing'},
-    {id: 'R-61', store: 'S-107', shopper: 'C-302', on: '2026-10-09', product: 'Chicken wrap', liked: false, status: 'hidden'},
-    {id: 'R-60', store: 'S-102', shopper: 'C-301', on: '2026-10-07', product: 'Fresh milk 1 L', liked: true, status: 'showing'},
+    {id: 'R-64', store: 'S-102', shopper: 'C-303', on: '2026-10-17', product: 'Greek yogurt 500 g', stars: 5, status: 'showing'},
+    {id: 'R-63', store: 'S-105', shopper: 'C-303', on: '2026-10-16', product: 'Cheddar cheese 200 g', stars: 2, status: 'showing'},
+    {id: 'R-62', store: 'S-201', shopper: 'C-304', on: '2026-10-15', product: 'Bananas 1 kg', stars: 4, status: 'showing'},
+    {id: 'R-61', store: 'S-107', shopper: 'C-302', on: '2026-10-09', product: 'Chicken wrap', stars: 1, status: 'hidden'},
+    {id: 'R-60', store: 'S-102', shopper: 'C-301', on: '2026-10-07', product: 'Fresh milk 1 L', stars: 3, status: 'showing'},
   ];
 
   const drivers = [
@@ -404,11 +404,12 @@ function ownRatings() {
   const demo = peekDemo(), hidden = hiddenVotes(), list = allOrders(shopOrders);
   return Object.entries(allVotesOf()).map(([key, vote]) => {
     const [orderId, code] = key.split(':'), o = list.find(x => x.id === orderId), b = demo && OF.batchOf(demo, inventoryCodeOf(code));
-    return o && o.status === 'collected' ? {id: key, own: true, store: ERP_STORE, shopper: '', on: isoOf(o.date), product: b ? b.product : code, order: orderId, liked: vote === 'up', status: hidden.includes(key) ? 'hidden' : 'showing'} : null;
+    return o && o.status === 'collected' ? {id: key, own: true, store: ERP_STORE, shopper: '', on: isoOf(o.date), product: b ? b.product : code, order: orderId, stars: voteDetail(key, vote).stars, status: hidden.includes(key) ? 'hidden' : 'showing'} : null;
   }).filter(Boolean);
 }
 const isoOf = text => { const m = /^(\d+) (\w{3}) (\d{4})$/.exec(text || ''); return m ? `${m[3]}-${String(MON.indexOf(m[2]) + 1).padStart(2, '0')}-${m[1].padStart(2, '0')}` : text; };
-export const ratings = () => [...ownRatings(), ...load().ratings].sort((a, b) => b.on.localeCompare(a.on));
+// A record kept from before stars (liked or not) reads as 5 or 2 stars.
+export const ratings = () => [...ownRatings(), ...load().ratings].map(r => (r.stars ? r : {...r, stars: r.liked ? 5 : 2})).sort((a, b) => b.on.localeCompare(a.on));
 export const ratingsOf = id => ratings().filter(r => r.store === id && r.status === 'showing');
 export const nameOfStore = id => storeOf(id)?.name || '—';
 export function balanceOf(id) {
