@@ -238,13 +238,8 @@ export function progressHtml(s, market, buyers, status) {
   if (status === 'expired') line = fill(c.closedTextMarket, {closes: closesAtOf(s, market)});
   else if (next !== null) line = next - buyers === 1 ? c.moreToReachMarketOne : fill(c.moreToReachMarket, {count: next - buyers});
   else line = c.topReachedMarket;
-  // The bar has a mark at each level's buyer count: where prices drop.
-  const marks = `<ol class="progress-marks" aria-hidden="true">${market.thresholds.map(n =>
-    `<li class="progress-mark${n <= buyers ? ' is-reached' : ''}" style="left:${Math.round((n / top) * 100)}%">${n}</li>`).join('')}</ol>`;
   const closesIn = status === 'expired' ? '' : closesInOf(s, market);
   return `<div class="group-status">${statusChip}</div>` +
-    `<progress class="group-progress" max="${top}" value="${Math.min(buyers, top)}" aria-label="${esc(fill(c.progressLabel, {count: Math.min(buyers, top), top}))}"></progress>` + marks +
-    `<p class="shop-intro">${esc(line)}</p>` +
-    (closesIn ? `<p class="product-meta">${esc(fill(c.closesIn, {time: closesIn, closes: closesAtOf(s, market)}))}</p>` : '') +
-    `<dl class="shop-facts">${fact(c.buyers, String(buyers))}</dl>`;
+    `<p class="shop-intro"><strong>${esc(buyers === 1 ? c.buyerOne : fill(c.buyerMany, {count: buyers}))}</strong>. ${esc(line)}</p>` +
+    (closesIn ? `<p class="product-meta">${esc(fill(c.closesIn, {time: closesIn, closes: closesAtOf(s, market)}))}</p>` : '');
 }

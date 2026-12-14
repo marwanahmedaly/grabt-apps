@@ -21,7 +21,7 @@ mountShop({
       back: {route: PAYMENT, label: s.copy.shell.back, query: {method: selected}},
       heading: c.methodsTitle, main:
         `<p class="shop-intro">${esc(c.paymentText)}</p>` +
-        `<section class="shop-section" aria-labelledby="method-h"><h2 class="shop-h2" id="method-h">${esc(s.copy.profile.paymentMethods)}</h2>` +
+        `<section class="shop-section" aria-labelledby="method-h"><h2 class="sr-only" id="method-h">${esc(s.copy.profile.paymentMethods)}</h2>` +
         methodOptionsHtml(s.copy, s.account.methods.map(m => methodFor(m, mode)), selected) + `</section>` +
         `<div class="shop-actions">${button({label: c.useMethod, variant: 'primary', route: PAYMENT, query: {method: selected}})}` +
         `${button({label: c.addCard, variant: 'secondary', route: CARD})}</div>`,

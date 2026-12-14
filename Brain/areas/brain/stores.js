@@ -101,8 +101,11 @@ export function storePage(params) {
   ]));
   const pays = part('pays', 'Plan and balance', 'One plan and one balance for the whole business.', factsPanel([
     ['Pays by', B.paysText(s)],
-    ['Yearly fee', `${B.money(B.priceOf(s.country), s.country)} a year`],
-    ['Commission', `${B.rateOf(s.id)}% of marketplace sales${s.commission ? ' · custom deal' : ''}`],
+    ['Yearly fee', `${B.money(B.billOf(s).total, s.country)} a year`],
+    ['Branches and warehouses', `${B.billOf(s).places} × ${B.money(B.billOf(s).perPlace, s.country)}`],
+    ['Users', `${B.billOf(s).users} · ${B.billOf(s).included} included`],
+    ['Extra users', `${B.billOf(s).extra} × ${B.money(B.billOf(s).perUser, s.country)}`],
+    ['Commission', `${B.rateOf(s.id)}% of marketplace sales${s.commission ? ' · custom deal' : `, ${B.feeTerms().lowRate}% under ${B.feeTerms().lowUnder}% off`}`],
     s.plan.model === 'year' ? ['Renews', B.day(s.plan.renews)] : ['Trial ends', B.day(s.plan.trialEnds)],
     ['Balance', balanceText(s)],
     B.heldOf(s.id) > 0 ? ['Held by the bank', `${B.money(B.heldOf(s.id), s.country)} of it`] : null,

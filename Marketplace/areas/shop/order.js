@@ -3,7 +3,7 @@
 // delivery until the store sends it out; only the store marks a delivery delivered, with the code given at the door. A collected order has its receipt
 // (s73.receipt), can be reordered or reported; a cancelled order shows its refund status (not applicable: the prototype takes no payment)
 // and can be reordered. Reorder puts the order's lines in the cart, and the cart keeps only what is left.
-import {mountShop} from '../../components/shop.js';
+import {mountShop, splitActionsHtml} from '../../components/shop.js';
 import {button, emptyBlock, esc, fact} from '../../components/ui.js';
 import {cartText, sourceOf, orderTotals, scopeOf, saveReport, isOpenStatus, canCancel} from '../../components/shop-data.js';
 import {methodOf, orderLinesHtml, totalsFactsHtml} from '../../components/shop-checkout.js';
@@ -46,12 +46,11 @@ mountShop({
     // A reorder of a delivery goes back to the cart in delivery mode.
     const reorder = {label: c.reorder, route: CART, query: {cart: cartText(order.lines), notice: 'reordered', id, ...(delivery ? {mode: 'delivery'} : {})}};
     // The next step comes first and Cancel is never the primary. A ready pickup order: Directions (the offers map on its store). A delivery waits for
-    // the store: back to the list, a report, and Cancel while it has not been sent out. A collected order: Reorder, and Rate items on its first
+    // the store: a report, and Cancel while it has not been sent out. A collected order: Reorder, and Rate items on its first
     // item's page (where ratings are given).
     let actions;
     if (open && delivery) {
-      actions = button({label: c.backToOrders, variant: 'primary', route: ORDERS}) +
-        button({label: c.reportIssue, variant: 'secondary', route: REPORT, query: {id}}) +
+      actions = button({label: c.reportIssue, variant: 'secondary', route: REPORT, query: {id}}) +
         (canCancel(order) ? button({label: c.cancelOrder, variant: 'secondary', route: CANCEL, query: {id}}) : '');
     } else if (order.status === 'ready') {
       actions = button({label: c.directions, variant: 'primary', route: MAP, query: {branch: orderItem ? orderItem.branch : ''}}) +
@@ -63,8 +62,7 @@ mountShop({
         button({label: c.receipt, variant: 'secondary', route: RECEIPT, query: {id}}) +
         button({label: c.reportIssue, variant: 'secondary', route: REPORT, query: {id}});
     } else {
-      actions = button({...reorder, variant: 'primary'}) +
-        button({label: c.backToOrders, variant: 'secondary', route: ORDERS});
+      actions = button({...reorder, variant: 'primary'});
     }
     // A pickup order that is ready: its code is the card at the top (large), with where and when to collect it; the table below does not repeat them.
     const where = orderWhereOf(s, order);
@@ -86,8 +84,8 @@ mountShop({
       tab: null,
       back,
       heading: fill(c.detailTitle, {id}), main:
-        `<div class="order-chip-row">${statusChipOf(c, order.status, order.mode)}</div>` +
-        `<p class="product-meta">${esc(orderTitleOf(s, order))}</p>` +
+        `<div class="item-head"><div class="order-chip-row">${statusChipOf(c, order.status, order.mode)}</div>` +
+        `<p class="product-meta">${esc(orderTitleOf(s, order))}</p></div>` +
         // The store's message comes before the code and the steps: it says why an order failed or was cancelled.
         (note ? `<section class="shop-section" aria-labelledby="note-h"><h2 class="shop-h2" id="note-h">Message from the store</h2><p class="shop-intro">${esc(note)}</p></section>` : '') +
         codeCard +
@@ -100,7 +98,7 @@ mountShop({
         `<section class="shop-section" aria-labelledby="items-h"><h2 class="shop-h2" id="items-h">${esc(s.copy.checkout.itemsTitle)}</h2>` +
         `${orderLinesHtml(s, t.rows)}${totalsFactsHtml(s.copy, t)}</section>` +
         `${refund}` +
-        `<div class="shop-actions">${actions}</div>`,
+        splitActionsHtml(actions),
     };
   },
 });

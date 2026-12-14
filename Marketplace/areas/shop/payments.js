@@ -13,8 +13,7 @@ mountShop({
       tab: null,
       back: {route: PROFILE, label: s.copy.shell.back},
       heading: c.paymentsTitle,
-      main: paymentListHtml(s.copy, s.account.methods) +
-        `<div class="shop-actions">${button({label: c.backToProfile, variant: 'primary', route: PROFILE})}</div>`,
+      main: paymentListHtml(s.copy, s.account.methods),
     };
   },
 });

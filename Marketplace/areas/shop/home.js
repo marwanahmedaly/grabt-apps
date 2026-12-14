@@ -5,7 +5,7 @@
 // primary button. The loading, offline and error views are chosen by the state's view (net), never by a timer.
 import {
   mountShop, tileHtml, bannerHtml, netLoadingHtml, netOfflineHtml, netErrorHtml, addressMenuHtml, logoTileHtml, DISCOVER_ROUTE, savedCodesOf, hubHtml,
-  noStoresHtml, collectionsHtml, marketsNearYouHtml,
+  noStoresHtml, fireLeftMs, collectionsHtml, marketsNearYouHtml,
 } from '../../components/shop.js';
 import {button, esc, notice} from '../../components/ui.js';
 import {listProducts, fireOfferOf} from '../../components/shop-data.js';
@@ -53,14 +53,16 @@ function groupOrderRowHtml(s) {
 // take off. The arrow opens the Map filtered to fire offers. No row when none is in range.
 function fireRowHtml(s) {
   const c = s.copy.home;
-  const items = s.rangeItems.filter(it => fireOfferOf(s, it.code) !== null);
-  const baskets = s.browseBaskets.filter(b => fireOfferOf(s, b.code) !== null);
+  // The offer that ends first leads the row; a sold-out one is left out.
+  const soonest = (a, b) => fireLeftMs(s, a.code) - fireLeftMs(s, b.code);
+  const items = s.rangeItems.filter(it => it.left > 0 && fireOfferOf(s, it.code) !== null).sort(soonest);
+  const baskets = s.browseBaskets.filter(b => fireOfferOf(s, b.code) !== null).sort(soonest);
   if (items.length + baskets.length === 0) return '';
   const rate = Math.max(...items.map(it => it.rate), ...baskets.map(b => b.rate));
-  return `<section class="shop-section" aria-labelledby="fire-h"><div class="section-head"><div class="section-title"><h2 class="shop-h2" id="fire-h">${esc(c.fireTitle)}</h2>` +
+  return `<section class="shop-section" aria-labelledby="fire-h"><div class="section-head"><div class="section-title"><h2 class="shop-h2 is-fire" id="fire-h">${shopIcon('fire')}<span>${esc(c.fireTitle)}</span></h2>` +
     `<p class="shop-status">${esc(fill(c.fireText, {rate}))}</p></div>` +
     `<a class="round-arrow" href="#" data-route-to="s80.offers-map" data-query="filter=fire" aria-label="${esc(c.seeFire)}">${shopIcon('chevron')}</a></div>` +
-    `<div class="tile-row">${items.map(it => tileHtml(s, it, 'home', c.fireTitle)).join('')}${baskets.map(b => basketCardHtml(s, b, {variant: 'row', from: 'home', section: c.fireTitle})).join('')}</div></section>`;
+    `<div class="tile-row">${[...items, ...baskets].sort(soonest).map(x => x.items ? basketCardHtml(s, x, {variant: 'pick', from: 'home', section: c.fireTitle}) : tileHtml(s, x, 'home', c.fireTitle)).join('')}</div></section>`;
 }
 
 // Ending soon: the offers that expire in two days or less, soonest first, as tiles; the arrow opens Discover with that filter and sort. No row when none ends that soon.
@@ -98,7 +100,7 @@ function homeMain(s, v, savedCodes, actions) {
   const heroCategories = HERO_CATEGORIES.map(value => s.categories.find(cat => cat.value === value)).filter(Boolean);
   const hero = `<section class="home-hub" aria-labelledby="home-h">` +
     `<h1 class="sr-only" id="home-h">${esc(c.title)}</h1>` +
-    `<div class="hub-top"><div class="hub-address">${address}</div>${actions}</div>` +
+    `<div class="hub-top"><div class="hub-address">${address}</div>${actions}</div>` + searchLinkHtml(s) +
     hubHtml(s, {label: c.categories, fit: true, categories: heroCategories}) + homeMapHtml(s) + `</section>`;
 
   if (none) {
@@ -117,11 +119,11 @@ function homeMain(s, v, savedCodes, actions) {
   const welcome = s.welcome && showRows ? welcomeHtml(s) : '';
   const state = loading ? netLoadingHtml(c.loading) : error ? netErrorHtml(s.copy.net, HOME) : (v.net === 'offline' ? netOfflineHtml(s.copy.net) : '');
   const sections = showRows
-    ? readyRowHtml(s) + groupOrderRowHtml(s) + welcome + fireRowHtml(s) + endingRowHtml(s) + baskets + promo + theme + marketsNearYouHtml(s) + group
+    ? readyRowHtml(s) + fireRowHtml(s) + endingRowHtml(s) + groupOrderRowHtml(s) + welcome + baskets + promo + theme + marketsNearYouHtml(s) + group
     : '';
   const closedNote = s.marketNotice ? `<section class="shop-section">${notice({title: 'Orders are not open right now', text: s.marketNotice, tone: 'warning'})}</section>` : '';
-  return hero + `<div class="shop-body">` + searchLinkHtml(s) + closedNote + state + sections +
-    `<div class="shop-actions">${button({label: c.discoverAll, variant: error ? 'secondary' : 'primary', route: DISCOVER_ROUTE})}</div>` +
+  return hero + `<div class="shop-body">` + closedNote + state + sections +
+    `<div class="shop-actions">${button({label: c.discoverAll, variant: 'secondary', route: DISCOVER_ROUTE})}</div>` +
     `</div>`;
 }
 

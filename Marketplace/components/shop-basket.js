@@ -7,7 +7,7 @@
 import {esc} from './ui.js';
 import {fill} from './discount.js';
 import {money} from './shop-money.js';
-import {productPhotoHtml, logoTileHtml, fireChipHtml, shelfNameHtml} from './shop.js';
+import {productPhotoHtml, logoTileHtml, fireChipHtml, shelfNameHtml, ratingHtml, ratingLinkHtml, ratedHtml} from './shop.js';
 
 export const BASKET_ROUTE = 's81.basket';
 
@@ -29,14 +29,21 @@ export const lineThumbHtml = item => `<span class="cart-thumb">${item.basket ? b
 export function basketCardHtml(s, b, {variant = 'row', from = 'home', branch = '', section = ''} = {}) {
   const c = s.copy.basket;
   const query = new URLSearchParams({code: b.code, from, ...(branch ? {branch} : {})}).toString();
-  return `<a class="basket-card is-${variant}" href="#" data-route-to="${esc(BASKET_ROUTE)}" data-query="${esc(query)}">` +
-    basketCollageHtml(b).replace(/<\/div>$/, `<span class="photo-tag"><span class="price-tag">${esc(fill(s.copy.card.basketSave, {amount: money(b.youSave)}))}</span></span>${logoTileHtml(b.branchLogo)}${fireChipHtml(s, b.code)}</div>`) +
+  const photo = basketCollageHtml(b).replace(/<\/div>$/, `<span class="photo-tag"><span class="price-tag">${esc(fill(s.copy.card.basketSave, {amount: money(b.youSave)}))}</span></span>${logoTileHtml(b.branchLogo)}${fireChipHtml(s, b.code)}</div>`);
+  // In a row of product tiles the basket takes the tile's size and lines (tileHtml), so the row has one height (14 Dec 2026).
+  if (variant === 'pick') {
+    return ratedHtml('pick', `<a class="pick-tile is-basket" href="#" data-route-to="${esc(BASKET_ROUTE)}" data-query="${esc(query)}"><span class="pick-photo">${photo}</span>` +
+      `<span class="pick-name">${esc(b.product)}</span><span class="pick-price">${esc(money(b.price))} <s>${esc(money(b.itemsPrice))}</s></span>` +
+      `${shelfNameHtml(section)}</a>`, b.rating ? ratingLinkHtml(s.copy, 'basket', b.code, `<span class="pick-rating">${ratingHtml(s.copy, b)}</span>`) : '');
+  }
+  return ratedHtml(`basket-${variant}`, `<a class="basket-card is-${variant}" href="#" data-route-to="${esc(BASKET_ROUTE)}" data-query="${esc(query)}">` +
+    photo +
     `<div class="basket-text">` +
     `<p class="product-meta">${esc(oneBranch(b) ? b.brand : fill(c.market, {brand: b.brand, branch: b.branchName}))}</p>` +
     `<h3 class="product-name">${esc(b.product)}</h3>` +
     `<p class="product-meta">${esc(fill(c.itemCount, {count: b.items.length}))}</p>` +
     `<p class="price-row"><span class="price-now">${esc(money(b.price))}</span> <s class="price-was">${esc(money(b.itemsPrice))}</s></p>` +
-    `${shelfNameHtml(section)}</div></a>`;
+    `${shelfNameHtml(section)}</div></a>`, b.rating ? ratingLinkHtml(s.copy, 'basket', b.code, `<span class="product-meta">${ratingHtml(s.copy, b)}</span>`) : '');
 }
 
 // The heading of the baskets on show: what they are (a title that says it) and what they give (a note with the best saving of these baskets,
@@ -55,16 +62,6 @@ export function basketsShelfHtml(s, baskets, {id, from}) {
     `<div class="basket-row">${baskets.map(b => basketCardHtml(s, b, {variant: 'row', from, section: s.copy.basket.shelfTitle})).join('')}</div></section>`;
 }
 
-// The seller row of the basket page, as the product page's "Sold by" row: the market's logo, its name, and its branch with the distance (the branch
-// is left out when it is named as the market). Not a link: a basket's market has no page that keeps this basket on screen.
-export function basketSellerHtml(s, b, distance) {
-  const c = s.copy.item;
-  return `<div class="seller-row"><span class="seller-logo">${logoTileHtml(b.branchLogo)}</span>` +
-    `<span class="seller-text"><span class="product-meta">${esc(c.sellerLabel)}</span>` +
-    `<span class="product-name">${esc(b.brand)}</span>` +
-    `<span class="product-meta">${oneBranch(b) ? '' : esc(b.branchName) + ' · '}${esc(distance)}</span></span></div>`;
-}
-
 // The basket's price, as the product page shows an item's: the basket price now, the items' prices crossed out, and what the basket saves against
 // them. No percentage tag: the basket's saving is against the items bought one by one, not against a shelf price.
 // The bar variant (the foot of the screen, beside Add to cart) uses the regular price size, so the price fits beside the button.
@@ -76,11 +73,13 @@ export function basketPriceHtml(s, b, {variant = 'page'} = {}) {
     `<p class="price-save"><span class="price-saved">${esc(fill(c.price.save, {amount: money(b.youSave)}))}</span></p></div>`;
 }
 
-// The basket's items, by name, each with its price at the item's approved rate, under a line that says the items cannot be swapped. No photos (the
-// collage shows them) and no item codes (a customer reads the names).
+// The basket's items: each with its picture, its name, its size and use-by date, and its price at the item's approved rate, in one card;
+// under it, that the items cannot be swapped and what the saving is compared with.
 export function basketItemsHtml(s, b) {
   const c = s.copy.basket;
-  return `<p class="shop-intro">${esc(c.howSwap)}</p><div class="basket-items">` + b.items.map(it =>
-    `<article class="basket-item"><div class="basket-item-text"><h3 class="product-name">${esc(it.product)}</h3>` +
-    `<p class="product-meta">${esc(fill(c.itemLine, {count: 1, price: money(it.price)}))}</p></div></article>`).join('') + `</div>`;
+  return `<ul class="basket-lines">` + b.items.map(it =>
+    `<li class="basket-line">${productPhotoHtml(it.photo, '', 'basket-line-photo')}<span class="basket-line-text"><span class="product-name">${esc(it.product)}</span>` +
+    `<span class="product-meta">${esc([it.size, fill(s.copy.card.expires, {date: it.expires})].filter(Boolean).join(' · '))}</span></span>` +
+    `<span class="product-meta">${esc(money(it.price))}</span></li>`).join('') + `</ul>` +
+    `<p class="price-note">${esc(c.howSwap)} ${esc(c.youSaveNote)}</p>`;
 }

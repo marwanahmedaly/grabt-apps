@@ -2,8 +2,8 @@
 // shows and runs Al Olaya: the store profile (hours, delivery terms, group rules), pickup windows with a capacity, the branch's group orders and each item's group price, the retailer's own
 // baskets and promotion codes, and the marketplace payouts. It is kept in this tab (sessionStorage) and seeded with every status, so no screen opens empty.
 // The customer shop reads it through components/market-data.js (overlay); orders, money, suggestions and insight are read in components/market-ops.js.
-import {grabtDrives, grabtRates, setDriversBy} from './grabt-link.js';
-import {feeRateOn, commissionNow} from './settings-data.js';
+import {grabtDrives, grabtRates, setDriversBy, commissionOn} from './grabt-link.js';
+import {feeRateOn, commissionNow, lowNow} from './settings-data.js';
 import {peekDemo} from './demo-data.js';
 import {loadOffers, saveOffers, isLive, stateOf, endedForGood, batchOf, priceAt, can, useExtraCheck, useBasketCheck, TODAY_ISO} from './offers-data.js';
 import {dayIso} from './sales-data.js';
@@ -11,10 +11,10 @@ import {loadTeam} from './team-data.js';
 import {belowCost} from './vat.js';
 import {placeStore, MAIN, HERE} from './place.js';
 
-const KEY = 'grabt.demo.marketstore.v4';
+const KEY = 'grabt.demo.marketstore.v5';
 export const OWN_STORE = 'OLY';
 export const DAYS = [['mon', 'Monday'], ['tue', 'Tuesday'], ['wed', 'Wednesday'], ['thu', 'Thursday'], ['fri', 'Friday'], ['sat', 'Saturday'], ['sun', 'Sunday']];
-export {commissionNow};
+export {commissionNow, lowNow};
 export const PRESETS = [10, 20, 30];
 // The shop's item code for a batch kept in Inventory under another code (the shop catalog was drawn before Inventory).
 export const ALIAS = {'MLK-021': 'MIL-021', 'APL-004': 'APP-025', 'ORA-007': 'ORA-006'};
@@ -76,10 +76,10 @@ const seed = () => ({
     {id: 'PRM-S5', code: 'EGGS10', item: 'EGG-012', name: 'Eggs', branch: 'Al Olaya branch', rate: 10, from: dayIso(2), to: dayIso(9), by: 'Layla Haddad', cancelled: false, standing: true}],
   // Payouts of marketplace sales, one per day: paid, or held (a dispute). Days after these are worked out from Sales and are expected until confirmed.
   payouts: [
-    {date: dayIso(-5), orders: 5, sales: 4430, delivery: 1000, cash: 1250, status: 'paid', paidOn: dayIso(-4), ref: 'MK-0014'},
-    {date: dayIso(-4), orders: 3, sales: 2575, delivery: 500, status: 'paid', paidOn: dayIso(-3), ref: 'MK-0015'},
+    {date: dayIso(-5), orders: 5, sales: 4430, low: 900, delivery: 1000, cash: 1250, status: 'paid', paidOn: dayIso(-4), ref: 'MK-0014'},
+    {date: dayIso(-4), orders: 3, sales: 2575, low: 500, delivery: 500, status: 'paid', paidOn: dayIso(-3), ref: 'MK-0015'},
     {date: dayIso(-3), orders: 4, sales: 3190, delivery: 500, cash: 860, status: 'held', hold: {order: 'EX-1003', reason: 'The customer disputed one order, so the bank holds the day'}},
-    {date: dayIso(-2), orders: 2, sales: 2940, delivery: 500, cash: 340, status: 'paid', paidOn: dayIso(-1), ref: 'MK-0016'},
+    {date: dayIso(-2), orders: 2, sales: 2940, low: 800, delivery: 500, cash: 340, status: 'paid', paidOn: dayIso(-1), ref: 'MK-0016'},
     // A day paid all in cash: the store holds the money, so it owes Grabt the fee.
     {date: dayIso(-6), orders: 2, sales: 1200, delivery: 0, cash: 1200, status: 'expected'}],
   log: [], seq: {basket: 5, promo: 4, window: 5, payout: 16, order: 14, group: 4, shopOrder: 2000}
@@ -264,7 +264,7 @@ export function priceLine(M, code, qty, n, demo = peekDemo(), Of = loadOffers())
     const o = shownOffer(c, demo, Of), b = demo && batchOf(demo, inventoryCodeOf(c));
     if (!o || !b) return {code, qty, name: basket ? basket.title : (b ? b.product : c), parts: [], total: 0, why: `${b ? b.product : c} is not on offer now.`};
     const rate = basket ? (stepReached(basket.steps && basket.steps.length ? basket.steps : [{buyers: 1, rate: basket.rate}], n) || {rate: basket.rate}).rate : stepReached(stepsFor(M, c, o), Math.max(n, 1)).rate;
-    parts.push({code: c, product: o.productCode, name: o.product, unit: 'Unit', price: priceAt(o.original, rate), qty, rate});
+    parts.push({code: c, product: o.productCode, name: o.product, unit: 'Unit', price: priceAt(o.original, rate), was: o.original, qty, rate});
   }
   return {code, qty, name: basket ? basket.title : parts[0].name, parts, total: parts.reduce((t, x) => t + x.price * x.qty, 0), why: ''};
 }
@@ -533,7 +533,8 @@ export function cancelPromo(M, p, by, T = T0()) {
 
 // ---------- payouts ----------
 export const payoutLabel = {expected: ['neutral', 'Expected'], topay: ['warning', 'To pay'], paid: ['success', 'Paid'], held: ['danger', 'Held']};
-export const feeOf = (sales, date) => Math.round(sales * feeRateOn(date) / 100);
+// Nothing before the paid time began. `low`: the goods sold with a small discount, at the lower rate.
+export const feeOf = (sales, date, low = 0) => (feeRateOn(date) ? commissionOn(sales, low, date) : 0);
 // The store pays Grabt what it owes: the open days are netted off and count as settled.
 export function payOwed(M, days) {
   M.settled = M.settled || {};
@@ -548,7 +549,7 @@ export function confirmPayout(M, day, by, T = T0()) {
   if (day.status === 'held') return {error: 'Release the hold first.'};
   if (day.date >= TODAY_ISO) return {error: 'A day can be confirmed after it has ended.'};
   M.seq.payout += 1;
-  M.payouts.push({date: day.date, orders: day.orders, sales: day.sales, delivery: day.delivery || 0, cash: day.cash || 0, status: 'paid', paidOn: TODAY_ISO, ref: 'MK-' + String(M.seq.payout).padStart(4, '0'), by: by.name});
+  M.payouts.push({date: day.date, orders: day.orders, sales: day.sales, low: day.low || 0, delivery: day.delivery || 0, cash: day.cash || 0, status: 'paid', paidOn: TODAY_ISO, ref: 'MK-' + String(M.seq.payout).padStart(4, '0'), by: by.name});
   note(M, by, `Confirmed the payout of ${day.date}`); saveMarket(M); return {ok: true};
 }
 export function releaseHold(M, date, reasonText, by, T = T0()) {

@@ -9,14 +9,14 @@ import {pageHead, part, wide, ask} from '../../components/retail-parts.js';
 import {pagedTable, textCell, numCell, statusCell, actCell, factsPanel, recordPage, money} from '../../components/list-parts.js';
 import {loadCtx, buildFrame, showMain, setToast, ready} from '../team/team-frame.js';
 import {CURRENT_USER} from '../../components/demo-data.js';
-import {loadTeam, activeMembers} from '../../components/team-data.js';
-import {loadOrg, activeBranches} from '../../components/org-data.js';
+import {loadTeam} from '../../components/team-data.js';
 import {loadSales} from '../../components/sales-data.js';
 import {loadMarket, saveMarket, payOwed} from '../../components/market-store.js';
 import {daysOf} from '../../components/market-ops.js';
 import {showDate, TODAY_ISO} from '../../components/finance-data.js';
 import {acts} from '../../components/access.js';
 import * as ST from '../../components/settings-data.js';
+import {serviceFeeRate} from '../../components/grabt-link.js';
 
 const HOME = 'f65.subscription';
 const PAY = 'f65.pay';
@@ -25,6 +25,8 @@ const PAID = {paid: ['success', 'Paid'], failed: ['danger', 'Failed']};
 
 const price = ST.priceText;
 const yearly = () => price(ST.yearlyPrice());
+// What the yearly fee is made of, in one line.
+const billText = () => { const b = ST.billNow(); return `${b.places} branches and warehouses, ${b.users} users`; };
 // What is not settled yet between the store and Grabt: above 0 Grabt owes the store, below 0 the store owes Grabt.
 const openDays = () => daysOf(loadMarket(), loadSales()).filter(d => d.status !== 'paid');
 const balance = () => openDays().reduce((n, d) => n + d.bank, 0);
@@ -58,7 +60,7 @@ function payPage(params) {
   if (!what || !acts('settings.change') || (what.kind === 'due' && what.amount <= 0)) return goTo(HOME);
   const label = what.kind === 'early' ? 'Save card' : `Pay ${what.kind === 'due' ? money(what.amount) : price(what.amount)}`;
   bare(authPage({wide: true, title: what.title, text: what.text,
-    body: '<div id="pay-banner"></div>' + (what.kind === 'due' ? '' : factsPanel([['Yearly fee', price(what.amount)], ['It covers', 'Setup, updates and support']])) +
+    body: '<div id="pay-banner"></div>' + (what.kind === 'due' ? '' : factsPanel([['Yearly fee', price(what.amount)], ['For', billText()], ['It covers', 'Setup, updates and support']])) +
       authField({id: 'holder', label: 'Name on the card', autocomplete: 'cc-name'}) +
       authField({id: 'card', label: 'Card number', autocomplete: 'cc-number', inputmode: 'numeric'}) +
       `<div class="auth-pair">${authField({id: 'until', label: 'Expiry (MM/YY)', autocomplete: 'cc-exp'})}${authField({id: 'code', label: 'Security code', autocomplete: 'cc-csc', inputmode: 'numeric', helper: '3 digits on the back'})}</div>`,
@@ -92,8 +94,12 @@ function planPage(T) {
   const renewal = !trial && owns && p.status === 'active' ? button({label: p.auto ? 'Turn renewal off' : 'Turn renewal on', id: 'ask-renew'}) : '';
   const now = part('now', trial ? 'Your free trial' : 'Yearly fee', lead, factsPanel(facts), renewal);
   const commission = part('commission', 'Marketplace commission', trial ? 'Nothing during the trial.' : 'Taken from your marketplace sales. Register sales are free.',
-    factsPanel([['Commission', `${rate}% of marketplace sales`], ['Delivery fees', 'No commission'], ['This month, this branch', money(month / 100)], ['Balance', linkAction({route: 'f64.listings', query: {tab: 'money'}, label: 'See it'}), 'html']]));
-  const inUse = part('usage', 'In use now', `At ${ST.companyName()}.`, factsPanel([['Branches and warehouses', String(activeBranches(loadOrg()).length)], ['People on the team', String(activeMembers(T).length)]]));
+    factsPanel([['Commission', `${rate}% of marketplace sales`], ['Small discounts', `${ST.lowNow().rate}% on products under ${ST.lowNow().under}% off`], ['Delivery fees', 'No commission'], ['Your shoppers pay', `${serviceFeeRate()}% service fee on their order`], ['This month, this branch', money(month / 100)], ['Balance', linkAction({route: 'f64.listings', query: {tab: 'money'}, label: 'See it'}), 'html']]));
+  const b = ST.billNow();
+  const bill = wide('bill', trial ? 'What you will pay each year' : 'What makes up your yearly fee', `${price(b.total)} a year on today’s count. A branch or user added during the year is counted at the next renewal.`, pagedTable({label: 'Yearly fee', noun: ['line', 'lines'],
+    cols: [['For', 'minmax(0,1.6fr)'], ['How many', 'minmax(0,1fr)'], ['Each, a year', 'minmax(0,1fr)'], ['A year', 'minmax(0,1fr)']],
+    rows: [{cells: [textCell('Branches and warehouses', `Each includes ${b.included / (b.places || 1)} user`), textCell(String(b.places)), numCell(price(b.perPlace)), numCell(price(b.placesTotal))]},
+      {cells: [textCell('Extra users', `${b.users} users, ${b.included} included`), textCell(String(b.extra)), numCell(price(b.perUser)), numCell(price(b.usersTotal))]}]}));
   const soon = ST.renewalReminders(p);
   const reminders = !soon.length ? '' : wide('reminders', 'Renewal reminders', 'When each reminder arrives in the bell.', pagedTable({label: 'Renewal reminders', noun: ['reminder', 'reminders'],
     cols: [['When', 'minmax(0,1.2fr)'], ['Reminder', 'minmax(0,2.4fr)']], rows: soon.map(r => ({cells: [textCell(showDate(r.on), r.before), textCell(`${r.title}. ${r.text}`)]}))}));
@@ -103,7 +109,7 @@ function planPage(T) {
   const renews = p.renews ? showDate(p.renews) : '';
   const dialogs = ask({id: 'renew-off', title: 'Turn automatic renewal off?', text: `Nothing is taken on ${renews}. We remind you to pay.`, no: 'Keep it on', yes: {label: 'Turn it off', route: 'f65.renew-off', query: {run: 1}}}) +
     ask({id: 'renew-on', title: 'Turn automatic renewal on?', text: `The card ending ${p.card} is charged ${yearly()} on ${renews}.`, yes: {label: 'Turn it on', route: 'f65.renew-on', query: {run: 1}}});
-  showMain(recordPage(pageHead({title: 'Plan and fees', lead: 'For every branch', mainHtml}), banner, now, commission, inUse, reminders, payments) + dialogs);
+  showMain(recordPage(pageHead({title: 'Plan and fees', lead: 'For every branch', mainHtml}), banner, now, bill, commission, reminders, payments) + dialogs);
   document.getElementById('ask-renew')?.addEventListener('click', () => openDialogById(p.auto ? 'renew-off' : 'renew-on'));
 }
 

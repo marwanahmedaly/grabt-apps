@@ -31,7 +31,7 @@ export function statusLabelOf(copy, status, mode = 'pickup') {
     collected: copy.statusCollected, cancelled: copy.statusCancelled}[status] || status;
 }
 export function statusChipOf(copy, status, mode = 'pickup') {
-  return chip(status === 'ready' || status === 'out' ? 'success' : status === 'failed' ? 'warning' : 'neutral', statusLabelOf(copy, status, mode));
+  return chip(status === 'ready' || status === 'out' || status === 'collected' ? 'success' : status === 'failed' ? 'warning' : 'neutral', statusLabelOf(copy, status, mode));
 }
 
 // The order's name: its first item, and how many more lines it has.

@@ -1,34 +1,34 @@
-// Item (flow 67, states s67.item*): one approved item with its picture (the store-page layout of the reference video): the category's tile
-// over the picture, the favourite toggle and a ⋮ menu over the picture, the name with an arrow to the category, the Pickup and Delivery
-// choice (Delivery is off where the branch does not offer it; the choice is shared with the branch page), the price before and after, what is
-// left to sell, what is in the cart, the pickup window (or the delivery time in delivery mode), the rating (counted from the votes of collected
-// orders, or none yet) and the pickup fee (or the delivery fee). The sticky tabs jump to About, Promotion (when the
-// item has an approved promotion) and Reviews. In Reviews a customer with a collected, unrated order of the item votes Liked it or Didn't like it.
-// Then the other approved items of the same category, and a link to the pickup and price information. Once the picture has scrolled away
-// the top bar shows the name. The bar at the foot holds the price and the one primary: Add to cart (group buying is chosen at checkout, not on this page) (its sheet
-// offers buy individually, create a group and join a group). Add to cart returns to the screen the item came from, with a toast and the cart
-// updated. The sold-out state,
-// the "all left is in your cart" state and the loading state are the state's view, not a timer. The ⋮ menu is a native disclosure: the
-// state s67.item-more opens it.
-import {mountShop, datesHtml, fireStripHtml, priceBlockHtml, productCardHtml, favButtonHtml, logoTileHtml, ratingText, disclosureHtml, fulfilmentHtml, DISCOVER_ROUTE, productPhotoHtml, buyFootHtml, priceBarHtml} from '../../components/shop.js';
-import {button, chip, emptyBlock, footerPrimary, notice, esc, skeletonCard} from '../../components/ui.js';
+// Item (flow 67, states s67.item*), redrawn 14 Dec 2026 to the owner's approved drawing: a clean photo (Back, the heart and the cart in the
+// top bar); the name, size and rating; the price with one discount chip; the use-by date with the days left, and what is left; a fire offer's
+// countdown; one card for pickup, delivery and the store; About; the other products in one sideways row. "Also sold by" shows only when
+// another store is cheaper. The bar at the foot holds the quantity and Add to cart with the total. Sold out, out of range, all-in-cart and
+// loading are the state's view, not a timer.
+import {mountShop, ratingLinkHtml, ratingHtml, fireStripHtml, productCardHtml, favButtonHtml, DISCOVER_ROUTE, productPhotoHtml, buyFootHtml, skeletonListHtml} from '../../components/shop.js';
+import {button, chip, emptyBlock, footerPrimary, notice, stepper, esc} from '../../components/ui.js';
 import {money} from '../../components/shop-money.js';
 import {fill} from '../../components/discount.js';
-import {FROM_ROUTES, cartWithQty, saveVote, scopeOf, slotTextOf, offersOfProduct, bestOffers, productKeyOf, unitsOf, datesOf} from '../../components/shop-data.js';
-import {shopIcon} from '../../components/icons.js';
-import {artSvg} from '../../components/shop-art.js';
+import {FROM_ROUTES, cartWithQty, saveVote, scopeOf, slotTextOf, offersOfProduct, bestOffers, productKeyOf, unitsOf, datesOf, daysLeftOf} from '../../components/shop-data.js';
+import {icon, shopIcon} from '../../components/icons.js';
 
 const DEFAULT_CODE = 'YOG-018';
 const ITEM_ROUTE = 's67.item';
 const STORE_ROUTE = 's78.store';
 
-// A vote comes from the Reviews buttons (vote=up or down, with the collected order it is for and the item's code). It is kept once, on every
-// draw and before the shop loads the ratings (mountShop's beforeLoad). A state opened by its URL has no vote, so it writes nothing.
+// A rating comes from Send rating (vote = the stars, with the collected order it is for and the item's code); its comment is the draft typed in
+// the box, kept in the tab so it survives choosing the stars and never travels in the URL. It is kept once, on every draw and before the shop
+// loads the ratings (mountShop's beforeLoad). A state opened by its URL has no vote, so it writes nothing.
+const draftKey = code => `grabt-shop-rate-draft:${code}`;
+const draftOf = code => { try { return sessionStorage.getItem(draftKey(code)) || ''; } catch (e) { return ''; } };
 function recordVote(params) {
-  if (params.get('vote') && params.get('voteOrder') && params.get('code')) {
-    saveVote(params.get('voteOrder'), params.get('code'), params.get('vote'));
+  const code = params.get('code');
+  if (params.get('vote') && params.get('voteOrder') && code) {
+    saveVote(params.get('voteOrder'), code, params.get('vote'), draftOf(code));
+    try { sessionStorage.removeItem(draftKey(code)); } catch (e) { /* storage is off */ }
   }
 }
+document.addEventListener('input', e => {
+  if (e.target.id === 'rate-comment') try { sessionStorage.setItem(draftKey(e.target.dataset.code), e.target.value); } catch (err) { /* storage is off */ }
+});
 
 // The section tabs (data-scroll) and the scroll position are shared: see components/shop.js (sectionTabs).
 
@@ -37,22 +37,6 @@ function itemFor(s, code) {
   return s.items.find(it => it.code === code) || s.items.find(it => it.code === DEFAULT_CODE);
 }
 
-// The seller: the store that sells this offer, with its logo, its name and its distance from the address, under the product's name. The row
-// opens that store's page with this offer's code, so the customer can see the store's other items; the store's Back returns to this offer.
-// A store out of range still opens (its notice shows), as a direct link to its page does.
-function sellerRowHtml(s, item, os, from) {
-  const c = s.copy.item;
-  // The name is the store's brand, as the store page's title shows it; the branch and the distance are on the meta line.
-  const store = os.brand || os.branch;
-  const query = new URLSearchParams({branch: item.branch, from: 'item', code: item.code, itemfrom: from}).toString();
-  return `<a class="seller-row" href="#" data-route-to="${esc(STORE_ROUTE)}" data-query="${esc(query)}" aria-label="${esc(fill(c.sellerOpen, {store}))}">` +
-    `<span class="seller-logo">${logoTileHtml(os.branchLogo)}</span>` +
-    `<span class="seller-text"><span class="product-meta">${esc(c.sellerLabel)}</span>` +
-    `<span class="product-name">${esc(store)}</span>` +
-    // The branch is named on the meta line only when it differs from the brand (Carrefour's branch is called Carrefour).
-    `<span class="product-meta">${esc(fill(os.branch === store ? c.sellerDistance : c.sellerMeta, {branch: os.branch, distance: os.branchDistance}))}</span></span>` +
-    `<span class="seller-chev">${shopIcon('chevron')}</span></a>`;
-}
 
 // An item opened from a store (from=store) keeps that store's branch on its Back and on Add to cart. Without it the store opens its default branch.
 // What this customer can still add of the item: the stock less what the cart takes of it (zero when sold out).
@@ -62,11 +46,11 @@ function leftOf(s, item, v, lines) {
 }
 
 // Add to cart: the screen the item came from, with the cart (one more of the item), the branch and the list it came from.
-function addOf(s, item, v, lines) {
+function addOf(s, item, v, lines, qty = 1) {
   const inCart = (lines.find(l => l.code === item.code) || {qty: 0}).qty;
   return {
     route: FROM_ROUTES[v.from] || DISCOVER_ROUTE,
-    query: {cart: cartWithQty(lines, item.code, inCart + 1), added: item.code, ...storeBranchQuery(v, item), ...listQueryOf(v)},
+    query: {cart: cartWithQty(lines, item.code, inCart + qty), added: item.code, ...storeBranchQuery(v, item), ...listQueryOf(v)},
   };
 }
 
@@ -104,14 +88,18 @@ function alsoSoldHtml(s, item, v) {
 function reviewsHtml(s, item, v) {
   const c = s.copy.item;
   if (item.rateOrder) {
-    const query = vote => ({code: item.code, from: v.from, vote, voteOrder: item.rateOrder, notice: 'rated'});
-    const rated = item.rating ? `<p class="shop-intro">${esc(ratingText(s.copy, item))}</p>` : '';
-    return rated + `<div class="rate-block"><p class="shop-intro">${esc(c.rateAsk)}</p>` +
-      button({label: c.rateUp, variant: 'secondary', route: ITEM_ROUTE, query: query('up')}) +
-      button({label: c.rateDown, variant: 'secondary', route: ITEM_ROUTE, query: query('down')}) + `</div>`;
+    const stars = Math.min(5, Math.max(0, Math.round(Number(v.stars) || 0)));
+    const rated = item.rating ? `<p class="shop-intro">${ratingLinkHtml(s.copy, 'item', item.code, `<span>${ratingHtml(s.copy, item)}</span>`)}</p>` : '';
+    const pick = [1, 2, 3, 4, 5].map(n => `<button class="star-btn${n <= stars ? ' is-on' : ''}" type="button" data-set="stars=${n}" aria-pressed="${n === stars}" ` +
+      `aria-label="${esc(n === 1 ? c.rateStarOne : fill(c.rateStarMany, {count: n}))}">${shopIcon('star')}</button>`).join('');
+    const send = stars > 0
+      ? button({label: c.rateSend, variant: 'secondary', route: ITEM_ROUTE, query: {code: item.code, from: v.from, vote: stars, voteOrder: item.rateOrder, notice: 'rated', stars: 0}})
+      : button({label: c.rateSend, variant: 'secondary', disabled: true}) + `<p class="field-help">${esc(c.rateNeed)}</p>`;
+    return rated + `<div class="rate-block"><p class="shop-intro">${esc(c.rateAsk)}</p><div class="star-pick">${pick}</div>` +
+      `<label class="field-help" for="rate-comment">${esc(c.rateComment)}</label><textarea id="rate-comment" class="rate-comment" rows="2" maxlength="200" data-code="${esc(item.code)}">${esc(draftOf(item.code))}</textarea>` +
+      `${send}</div>`;
   }
-  if (item.rating) return `<p class="shop-intro">${esc(ratingText(s.copy, item))}</p>`;
-  return emptyBlock({title: c.noReviews, text: c.noReviewsText});
+  return '';
 }
 
 function itemMain(s, v, lines) {
@@ -124,7 +112,7 @@ function itemMain(s, v, lines) {
   // While the item loads: a grey picture and the status line, no price and no actions yet.
   if (v.net === 'loading') {
     return `<div class="item-hero"><div class="item-photo skeleton-photo" aria-hidden="true"></div></div>` +
-      `<div class="item-body"><p class="shop-status" role="status" aria-busy="true">${esc(c.loading)}</p>${skeletonCard(2)}<div class="shop-actions item-actions">${footerPrimary(button({label: c.addToCart, variant: 'primary', disabled: true}), '')}</div></div>`;
+      `<div class="item-body"><p class="shop-status" role="status" aria-busy="true">${esc(c.loading)}</p>${skeletonListHtml(2)}<div class="shop-actions item-actions">${footerPrimary(button({label: c.addToCart, variant: 'primary', disabled: true}), '')}</div></div>`;
   }
   const inCart = (lines.find(l => l.code === item.code) || {qty: 0}).qty;
   // Quantity left is what this customer can still add: the stock less what is in this cart, so adding or removing a line changes it.
@@ -136,10 +124,11 @@ function itemMain(s, v, lines) {
   // An approved promotion for this item (from the catalogue): it gets its own tab and section.
   const promo = (s.promotions || []).find(p => p.item === item.code);
 
-  // The bar at the foot: the price and the one primary. On sale with group steps the primary is Buy, and it opens the sheet (buy individually,
-  // create a group, join a group). Otherwise it is Add to cart, off with its reason when the item cannot be added.
+  // The bar at the foot: how many, and the one primary with the total. When nothing can be added the primary is off and says why.
+  const qty = Math.min(Math.max(1, Number(v.qty) || 1), Math.max(1, left));
   let primary;
   let reason = '';
+  let count = '';
   if (outOfRange) {
     primary = button({label: c.addToCart, variant: 'primary', disabled: true});
     reason = c.outOfRangeReason;
@@ -150,33 +139,47 @@ function itemMain(s, v, lines) {
     primary = button({label: c.addToCart, variant: 'primary', disabled: true});
     reason = c.allInCart;
   } else {
-    const a = addOf(s, item, v, lines);
-    primary = button({label: c.addToCart, variant: 'primary', route: a.route, query: a.query});
+    const a = addOf(s, item, v, lines, qty);
+    primary = button({label: fill(c.addFor, {label: c.addToCart, price: money(item.price * qty)}), variant: 'primary', route: a.route, query: a.query});
+    count = stepper({label: c.quantity, value: String(qty), minusSet: `qty=${qty - 1}`, plusSet: `qty=${qty + 1}`,
+      minusLabel: c.fewer, plusLabel: c.moreOne, minusDisabled: qty <= 1, plusDisabled: qty >= left});
   }
-  const foot = buyFootHtml({priceHtml: priceBarHtml(s.copy, item), buttonHtml: primary, reason});
+  const foot = buyFootHtml({priceHtml: count, buttonHtml: primary, reason});
 
-  // The ⋮ menu: Report an issue (only for an item the customer has ordered: the report is about an order) and Help.
+  // Report an issue shows only for an item the customer has ordered (the report is about an order); it and Help are links at the foot.
   const orderId = (s.orders.find(o => o.lines.some(l => l.code === item.code)) || {}).id || '';
   const reportLink = orderId
-    ? `<a class="menu-item" href="#" data-route-to="s74.report" data-query="${esc(new URLSearchParams({id: orderId}).toString())}">${esc(c.moreReport)}</a>`
+    ? `<a class="footer-link" href="#" data-route-to="s74.report" data-query="${esc(new URLSearchParams({id: orderId}).toString())}">${esc(c.moreReport)}</a>`
     : '';
-  const more = disclosureHtml({
-    className: 'more-menu', summaryClass: 'icon-btn', label: c.more, summary: shopIcon('more'), open: v.more === 'open',
-    items: `${reportLink}<a class="menu-item" href="#" data-route-to="s76.help">${esc(c.moreHelp)}</a>`,
-  });
 
-  // The picture, with the category's tile over its bottom edge (the reference's store logo), and the favourite toggle and the ⋮ menu over
-  // the picture's top right.
+  // The picture, clean: Back, the heart and the cart are in the top bar; the store is in the card under the price.
+  const hero = `<div class="item-hero is-product"><div class="item-photo">${productPhotoHtml(item.photo, item.photoAlt, '', true)}</div></div>`;
+
+  // The name, then its size and what shoppers said, in words.
+  const name = item.size ? item.product.replace(` (${item.size})`, '') : item.product;
+  const titleRow = `<h1 class="shop-title">${esc(name)}</h1>` +
+    `<p class="item-meta">${[esc(item.size), item.rating ? ratingLinkHtml(s.copy, 'item', item.code, `<span>${ratingHtml(s.copy, item)}</span>`) : ''].filter(Boolean).join(' · ')}</p>`;
+  const reduced = item.rate > 0;
+  const price = `<p class="item-price"><span class="price-now is-large"><span class="sr-only">${esc(s.copy.price.now)} </span>${esc(money(item.price))}</span>` +
+    (reduced ? `<s class="price-was"><span class="sr-only">${esc(s.copy.price.before)} </span>${esc(money(item.original))}</s>` +
+      `<span class="price-tag">${esc(fill(c.saveRate, {rate: item.rate}))}</span>` : '') + `</p>` +
+    (item.lowest30 && item.lowest30 !== item.original ? `<p class="item-meta">${esc(fill(s.copy.card.lowest30, {price: money(item.lowest30)}))}</p>` : '');
+  // The use-by date is what matters most for these offers: it sits under the price, with the days left, and beside it what is still to be had.
+  const days = daysLeftOf(s, item.expires);
+  const useBy = days === 0 ? c.useByToday : fill(days === 1 ? c.useByOne : c.useByMany, {date: item.expires, count: days});
+  const info = `<div class="item-flags"><span class="use-chip${days <= 7 ? ' is-soon' : ''}">${icon('calendar')}${esc(useBy)}</span>` +
+    `<span class="item-meta">${esc([stock > 0 ? fill(c.left, {count: left}) : '', inCart > 0 ? fill(c.inCart, {count: inCart}) : ''].filter(Boolean).join(' · '))}</span></div>`;
+
+  // Pickup, delivery and the store in one card. The customer chooses pickup or delivery at checkout.
   const storeQuery = new URLSearchParams({branch: item.branch, from: 'item', code: item.code, itemfrom: v.from}).toString();
-  const hero = `<div class="item-hero"><div class="item-photo">${productPhotoHtml(item.photo, item.photoAlt, '', true)}</div>` +
-    `<a class="logo-link" href="#" data-route-to="${esc(STORE_ROUTE)}" data-query="${esc(storeQuery)}" aria-label="${esc(fill(c.logoOpen, {store: os.brand || os.branch}))}">${logoTileHtml(os.branchLogo, true)}</a>` +
-    `<div class="hero-actions">${favButtonHtml(s, item, {cls: 'icon-btn', label: c.saveFav})}${more}</div></div>`;
+  const delivery = os.branchDelivery;
+  const getRow = (icon, text, value, off = false) => `<li class="get-row${off ? ' is-off' : ''}">${shopIcon(icon)}<span class="get-text">${esc(text)}</span><span class="get-value">${esc(value)}</span></li>`;
+  const getCard = `<section class="get-card" aria-label="${esc(c.modeLabel)}"><ul>` +
+    getRow('walk', `${c.modePickup} ${String(item.pickupLabel).split(' · ').pop()}`, s.copy.store.free) +
+    (delivery.offered ? getRow('bike', `${c.modeDelivery} ${delivery.minutes}`, os.firstOrder ? c.freeFirst : money(delivery.fee)) : getRow('bike', c.deliveryOff, '', true)) +
+    `</ul><a class="get-row seller-row" href="#" data-route-to="${esc(STORE_ROUTE)}" data-query="${esc(storeQuery)}">${shopIcon('store')}` +
+    `<span class="get-text">${esc([os.brand || os.branch, os.branchDistance].filter(Boolean).join(' · '))}</span>${shopIcon('chevron')}</a></section>`;
 
-  // The name, with its unit beside it (no arrow: the market's logo over the picture and the Sold by row say where it is from).
-  const titleRow = `<div class="item-title-row"><h1 class="shop-title">${esc(item.product)}</h1>${item.size ? `<span class="item-unit">${esc(item.size)}</span>` : ''}</div>`;
-
-  // Pickup and Delivery: what the store offers, as labels (components/shop.js). The customer chooses at checkout.
-  const options = fulfilmentHtml(os, {pickup: item.pickupLabel});
   // A way on when the item cannot be bought here: sold out (Notify me, and the same product at another store that has it) or out of range (Change address).
   const elsewhere = stock === 0 ? offersOfProduct(s, item).filter(it => it.code !== item.code && it.left > 0)[0] : null;
   const nextSteps = outOfRange
@@ -190,18 +193,6 @@ function itemMain(s, v, lines) {
   const cheaperElsewhere = offersOfProduct(s, item).some(it => it.code !== item.code && it.price < item.price);
   const rangeNotice = outOfRange ? notice({title: s.copy.shop.outOfRangeTitle, text: fill(s.copy.shop.outOfRangeText, {radius: s.radiusKm})}) : '';
 
-  // The two facts: what is available, and the rating (none yet). The pickup window and the delivery time are in the labels above.
-  const info = `<div class="info-row">` +
-    `<div class="info-cell"><p class="info-label">${esc(c.infoAvailable)}</p>` +
-    `<div class="shop-stock"><p>${esc(fill(c.left, {count: left}))}</p>` +
-    (inCart > 0 ? `<p>${esc(fill(c.inCart, {count: inCart}))}</p>` : '') + `</div></div>` +
-    (item.rating ? `<div class="info-cell"><p class="info-label">${esc(c.infoRating)}</p><p class="info-value">${esc(ratingText(s.copy, item))}</p></div>` : '') +
-    `</div>`;
-
-  const tabs = `<nav class="item-tabs" aria-label="${esc(c.about)}">` +
-    `<a class="item-tab" href="#about-h" data-scroll="about-h" aria-current="true">${esc(c.about)}</a>` +
-    (promo ? `<a class="item-tab" href="#promo-h" data-scroll="promo-h">${esc(c.promoTitle)}</a>` : '') +
-    `<a class="item-tab" href="#rev-h" data-scroll="rev-h">${esc(c.reviews)}</a></nav>`;
 
   const promoSection = promo
     ? `<section class="shop-section" aria-labelledby="promo-h"><h2 class="shop-h2 item-target" id="promo-h">${esc(c.promoTitle)}</h2>` +
@@ -215,7 +206,7 @@ function itemMain(s, v, lines) {
   const others = bestOffers(s.rangeItems.filter(it => productKeyOf(it) !== productKeyOf(item)));
   const sameCategory = category ? others.filter(it => it.category === item.category) : [];
   const otherItems = others;
-  const grid = list => `<div class="product-grid">${list.map(it => productCardHtml(s, it, v.from, '', {ret: v.ret})).join('')}</div>`;
+  const grid = list => `<div class="product-row is-more">${list.map(it => productCardHtml(s, it, v.from, '', {ret: v.ret})).join('')}</div>`;
   let moreSection;
   if (sameCategory.length > 0) {
     moreSection = `<section class="shop-section" aria-labelledby="more-h"><h2 class="shop-h2" id="more-h">${esc(fill(c.moreFrom, {category: category.label}))}</h2>` +
@@ -228,19 +219,21 @@ function itemMain(s, v, lines) {
       emptyBlock({title: c.noMore, text: c.noMoreText}) + `</section>`;
   }
 
+  const about = `<section class="shop-section" aria-labelledby="about-h"><h2 class="shop-h2 item-target" id="about-h">${esc(c.about)}</h2>` +
+    `<p class="shop-intro">${esc(item.description)}</p>` +
+    `<p class="item-meta">${esc(fill(c.madeLine, {date: datesOf(s, item).produced, count: item.shelfDays}))}</p></section>`;
+  // What it is, what it costs and how long it lasts; then how to get it and from whom; then the details.
   return hero +
     `<div class="item-body">` +
-    titleRow +
-    priceBlockHtml(s.copy, item, {large: true}) + fireStripHtml(s, item.code) +
-    rangeNotice + datesHtml(s, item) + info + options + nextSteps + sellerRowHtml(s, item, os, v.from) +
-    (cheaperElsewhere ? alsoSoldHtml(s, item, v) : '') + tabs +
-    `<section class="shop-section" aria-labelledby="about-h"><h2 class="shop-h2 item-target" id="about-h">${esc(c.about)}</h2>` +
-    `<p class="shop-intro">${esc(item.description)}</p></section>` +
-    (cheaperElsewhere ? '' : alsoSoldHtml(s, item, v)) +
+    `<div class="item-head">` + titleRow + price + info + (stock > 0 ? fireStripHtml(s, item.code) : '') + `</div>` +
+    rangeNotice + nextSteps + (cheaperElsewhere ? alsoSoldHtml(s, item, v) : '') +
+    getCard + about +
     promoSection +
-    `<section class="shop-section" aria-labelledby="rev-h"><h2 class="shop-h2 item-target" id="rev-h">${esc(c.reviews)}</h2>` +
-    reviewsHtml(s, item, v) + `</section>` +
+    // The rating is in the line under the price; a section shows only to someone who can rate the item.
+    (item.rateOrder ? `<section class="shop-section" aria-labelledby="rev-h"><h2 class="shop-h2 item-target" id="rev-h">${esc(c.reviews)}</h2>` +
+    reviewsHtml(s, item, v) + `</section>` : '') +
     moreSection +
+    reportLink +
     `<a class="footer-link" href="#" data-route-to="s76.help">${esc(c.footerInfo)}</a>` +
     foot +
     `</div>`;
@@ -254,14 +247,15 @@ mountShop({
       code: params.get('code') || view.code || DEFAULT_CODE,
       from: params.get('from') || view.from || 'discover',
       net: view.net || '',
-      more: view.more || '',
+      qty: params.get('qty') || view.qty || '',
+      stars: params.get('stars') || view.stars || '',
       ret: params.get('ret') || view.ret || '',
       notify: params.get('notify') || view.notify || '',
     };
     const item = itemFor(s, v.code);
-    // The top bar: the item's name (shown once the picture has scrolled away), and a search button to Discover.
+    // The top bar: the item's name (shown once the picture has scrolled away) and the heart.
     const topTitle = v.net === 'loading' ? '' : esc(item.product);
-    const topExtra = `<button class="icon-btn" type="button" data-route-to="s65.discover" aria-label="${esc(s.copy.discover.searchLabel)}">${shopIcon('discover')}</button>`;
+    const topExtra = v.net === 'loading' ? '' : favButtonHtml(s, item, {cls: 'icon-btn', label: s.copy.item.saveFav});
     return {
       tab: null,
       layout: 'photo',

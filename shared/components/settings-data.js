@@ -1,8 +1,9 @@
 // Company settings store (owner, 25 Nov 2026). The one place the facts every module needs are kept: the business name and contact, the VAT rate, the return
 // window, the receipt text and which areas raise alerts. Sales reads the VAT rate and return window, Purchasing reads the VAT rate, the receipt shows the name
 // and the text, the bell reads the alerts. Kept in this tab (sessionStorage) as grabt.demo.settings.v1; a change is kept with who and when.
-import {grabtTerms, commissionRate} from './grabt-link.js';
-import {permOf, TODAY_ISO} from './team-data.js';
+import {commissionRate, lowRuleOn, yearlyBill} from './grabt-link.js';
+import {permOf, TODAY_ISO, loadTeam, activeMembers} from './team-data.js';
+import {loadOrg, activeBranches} from './org-data.js';
 
 import {ALERT_DAYS_MAX, categoryRules, categoryNames, unitNames, alertDaysOf} from './alert-days.js';
 import {TYPES, READY, typeFrom} from './business-types.js';
@@ -184,11 +185,14 @@ const blankPlan = status => ({status, history: [], auto: true, renews: '', due: 
 const PRICE_COUNTRY = {SAR: 'SA', EGP: 'EG'};
 export const priceMarket = () => { const c = businessOf().currency, id = PRICE_COUNTRY[c]; return id ? {id, currency: c} : {id: 'SA', currency: 'SAR'}; };
 export const priceText = n => `${priceMarket().currency} ${Number(n).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
-export const yearlyPrice = () => grabtTerms().yearly[priceMarket().id];
+// The yearly fee of this business: its branches and warehouses, and its users above the ones they include.
+export const billNow = () => yearlyBill(priceMarket().id, activeBranches(loadOrg()).length, activeMembers(loadTeam()).length);
+export const yearlyPrice = () => billNow().total;
 const later = (iso, months = 0, days = 0) => { const d = new Date(iso + 'T00:00:00Z'); d.setUTCMonth(d.getUTCMonth() + months); d.setUTCDate(d.getUTCDate() + days); return d.toISOString().slice(0, 10); };
 const shortDay = iso => { const d = new Date(iso + 'T00:00:00Z'); return `${d.getUTCDate()} ${d.toLocaleString('en-US', {month: 'short', timeZone: 'UTC'})}`; };
-// The sample business paid its first year in September.
-const samplePlan = () => ({...blankPlan('active'), history: [{from: '2026-09-01'}], renews: '2027-09-01', card: '4242', payments: [{on: '2026-09-01', what: 'Yearly fee', amount: yearlyPrice(), state: 'paid'}]});
+// The sample business paid its first year in September: 5 branches and warehouses, and 12 users above the 5 they include.
+const SEPTEMBER = {SA: 1850, EG: 18500};
+const samplePlan = () => ({...blankPlan('active'), history: [{from: '2026-09-01'}], renews: '2027-09-01', card: '4242', payments: [{on: '2026-09-01', what: 'Yearly fee', amount: SEPTEMBER[priceMarket().id], state: 'paid'}]});
 export function planOf() {
   const p = loadSettings().plan;
   if (!p) return samplePlan();
@@ -197,6 +201,7 @@ export function planOf() {
 }
 export const paidSince = (p = planOf()) => (p.history.length ? p.history[0].from : '');
 export const commissionNow = () => commissionRate(TODAY_ISO);
+export const lowNow = () => lowRuleOn(TODAY_ISO);
 export const feeRateOn = date => (paidSince() && paidSince() <= date ? commissionRate(date) : 0);
 // Why the app is closed, or ''.
 export const planGate = () => (['ended', 'closed'].includes(planOf().status) ? planOf().status : '');

@@ -14,7 +14,7 @@ import {hereName} from './place.js';
 import {HERE} from './place.js';
 import {loadOrg, activeBranches} from './org-data.js';
 
-const KEY = 'grabt.demo.sales.v17';
+const KEY = 'grabt.demo.sales.v18';
 export const TODAY_ISO = '2026-10-18';
 export const TAX_PERCENT = settingsRules().vat;     // company settings (Settings > Rules), read when the page loads
 export {CURRENT_USER, showDate};
@@ -89,40 +89,40 @@ function seed() {
       // Marketplace deliveries, one in each status (the customer's own choices are kept: address, phone, fee, payment, the promised minutes).
       {id: 'ORD-096', customer: '', who: 'Marketplace customer · EX-0975', channel: 'Online', pickup: '2026-10-18', note: 'Marketplace order EX-0975', status: 'open', createdOn: '2026-10-18', by: 'Marketplace', method: 'delivery',
         delivery: {state: 'pending', byGrabt: true, address: 'Flat 4, Al Wurud, Olaya', window: '', attempts: []}, mk: {code: '2961', pay: 'card', fee: 1200, minutes: '25-35 min', at: '10:45', phone: '0550001122'},
-        lines: [{product: 'P-001', name: 'Fresh yogurt', unit: 'Cup', price: 350, ordered: 2, reserved: 2, picked: 2}]},
+        lines: [{product: 'P-001', name: 'Fresh yogurt', unit: 'Cup', price: 350, was: 500, ordered: 2, reserved: 2, picked: 2}]},
       {id: 'ORD-095', customer: '', who: 'Marketplace customer · EX-0974', channel: 'Online', pickup: '2026-10-18', note: 'Marketplace order EX-0974', status: 'open', createdOn: '2026-10-18', by: 'Marketplace', method: 'delivery',
         delivery: {state: 'assigned', byGrabt: true, address: 'Villa 2, Al Sulimaniyah', window: '', driver: 'Bilal Karim (Grabt)', driverId: 'DR-07', attempts: [], assignedBy: 'Grabt', assignedOn: '2026-10-18', assignedAt: '10:55'}, mk: {code: '2924', pay: 'cash', fee: 1200, minutes: '25-35 min', at: '10:45', phone: '0550001122'},
-        lines: [{product: 'P-003', name: 'Bananas', unit: 'Kilogram', price: 340, ordered: 3, reserved: 3, picked: 3}]},
+        lines: [{product: 'P-003', name: 'Bananas', unit: 'Kilogram', price: 340, was: 425, ordered: 3, reserved: 3, picked: 3}]},
       {id: 'ORD-094', customer: '', who: 'Marketplace customer · EX-0973', channel: 'Online', pickup: '2026-10-18', note: 'Marketplace order EX-0973', status: 'open', createdOn: '2026-10-18', by: 'Marketplace', method: 'delivery',
         delivery: {state: 'assigned', byGrabt: true, address: 'Building 8, Olaya', window: '', driver: 'Hatem Salem (Grabt)', driverId: 'DR-08', attempts: [], assignedBy: 'Grabt', assignedOn: '2026-10-18', assignedAt: '10:56'}, mk: {code: '2887', pay: 'card', fee: 1200, minutes: '25-35 min', at: '10:45', phone: '0550001122'},
-        lines: [{product: 'P-001', name: 'Fresh yogurt', unit: 'Cup', price: 350, ordered: 1, reserved: 1, picked: 1}]},
+        lines: [{product: 'P-001', name: 'Fresh yogurt', unit: 'Cup', price: 350, was: 500, ordered: 1, reserved: 1, picked: 1}]},
       {id: 'ORD-093', customer: '', who: 'Marketplace customer · EX-0972', channel: 'Online', pickup: '2026-10-18', note: 'Marketplace order EX-0972', status: 'open', createdOn: '2026-10-18', by: 'Marketplace', method: 'delivery',
-        delivery: {state: 'out', byGrabt: true, address: 'Villa 11, Al Yasmin', window: '', driver: 'Bilal Karim (Grabt)', driverId: 'DR-07', attempts: [], assignedBy: 'Grabt', assignedOn: '2026-10-18', assignedAt: '10:45', outOn: '2026-10-18', outAt: '10:52', handover: {by: 'Mona Hassan Ali', on: '2026-10-18', at: '10:52', paid: 1470}}, mk: {code: '2850', pay: 'cash', fee: 1200, minutes: '25-35 min', at: '10:45', phone: '0550001122'},
-        lines: [{product: 'P-001', name: 'Fresh yogurt', unit: 'Cup', price: 350, ordered: 4, reserved: 4, picked: 4}]},
+        delivery: {state: 'out', byGrabt: true, address: 'Villa 11, Al Yasmin', window: '', driver: 'Bilal Karim (Grabt)', driverId: 'DR-07', attempts: [], assignedBy: 'Grabt', assignedOn: '2026-10-18', assignedAt: '10:45', outOn: '2026-10-18', outAt: '10:52', handover: {by: 'Mona Hassan Ali', on: '2026-10-18', at: '10:52', paid: 1540}}, mk: {code: '2850', pay: 'cash', fee: 1200, minutes: '25-35 min', at: '10:45', phone: '0550001122'},
+        lines: [{product: 'P-001', name: 'Fresh yogurt', unit: 'Cup', price: 350, was: 500, ordered: 4, reserved: 4, picked: 4}]},
       {id: 'ORD-092', customer: '', who: 'Marketplace customer · EX-0971', channel: 'Online', pickup: '2026-10-18', note: 'Marketplace order EX-0971', status: 'open', createdOn: '2026-10-18', by: 'Marketplace', method: 'delivery',
-        delivery: {state: 'failed', byGrabt: true, address: 'Flat 7, Al Murabba', window: '', driver: 'Hatem Salem (Grabt)', driverId: 'DR-08', attempts: [{n: 1, on: '2026-10-18', at: '10:58', driver: 'Hatem Salem (Grabt)', reason: 'Customer not available', note: '', by: 'Grabt'}], assignedBy: 'Grabt', assignedOn: '2026-10-18', assignedAt: '10:45', outOn: '2026-10-18', outAt: '10:52', handover: {by: 'Mona Hassan Ali', on: '2026-10-18', at: '10:52', paid: 1071}}, mk: {code: '2813', pay: 'cash', fee: 1200, minutes: '25-35 min', at: '10:45', phone: '0550001122'},
-        lines: [{product: 'P-003', name: 'Bananas', unit: 'Kilogram', price: 340, ordered: 3, reserved: 3, picked: 3}]},
+        delivery: {state: 'failed', byGrabt: true, address: 'Flat 7, Al Murabba', window: '', driver: 'Hatem Salem (Grabt)', driverId: 'DR-08', attempts: [{n: 1, on: '2026-10-18', at: '10:58', driver: 'Hatem Salem (Grabt)', reason: 'Customer not available', note: '', by: 'Grabt'}], assignedBy: 'Grabt', assignedOn: '2026-10-18', assignedAt: '10:45', outOn: '2026-10-18', outAt: '10:52', handover: {by: 'Mona Hassan Ali', on: '2026-10-18', at: '10:52', paid: 1122}}, mk: {code: '2813', pay: 'cash', fee: 1200, minutes: '25-35 min', at: '10:45', phone: '0550001122'},
+        lines: [{product: 'P-003', name: 'Bananas', unit: 'Kilogram', price: 340, was: 425, ordered: 3, reserved: 3, picked: 3}]},
       {id: 'ORD-137', customer: '', who: 'Marketplace customer · EX-0987', channel: 'Online', pickup: '2026-10-17', note: 'Marketplace order EX-0987', status: 'cancelled', createdOn: '2026-10-17', by: 'Marketplace', cancelReason: 'The customer cancelled in the shop', cancelledOn: '2026-10-17', method: 'delivery',
         delivery: {state: 'pending', address: 'Flat 2, Al Wurud, Olaya', window: '', attempts: []}, mk: {code: '1519', pay: 'card', fee: 500, minutes: '25-35 min', at: '17:05', phone: '0556667788'},
-        lines: [{product: 'P-003', name: 'Bananas', unit: 'Kilogram', price: 340, ordered: 6, reserved: 6, picked: 0}]},
+        lines: [{product: 'P-003', name: 'Bananas', unit: 'Kilogram', price: 340, was: 425, ordered: 6, reserved: 6, picked: 0}]},
       {id: 'ORD-136', customer: '', who: 'Marketplace customer · EX-0986', channel: 'Online', pickup: '2026-10-16', note: 'Marketplace order EX-0986', status: 'handed', createdOn: '2026-10-16', by: 'Marketplace', method: 'delivery', handedOn: '2026-10-16', handedBy: 'Mona Hassan Ali', recipient: 'Marketplace customer', evidence: 'Code given by the customer', sale: 'S-010',
         delivery: {state: 'delivered', byGrabt: true, deliveredOn: '2026-10-16', address: 'Villa 18, Al Mohammadiyah', window: '', driver: 'Bilal Karim (Grabt)', driverId: 'DR-07', attempts: []}, mk: {code: '1482', pay: 'card', fee: 500, minutes: '25-35 min', at: '14:20', phone: '0554445566'},
-        lines: [{product: 'P-001', name: 'Fresh yogurt', unit: 'Cup', price: 350, ordered: 6, reserved: 6, picked: 6}]},
+        lines: [{product: 'P-001', name: 'Fresh yogurt', unit: 'Cup', price: 350, was: 500, ordered: 6, reserved: 6, picked: 6}]},
       {id: 'ORD-135', customer: '', who: 'Marketplace customer · EX-0985', channel: 'Online', pickup: '2026-10-17', note: 'Marketplace order EX-0985', status: 'open', createdOn: '2026-10-17', by: 'Marketplace', method: 'delivery',
         delivery: {state: 'failed', address: 'Building 9, Al Sulimaniyah', window: '', driver: 'Faisal Amer', attempts: [{n: 1, on: '2026-10-17', at: '18:40', driver: 'Faisal Amer', reason: 'Customer not available', note: '', by: 'Mona Hassan Ali'}]}, mk: {code: '1445', pay: 'card', fee: 500, minutes: '25-35 min', at: '17:50', phone: '0553334455'},
-        lines: [{product: 'P-001', name: 'Fresh yogurt', unit: 'Cup', price: 350, ordered: 6, reserved: 6, picked: 6}]},
+        lines: [{product: 'P-001', name: 'Fresh yogurt', unit: 'Cup', price: 350, was: 500, ordered: 6, reserved: 6, picked: 6}]},
       {id: 'ORD-134', customer: '', who: 'Marketplace customer · EX-0984', channel: 'Online', pickup: '2026-10-18', note: 'Marketplace order EX-0984', status: 'open', createdOn: '2026-10-18', by: 'Marketplace', method: 'delivery',
         delivery: {state: 'out', address: 'Flat 11, Al Murabba', window: '', driver: 'Faisal Amer', outAt: '10:48', attempts: []}, mk: {code: '1408', pay: 'cash', fee: 500, minutes: '25-35 min', at: '10:25', phone: '0552223344'},
-        lines: [{product: 'P-003', name: 'Bananas', unit: 'Kilogram', price: 340, ordered: 6, reserved: 6, picked: 6}]},
+        lines: [{product: 'P-003', name: 'Bananas', unit: 'Kilogram', price: 340, was: 425, ordered: 6, reserved: 6, picked: 6}]},
       {id: 'ORD-133', customer: '', who: 'Marketplace customer · EX-0983', channel: 'Online', pickup: '2026-10-18', note: 'Marketplace order EX-0983', status: 'open', createdOn: '2026-10-18', by: 'Marketplace', method: 'delivery',
         delivery: {state: 'pending', address: 'Building 3, King Abdullah Road', window: '', attempts: []}, mk: {code: '1371', pay: 'card', fee: 0, feeNote: 'on the first order', minutes: '25-35 min', at: '10:15', phone: '0551112233'},
-        lines: [{product: 'P-001', name: 'Fresh yogurt', unit: 'Cup', price: 350, ordered: 6, reserved: 6, picked: 6}]},
+        lines: [{product: 'P-001', name: 'Fresh yogurt', unit: 'Cup', price: 350, was: 500, ordered: 6, reserved: 6, picked: 6}]},
       {id: 'ORD-132', customer: '', who: 'Marketplace customer · EX-0982', channel: 'Online', pickup: '2026-10-18', note: 'Marketplace order EX-0982', status: 'open', createdOn: '2026-10-18', by: 'Marketplace', method: 'delivery',
         delivery: {state: 'pending', address: 'Villa 7, Al Izdihar', window: '', attempts: []}, mk: {code: '1334', pay: 'cash', fee: 500, minutes: '25-35 min', at: '10:45', phone: '0559990011'},
-        lines: [{product: 'P-003', name: 'Bananas', unit: 'Kilogram', price: 340, ordered: 6, reserved: 6, picked: 3}]},
+        lines: [{product: 'P-003', name: 'Bananas', unit: 'Kilogram', price: 340, was: 425, ordered: 6, reserved: 6, picked: 3}]},
       {id: 'ORD-131', customer: '', who: 'Marketplace customer · EX-0981', channel: 'Online', pickup: '2026-10-18', note: 'Marketplace order EX-0981', status: 'open', createdOn: '2026-10-18', by: 'Marketplace', method: 'delivery',
         delivery: {state: 'pending', address: 'Flat 5, Tahlia Street, Olaya', window: '', attempts: []}, mk: {code: '1297', pay: 'card', fee: 500, minutes: '25-35 min', at: '10:55', phone: '0557778899'},
-        lines: [{product: 'P-001', name: 'Fresh yogurt', unit: 'Cup', price: 350, ordered: 6, reserved: 6, picked: 0}]},
+        lines: [{product: 'P-001', name: 'Fresh yogurt', unit: 'Cup', price: 350, was: 500, ordered: 6, reserved: 6, picked: 0}]},
       {id: 'ORD-130', customer: '', who: 'Marketplace customer · EX-1016', channel: 'Online', pickup: '2026-10-17', note: 'Marketplace order EX-1016', status: 'open', createdOn: '2026-10-17', by: 'Marketplace', mk: {window: 'morning', code: '2592'},
         lines: [{product: 'P-002', name: 'Fresh milk', unit: 'Bottle', price: 520, ordered: 1, reserved: 1, picked: 0}]},
       {id: 'ORD-129', customer: '', who: 'Marketplace customer · EX-1015', channel: 'Online', pickup: '2026-10-18', note: 'Marketplace order EX-1015', status: 'open', createdOn: '2026-10-18', by: 'Marketplace', mk: {window: 'midday', code: '2555'},
@@ -130,9 +130,9 @@ function seed() {
       {id: 'ORD-128', customer: '', who: 'Marketplace customer · EX-1014', channel: 'Online', pickup: '2026-10-17', note: 'Marketplace order EX-1014', status: 'cancelled', createdOn: '2026-10-17', by: 'Marketplace', cancelReason: 'It was not collected in its pickup window', cancelledOn: '2026-10-17', mk: {window: 'midday', code: '2518', missed: true, missedBy: 'Layla Haddad', missedOn: '2026-10-17'},
         lines: [{product: 'P-002', name: 'Fresh milk', unit: 'Bottle', price: 520, ordered: 1, reserved: 1, picked: 0}]},
       {id: 'ORD-127', customer: '', who: 'Marketplace customer · EX-1013', channel: 'Online', pickup: '2026-10-17', note: 'Marketplace order EX-1013', status: 'handed', createdOn: '2026-10-17', by: 'Marketplace', handedOn: '2026-10-17', handedBy: 'Mona Hassan Ali', recipient: 'Marketplace customer', evidence: 'Pickup code from the phone', sale: 'S-011', mk: {window: 'morning', code: '2481'},
-        lines: [{product: 'P-001', name: 'Fresh yogurt', unit: 'Cup', price: 350, ordered: 3, reserved: 3, picked: 3}]},
+        lines: [{product: 'P-001', name: 'Fresh yogurt', unit: 'Cup', price: 350, was: 500, ordered: 3, reserved: 3, picked: 3}]},
       {id: 'ORD-126', customer: '', who: 'Marketplace customer · EX-1012', channel: 'Online', pickup: '2026-10-18', note: 'Marketplace order EX-1012', status: 'open', createdOn: '2026-10-18', by: 'Marketplace', mk: {window: 'afternoon', code: '2444'},
-        lines: [{product: 'P-001', name: 'Fresh yogurt', unit: 'Cup', price: 350, ordered: 1, reserved: 1, picked: 1}]},
+        lines: [{product: 'P-001', name: 'Fresh yogurt', unit: 'Cup', price: 350, was: 500, ordered: 1, reserved: 1, picked: 1}]},
       {id: 'ORD-125', customer: '', who: 'Marketplace customer · EX-1011', channel: 'Online', pickup: '2026-10-18', note: 'Marketplace order EX-1011', status: 'open', createdOn: '2026-10-18', by: 'Marketplace', mk: {window: 'afternoon', code: '2407'},
         lines: [{product: 'P-006', name: 'Apples', unit: 'Kilogram', price: 630, ordered: 2, reserved: 2, picked: 1}]},
       {id: 'ORD-124', customer: '', who: 'Marketplace customer · EX-1010', channel: 'Online', pickup: '2026-10-18', note: 'Marketplace order EX-1010', status: 'open', createdOn: '2026-10-18', by: 'Marketplace', mk: {window: 'midday', code: '2370'},
@@ -156,9 +156,9 @@ function seed() {
       {id: 'ORD-120', customer: 'C-002', who: 'Samir Nabil', channel: 'Online', pickup: '2026-10-18', note: '', status: 'open', createdOn: '2026-10-16', by: 'Mona Hassan Ali',
         lines: [{product: 'P-007', name: 'Cheddar cheese', unit: 'Piece', price: 1800, ordered: 2, reserved: 2, picked: 2}]},
       {id: 'ORD-123', customer: '', who: 'Marketplace customer · EX-1003', channel: 'Online', pickup: '2026-10-15', note: 'Marketplace order EX-1003', status: 'cancelled', createdOn: '2026-10-15', by: 'Marketplace', cancelReason: 'The customer cancelled in the shop', cancelledOn: '2026-10-15', mk: {window: 'afternoon', code: '2111'},
-        lines: [{product: 'P-003', name: 'Bananas', unit: 'Kilogram', price: 340, ordered: 2, reserved: 2, picked: 0}]},
+        lines: [{product: 'P-003', name: 'Bananas', unit: 'Kilogram', price: 340, was: 425, ordered: 2, reserved: 2, picked: 0}]},
       {id: 'ORD-122', customer: '', who: 'Marketplace customer · EX-1002', channel: 'Online', pickup: '2026-10-16', note: 'Marketplace order EX-1002', status: 'handed', createdOn: '2026-10-16', by: 'Marketplace', handedOn: '2026-10-16', handedBy: 'Mona Hassan Ali', recipient: 'Marketplace customer', evidence: 'Pickup code from the phone', sale: 'S-012', mk: {window: 'afternoon', code: '2074'},
-        lines: [{product: 'P-003', name: 'Bananas', unit: 'Kilogram', price: 340, ordered: 1, reserved: 1, picked: 1}]},
+        lines: [{product: 'P-003', name: 'Bananas', unit: 'Kilogram', price: 340, was: 425, ordered: 1, reserved: 1, picked: 1}]},
       {id: 'ORD-121', customer: '', who: 'Marketplace customer · EX-1001', channel: 'Online', pickup: '2026-10-18', note: 'Marketplace order EX-1001', status: 'open', createdOn: '2026-10-18', by: 'Marketplace', mk: {window: 'morning', code: '4821'},
         lines: [{product: 'P-001', name: 'Fresh yogurt', unit: 'Cup', price: 450, ordered: 2, reserved: 2, picked: 2}]},
       {id: 'ORD-117', customer: 'C-003', who: 'Huda Karim', channel: 'Phone', pickup: '2026-10-17', note: '', status: 'handed', createdOn: '2026-10-16', by: 'Mona Hassan Ali', handedOn: '2026-10-17', handedBy: 'Mona Hassan Ali', recipient: 'Huda Karim', evidence: 'ID checked', sale: 'S-022',
@@ -175,7 +175,7 @@ function seed() {
         lines: [{product: 'P-002', name: 'Fresh milk', unit: 'Bottle', price: 650, ordered: 2, reserved: 2, picked: 2, from: 'WH-001'}]},
       {id: 'ORD-138', customer: 'C-004', who: 'Fahad Omar', channel: 'Phone', pickup: '2026-10-19', note: 'For an event', status: 'open', createdOn: '2026-10-18', by: 'Mona Hassan Ali', method: 'delivery',
         delivery: {state: 'pending', address: 'Hall 2, Al Wurud', window: 'Afternoon, 12 to 4', attempts: []},
-        lines: [{product: 'P-003', name: 'Bananas', unit: 'Kilogram', price: 340, ordered: 120, reserved: 90, picked: 0, from: 'WH-001'}]},
+        lines: [{product: 'P-003', name: 'Bananas', unit: 'Kilogram', price: 340, was: 425, ordered: 120, reserved: 90, picked: 0, from: 'WH-001'}]},
       {id: 'ORD-107', customer: 'C-003', who: 'Huda Karim', channel: 'Phone', pickup: '2026-10-17', note: '', status: 'handed', createdOn: '2026-10-17', by: 'Layla Haddad', method: 'delivery', handedOn: '2026-10-17', handedBy: 'Faisal Amer', recipient: 'Huda Karim', evidence: 'Code given by the customer', sale: 'S-009',
         delivery: {state: 'delivered', deliveredOn: '2026-10-17', deliveredAt: '18:20', address: 'Villa 3, Al Yasmin', window: 'Evening, 4 to 8', driver: 'Faisal Amer', attempts: [], cash: {amount: 850, handedIn: null}},
         lines: [{product: 'P-009', name: 'Pasta', unit: 'Pack', price: 850, ordered: 1, reserved: 1, picked: 1}]},
@@ -196,11 +196,11 @@ function seed() {
       // a marketplace delivery with a driver who has not started, and pickups in the evening windows
       {id: 'ORD-102', customer: '', who: 'Marketplace customer · EX-0977', channel: 'Online', pickup: '2026-10-18', note: 'Marketplace order EX-0977', status: 'open', createdOn: '2026-10-18', by: 'Marketplace', method: 'delivery',
         delivery: {state: 'assigned', address: 'Villa 21, Al Wurud', window: '', driver: 'Sami Rashed', assignedBy: 'Huda Qasim', assignedOn: '2026-10-18', assignedAt: '10:50', attempts: []}, mk: {code: '3065', pay: 'card', fee: 500, minutes: '25-35 min', at: '10:30', phone: '0554002210'},
-        lines: [{product: 'P-003', name: 'Bananas', unit: 'Kilogram', price: 340, ordered: 1, reserved: 1, picked: 1}]},
+        lines: [{product: 'P-003', name: 'Bananas', unit: 'Kilogram', price: 340, was: 425, ordered: 1, reserved: 1, picked: 1}]},
       {id: 'ORD-101', customer: '', who: 'Marketplace customer · EX-0980', channel: 'Online', pickup: '2026-10-18', note: 'Marketplace order EX-0980', status: 'open', createdOn: '2026-10-18', by: 'Marketplace', mk: {window: 'evening', code: '2629'},
         lines: [{product: 'P-009', name: 'Pasta', unit: 'Pack', price: 680, ordered: 2, reserved: 2, picked: 0}]},
       {id: 'ORD-100', customer: '', who: 'Marketplace customer · EX-1000', channel: 'Online', pickup: '2026-10-16', note: 'Marketplace order EX-1000', status: 'cancelled', createdOn: '2026-10-16', by: 'Marketplace', cancelReason: 'The customer cancelled in the shop', cancelledOn: '2026-10-16', mk: {window: 'W-5', code: '2037'},
-        lines: [{product: 'P-003', name: 'Bananas', unit: 'Kilogram', price: 340, ordered: 1, reserved: 1, picked: 0}]},
+        lines: [{product: 'P-003', name: 'Bananas', unit: 'Kilogram', price: 340, was: 425, ordered: 1, reserved: 1, picked: 0}]},
       {id: 'ORD-112', customer: 'C-001', who: 'Salma Adel', channel: 'Phone', pickup: '2026-10-16', note: '', status: 'handed', createdOn: '2026-10-14', by: 'Mona Hassan Ali', method: 'delivery', handedOn: '2026-10-16', handedBy: 'Mona Hassan Ali', recipient: 'Salma Adel', evidence: 'Code given by the customer', sale: 'S-019',
         delivery: {state: 'delivered', deliveredOn: '2026-10-16', address: 'Flat 7, King Fahd Road', window: 'Evening, 4 to 8', driver: 'Faisal Amer', attempts: []},
         lines: [{product: 'P-009', name: 'Pasta', unit: 'Pack', price: 850, ordered: 3, reserved: 3, picked: 3}, {product: 'P-010', name: 'Chocolate', unit: 'Piece', price: 900, ordered: 1, reserved: 1, picked: 1}]},
@@ -704,7 +704,7 @@ export const isMarketOrder = o => !!o && (String(o.note || '').startsWith('Marke
 export const SALE_SOURCE = {till: 'Till', market: 'Marketplace', order: isWarehouse() ? 'Customer order' : 'Store order', ...(isWarehouse() ? {} : {talabat: 'Talabat', hunger: 'HungerStation', jahez: 'Jahez', careem: 'Careem'})};
 export const orderOfSale = (s, x) => s.orders.find(o => o.id === x.order || o.sale === x.id) || null;
 export const saleSource = (s, x) => { if (x.app) return x.app; const o = orderOfSale(s, x); return !o ? (x.channel === 'market' || x.channel === 'group' ? 'market' : 'till') : isMarketOrder(o) ? 'market' : 'order'; };
-export const handoverLines = o => o.lines.filter(l => l.picked > 0).map(l => ({product: l.product, name: l.name, unit: l.unit, price: l.price, qty: l.picked, ...(l.from ? {from: l.from} : {}), ...(isMarketOrder(o) ? {priced: true, vat: TAX_PERCENT} : {})}));
+export const handoverLines = o => o.lines.filter(l => l.picked > 0).map(l => ({product: l.product, name: l.name, unit: l.unit, price: l.price, qty: l.picked, ...(l.from ? {from: l.from} : {}), ...(l.was ? {was: l.was} : {}), ...(isMarketOrder(o) ? {priced: true, vat: TAX_PERCENT} : {})}));
 // What a marketplace customer chose when ordering, kept on mk: how they pay, and for a delivery the fee, the phone, the promised minutes and the time the
 // order came in. A Sales delivery has a window instead; a marketplace delivery gets one only when a new try is planned after a failed one.
 export const MARKET_PAY = {card: 'Card', wallet: 'Wallet', cash: 'Cash'};
@@ -757,7 +757,7 @@ export function createOrder(s, demo, {customer, walkin, channel, pickup, note, l
   s.orders.unshift(order);
   for (const l of lines) {
     const qty = Number(l.qty);
-    order.lines.push({product: l.product, name: l.name, unit: l.unit, price: l.price, ordered: qty, reserved: Math.min(qty, saleableUnits(demo, l.product)), picked: 0});
+    order.lines.push({product: l.product, name: l.name, unit: l.unit, price: l.price, ...(l.was ? {was: l.was} : {}), ordered: qty, reserved: Math.min(qty, saleableUnits(demo, l.product)), picked: 0});
   }
   saveSales(s);
   return {order};

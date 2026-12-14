@@ -383,6 +383,7 @@
             "from": "home"
           }
         },
+        {"route": "s67.item-rate", "label": "Rating an item from a collected order", "status": "built-pending-review", "page": "areas/shop/item.html", "view": {"code": "LAB-005", "stars": "4"}},
         {
           "route": "s67.item-in-cart",
           "label": "Item already in cart",
@@ -403,17 +404,6 @@
             "code": "YOG-018",
             "from": "discover",
             "net": "loading"
-          }
-        },
-        {
-          "route": "s67.item-more",
-          "label": "Item, more menu open",
-          "status": "built-pending-review",
-          "page": "areas/shop/item.html",
-          "view": {
-            "code": "YOG-018",
-            "from": "discover",
-            "more": "open"
           }
         },
         {
@@ -458,7 +448,7 @@
           "status": "built-pending-review",
           "page": "areas/shop/cart.html",
           "view": {
-            "cart": "YOG-018:2,BAN-009:1",
+            "cart": "YOG-018:2,APL-004:1",
             "promoOpen": "1"
           }
         },
@@ -468,8 +458,8 @@
           "status": "built-pending-review",
           "page": "areas/shop/cart.html",
           "view": {
-            "cart": "YOG-018:2,BAN-009:1",
-            "promo": "BANANA30",
+            "cart": "YOG-018:2,MLK-021:1",
+            "promo": "MILK20",
             "promoOpen": "1"
           }
         },
@@ -479,7 +469,7 @@
           "status": "built-pending-review",
           "page": "areas/shop/cart.html",
           "view": {
-            "cart": "YOG-018:2,BAN-009:1",
+            "cart": "YOG-018:2,APL-004:1",
             "promo": "NOPE",
             "promoOpen": "1"
           }
@@ -546,8 +536,8 @@
           "status": "built-pending-review",
           "page": "areas/shop/checkout-pickup.html",
           "view": {
-            "cart": "YOG-018:2,BAN-009:1",
-            "window": "afternoon"
+            "cart": "YOG-018:2,APL-004:1",
+            "window": "morning"
           }
         },
         {
@@ -555,7 +545,7 @@
           "label": "Delivery address",
           "page": "areas/shop/checkout-pickup.html",
           "view": {
-            "cart": "YOG-018:5,BAN-009:1",
+            "cart": "YOG-018:5,APL-004:1",
             "modes": "OLY:delivery"
           },
           "status": "built-pending-review"
@@ -565,7 +555,7 @@
           "label": "Collection: Delivery, Group buying chosen for the Al Olaya market (Continue to group order)",
           "page": "areas/shop/checkout-pickup.html",
           "view": {
-            "cart": "BAN-009:1,YOG-018:2",
+            "cart": "APL-004:1,YOG-018:2",
             "modes": "OLY:delivery",
             "how": "group"
           },
@@ -598,7 +588,7 @@
           "label": "Delivery address, empty (Continue off)",
           "page": "areas/shop/checkout-pickup.html",
           "view": {
-            "cart": "YOG-018:5,BAN-009:1",
+            "cart": "YOG-018:5,APL-004:1",
             "address": "",
             "modes": "OLY:delivery"
           },
@@ -610,7 +600,7 @@
           "status": "built-pending-review",
           "page": "areas/shop/checkout-pickup.html",
           "view": {
-            "cart": "YOG-018:5,BAN-009:1",
+            "cart": "YOG-018:5,APL-004:1",
             "addr": "work",
             "modes": "OLY:delivery"
           }
@@ -621,8 +611,8 @@
           "status": "built-pending-review",
           "page": "areas/shop/checkout-payment.html",
           "view": {
-            "cart": "YOG-018:2,BAN-009:1",
-            "window": "afternoon"
+            "cart": "YOG-018:2,APL-004:1",
+            "window": "morning"
           }
         },
         {
@@ -631,7 +621,7 @@
           "status": "built-pending-review",
           "page": "areas/shop/checkout-methods.html",
           "view": {
-            "cart": "YOG-018:2,BAN-009:1"
+            "cart": "YOG-018:2,APL-004:1"
           }
         },
         {
@@ -640,7 +630,7 @@
           "status": "built-pending-review",
           "page": "areas/shop/checkout-payment.html",
           "view": {
-            "cart": "YOG-018:2,BAN-009:1",
+            "cart": "YOG-018:2,APL-004:1",
             "holds": "YOG-018:17"
           }
         },
@@ -650,7 +640,7 @@
           "status": "built-pending-review",
           "page": "areas/shop/checkout-card.html",
           "view": {
-            "cart": "YOG-018:2,BAN-009:1"
+            "cart": "YOG-018:2,APL-004:1"
           }
         },
         {
@@ -658,7 +648,7 @@
           "label": "Pay, delivery (first order)",
           "page": "areas/shop/checkout-payment.html",
           "view": {
-            "cart": "YOG-018:5,BAN-009:1",
+            "cart": "YOG-018:5,APL-004:1",
             "mode": "delivery"
           },
           "status": "built-pending-review"
@@ -668,7 +658,7 @@
           "label": "Pay, delivery after a first order (fee charged)",
           "page": "areas/shop/checkout-payment.html",
           "view": {
-            "cart": "YOG-018:5,BAN-009:1",
+            "cart": "YOG-018:5,APL-004:1",
             "mode": "delivery",
             "priorOrder": true
           },
@@ -704,7 +694,7 @@
           "status": "built-pending-review",
           "page": "areas/shop/checkout-result.html",
           "view": {
-            "cart": "YOG-018:2,BAN-009:1",
+            "cart": "YOG-018:2,APL-004:1",
             "result": "processing"
           }
         },
@@ -715,7 +705,7 @@
           "page": "areas/shop/checkout-result.html",
           "view": {
             "order": "EX-1010",
-            "ordered": "YOG-018:2:10,BAN-009:1:20",
+            "ordered": "YOG-018:2:10,APL-004:1:10",
             "method": "card",
             "slot": "afternoon"
           }
@@ -726,7 +716,7 @@
           "page": "areas/shop/checkout-result.html",
           "view": {
             "order": "EX-1011",
-            "ordered": "YOG-018:4:10,BAN-009:1:20",
+            "ordered": "YOG-018:4:10,APL-004:1:10",
             "method": "card",
             "mode": "delivery",
             "address": "Example address 1, Al Olaya"
@@ -752,7 +742,7 @@
           "status": "built-pending-review",
           "page": "areas/shop/checkout-result.html",
           "view": {
-            "cart": "YOG-018:2,BAN-009:1",
+            "cart": "YOG-018:2,APL-004:1",
             "method": "wallet"
           }
         },
@@ -762,7 +752,7 @@
           "status": "built-pending-review",
           "page": "areas/shop/checkout-result.html",
           "view": {
-            "cart": "YOG-018:2,BAN-009:1",
+            "cart": "YOG-018:2,APL-004:1",
             "method": "card"
           }
         },
@@ -772,7 +762,7 @@
           "status": "built-pending-review",
           "page": "areas/shop/checkout-result.html",
           "view": {
-            "cart": "YOG-018:2,BAN-009:1"
+            "cart": "YOG-018:2,APL-004:1"
           }
         }
       ]
@@ -1108,6 +1098,64 @@
       ]
     },
     {
+      "id": 82,
+      "name": "Reviews",
+      "area": "Shop",
+      "entryRoute": "s82.reviews",
+      "states": [
+        {
+          "route": "s82.reviews",
+          "label": "Reviews of a product",
+          "status": "built-pending-review",
+          "page": "areas/shop/reviews.html",
+          "view": {
+            "of": "item",
+            "id": "YOG-018"
+          }
+        },
+        {
+          "route": "s82.reviews-basket",
+          "label": "Reviews of a basket",
+          "status": "built-pending-review",
+          "page": "areas/shop/reviews.html",
+          "view": {
+            "of": "basket",
+            "id": "BSK-01"
+          }
+        },
+        {
+          "route": "s82.reviews-market",
+          "label": "Reviews of a market",
+          "status": "built-pending-review",
+          "page": "areas/shop/reviews.html",
+          "view": {
+            "of": "market",
+            "id": "OLY"
+          }
+        },
+        {
+          "route": "s82.reviews-own",
+          "label": "Reviews with your own vote",
+          "status": "built-pending-review",
+          "page": "areas/shop/reviews.html",
+          "view": {
+            "of": "item",
+            "id": "BAN-009"
+          }
+        },
+        {
+          "route": "s82.reviews-none",
+          "label": "Not rated yet",
+          "status": "built-pending-review",
+          "page": "areas/shop/reviews.html",
+          "view": {
+            "of": "item",
+            "id": "PRC-032"
+          }
+        }
+      ]
+    },
+    {
       "id": 76,
       "name": "Help",
       "area": "Shop",
@@ -1204,6 +1252,10 @@
             "branch": "CRF"
           }
         },
+        {"route": "s78.store-filter", "label": "Store with the Dairy filter on", "status": "built-pending-review", "page": "areas/shop/store.html", "view": {"category": "dairy"}},
+        {"route": "s78.store-offers", "label": "Store with the Promotions category on", "status": "built-pending-review", "page": "areas/shop/store.html", "view": {"category": "promotions"}},
+        {"route": "s78.store-no-match", "label": "Store search with no match", "status": "built-pending-review", "page": "areas/shop/store.html", "view": {"q": "zzz"}},
+        {"route": "s78.store-cart", "label": "Store with items in this market cart: the cart bar", "status": "built-pending-review", "page": "areas/shop/store.html", "view": {"cart": "YOG-018:2,MLK-021:1"}},
         {
           "route": "s78.store-enter",
           "label": "Store, opening (grey picture band, back chevron only, no icons)",
@@ -1220,15 +1272,6 @@
           "page": "areas/shop/store.html",
           "view": {
             "net": "loading"
-          }
-        },
-        {
-          "route": "s78.store-more",
-          "label": "Store, ⋮ menu open",
-          "status": "built-pending-review",
-          "page": "areas/shop/store.html",
-          "view": {
-            "more": "open"
           }
         },
         {
@@ -1448,9 +1491,11 @@
             "from": "home"
           }
         },
+        {"route": "s81.basket-in-cart", "label": "Basket already in the cart", "status": "built-pending-review", "page": "areas/shop/basket.html", "view": {"code": "BSK-01", "from": "home", "cart": "BSK-01:2"}},
+        {"route": "s81.basket-all-in-cart", "label": "Every basket left is in the cart: the button is off", "status": "built-pending-review", "page": "areas/shop/basket.html", "view": {"code": "BSK-01", "from": "home", "cart": "BSK-01:8"}},
         {
           "route": "s81.basket-group",
-          "label": "Basket with group buying: the Buy button (pickup only, no delivery at this market)",
+          "label": "Basket from a market with pickup only",
           "status": "built-pending-review",
           "page": "areas/shop/basket.html",
           "view": {

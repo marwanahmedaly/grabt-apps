@@ -50,6 +50,9 @@ body .more.is-branch .more-pop{right:auto;left:0}
 body .more.is-branch .more-pop .nx-i{margin-left:auto}
 body .more.is-branch .more-pop .is-foot .nx-i{margin-left:0}
 body .more-pop button.is-foot{margin-top:var(--space-4);border-top:var(--border-width) solid var(--rt-hairline)}
+body .branch-btn .photo.is-pick{width:var(--space-24);height:var(--space-24)}
+body .flags{display:flex;flex:none;gap:var(--space-4)}
+body .flags img{display:block;width:var(--space-24);height:var(--space-16);border-radius:var(--space-4);box-shadow:var(--rt-shadow)}
 body .place-words{display:grid}
 body .place-words strong{font-weight:600}
 body .place-words small{color:var(--text-secondary);font-size:var(--type-body-small-size);font-weight:400}

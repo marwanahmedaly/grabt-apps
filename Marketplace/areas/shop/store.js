@@ -1,21 +1,16 @@
-// Store (flow 78, states s78.store*): a branch's own page, laid out as the reference video's store page. The branch is the branch parameter
-// (or the state's branch): its picture, its tile and its name, with a round arrow to Discover; the Pickup and Delivery choice (the mode
-// parameter; Delivery is off where the branch does not offer it); four facts (rating, then the pickup hours and fee, or the delivery time and
-// fee, and the distance); the promotion pill; and sticky tabs that jump
-// to the sections. The sections are Baskets (the market's own, first, when one is on offer), Promotions (when an approved promotion exists, as a row), Top sellers (the items the example orders hold,
-// most first; no figure is shown), and one section for each category (a grid). Every card has its own add button. The top bar holds the
-// search (to Discover), the save toggle and the ⋮ menu, with no cart button (the reference's header has none); once the picture has scrolled away the top bar shows the branch's name and its pickup line. The loading
-// states are the state's view, not a timer. The save toggle is the sfav parameter (the saved branch codes).
-import {mountShop, revealScroll, productCardHtml, disclosureHtml, logoTileHtml, pictureHtml, pickupHours, ratingText, savedCodesOf, toggledCodes, fulfilmentHtml, deliveryFeeValueHtml, ITEM_ROUTE} from '../../components/shop.js';
+// Store (flow 78, states s78.store*): a market's own page, redrawn 14 Dec 2026 to the owner's approved drawing. A short cover; the logo, name,
+// rating and distance; pickup and delivery in one card; a search of this market; then this market's filter chips (All, Offers, Baskets,
+// collections, categories) in Discover's chip design; the baskets as two small cards; then each product once in a two-column grid. the price note and Fees information come last. The top bar holds Back, the save heart and the cart; once something is in the cart a bar at
+// the foot shows the count and total. The loading states are the state's view, not a timer. The save toggle is the sfav parameter.
+import {mountShop, productCardHtml, logoTileHtml, pictureHtml, pickupHours, ratingHtml, savedCodesOf, toggledCodes, ratingLinkHtml, searchFieldHtml, ITEM_ROUTE, skeletonListHtml} from '../../components/shop.js';
 import {emptyBlock, esc, notice} from '../../components/ui.js';
 import {fill} from '../../components/discount.js';
 import {money} from '../../components/shop-money.js';
 import {shopIcon} from '../../components/icons.js';
-import {storeTopSellersOf, FROM_ROUTES, scopeOf, pickupView} from '../../components/shop-data.js';
-import {basketCardHtml, basketsHeadHtml} from '../../components/shop-basket.js';
+import {storeTopSellersOf, FROM_ROUTES, scopeOf, pickupView, fireOfferOf, sourceOf} from '../../components/shop-data.js';
+import {basketCardHtml} from '../../components/shop-basket.js';
 import {artSvg} from '../../components/shop-art.js';
 import {currentParams, setParams} from '../../components/app.js';
-import {myRequest, ask} from '../../components/offer-requests.js';
 
 const HOME_ROUTE = 's65.home';
 
@@ -31,67 +26,74 @@ function backOf(params, view) {
   return {route: ITEM_ROUTE, query: Object.fromEntries(Object.entries(query).filter(([, value]) => value))};
 }
 
-// The sections: the market's Baskets first (its own shelf, when a basket of this branch is on offer), then Promotions, Top sellers, and one for
-// each category that has an item (the reference's order).
-function sectionsOf(s) {
+// The market's filters: All, Offers (a promo code or a countdown), Baskets, then this market's themed collections and, unless the market
+// arranges itself by theme only, its categories. A filter with nothing behind it is not shown.
+function filtersOf(s) {
   const c = s.copy.store;
-  const out = [];
-  if (s.storeBaskets.length > 0) out.push({id: 'sec-baskets', label: c.baskets, baskets: s.storeBaskets});
-  const promoItems = s.storeItems.filter(it => (s.promotions || []).some(p => p.item === it.code));
-  if (promoItems.length > 0) out.push({id: 'sec-promo', label: c.promotions, items: promoItems, row: true, arrow: true});
-  const top = storeTopSellersOf(s);
-  if (top.length > 0) out.push({id: 'sec-top', label: c.topSellers, items: top, row: true});
-  // The themed collections: one grid section each, with the items of this branch that the collection names.
+  const promoCodes = new Set((s.promotions || []).map(p => p.item));
+  const out = [{id: 'all', label: c.all, items: s.storeItems, baskets: s.storeBaskets}];
+  const offers = s.storeItems.filter(it => promoCodes.has(it.code) || fireOfferOf(s, it.code) !== null);
+  if (offers.length > 0) out.push({id: 'promotions', label: c.offers, icon: 'tag', items: offers, baskets: []});
+  if (s.storeBaskets.length > 0) out.push({id: 'baskets', label: c.baskets, icon: 'bag', items: [], baskets: s.storeBaskets});
   (s.collections || []).forEach((col, i) => {
     const items = s.storeItems.filter(it => col.items.includes(it.code));
-    if (items.length > 0) out.push({id: `sec-col-${i}`, label: col.label, items});
+    if (items.length > 0) out.push({id: `col-${i}`, label: col.label, items, baskets: []});
   });
   for (const cat of (s.branchSections === 'themed' ? [] : s.categories)) {
-    // The Promotions category is the Promotions row above, so it is not a second section here.
     if (cat.value === 'all' || cat.value === 'promotions') continue;
     const items = s.storeItems.filter(it => it.category === cat.value);
-    if (items.length > 0) out.push({id: `sec-${cat.value}`, label: cat.label, items});
+    if (items.length > 0) out.push({id: cat.value, label: cat.label, items, baskets: []});
   }
   return out;
 }
 
-// One section: its heading (the tab jumps to it), an arrow for Promotions (to the savings filter), and its cards. A Baskets section holds the
-// market's basket cards (a list, one card to a row), the other sections the product cards.
-function sectionHtml(s, sec, loading, arriving) {
-  const arrow = sec.arrow
-    ? `<a class="round-arrow" href="#" data-route-to="s65.discover" data-query="savings=20" aria-label="${esc(s.copy.home.seeSavings)}">${shopIcon('chevron')}</a>`
+// What the chosen filter and the search leave: the baskets as two small cards, then each product once, the top sellers first and the
+// sold-out ones last. The chips look and stick as Discover's do; the chosen one is orange with an X that goes back to All.
+function productsHtml(s, v) {
+  const c = s.copy.store;
+  const filters = filtersOf(s);
+  const on = filters.find(f => f.id === v.category) || filters[0];
+  const words = v.q.trim().toLowerCase();
+  const found = name => !words || name.toLowerCase().includes(words);
+  const top = storeTopSellersOf(s).map(it => it.code);
+  const rank = it => (it.left > 0 ? 0 : 1000) + (top.includes(it.code) ? top.indexOf(it.code) : 500);
+  const items = on.items.filter(it => found(it.product)).sort((a, b) => rank(a) - rank(b));
+  const baskets = on.baskets.filter(b => found(b.product));
+  const loading = v.cards === 'loading';
+  const chip = f => {
+    const isOn = f === on, clears = isOn && f.id !== 'all';
+    return `<button class="shop-chip${isOn ? ' is-on' : ''}" type="button" data-set="category=${esc(clears ? 'all' : f.id)}" aria-pressed="${isOn}">` +
+      `${f.icon ? shopIcon(f.icon) : ''}<span>${esc(f.label)}</span>${clears ? shopIcon('close') : ''}</button>`;
+  };
+  const controls = s.storeItems.length === 0 ? ''
+    : `<div class="sticky-band is-chips"><div class="shop-controls" role="group" aria-label="${esc(c.sections)}">${filters.map(chip).join('')}</div></div>`;
+  const basketSection = baskets.length > 0
+    ? `<section class="shop-section" aria-labelledby="sec-baskets-h"><h2 class="shop-h2" id="sec-baskets-h">${esc(c.baskets)}</h2><div class="market-baskets">` +
+      baskets.map(b => basketCardHtml(s, b, {variant: 'pick', from: 'store', branch: s.branchCode, section: c.baskets})).join('') + `</div></section>`
     : '';
-  const cards = sec.baskets
-    ? sec.baskets.map(b => basketCardHtml(s, b, {variant: 'tile', from: 'store', branch: s.branchCode, section: sec.label})).join('')
-    : sec.items.map(it => productCardHtml(s, it, 'store', sec.label, {loading, arriving})).join('');
-  const shelf = sec.baskets ? 'basket-list' : (sec.row ? 'product-row' : 'product-grid');
-  // The Baskets section's heading says what they are (the shared basket heading); its tab keeps the short label.
-  const head = sec.baskets
-    ? basketsHeadHtml(s, sec.baskets, {id: `${sec.id}-h`, headingClass: 'shop-h2 item-target'})
-    : `<div class="section-head"><h2 class="shop-h2 item-target" id="${esc(sec.id)}-h">${esc(sec.label)}</h2>${arrow}</div>`;
-  return `<section class="shop-section store-section" id="${esc(sec.id)}" aria-labelledby="${esc(sec.id)}-h">` + head +
-    `<div class="${shelf}">${cards}</div></section>`;
+  const title = on.id !== 'all' && on.id !== 'baskets' ? on.label : c.allProducts;
+  const itemSection = items.length > 0
+    ? `<section class="shop-section" aria-labelledby="sec-items-h"><h2 class="shop-h2" id="sec-items-h">${esc(title)}</h2><div class="product-grid">` +
+      items.map(it => productCardHtml(s, it, 'store', '', {loading, arriving: v.arriving})).join('') + `</div></section>`
+    : '';
+  const none = !basketSection && !itemSection
+    ? (s.storeItems.length === 0 ? emptyBlock({title: s.copy.home.emptyTitle, text: s.copy.home.emptyText}) : emptyBlock({title: c.noMatch, text: c.noMatchText}))
+    : '';
+  return {controls, body: basketSection + itemSection + none};
 }
 
-// Ask for offers: one open request for each store. The answer comes back as a notification.
-function askHtml(s) {
-  const c = s.copy.store, p = currentParams(), last = myRequest(s.branchCode);
-  if (p.get('ask') === '1' && !(last && last.status === 'waiting')) {
-    return `<div class="shop-field"><label for="ask-note">${esc(c.askNote)}</label><textarea class="input" id="ask-note" data-param="anote" data-key="anote" rows="3" maxlength="160">${esc(p.get('anote') || '')}</textarea></div>` +
-      `<div class="shop-actions"><button type="button" class="btn btn-primary" data-ask-send="${esc(s.branchCode)}" data-store-name="${esc(s.branch)}">${esc(c.askSend)}</button>` +
-      `<button type="button" class="btn btn-ghost" data-set="ask=">${esc(c.askCancel)}</button></div>`;
-  }
-  const state = !last ? '' : last.status === 'waiting' ? c.askWaiting : last.status === 'answered' ? fill(c.askAnswered, {item: last.offer.name, rate: last.offer.rate}) : last.status === 'none' ? c.askNone : c.askExpired;
-  const see = last && last.status === 'answered' ? `<a class="btn btn-secondary" href="#" data-route-to="${ITEM_ROUTE}" data-query="code=${esc(last.offer.code)}&from=discover">${esc(c.askSee)}</a>` : '';
-  const again = !last || last.status !== 'waiting' ? `<button type="button" class="btn btn-secondary" data-set="ask=1">${esc(c.askButton)}</button>` : '';
-  return (state ? `<p class="shop-intro" role="status">${esc(state)}</p>` : '') + `<div class="shop-actions">${see}${again}</div>`;
+// The bar at the foot, once something is in the cart: how many and the total, as a way into the cart.
+function cartBarHtml(s) {
+  const c = s.copy.store;
+  // This market's lines only: each market has its own cart and checkout.
+  const lines = s.lines.filter(l => sourceOf(s, l.code)?.branch === s.branchCode);
+  const count = lines.reduce((n, l) => n + l.qty, 0);
+  if (count === 0) return '';
+  const total = lines.reduce((n, l) => n + l.qty * sourceOf(s, l.code).price, 0);
+  const query = new URLSearchParams({opener: 's78.store', openerq: `branch=${s.branchCode}`}).toString();
+  return `<div class="shop-actions buy-foot"><a class="btn btn-primary cart-bar" href="#" data-route-to="s68.cart" data-query="${esc(query)}">` +
+    `<span>${esc(count === 1 ? c.viewCartOne : fill(c.viewCartMany, {count}))}</span><span>${esc(money(total))}</span></a></div>`;
 }
-document.addEventListener('click', e => {
-  const b = e.target.closest?.('[data-ask-send]');
-  if (!b) return;
-  ask(b.dataset.askSend, b.dataset.storeName, document.getElementById('ask-note')?.value);
-  setParams({ask: null, anote: null}, {replace: true});
-});
 
 function storeMain(s, v) {
   const c = s.copy.store;
@@ -100,70 +102,42 @@ function storeMain(s, v) {
   if (v.net === 'enter' || v.net === 'loading') {
     const band = (v.net === 'enter' ? 'is-light' : 'is-dark') + (v.playing ? ' is-playing' : '');
     return `<div class="item-hero"><div class="item-photo skeleton-photo ${band}" aria-hidden="true"></div></div>` +
-      `<div class="item-body is-empty"><p class="sr-only" role="status" aria-busy="true">${esc(c.loading)}</p></div>`;
+      `<div class="item-body is-empty"><p class="sr-only" role="status" aria-busy="true">${esc(c.loading)}</p>${skeletonListHtml(2)}</div>`;
   }
-  const sections = sectionsOf(s);
-  const hours = pickupHours(s);
-
-  // The hero: the branch's picture, and its tile at the bottom left. The top bar holds the search, the save toggle and the ⋮ menu.
-  // The content step (the reference's, 10.70 to 11.05 s) plays with a grey backdrop behind the loaded layer (the hero and the body), which fades in
-  // over it while the backdrop shows: the same grey band and white sheet as the loading step. Without play, the state is the loaded layer in full.
+  // The content step (the reference's, 10.70 to 11.05 s) plays with a grey backdrop behind the loaded layer; without play, the loaded layer in full.
   const playing = v.playing && v.cards === 'loading';
   const backdrop = playing
     ? `<div class="store-backdrop" aria-hidden="true"><div class="item-hero"><div class="item-photo skeleton-photo is-deep"></div></div>` +
       `<div class="item-body is-empty"></div></div>`
     : '';
-  const hero = `<div class="item-hero store-hero${playing ? ' is-playing' : ''}">` +
-    `<div class="item-photo">${pictureHtml(s.branchHero)}</div>` + logoTileHtml(s.branchLogo, true) + `</div>`;
+  const hero = `<div class="item-hero store-hero is-page${playing ? ' is-playing' : ''}"><div class="item-photo">${pictureHtml(s.branchHero)}</div></div>`;
 
-  // The name, and a round arrow to Discover (the branch's items).
-  const titleRow = `<div class="item-title-row"><h1 class="shop-title">${esc(s.brand || s.branch)}</h1>` +
-    `<a class="round-arrow is-small" href="#" data-route-to="s65.discover" aria-label="${esc(c.seeAll)}">${shopIcon('chevron')}</a></div>`;
+  // The market: its logo, name, what shoppers said and how far it is (the distance opens the map).
+  const rating = s.branchRating ? ratingHtml(s.copy, {rating: s.branchRating}) : '';
+  const distance = s.branchDistance ? `<a class="map-link" href="#" data-route-to="s80.offers-map" data-query="branch=${esc(s.branchCode)}" aria-label="${esc(c.showMap)}">${esc(s.branchDistance)}</a>` : '';
+  const head = `<div class="market-head">${logoTileHtml(s.branchLogo)}<div><h1 class="shop-title">${esc(s.brand || s.branch)}</h1>` +
+    `<p class="item-meta">${[rating ? ratingLinkHtml(s.copy, 'market', s.branchCode, `<span>${rating}</span>`) : '', distance].filter(Boolean).join(' · ')}</p></div></div>`;
 
-  // Pickup and Delivery: what the store offers, as labels (components/shop.js). The customer chooses at checkout. Delivery is off where the branch does not offer it.
-  const modes = fulfilmentHtml(s, {pickup: s.branchPickupMinutes || pickupHours(s) || ''});
+  // Pickup and delivery in one card, as on the product page. The customer chooses at checkout.
+  const d = s.branchDelivery;
+  const row = (icon, text, value, off = false) => `<li class="get-row${off ? ' is-off' : ''}">${shopIcon(icon)}<span class="get-text">${esc(text)}</span><span class="get-value">${esc(value)}</span></li>`;
+  const getCard = `<section class="get-card" aria-label="${esc(s.copy.item.modeLabel)}"><ul>` +
+    row('walk', `${s.copy.item.modePickup} ${s.branchPickupMinutes || pickupHours(s) || ''}`, c.free) +
+    (d.offered ? row('bike', `${s.copy.item.modeDelivery} ${d.minutes}`, s.firstOrder ? s.copy.item.freeFirst : money(d.fee)) : row('bike', s.copy.item.deliveryOff, '', true)) +
+    `</ul></section>`;
 
-  // The four facts: the rating (NN% and the count, counted from the votes on the branch's items, else the dash), then for pickup the pickup hours
-  // and the pickup fee (the walking mark and Free), or for delivery the delivery time and the fee (struck out and Free on the first order), and the
-  // distance from the branch (the example value).
-  // Each fact is an icon above its value, the label read by screen readers only (the reference's row of four icon facts).
-  const delivery = s.mode === 'delivery';
-  // The fact's glyph: the clock has the store's larger face (clockFact); the rest are the shared glyphs.
-  const factGlyph = icon => shopIcon(icon === 'clock' ? 'clockFact' : icon);
-  const fact = (icon, label, value) => `<div class="info-cell is-${icon}"><span class="info-icon">${factGlyph(icon)}</span><p class="info-label sr-only">${esc(label)}</p><p class="info-value">${value}</p></div>`;
-  const rating = fact('thumb', s.copy.item.infoRating, esc(ratingText(s.copy, {rating: s.branchRating})));
-  const time = delivery
-    ? fact('clock', c.deliveryTimes, esc(s.branchDelivery.minutes))
-    : fact('clock', c.times, esc(s.branchPickupMinutes || hours || s.copy.card.noRating));
-  const fee = delivery
-    ? fact('bike', c.deliveryFee, deliveryFeeValueHtml(s))
-    : fact('walk', s.copy.item.feeLabel, `<span class="fee-free">${esc(c.free)}</span>`);
-  const distance = delivery ? '' : fact('pin', c.distance, esc(s.branchDistance || s.copy.card.noRating) +
-    (s.branchDistance ? `<a class="map-link" href="#" data-route-to="s80.offers-map" data-query="branch=${esc(s.branchCode)}" aria-label="${esc(c.showMap)}">${shopIcon('chevron')}</a>` : ''));
-  const info = `<div class="info-row is-icons${delivery ? ' is-three' : ''}">${rating}${time}${fee}${distance}</div>`;
-
-  // The promotion pill: the branch's top approved rate (its items and its promotions, from the catalogue).
-  const promo = s.topRate > 0
-    ? `<p class="store-promo"><span class="price-tag is-with-icon">${shopIcon('tag')}${esc(fill(c.promoPill, {rate: s.topRate}))}</span></p>` : '';
-
-  // The sticky tabs, one for each section; the first is current until the scroll says otherwise.
-  const tabs = sections.length === 0 ? '' :
-    `<nav class="item-tabs store-tabs" aria-label="${esc(c.sections)}">` + sections.map((sec, i) =>
-      `<a class="item-tab" href="#${esc(sec.id)}-h" data-scroll="${esc(sec.id)}-h"${i === 0 ? ' aria-current="true"' : ''}>${esc(sec.label)}</a>`
-    ).join('') + `</nav>`;
+  const search = searchFieldHtml({value: v.q, placeholder: fill(c.searchIn, {store: s.brand || s.branch}), label: fill(c.searchIn, {store: s.brand || s.branch}), clearLabel: s.copy.discover.clearSearch});
+  const products = productsHtml(s, v);
 
   // A store out of range of the address still opens (a direct link): its notice shows, and its add buttons are off (productCardHtml).
   const rangeNote = s.stores.get(s.branchCode).inRange ? '' :
     notice({title: s.copy.shop.outOfRangeTitle, text: fill(s.copy.shop.outOfRangeText, {radius: s.radiusKm})});
 
   return backdrop + hero +
-    `<div class="item-body${playing ? ' is-playing' : ''}">` + titleRow + rangeNote + modes + info + promo + askHtml(s) +
+    `<div class="item-body${playing ? ' is-playing' : ''}">` + head + rangeNote + getCard + search + products.controls + products.body +
     (s.storeItems.some(it => it.rate > 0) ? `<p class="price-note">${esc(s.lowestShown ? s.copy.price.note30 : s.copy.price.note)}</p>` : '') +
-    tabs + sections.map(sec => sectionHtml(s, sec, v.cards === 'loading', v.arriving)).join('') +
-    // A branch with no approved items has no sections: the empty note says so (the home copy: nothing listed).
-    (sections.length === 0 ? emptyBlock({title: s.copy.home.emptyTitle, text: s.copy.home.emptyText}) : '') +
-    // The store's fees line ("Fees information") stays at the screen's foot while the list scrolls, in pickup and delivery alike (the reference's store bar, 25 to 31 s).
-    `<a class="footer-link is-fees" href="#" data-route-to="s76.help">${esc(s.copy.item.footerInfoDelivery)}${shopIcon('info')}</a>` +
+    `<a class="footer-link" href="#" data-route-to="s76.help">${esc(s.copy.item.footerInfoDelivery)}</a>` +
+    cartBarHtml(s) +
     `</div>`;
 }
 
@@ -193,9 +167,11 @@ mountShop({
     // The store page shows pickup: Pickup and Delivery are labels, and the customer chooses at checkout (15 Nov 2026), so the store is read at pickup.
     const s = loaded.branchCode ? scopeOf(pickupView(loaded), loaded.branchCode) : loaded;
     // A store with no items has no photos to fade in, so no animation ends: the arrive parameter is dropped here.
-    if (params.get('arrive') === '1' && sectionsOf(s).length === 0) queueMicrotask(() => setParams({arrive: null}, {replace: true}));
+    if (params.get('arrive') === '1' && s.storeItems.length === 0) queueMicrotask(() => setParams({arrive: null}, {replace: true}));
+    // The choices are URL parameters, as on Discover; a sample state presets them.
+    const pick = (key, fallback) => (params.has(key) ? params.get(key) : (view[key] ?? fallback));
     const v = {
-      more: view.more || '',
+      q: pick('q', ''), category: pick('category', 'all'),
       net: view.net || '',
       cards: view.cards || '',
       // A click plays the opening (play=1), and the loaded store fades its picture in after it (arrive=1).
@@ -207,12 +183,6 @@ mountShop({
     // The save toggle (the branch's code in the sfav list). The top bar is the reference's: search, save and ⋮ (Help), with no cart button.
     const save = `<button class="icon-btn" type="button" data-set="sfav=${esc(toggledCodes(savedCodes, s.branchCode))}" aria-pressed="${saved}" ` +
       `aria-label="${esc(fill(s.copy.store.saveStore, {branch: s.branch}))}">${shopIcon('heart')}</button>`;
-    const more = disclosureHtml({
-      className: 'more-menu', summaryClass: 'icon-btn', label: s.copy.item.more, summary: shopIcon('more'), open: v.more === 'open',
-      items: `<a class="menu-item" href="#" data-route-to="s76.help">${esc(s.copy.item.moreHelp)}</a>`,
-    });
-    // The compact header: the branch's name, and its pickup hours and the fee under it (shown once the picture has scrolled away).
-    const search = `<button class="icon-btn" type="button" data-route-to="s65.discover" aria-label="${esc(s.copy.discover.searchLabel)}">${shopIcon('discover')}</button>`;
     // The compact header's line: the minutes, then the fee. A pickup store's "Free" carries the walk icon, as the reference's header does.
     const meta = s.mode === 'delivery'
       ? (s.deliveryFee > 0
@@ -225,13 +195,15 @@ mountShop({
       layout: 'photo',
       back: {...backOf(params, view), label: s.copy.shell.back},
       topTitle: v.net === 'loading' || v.net === 'enter' ? '' : `<span class="top-name">${esc(s.branch)}</span><span class="top-meta">${meta}</span>`,
-      cart: false,
       // The status row floats over the picture, as the reference's store page does.
       statusOver: true,
-      topExtra: v.net === 'enter' ? '' : `<span class="top-actions">${search}${save}${more}</span>`,
+      topExtra: v.net === 'enter' ? '' : save,
       main: storeMain(s, v),
     };
   },
-  // A section's named scroll state: view.scroll names the section (its heading is `${id}-h`); view.reveal names the token for its height.
-  afterDraw: ({view}) => view.scroll && revealScroll(`${view.scroll}-h`, {token: view.reveal, tabs: view.align === 'tabs' ? '.store-tabs' : ''}),
+  // The chosen filter stays in sight: the row scrolls sideways to it after each draw.
+  afterDraw: () => {
+    const row = document.querySelector('.store-hero+.item-body .shop-controls'), on = row?.querySelector('.is-on');
+    if (on) row.scrollLeft += on.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth - on.offsetWidth) / 2;
+  },
 });

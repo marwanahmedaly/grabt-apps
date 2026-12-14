@@ -126,8 +126,8 @@ function cartMain(s, lines, code, promoOpen) {
   const groups = t.groups.map(g => groupHtml(s, lines, g, g.t, t.promo, code, promoOpen, shared)).join('');
   const count = lines.reduce((n, l) => n + l.qty, 0);
   return {
-    main: `<p class="product-meta">${esc(count === 1 ? c.countOne : fill(c.countMany, {count}))}</p>` +
-      `<p class="shop-intro">${esc(c.marketsNote)}</p>` +
+    main: `<p class="shop-intro">${esc(count === 1 ? c.countOne : fill(c.countMany, {count}))}</p>` +
+      (t.groups.length > 1 ? `<p class="shop-intro">${esc(c.marketsNote)}</p>` : '') +
       `<div class="cart-groups">${groups}</div>` + groupsRowHtml(s) +
       `<p class="field-help">${esc(c.holdNote)}</p>`,
     foot: '',

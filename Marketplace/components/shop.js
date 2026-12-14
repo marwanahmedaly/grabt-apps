@@ -5,7 +5,7 @@
 // by commas), or the state's preset, or the example customer's list. Every link on a shop screen carries the cart, the favourites, the
 // promo code and the payment method, so they survive a tab, a chip, a card or a checkout step.
 import {mount} from './app.js';
-import {esc, chip, button, emptyBlock, notice, skeletonCard} from './ui.js';
+import {esc, chip, button, dropdown, emptyBlock, notice, skeletonCard} from './ui.js';
 import {shopIcon, statusIcon} from './icons.js';
 import {fill} from './discount.js';
 import {money} from './shop-money.js';
@@ -65,7 +65,7 @@ export function shopFrame({copy, tab = null, back = null, heading = '', bell = t
     : titled ? '' : '<span class="top-spacer" aria-hidden="true"></span>';
   const titleHtml = titled ? `<h1 class="shop-title top-heading">${esc(heading)}</h1>`
     : topTitle ? `<div class="top-title">${topTitle}</div>` : '<span class="top-spacer" aria-hidden="true"></span>';
-  const bellHtml = titled && bell ? bellButtonHtml(copy, {tab, bellNew, bellQuery}) : '';
+  const bellHtml = titled && bell && !back ? bellButtonHtml(copy, {tab, bellNew, bellQuery}) : '';
   const cartHtml = cartButtonHtml(copy, {cartCount, cartQuery});
   const toastHtml = toast
     ? `<p class="shop-toast" role="status"><span class="shop-toast-icon">${statusIcon('success')}</span><span>${esc(toast)}</span></p>`
@@ -229,6 +229,9 @@ export function mountShop({defaultRoute, build, beforeLoad = null, afterDraw = n
       } else {
         app.replaceChildren(next);
       }
+      // Reviews return to the screen the rating was on.
+      const opener = openerQuery(route, params, {none: /^$/});
+      app.querySelectorAll(`[data-route-to="${REVIEWS_ROUTE}"]`).forEach(el => { el.dataset.query += '&' + opener; });
       carryParams(app, {
         cart: cartText(lines),
         fav: params.has('fav') || view.fav !== undefined ? favs.join(',') : null,
@@ -378,11 +381,8 @@ export function priceBlockHtml(copy, item, {large = false, tagOnPhoto = false, t
 // The price in the bar at the foot of a product or basket screen: the price now and what it saves, in one block (the page's own price block is
 // longer, with the tag and the lowest price). A product with no reduction shows its price only.
 export function priceBarHtml(copy, item, {label = copy.price.now} = {}) {
-  const reduced = item.rate > 0;
-  return `<div class="price-block is-bar"><p class="price-row"><span class="price-now"><span class="price-label">${esc(label)}</span>${esc(money(item.price))}</span>` +
-    (reduced ? ` <s class="price-was"><span class="sr-only">${esc(copy.price.before)} </span>${esc(money(item.original))}</s>` : '') + '</p>' +
-    (reduced ? `<p class="price-save"><span class="price-saved">${esc(fill(copy.price.save, {amount: money(item.saving)}))}</span></p>` : '') +
-    `</div>`;
+  // The bar holds the price to pay only: the old price and the saving are written once, above.
+  return `<div class="price-block is-bar"><p class="price-row"><span class="price-now"><span class="price-label">${esc(label)}</span>${esc(money(item.price))}</span></p></div>`;
 }
 
 // The foot of a product or basket screen: the reason the button is off (above the bar, when it is), then the bar with the price on the left and
@@ -480,16 +480,26 @@ export function pickupFeeCellHtml(s) {
     `<p class="info-value fee-free">${shopIcon('walk')}<span>${esc(s.copy.store.free)}</span></p></div>`;
 }
 
-// A pick tile: an offer's photo, name, prices, tag, pickup time and fees, as a link to the item.
+// A rating is a button that opens its reviews (flow 82). of = item, basket or market. It sits beside a card's link, never inside it, so a card with
+// a rating is wrapped (ratedHtml).
+export const REVIEWS_ROUTE = 's82.reviews';
+export function ratingLinkHtml(copy, of, id, inner) {
+  return `<button class="rating-link" type="button" data-route-to="${REVIEWS_ROUTE}" data-query="${esc(new URLSearchParams({of, id}).toString())}">` +
+    `${inner}<span class="sr-only">. ${esc(copy.reviews.open)}</span>${shopIcon('chevron')}</button>`;
+}
+export const ratedHtml = (kind, card, button) => (button ? `<div class="rated is-${kind}">${card}${button}</div>` : card);
+
+// A pick tile: an offer's photo, name, prices and tag, as a link to the item (the times are on the item's page).
 // section: the shelf's name, said to screen readers after the item's name, so the same item on two shelves of one page has two names (23 Nov 2026).
 export const shelfNameHtml = section => (section ? `<span class="sr-only">, ${esc(section)}</span>` : '');
 export function tileHtml(s, item, from, section = '') {
-  const offer = scopeOf(s, item.branch);
-  return `<a class="pick-tile" href="#" data-route-to="${esc(ITEM_ROUTE)}" data-query="${esc(itemQuery(item, from))}">` +
+  return ratedHtml('pick', `<a class="pick-tile" href="#" data-route-to="${esc(ITEM_ROUTE)}" data-query="${esc(itemQuery(item, from))}">` +
     `<span class="pick-photo">${productPhotoHtml(item.photo)}${logoTileHtml(item.branchLogo)}<span class="photo-tag is-end"><span class="price-tag">${esc(fill(s.copy.price.off, {rate: item.rate}))}</span></span>${fireChipHtml(s, item.code)}</span>` +
     `<span class="pick-name">${esc(item.product)}</span>` +
     `<span class="pick-price">${esc(money(item.price))} <s>${esc(money(item.original))}</s></span>` +
-    `<span class="pick-time">${esc(pickupDeliveryText(s, item, offer))}</span>${shelfNameHtml(section)}</a>`;
+    `${item.left > 0 && item.left <= 3 && fireOfferOf(s, item.code) ? `<span class="pick-left">${esc(fill(s.copy.card.onlyLeft, {count: item.left}))}</span>` : ''}` +
+    `${shelfNameHtml(section)}</a>`,
+    item.rating ? ratingLinkHtml(s.copy, 'item', item.code, `<span class="pick-rating">${ratingHtml(s.copy, item)}</span>`) : '');
 }
 
 // A round item thumbnail (a link to the item) with its name and the discount tag under it.
@@ -504,6 +514,14 @@ export function roundItemHtml(s, item, from) {
 // current = this category is the one shown (aria-current).
 // icon false draws the round place with no picture (the Groceries opening's labels step, before the icons arrive).
 // A row that opens a screen: its name and a chevron (the Profile rows and the Help topics). Shared so the two lists are one pattern (23 Nov 2026).
+// A screen's actions in two places (R18): the one primary at the foot, the others as rows of one card.
+export function splitActionsHtml(buttons, after = '') {
+  const all = buttons.match(/<button[\s\S]*?<\/button>/g) || [];
+  const primary = all.filter(b => b.includes('btn-primary')), rest = all.filter(b => !b.includes('btn-primary'));
+  return (rest.length ? `<div class="shop-actions is-rows">${rest.join('')}</div>` : '') + after +
+    (primary.length ? `<div class="shop-actions is-foot">${primary.join('')}</div>` : '');
+}
+
 export const rowLinkHtml = (label, route, query = '') => `<a class="group-row" href="#" data-route-to="${esc(route)}"${query ? ` data-query="${esc(query)}"` : ''}><span class="product-name">${esc(label)}</span>${shopIcon('chevron')}</a>`;
 
 // A category's picture: its flat art (the image when it has one, else its icon).
@@ -525,6 +543,55 @@ export function categoryLinkHtml({cat, route = DISCOVER_ROUTE, current = false, 
 export function categoryRowHtml({categories, current, route, label, icons = true}) {
   return `<nav class="cat-row is-scroll" aria-label="${esc(label)}">` +
     categories.map(cat => categoryLinkHtml({cat, route, current: cat.value === current, icon: icons})).join('') + `</nav>`;
+}
+
+// The list's filters (Discover's): the chip row that sticks while the list
+// scrolls (Filter, Pickup, Fire offers, Sort) and the Filter panel under it. v holds the choices; count is the number of items the panel's
+// Show button names; reset is what its Reset button does ({route} or {set}).
+export function listFiltersHtml(s, v, {count, reset}) {
+  const c = s.copy.discover;
+  // Filter is the primary action of the list; while the panel is open its Show button is the primary one.
+  const filterButton = button({label: c.filter, variant: v.panel === 'filter' ? 'secondary' : 'primary', set: 'panel=filter'});
+  // The Pickup chip, as in the reference: outlined while no window is chosen (it opens the Filter panel, where the window is picked);
+  // filled with an X once one is chosen (the X clears it).
+  const picked = s.windows.find(w => w.value === v.pickup);
+  const pickupChip = picked
+    ? `<button class="shop-chip is-on" type="button" data-set="pickup=any" aria-label="${esc(fill(c.pickupClear, {window: picked.label}))}">` +
+      `<span>${esc(picked.label.split(' · ')[0])}</span>${shopIcon('close')}</button>`
+    : `<button class="shop-chip" type="button" data-set="panel=filter" aria-label="${esc(c.pickupChip)}">` +
+      `${shopIcon('walk')}<span>${esc(c.pickupChip)}</span></button>`;
+  // The Fire offers chip: outlined while off, filled with an X while on (the X clears it), as the Pickup chip.
+  const fireChip = v.fire === '1'
+    ? `<button class="shop-chip is-on" type="button" data-set="fire=any" aria-label="${esc(c.fireClear)}">${shopIcon('fire')}<span>${esc(c.fireChip)}</span>${shopIcon('close')}</button>`
+    : `<button class="shop-chip" type="button" data-set="fire=1" aria-label="${esc(c.fireChip)}">${shopIcon('fire')}<span>${esc(c.fireChip)}</span></button>`;
+  const sortMenu = dropdown({id: 'sort', label: c.sortTitle, value: v.sort, param: 'sort', defaultShowsLabel: true, options: [
+    {value: 'recommended', label: c.sortRecommended},
+    {value: 'ending', label: c.sortEnding},
+    {value: 'savings', label: c.sortSavings},
+    {value: 'price-low', label: c.sortPriceLow},
+    {value: 'price-high', label: c.sortPriceHigh},
+  ]});
+
+  const panel = v.panel !== 'filter' ? '' :
+    `<section class="shop-panel" id="filter-panel" aria-labelledby="filter-h"><h2 class="shop-h2" id="filter-h">${esc(c.filterTitle)}</h2>` +
+    dropdown({id: 'savings', label: c.filterSavings, value: v.savings, param: 'savings', defaultShowsLabel: true, options: [
+      {value: 'any', label: c.savingsAny},
+      {value: '20', label: c.savings20},
+    ]}) +
+    dropdown({id: 'ending', label: c.filterEnding, value: v.ending, param: 'ending', defaultShowsLabel: true, options: [
+      {value: 'any', label: c.endingAny},
+      {value: '2', label: c.ending2},
+    ]}) +
+    dropdown({id: 'pickup', label: c.filterPickup, value: v.pickup, param: 'pickup', defaultShowsLabel: true, options: [
+      {value: 'any', label: c.pickupAny},
+      ...s.windows,
+    ]}) +
+    `<div class="shop-actions">` +
+    button({label: fill(count === 1 ? c.showOne : c.show, {count: count}), variant: 'primary', set: 'panel=none'}) +
+    button({label: c.reset, variant: 'secondary', ...reset}) +
+    `</div></section>`;
+
+  return `<div class="sticky-band is-chips"><div class="shop-controls">${filterButton}${pickupChip}${fireChip}${sortMenu}</div></div>` + panel;
 }
 
 // The grey cards of the Top brands area while the Groceries list loads (the shell's cards; deep for the head step's deeper grey).
@@ -624,9 +691,10 @@ export function marketsNearYouHtml(s, {from = 'home'} = {}) {
   return `<section class="shop-section" aria-labelledby="markets-h"><div class="section-title"><h2 class="shop-h2" id="markets-h">${esc(c.marketsTitle)}</h2>` +
     `<p class="shop-status">${esc(c.marketsText)}</p></div><div class="market-row">` + markets.map(b => {
       const query = new URLSearchParams({branch: b.code, ...(from && from !== 'home' ? {from} : {}), play: '1'}).toString();
-      return `<a class="market-card" href="#" data-route-to="s78.store-enter" data-query="${esc(query)}">${logoTileHtml(b.logo)}` +
+      return ratedHtml('market', `<a class="market-card" href="#" data-route-to="s78.store-enter" data-query="${esc(query)}">${logoTileHtml(b.logo)}` +
         `<span class="market-text"><span class="product-name">${esc(b.brand || b.name)}</span>` +
-        `<span class="product-meta">${esc(b.distance)}${b.topRate > 0 ? ' · ' + esc(fill(c.marketRate, {rate: b.topRate})) : ''}</span></span></a>`;
+        `<span class="product-meta">${esc(b.distance)}${b.topRate > 0 ? ' · ' + esc(fill(c.marketRate, {rate: b.topRate})) : ''}</span>` +
+        `</span></a>`, b.rating ? ratingLinkHtml(s.copy, 'market', b.code, `<span class="product-meta">${ratingHtml(s.copy, b)}</span>`) : '');
     }).join('') + `</div></section>`;
 }
 
@@ -663,7 +731,6 @@ export function storeCardHtml(s, b, savedCodes, {from = '', pickup = false, spon
   // The facts line joins what the branch has: a rating only when it has one (no dash, as the reference's card), the distance or the Free tag,
   // the minutes and the Sponsored label.
   const facts = [
-    b.rating ? `<span class="rating-text">${ratingHtml(c, b)}</span>` : '',
     pickup
       ? (b.distance ? `<span class="walk-line">${shopIcon('walk')}<span>${esc(b.distance)}</span></span>` : '')
       : `<span class="brand-free is-small">${shopIcon('bike')}<span>${esc(c.store.free)}</span></span>`,
@@ -679,6 +746,7 @@ export function storeCardHtml(s, b, savedCodes, {from = '', pickup = false, spon
     `<span class="product-name">${esc(b.brand)}</span>` +
     `<span class="product-meta">${facts}</span>` +
     `</span></a>` +
+    (b.rating ? ratingLinkHtml(c, 'market', b.code, `<span class="rating-text">${ratingHtml(c, b)}</span>`) : '') +
     `<button class="fav-btn" type="button" data-set="sfav=${esc(toggledCodes(savedCodes, b.code))}" aria-pressed="${saved}" aria-label="${esc(fill(c.store.saveStore, {branch: b.name}) + (sponsored ? ` (${c.card.sponsored})` : ''))}">${shopIcon('heart')}</button>` +
     `</article>`;
 }
@@ -778,16 +846,14 @@ export function logoTileHtml(file, large = false) {
 
 // The rating line: the percentage and the number of ratings when the item has them, otherwise the reference's dash "--" in the store's facts, and no rating line on a card (no rating is invented).
 export function ratingText(copy, item) {
-  return item.rating ? fill(copy.card.rating, {percent: item.rating.percent, count: item.rating.count}) : copy.card.noRating;
+  return item.rating ? fill(copy.card.rating, {average: item.rating.average, count: item.rating.count}) : copy.card.noRating;
 }
 
-// The rating as the reference's card shows it: a thumb in a tint, the percentage bold, and the count muted. The text is the copy's
-// (ratingText), split at its first word, so the copy stays in one place.
+// The rating as every card shows it: a star, the average out of 5 in bold and the number of ratings muted.
 export function ratingHtml(copy, item) {
-  const text = ratingText(copy, item);
-  const m = /^(\S+)(.*)$/.exec(text);
-  if (!m || !item.rating) return esc(text);
-  return `<span class="rating-icon">${shopIcon('thumb')}</span><strong>${esc(m[1])}</strong><span class="rating-count">${esc(m[2])}</span>`;
+  if (!item.rating) return esc(copy.card.noRating);
+  return `<span class="star-mark">${shopIcon('star')}</span><span class="sr-only">${esc(copy.card.rated)} </span><strong>${esc(item.rating.average)}</strong> ` +
+    `<span class="rating-count">(${esc(String(item.rating.count))}<span class="sr-only"> ${esc(copy.card.ratings)}</span>)</span>`;
 }
 
 // The product card: the picture (the favourite at the top right, the add button at the bottom left), the name and code, the rating, the price block, the promo code, the use-by date
@@ -817,16 +883,45 @@ export function datesHtml(s, item, {note = ''} = {}) {
 
 // A fire offer's timer (16 Nov 2026): a chip over the bottom-left of a card's photo ("Ends in 5 h"), and a strip under the price on the item and basket pages.
 // Only the few products and baskets in catalog.fireOffers have one; its time left is in hours and has nothing to do with the use-by date (fireOfferOf).
+// The countdown runs live from the example clock: its end is fixed the first time the tab shows a timer (so it does not start again on every screen),
+// and one ticker rewrites every countdown on the page each second. In the last hour the bar turns red (14 Dec 2026).
+const CLOCK_KEY = 'grabt-shop-clock';
+const HOUR = 3600000;
+function fireEnd(f) {
+  let start = Number(sessionStorage.getItem(CLOCK_KEY));
+  if (!start) { start = Date.now(); sessionStorage.setItem(CLOCK_KEY, String(start)); }
+  let end = start + f.minutes * 60000;
+  while (end <= Date.now()) end += f.cycleMinutes * 60000;
+  return end;
+}
+const clockText = ms => { const n = Math.max(0, Math.floor(ms / 1000)); return [n / 3600, n / 60 % 60, n % 60].map(v => String(Math.floor(v)).padStart(2, '0')).join(':'); };
+function tickFire() {
+  document.querySelectorAll('[data-fire-end]').forEach(el => {
+    let end = Number(el.dataset.fireEnd);
+    if (end <= Date.now()) { end += Number(el.dataset.fireCycle) * 60000; el.dataset.fireEnd = String(end); }
+    const left = end - Date.now(), last = left < HOUR;
+    el.classList.toggle('is-last', last);
+    el.querySelector('.fire-label').textContent = last ? el.dataset.hurry : el.dataset.ends;
+    el.querySelector('.fire-count').textContent = clockText(left);
+  });
+}
+setInterval(tickFire, 1000);
+function countdownHtml(s, f, tag, label) {
+  const end = fireEnd(f), left = end - Date.now(), c = s.copy.card;
+  return `<${tag} class="fire-chip${left < HOUR ? ' is-last' : ''}" data-fire-end="${end}" data-fire-cycle="${f.cycleMinutes}" data-ends="${esc(c.fireEnds)}" data-hurry="${esc(c.fireHurry)}" role="img" aria-label="${esc(label)}">` +
+    `<span class="fire-lead" aria-hidden="true">${shopIcon('fire')}<span class="fire-label">${esc(left < HOUR ? c.fireHurry : c.fireEnds)}</span></span><span class="fire-count" aria-hidden="true">${clockText(left)}</span></${tag}>`;
+}
+// The time still to run on the live clock, for putting the offer that ends first at the front of a row.
+export const fireLeftMs = (s, code) => fireEnd(fireOfferOf(s, code)) - Date.now();
 export function fireChipHtml(s, code) {
   const f = fireOfferOf(s, code);
-  return f ? `<span class="fire-chip" role="img" aria-label="${esc(fill(s.copy.card.fireChipLabel, {time: f.text}))}">${shopIcon('fire')}<span aria-hidden="true">${esc(fill(s.copy.card.fireChip, {time: f.text}))}</span></span>` : '';
+  return f ? countdownHtml(s, f, 'span', fill(s.copy.card.fireChipLabel, {time: f.text})) : '';
 }
 export function fireStripHtml(s, code) {
   const f = fireOfferOf(s, code);
   if (!f) return '';
   const percent = Math.round(f.share * 100);
-  return `<section class="fire-strip" aria-label="${esc(s.copy.card.fireTitle)}"><div class="fire-head"><span class="fire-title">${shopIcon('fire')}<span>${esc(s.copy.card.fireTitle)}</span></span>` +
-    `<span class="fire-time">${esc(fill(s.copy.card.fireStrip, {time: f.text}))}</span></div>` +
+  return `<section class="fire-strip" aria-label="${esc(s.copy.card.fireTitle)}">${countdownHtml(s, f, 'div', fill(s.copy.card.fireStrip, {time: f.text}))}` +
     `<div class="fire-bar" role="img" aria-label="${esc(fill(s.copy.card.fireLeft, {percent}))}"><span class="fire-fill" style="width:${percent}%"></span></div></section>`;
 }
 
@@ -857,26 +952,27 @@ export function productCardHtml(s, item, from, section = '', {loading = false, a
     ? `<div class="product-photo skeleton-photo">${artSvg('bags-placeholder.svg')}</div>`
     : item.photoLate
       // A late picture: the bag placeholder shows under it until the tile has been in view and the picture's own animation has faded it in (shop.css, is-late).
-      ? `<div class="product-photo is-late">${artSvg('bags-placeholder.svg')}<div class="is-late-picture">${picture}</div><span class="photo-tag">${item.rate > 0 && from !== 'store' ? discountTagHtml(c, item) : ''}</span></div>`
-      : `<div class="product-photo">${arriving ? `<div class="is-arriving">${picture}</div>` : picture}<span class="photo-tag">${item.rate > 0 && from !== 'store' ? discountTagHtml(c, item) : ''}</span></div>`;
+      ? `<div class="product-photo is-late">${artSvg('bags-placeholder.svg')}<div class="is-late-picture">${picture}</div><span class="photo-tag">${item.rate > 0 ? discountTagHtml(c, item) : ''}</span></div>`
+      : `<div class="product-photo">${arriving ? `<div class="is-arriving">${picture}</div>` : picture}<span class="photo-tag">${item.rate > 0 ? discountTagHtml(c, item) : ''}</span></div>`;
   const photoHtml = loading ? photo : photo.replace(/<\/div>$/, `${from === 'store' ? '' : logoTileHtml(item.branchLogo)}${fireChipHtml(s, item.code)}</div>`);
   // Pickup only: the walking mark, the branch, its distance and the pickup window, in one line. The line under the name holds the size and the time left.
   // Delivery shows its fee in place of the walk and the distance (the distance is the branch's, for pickup).
   // The market and its distance, then one short line for how it is got: Pickup 14:00-17:00 and Delivery 25-35 min (the market's own; every market offers both).
   const walk = offer.mode === 'delivery' ? `<p class="product-meta card-walk">${feeLineHtml(offer)}</p>`
-    : (offer.branchDistance ? `<p class="product-meta card-walk"><span class="card-walk-text"><span>${esc(offer.brand || offer.branch)} · ${esc(offer.branchDistance)}</span><span>${esc(pickupDeliveryText(s, item, offer))}</span></span></p>` : `<p class="product-meta">${esc(slotTextOf(offer, item))}</p>`);
+    : (offer.branchDistance ? `<p class="product-meta card-walk"><span class="card-walk-text"><span>${esc(offer.brand || offer.branch)} · ${esc(offer.branchDistance)}</span></span></p>` : `<p class="product-meta">${esc(slotTextOf(offer, item))}</p>`);
   return `<article class="product-card">` +
     `<a class="product-link" href="#" data-route-to="${esc(ITEM_ROUTE)}" data-query="${esc(query)}">` +
     photoHtml +
     `<div class="product-body">` +
     (item.sponsored ? `<p class="product-meta"><span class="sponsored-tag">${esc(c.card.sponsored)}</span></p>` : '') +
     `<h3 class="product-name">${esc(item.product)}</h3>` +
-    (from === 'store' ? '' : `<p class="product-meta card-expiry">${item.size ? `<span>${esc(item.size)}</span>` : ''}${expiryChipHtml(c, s, item.expires)}</p>`) +
-    (item.rating ? `<p class="product-meta">${esc(ratingText(c, item))}</p>` : '') +
-    priceBlockHtml(c, item, {tagOnPhoto: true, tagOnly: from === 'store', card: from !== 'store'}) +
-    (promo && from !== 'store' ? `<p class="product-meta"><span class="promo-code">${esc(fill(c.card.promo, {code: promo.code}))}</span></p>` : '') +
+    (!loading && item.left <= 0 ? `<p class="product-meta"><strong>${esc(c.item.soldOut)}</strong></p>` : '') +
+    (`<p class="product-meta card-expiry">${item.size ? `<span>${esc(item.size)}</span>` : ''}${expiryChipHtml(c, s, item.expires)}</p>`) +
+    priceBlockHtml(c, item, {tagOnPhoto: true, card: true}) +
+    (promo ? `<p class="product-meta"><span class="promo-code">${shopIcon('tag')}${esc(fill(c.card.promo, {code: promo.code}))}</span></p>` : '') +
     (from === 'store' ? '' : walk) +
     `${shelfNameHtml(section)}</div></a>` +
+    (item.rating ? ratingLinkHtml(c, 'item', item.code, `<span class="product-meta">${ratingHtml(c, item)}</span>`) : '') +
     // The store page's cards have no heart (the reference's store cards show the picture, the add button and the price only).
     (from === 'store' ? '' : favButtonHtml(s, item, {cls: 'fav-btn', label: fill(c.card.saveFav, {item: item.product}) + where})) +
     `<button class="add-btn" type="button"${addAttr} aria-label="${esc(fill(c.card.addOne, {item: item.product}) + where)}">${shopIcon('plus')}</button>` +

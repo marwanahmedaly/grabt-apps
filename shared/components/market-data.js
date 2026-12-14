@@ -65,6 +65,8 @@ export function bridgeLeave() {
 
 // The catalog and the discount batches the shop reads, with Al Olaya's Inventory items overlaid (copy on write: the loaded files are not changed).
 export function overlay(catalog, shared) {
+  // The sales records are opened first: their reservations count from the first screen, not only from the second (14 Dec 2026).
+  loadSales();
   const demo = peekDemo(), O = loadOffers(), M = loadMarket();
   if (!demo) return {catalog, shared};
   const batches = {...shared.batches};

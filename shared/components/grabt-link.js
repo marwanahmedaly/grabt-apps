@@ -1,12 +1,14 @@
 // What Grabt has done to the sample business (Al Noor Markets). The Brain writes it; the store app and the shopper app read it, in the same tab.
 // It imports nothing, so any of the three apps can read it.
-const KEY = 'grabt.demo.link.v3';
+const KEY = 'grabt.demo.link.v4';
 const seed = () => ({
   suspended: null,
   // Who delivers the store's marketplace orders ('own' or 'grabt'), and what Grabt charges when it does (SAR).
   drivers: 'own', rates: {fee: 12, minOrder: 50},
   // What Grabt charges (13 Dec 2026). A changed commission counts from its day on; `custom` is a deal for this store (rate null ends it).
-  terms: {yearly: {SA: 100, EG: 1000}, commission: [{rate: 10, from: '2026-01-01'}], custom: [], serviceFee: [{rate: 5, from: '2026-01-01'}], officeShare: 20},
+  // yearly: a year for each branch or warehouse; freeUsers: users each one includes; extraUser: a year for each user above them.
+  // lowCommission: the rate for a product sold with less than `under` percent off (a product at full price counts).
+  terms: {yearly: {SA: 250, EG: 2500}, freeUsers: {SA: 1, EG: 1}, extraUser: {SA: 50, EG: 500}, commission: [{rate: 10, from: '2026-01-01'}], lowCommission: [{rate: 5, under: 20, from: '2026-01-01'}], custom: [], serviceFee: [{rate: 10, from: '2026-01-01'}], officeShare: 20},
   // Refunds Grabt gave that come out of the store's next payout: the payout day, halalas, the shop order.
   refunds: [{date: '2026-10-17', amount: 350, order: 'EX-1007'}],
   // Messages Grabt has sent: to the store, to shoppers.
@@ -46,6 +48,20 @@ const rateOn = (list, date) => list.filter(x => x.from <= date).pop();
 export function commissionRate(date = '9999') {
   const t = grabtTerms(), own = rateOn(t.custom, date);
   return own && own.rate !== null ? own.rate : (rateOn(t.commission, date) || t.commission[0]).rate;
+}
+// The lower commission: its rate and the discount under which it applies. A store's own deal replaces both rates.
+export function lowRuleOn(date = '9999') {
+  const t = grabtTerms(), rule = rateOn(t.lowCommission, date) || t.lowCommission[0], own = rateOn(t.custom, date);
+  return {under: rule.under, rate: own && own.rate !== null ? own.rate : Math.min(rule.rate, commissionRate(date))};
+}
+// `was` is the price before the discount; a line without one was sold at full price.
+export const isLowDiscount = (was, price, date) => (was && was > price ? (was - price) * 100 / was : 0) < lowRuleOn(date).under;
+// The commission on goods, of which `low` were sold with a small discount.
+export const commissionOn = (goods, low = 0, date = '9999') => Math.round(((goods - Math.min(low, goods)) * commissionRate(date) + Math.min(low, goods) * lowRuleOn(date).rate) / 100);
+// A business's yearly fee: every branch and warehouse, and the users above the ones they include.
+export function yearlyBill(country, places, users) {
+  const t = grabtTerms(), perPlace = t.yearly[country], perUser = t.extraUser[country], included = places * t.freeUsers[country], extra = Math.max(0, users - included);
+  return {places, users, included, extra, perPlace, perUser, placesTotal: places * perPlace, usersTotal: extra * perUser, total: places * perPlace + extra * perUser};
 }
 // Without a date: the rate for a new order. With the day of an order already placed: the rate it was placed under
 // (a change made on a day starts after that day's orders).

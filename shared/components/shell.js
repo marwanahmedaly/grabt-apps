@@ -74,7 +74,7 @@ function branchHtml() {
   if (!here) return '';
   const items = myPlaces().map(b => `<button type="button" role="menuitemradio" aria-checked="${b.id === HERE}" tabindex="-1" data-place="${esc(b.id)}">${photo(placeLogo(b))}<span class="place-words"><strong>${esc(b.name)}</strong><small>${esc(whereOf(b))}</small></span>${b.id === HERE ? lineIcon('check') : ''}</button>`).join('');
   const manage = mayOpen('f23.locations-home') ? `<button type="button" role="menuitem" tabindex="-1" class="is-foot" data-route-to="f23.locations-home">${lineIcon('settings')}<span>Manage branches</span></button>` : '';
-  return `<div class="more is-branch"><button type="button" class="branch-btn" id="branch" data-menu aria-haspopup="menu" aria-expanded="false" aria-label="Branch: ${esc(here.name)}">${lineIcon('building')}<span>${esc(here.name)}</span>${lineIcon('down')}</button>` +
+  return `<div class="more is-branch"><button type="button" class="branch-btn" id="branch" data-menu aria-haspopup="menu" aria-expanded="false" aria-label="Branch: ${esc(here.name)}">${placeLogo(here) ? photo(placeLogo(here), 'is-pick') : lineIcon('building')}<span>${esc(here.name)}</span>${lineIcon('down')}</button>` +
     `<div class="more-pop" role="menu" aria-labelledby="branch" hidden>${items}${manage}</div></div>`;
 }
 // Choosing a place opens the list of the area the person is in: a record of the old place may not exist in the new one. A warehouse has no

@@ -49,10 +49,9 @@ mountShop({
       back,
       bell: false,
       heading: c.title,
-      main: `<p class="shop-intro">${esc(fresh.length > 0 ? fill(c.countNew, {count: fresh.length}) : c.nothingNew)}</p>` +
-        (fresh.length > 0 ? `<div class="shop-actions">${button({label: c.markRead, variant: 'secondary', set: 'read=1'})}</div>` : '') +
-        groupHtml(c.todayHeading, today, 'today-h', s) + groupHtml(c.earlierHeading, earlier, 'earlier-h', s) +
-        `<div class="shop-actions">${button({label: c.viewOrders, variant: 'primary', route: ORDERS})}</div>`,
+      main: `<div class="shop-title-row"><p class="shop-intro">${esc(fresh.length > 0 ? fill(c.countNew, {count: fresh.length}) : c.nothingNew)}</p>` +
+        (fresh.length > 0 ? `<button type="button" class="text-action" data-set="read=1">${esc(c.markRead)}</button>` : '') + `</div>` +
+        groupHtml(c.todayHeading, today, 'today-h', s) + groupHtml(c.earlierHeading, earlier, 'earlier-h', s),
     };
   },
   afterDraw: ({params}) => markNotificationsRead(params.get('read') === '1' ? [...shown, ...lastIds] : [...shown]),

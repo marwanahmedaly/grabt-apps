@@ -46,11 +46,13 @@ function personHtml() {
     `<div class="actor-menu" id="actor-menu" hidden><p class="actor-title">Switch person</p><p class="actor-help">Each role has its own pages and rights.</p><div class="actor-list" role="listbox" aria-label="People">${people}</div>` +
     `<div class="actor-demo"><p class="actor-help">Demo data. Nothing here is a real business.</p><button class="scenario-trigger" type="button" data-reset>Start the sample again</button></div></div></div>`;
 }
+// The chosen country's flag; the pin for all countries.
+const flags = id => (id === 'all' ? lineIcon('pin') : `<span class="flags" aria-hidden="true"><img src="${new URL(`../../assets/flag-${id.toLowerCase()}.svg`, import.meta.url).href}" alt=""></span>`);
 function countryHtml() {
   const now = B.country(), list = [['all', 'All countries', 'Saudi Arabia and Egypt'], ['SA', 'Saudi Arabia', 'SAR'], ['EG', 'Egypt', 'EGP']];
   const name = list.find(x => x[0] === now)[1];
-  return `<div class="more is-branch"><button type="button" class="branch-btn" id="country" data-menu aria-haspopup="menu" aria-expanded="false" aria-label="Country: ${name}">${lineIcon('pin')}<span>${name}</span>${lineIcon('down')}</button>` +
-    `<div class="more-pop" role="menu" aria-labelledby="country" hidden>${list.map(([id, title, sub]) => `<button type="button" role="menuitemradio" aria-checked="${id === now}" tabindex="-1" data-country="${id}"><span class="place-words"><strong>${title}</strong><small>${sub}</small></span>${id === now ? lineIcon('check') : ''}</button>`).join('')}</div></div>`;
+  return `<div class="more is-branch"><button type="button" class="branch-btn" id="country" data-menu aria-haspopup="menu" aria-expanded="false" aria-label="Country: ${name}">${flags(now)}<span>${name}</span>${lineIcon('down')}</button>` +
+    `<div class="more-pop" role="menu" aria-labelledby="country" hidden>${list.map(([id, title, sub]) => `<button type="button" role="menuitemradio" aria-checked="${id === now}" tabindex="-1" data-country="${id}">${flags(id)}<span class="place-words"><strong>${title}</strong><small>${sub}</small></span>${id === now ? lineIcon('check') : ''}</button>`).join('')}</div></div>`;
 }
 
 // What "Find anything" looks through.

@@ -1,3 +1,4 @@
+import {billNow, priceText} from '../../components/settings-data.js';
 import {wide} from '../../components/retail-parts.js';
 import {mayOpen} from '../../components/access.js';
 // Team members and roles: flows 25 and 26 (owner, 25 Nov 2026). Store-driven: the members with search and filters, a member record with its role, open work
@@ -118,12 +119,14 @@ function formState(ctx, params, edit) {
   const changed = !m || paid || v.name.trim() !== m.name || v.email.trim().toLowerCase() !== m.email || v.role !== m.role || v.locations.join(',') !== m.locations.join(',') || v.phone.replace(/[\s-]/g, '') !== (m.phone || '');
   return {m, v, e, touched, changed, owner, pay, ok: !Object.keys(e).length && changed};
 }
+// What one more user adds to the business's yearly fee.
+const userCost = T => { const b = billNow(); return activeMembers(T).length < b.included ? 'Included, no extra cost' : `Adds ${priceText(b.perUser)} a year from the next renewal`; };
 function formPage(ctx, params, edit) {
   const T = ctx.T, st = formState(ctx, params, edit);
   if (edit && !st.m) return missingPage(BACK.members, 'Member not found', 'Open a person from Members.');
   const err = k => (st.touched ? st.e[k] || '' : '');
   const name = editable(formField({id: 'f-name', label: 'Full name (required)', value: st.v.name, error: err('name')}), 'f-name', 'name');
-  const email = editable(formField({id: 'f-email', label: 'Email (required)', value: st.v.email, helper: edit ? 'No new invitation is sent.' : 'The invitation is sent here.', error: err('email')}), 'f-email', 'email');
+  const email = editable(formField({id: 'f-email', label: 'Email (required)', value: st.v.email, helper: edit ? 'No new invitation is sent.' : `The invitation is sent here. Yearly fee: ${userCost(T)}.`, error: err('email')}), 'f-email', 'email');
   const phone = edit ? editable(formField({id: 'f-phone', label: 'Mobile number (optional)', value: st.v.phone, helper: 'For example 055 123 4567', error: err('phone')}), 'f-phone', 'phone') : '';
   const roles = T.roles.filter(r => r.id !== 'owner' || (st.m && st.m.role === 'owner'));
   const role = choiceField({id: 'role', label: 'Role (required)', value: st.v.role, placeholder: 'Choose a role', options: roles.map(r => ({value: r.id, label: r.name})), error: err('role')});
@@ -142,7 +145,7 @@ function reviewInvitePage(ctx, params) {
   if (!st.ok) return formPage(ctx, params, false);
   const role = roleOf(T, st.v.role), typed = {name: st.v.name, email: st.v.email, role: st.v.role, locs: st.v.locations.join(',')};
   return recordPage(pageHead({back: {label: 'Invite employee', route: 'f25.invite-form', query: typed}, title: 'Review invitation', lead: subOf()}),
-    part('invitation', 'Invitation', 'Check it before it is sent.', factsPanel([['Name', st.v.name.trim()], ['Email', st.v.email.trim().toLowerCase()], ['Role', role.name], ['Works at', st.v.locations.join(', ')], ['Access', role.text], ['Link valid for', '7 days']])),
+    part('invitation', 'Invitation', 'Check it before it is sent.', factsPanel([['Name', st.v.name.trim()], ['Email', st.v.email.trim().toLowerCase()], ['Role', role.name], ['Works at', st.v.locations.join(', ')], ['Access', role.text], ['Yearly fee', userCost(T)], ['Link valid for', '7 days']])),
     formFooter(BACK.members, button({label: 'Send invitation', variant: 'primary', route: 'f25.invite-saving', query: {...typed, v: String(T.members.length), run: '1'}, lead: 'send'})));
 }
 

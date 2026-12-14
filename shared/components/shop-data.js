@@ -28,6 +28,8 @@ export const FROM_ROUTES = {home: 's65.home', map: 's80.offers-map', discover: '
 const PLACED_KEY = 'grabt-shop-placed';
 const STATUS_KEY = SHOP_STATUS_KEY;
 const RATINGS_KEY = 'grabt-shop-ratings';
+// The stars and the comment behind each vote (the vote itself stays 'up' for 4 and 5 stars, 'down' for 1 to 3: the retailer app and the Brain read it).
+const STARS_KEY = 'grabt-shop-stars';
 const MY_GROUPS_KEY = 'grabt-my-groups';
 const EVENTS_KEY = SHOP_EVENTS_KEY;
 const READ_KEY = 'grabt-notifications-read';
@@ -140,30 +142,51 @@ export const allVotesOf = () => ({...SEED_VOTES, ...readStore(RATINGS_KEY, {})})
 export const votesOf = () => { const hidden = hiddenVotes(); return Object.fromEntries(Object.entries(allVotesOf()).filter(([key]) => !hidden.includes(key))); };
 export const voteKey = (orderId, code) => `${orderId}:${code}`;
 
-// Keeps a vote once: a key that already has a vote is not changed, and only "up" or "down" is kept.
-export function saveVote(orderId, code, vote) {
-  if (vote !== 'up' && vote !== 'down') return;
-  const votes = allVotesOf();
-  if (votes[voteKey(orderId, code)] === undefined) writeStore(RATINGS_KEY, {...votes, [voteKey(orderId, code)]: vote});
+// Keeps a rating once: a key that already has a vote is not changed. stars is 1 to 5 ('up' and 'down' read as 5 and 2).
+export function saveVote(orderId, code, stars, comment = '') {
+  const n = stars === 'up' ? 5 : stars === 'down' ? 2 : Number(stars);
+  if (!Number.isInteger(n) || n < 1 || n > 5) return;
+  const votes = allVotesOf(), key = voteKey(orderId, code);
+  if (votes[key] !== undefined) return;
+  writeStore(RATINGS_KEY, {...votes, [key]: n >= 4 ? 'up' : 'down'});
+  writeStore(STARS_KEY, {...readStore(STARS_KEY, {}), [key]: {stars: n, comment: String(comment).trim().slice(0, 200)}});
+}
+const SEED_STARS = {'EX-1002:BAN-009': {stars: 5, comment: 'Ripe and sweet.'}, 'EX-0991:MLK-021': {stars: 4, comment: ''}, 'EX-0992:APL-004': {stars: 2, comment: 'A few were bruised.'}};
+export function voteDetail(key, vote) {
+  return {...SEED_STARS, ...readStore(STARS_KEY, {})}[key] || {stars: vote === 'up' ? 5 : 2, comment: ''};
 }
 
-// The rating of some items, counted from the votes. A vote counts only when its order is collected and holds one of the items, so a vote
-// typed into a URL for any other order counts for nothing. The rating is {percent, count}: the share of "up" votes and how many votes
-// there are, or null when none counts.
+// A rating is its distribution (dist: how many gave 5, 4, 3, 2 and 1 stars); the average, the count and the share of 4 and 5 come from it.
+export function ratingOfDist(dist) {
+  const count = dist.reduce((a, b) => a + b, 0);
+  if (count === 0) return null;
+  const sum = dist.reduce((a, n, i) => a + n * (5 - i), 0);
+  return {dist, count, average: (Math.round((sum * 10) / count) / 10).toFixed(1), percent: Math.round(((dist[0] + dist[1]) * 100) / count)};
+}
+// A sample rating's distribution: its own, or one worked out from its share of 4 and 5 stars and its count.
+function distOf(example) {
+  if (example.dist) return example.dist;
+  const up = Math.round((example.percent * example.count) / 100), down = example.count - up;
+  const five = Math.round(up * 0.7), three = Math.ceil(down / 2), two = Math.ceil((down - three) / 2);
+  return [five, up - five, three, two, down - three - two];
+}
+
+// The rating shown: the sample rating with the customers' own ratings counted on top, so a new one adds one; with no sample, theirs alone.
+export function ratingWith(voted, example) {
+  const parts = [voted && voted.dist, example && distOf(example)].filter(Boolean);
+  return parts.length ? ratingOfDist([0, 1, 2, 3, 4].map(i => parts.reduce((n, d) => n + d[i], 0))) : null;
+}
+
 export function ratingFor(orders, votes, codes) {
-  let up = 0;
-  let count = 0;
+  const dist = [0, 0, 0, 0, 0];
   for (const o of orders) {
     if (o.status !== 'collected') continue;
     for (const l of o.lines) {
-      const v = codes.includes(l.code) ? votes[voteKey(o.id, l.code)] : undefined;
-      if (v === 'up' || v === 'down') {
-        count += 1;
-        if (v === 'up') up += 1;
-      }
+      const key = voteKey(o.id, l.code), v = codes.includes(l.code) ? votes[key] : undefined;
+      if (v === 'up' || v === 'down') dist[5 - voteDetail(key, v).stars] += 1;
     }
   }
-  return count > 0 ? {percent: Math.round((up * 100) / count), count} : null;
+  return ratingOfDist(dist);
 }
 
 // The order a customer can rate an item from: the first collected order with that item that has no vote yet, or null.
@@ -416,7 +439,7 @@ export function loadShop(params = new URLSearchParams(), view = {}) {
         const original = round2(its.reduce((n, x) => n + x.b.original, 0)), cost = round2(its.reduce((n, x) => n + x.b.cost, 0)), one = round2(its.reduce((n, x) => n + priceAt(x.b, x.e.approvedRate), 0));
         return rate => { const pr = priceAt({original}, rate); return pr >= cost && pr < one; };
       };
-      const basketDefs = basketFile.baskets.map(b => ({code: b.code, branch: b.branch, itemCodes: b.items, title: b.title, rate: b.rate, pickup: b.pickup, groupSteps: b.groupSteps || []}))
+      const basketDefs = basketFile.baskets.map(b => ({ratingExample: b.ratingExample || null, code: b.code, branch: b.branch, itemCodes: b.items, title: b.title, rate: b.rate, pickup: b.pickup, groupSteps: b.groupSteps || []}))
         .filter(def => { const ok = dealOf(def); return !ok || ok(def.rate); })
         .map(def => { const ok = dealOf(def); return ok ? {...def, groupSteps: def.groupSteps.filter((st, i) => i === 0 || ok(st.rate))} : def; });
       const branchOfCode = code => (catalog.items.find(e => e.code === code) || basketDefs.find(b => b.code === code) || {}).branch;
@@ -446,7 +469,7 @@ export function loadShop(params = new URLSearchParams(), view = {}) {
           pickupMinutes: b.pickupMinutes || '', defaultMode: b.defaultMode || '', sponsored: b.sponsored === true,
           sections: b.sections || 'categories', topCodes: b.topCodes || [], itemCount: codes.length,
           delivery, firstOrder, mode, deliveryFee: mode === 'delivery' && !firstOrder ? delivery.fee : 0,
-          rating: ratingFor(customerAll, votes, codes) || (b.ratingExample || null),
+          rating: ratingWith(ratingFor(customerAll, votes, codes), b.ratingExample),
         };
         stores.set(b.code, ctx);
         return ctx;
@@ -528,7 +551,7 @@ export function loadShop(params = new URLSearchParams(), view = {}) {
           // paid placement.
           // Whether the item has an approved promotion: the Promotions category lists these.
           promoted: catalog.promotions.some(p => p.item === entry.code),
-          rating: ratingFor(customerAll, votes, [entry.code]) || entry.ratingExample || null,
+          rating: ratingWith(ratingFor(customerAll, votes, [entry.code]), entry.ratingExample),
           rateOrder: (rateOrderFor(customerAll, votes, entry.code) || {}).id || '',
           sponsored: entry.sponsored === true,
         };
@@ -595,7 +618,7 @@ export function loadShop(params = new URLSearchParams(), view = {}) {
           itemsPrice: approvedSum, youSave: round2(approvedSum - price),
           itemCodes: def.itemCodes, items: members,
           left: Math.min(...members.map(it => it.left)),
-          groupSteps, promoted: false, sponsored: false, rating: null, rateOrder: '', lowest30: null,
+          groupSteps, promoted: false, sponsored: false, rating: ratingWith(null, def.ratingExample), rateOrder: '', lowest30: null,
           pickup: def.pickup, pickupLabel: windowLabel[def.pickup],
           photo: '', photoAlt: '', photoLate: false, description: '', initials: '',
         };
@@ -642,6 +665,10 @@ export function loadShop(params = new URLSearchParams(), view = {}) {
         branchLogo: active.logo,
         branchSponsored: active.sponsored,
         branchRating: active.rating,
+        today: example.today,
+        // The customer's own votes on these items, newest order first, as the Reviews screen lists them.
+        votesFor: codes => customerAll.filter(o => o.status === 'collected').flatMap(o => o.lines.filter(l => codes.includes(l.code) && votes[voteKey(o.id, l.code)])
+          .map(l => ({...voteDetail(voteKey(o.id, l.code), votes[voteKey(o.id, l.code)]), code: l.code, name: '', date: o.date, you: true}))).reverse(),
         branchSections: active.sections,
         branchTopCodes: active.topCodes,
         branchPickupMinutes: active.pickupMinutes,

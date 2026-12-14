@@ -142,10 +142,10 @@ mountShop({
       tab: null,
       back,
       heading: delivery ? c.deliveryTitle : c.pickupTitle, main:
-        `<p class="product-meta">${esc(fill(c.stepOf, {n: 1, total: 2}))}</p><p class="shop-intro">${esc(intro)}</p>` +
+        `<p class="shop-intro">${esc(fill(c.stepOf, {n: 1, total: 2}))} · ${esc(intro)}</p>` +
         storeModeHtml(s, lines, os, store) +
         (delivery ? howHtml(s, c, os, groupSource, how) + addressHtml(s, c, address, phone) + mapPeekHtml(s, os) + itemsHtml : itemsHtml + windowsHtml(s, c, chosen ? chosen.value : '')) +
-        `<div class="shop-actions">${action}</div>`,
+        `<div class="shop-actions is-foot">${action}</div>`,
     };
   },
 });

@@ -14,12 +14,10 @@ mountShop({
     const c = s.copy.help;
     const topic = view.topic || '';
     const back = topic in TOPIC_ROUTES ? {route: HELP, label: s.copy.shell.back} : {route: PROFILE, label: s.copy.shell.back};
-    const toHelp = `<div class="shop-actions">${button({label: c.backToHelp, variant: 'primary', route: HELP})}</div>`;
-
     if (topic === 'faq') {
       // The questions open one by one (one column, a native disclosure).
       return {tab: null, back, heading: c.faqTitle, main:
-        `<div class="faq-list">${c.faqItems.map(it => `<details class="faq-item"><summary>${esc(it.q)}</summary><p class="shop-intro">${esc(it.a)}</p></details>`).join('')}</div>` + toHelp};
+        `<div class="faq-list">${c.faqItems.map(it => `<details class="faq-item"><summary>${esc(it.q)}</summary><p class="shop-intro">${esc(it.a)}</p></details>`).join('')}</div>`};
     }
     // Contact: a message form. Send message is off until there are 10 characters (a shorter text is a field error and stays); it goes back to Help with a notice.
     if (topic === 'contact') {
@@ -33,17 +31,16 @@ mountShop({
         ? button({label: c.contactSend, variant: 'primary', route: HELP, query: {notice: 'contactSent', message: ''}})
         : footerPrimary(button({label: c.contactSend, variant: 'primary', disabled: true}), short ? '' : c.contactTooShort);
       return {tab: null, back, heading: c.contactTitle, main: `<p class="shop-intro">${esc(c.contactText)}</p>` + field +
-        `<div class="shop-actions">${send}${button({label: c.backToHelp, variant: 'secondary', route: HELP})}</div>`};
+        `<div class="shop-actions">${send}</div>`};
     }
     if (topic in TOPIC_ROUTES) {
       const [title, text] = {contact: [c.contactTitle, c.contactText], terms: [c.termsTitle, c.termsText], privacy: [c.privacyTitle, c.privacyText]}[topic];
-      return {tab: null, back, heading: title, main: `<p class="shop-intro">${esc(text)}</p>` + toHelp};
+      return {tab: null, back, heading: title, main: `<p class="shop-intro">${esc(text)}</p>`};
     }
-    // Contact is the help screen's one primary (the next step for someone who needs help); the topics are rows with a chevron, as the Profile's.
-    const links = ['faq', 'terms', 'privacy'].map(k => rowLinkHtml(c[k], TOPIC_ROUTES[k])).join('');
+    // Every topic is a row with a chevron, as the Profile's; Contact comes first.
+    const links = ['contact', 'faq', 'terms', 'privacy'].map(k => rowLinkHtml(c[k], TOPIC_ROUTES[k])).join('');
     return {tab: null, back, heading: c.title, main:
       `<p class="shop-intro">${esc(c.intro)}</p>` +
-      `<div class="shop-actions">${button({label: c.contact, variant: 'primary', route: TOPIC_ROUTES.contact})}</div>` +
       `<nav class="row-list" aria-label="${esc(c.title)}">${links}</nav>`};
   },
 });

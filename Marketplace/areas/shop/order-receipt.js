@@ -37,8 +37,7 @@ mountShop({
         `<dl class="shop-facts">${fact(s.copy.checkout.orderNumber, id)}${place}` +
         `${fact(c.detailPaid, method.label)}${fact(c.detailPlaced, order.date)}</dl>` +
         `<section class="shop-section" aria-labelledby="items-h"><h2 class="shop-h2" id="items-h">${esc(s.copy.checkout.itemsTitle)}</h2>` +
-        `${orderLinesHtml(s, t.rows)}${totalsFactsHtml(s.copy, t)}</section>` +
-        `<div class="shop-actions">${button({label: c.backToOrder, variant: 'primary', route: ORDER, query: {id}})}</div>`,
+        `${orderLinesHtml(s, t.rows)}${totalsFactsHtml(s.copy, t)}</section>`,
     };
   },
 });

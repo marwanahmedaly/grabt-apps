@@ -93,14 +93,15 @@ mountShop({
       tab: null,
       back,
       heading: c.paymentTitle, main:
-        `<p class="product-meta">${esc(fill(c.stepOf, {n: 2, total: 2}))}</p>` + holdNoticeHtml(s.copy) + blocks +
+        `<p class="shop-intro">${esc(fill(c.stepOf, {n: 2, total: 2}))}</p>` + holdNoticeHtml(s.copy) + blocks +
         `<section class="shop-section" aria-labelledby="pay-h"><h2 class="shop-h2" id="pay-h">${esc(c.paymentSection)}</h2>` +
         `<dl class="shop-facts">${fact(method.label, method.detail)}</dl>` +
         `<p class="field-help">${esc(method.id === 'cash' ? (t.delivery ? c.cashNoteDelivery : c.cashNote) : c.payNote)}</p>` + `</section>` +
         pointsBlock + totalsFactsHtml(s.copy, use ? {...t, pointsOff: use.off, payable} : t) +
-        `<div class="shop-actions">${button({label: payLabel, variant: 'primary', route: declines ? DECLINED : SUCCESS, query})}` +
+        `<div class="shop-actions is-rows">` +
         `${t.delivery ? button({label: c.changeAddress, variant: 'secondary', route: PICKUP}) : ''}` +
-        `${button({label: c.changePayment, variant: 'secondary', route: METHODS, query: {method: method.id}})}</div>`,
+        `${button({label: c.changePayment, variant: 'secondary', route: METHODS, query: {method: method.id}})}</div>` +
+        `<div class="shop-actions is-foot">${button({label: payLabel, variant: 'primary', route: declines ? DECLINED : SUCCESS, query})}</div>`,
     };
   },
 });

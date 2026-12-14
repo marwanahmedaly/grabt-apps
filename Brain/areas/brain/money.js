@@ -40,13 +40,13 @@ export function moneyPage(params) {
     const list = B.stores().filter(s => s.plan.model === 'year');
     body = listOf({params, route: 'b.money', query: {tab}, label: 'Yearly fees', search: 'Search store', noun: ['store', 'stores'], filters: [countryFilter],
       cols: [['Store', 'minmax(0,1.8fr)'], ['A year', 'minmax(0,1fr)'], ['Since', 'minmax(0,1fr)'], ['Renews', 'minmax(0,1fr)'], ['Status', 'minmax(0,0.8fr)']],
-      rows: list.map(s => ({text: s.name, f: {c: s.country}, cells: [storeCell(s.id), numCell(B.money(B.priceOf(s.country), s.country)), textCell(B.day(s.plan.since)), textCell(B.day(s.plan.renews)), statusCell(B.STORE_STATUS[B.statusOf(s)])]})),
+      rows: list.map(s => ({text: s.name, f: {c: s.country}, cells: [storeCell(s.id), numCell(B.money(B.billOf(s).total, s.country)), textCell(B.day(s.plan.since)), textCell(B.day(s.plan.renews)), statusCell(B.STORE_STATUS[B.statusOf(s)])]})),
       empty: {title: 'No yearly fee yet', text: 'Stores that paid their year show here.', lead: 'file'}});
   } else if (tab === 'fees') {
     const list = B.stores().filter(s => s.plan.model === 'year').flatMap(s => B.ledgerOf(s.id).filter(l => l.kind === 'fee' || (l.kind === 'day' && l.fee > 0)).slice(0, 3).map(l => ({s, l})));
     body = listOf({params, route: 'b.money', query: {tab}, label: 'Commission', search: 'Search store', noun: ['line', 'lines'], filters: [countryFilter],
       cols: [['Store', 'minmax(0,1.8fr)'], ['What', 'minmax(0,2fr)'], ['Day', 'minmax(0,1fr)'], ['Amount', 'minmax(0,1fr)']],
-      rows: list.sort((a, b) => b.l.on.localeCompare(a.l.on)).map(({s, l}) => ({text: s.name, f: {c: s.country}, cells: [storeCell(s.id), textCell(l.fee ? `${B.rateOf(s.id)}% commission on online orders` : l.what, l.ref), textCell(B.day(l.on)), numCell(B.money(l.fee ?? Math.abs(l.amount), s.country))]})),
+      rows: list.sort((a, b) => b.l.on.localeCompare(a.l.on)).map(({s, l}) => ({text: s.name, f: {c: s.country}, cells: [storeCell(s.id), textCell(l.fee ? 'Commission on online orders' : l.what, l.ref), textCell(B.day(l.on)), numCell(B.money(l.fee ?? Math.abs(l.amount), s.country))]})),
       empty: {title: 'No commission yet', text: 'Commission on marketplace sales shows here.', lead: 'percent'}});
   } else if (tab === 'service') {
     const list = B.marketOrders().filter(o => o.service && !['cancelled', 'failed'].includes(o.status) && B.here(B.storeOf(o.store).country)).sort((a, b) => b.on.localeCompare(a.on));

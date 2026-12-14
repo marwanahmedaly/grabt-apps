@@ -26,8 +26,7 @@ mountShop({
       tab: null,
       back: {route: PROFILE, label: s.copy.shell.back},
       heading: c.addressesTitle,
-      main: `<p class="shop-intro">${esc(c.addressesText)}</p><div class="group-list">${cards}</div>` +
-        `<div class="shop-actions">${button({label: c.backToProfile, variant: 'primary', route: PROFILE})}</div>`,
+      main: `<p class="shop-intro">${esc(c.addressesText)}</p><div class="group-list">${cards}</div>`,
     };
   },
 });

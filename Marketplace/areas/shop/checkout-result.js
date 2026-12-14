@@ -2,7 +2,7 @@
 // for each store in the cart (once, kept for this tab) and offers the confirmation. Declined and failed place nothing, and the cart is kept, so
 // the customer can try another method or again. Hold expired places nothing either: the items are back on the shelf. The route decides which of
 // the five screens shows.
-import {mountShop} from '../../components/shop.js';
+import {mountShop, skeletonListHtml, splitActionsHtml} from '../../components/shop.js';
 import {valueOf as pointsValue} from '../../components/loyalty-data.js';
 import {button, esc} from '../../components/ui.js';
 import {fill} from '../../components/discount.js';
@@ -24,7 +24,7 @@ function resultParts(s, route, params, view, lines) {
   if (route === 's69.processing') {
     return {tab: null, back: null, heading: c.processingTitle, main:
       `<p class="shop-intro">${esc(c.processingText)}</p>` +
-      `<div class="shop-actions">${button({label: c.processingBusy, variant: 'primary', disabled: true, busy: true})}</div>`};
+      skeletonListHtml(1)};
   }
 
   if (route === 's69.success' || route === 's69.success-delivery') {
@@ -68,7 +68,7 @@ function resultParts(s, route, params, view, lines) {
         button({label: c.viewOrders, variant: 'secondary', route: ORDERS}) + button({label: c.backToDiscover, variant: 'secondary', route: DISCOVER})
       : button({label: c.viewOrders, variant: 'primary', route: ORDERS}) + button({label: c.backToDiscover, variant: 'secondary', route: DISCOVER});
     return {tab: null, back: null, heading: cash ? c.placedTitle : c.confirmTitle, main:
-      `<p class="shop-intro">${esc(text)}</p>` + body.html + `<div class="shop-actions">${next}</div>`};
+      `<p class="shop-intro">${esc(text)}</p>` + body.html + splitActionsHtml(next)};
   }
 
   // The hold ran out before the payment: the items are back on the shelf, and the cart is kept. The cart is where they are held again.

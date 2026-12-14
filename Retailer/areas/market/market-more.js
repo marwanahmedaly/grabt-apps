@@ -420,7 +420,7 @@ export function moneyTab(ctx, params, f) {
   const line = (name, value) => `<div><dt>${esc(name)}</dt><dd>${esc(value)}</dd></div>`;
   const body = `<aside class="entry-summary"><p class="entry-total"><strong>${esc(money(Math.abs(net)))}</strong><span>${open.length ? `Not settled yet · ${open.length} ${open.length === 1 ? 'day' : 'days'}` : 'Nothing is open'}</span></p><dl>` +
     line('Paid online, held by Grabt', money(t.sales - t.cash)) +
-    (t.fee || paidSince() ? line(`${K.commissionNow()}% commission on online orders (${money(open.filter(d => d.fee).reduce((n, d) => n + d.sales - d.delivery, 0))})`, `− ${money(t.fee)}`) : line('Commission', 'None during the trial')) +
+    (t.fee || paidSince() ? line(`Commission: ${K.commissionNow()}%, ${K.lowNow().rate}% under ${K.lowNow().under}% off (${money(open.filter(d => d.fee).reduce((n, d) => n + d.sales - d.delivery, 0))})`, `− ${money(t.fee)}`) : line('Commission', 'None during the trial')) +
     (t.refunds ? line('Refunds Grabt gave your shoppers', `− ${money(t.refunds)}`) : '') +
     (t.serviceBack ? line('Service fees you gave back on returns', money(t.serviceBack)) : '') +
     (settled ? line('Already paid to Grabt', money(settled)) : '') + line(who, money(Math.abs(net))) + '</dl></aside>';

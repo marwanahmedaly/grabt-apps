@@ -122,6 +122,7 @@ const SHOP_ICONS = {
   clock: 'M 10 3 A 7 7 0 1 0 10 17 A 7 7 0 1 0 10 3 Z M 10 6 L 10 10 L 13 12',
   // The store fact's clock: a larger face (radius 7.7), as the reference's 22 px clock inside its 30 px tint (11.5 s frame).
   clockFact: 'M 10 2.3 A 7.7 7.7 0 1 0 10 17.7 A 7.7 7.7 0 1 0 10 2.3 Z M 10 6 L 10 10 L 13 12',
+  star: 'M 10 2.5 L 12.3 7.2 L 17.5 8 L 13.7 11.6 L 14.6 16.8 L 10 14.4 L 5.4 16.8 L 6.3 11.6 L 2.5 8 L 7.7 7.2 Z',
   thumb: 'M 3 9 L 6 9 L 6 17 L 3 17 Z M 6 9 L 9 3 C 10.2 3 10.6 4.2 10.4 5.4 L 9.8 8 L 15 8 C 16 8 16.6 9 16.3 10 L 15 15.2 C 14.7 16.3 14 17 13 17 L 6 17',
   chevron: 'M 8 4 L 13 10 L 8 16',
   info: 'M 10 3 A 7 7 0 1 0 10 17 A 7 7 0 1 0 10 3 Z M 10 9 L 10 14 M 10 6 L 10 6.5',

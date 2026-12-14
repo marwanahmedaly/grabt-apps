@@ -140,8 +140,8 @@ const FORMS = {
   role: p => { const t = B.load().team.find(x => x.id === p.get('id')); return {need: 'team.manage', title: 'Change role', lead: t.name, back: {label: 'Team', route: 'b.team'}, main: 'Save changes', defaults: {role: t.role},
     cards: v => [['Role', B.ROLES[v.role].does, [pick('role', 'Role', Object.entries(B.ROLES).map(([k, r]) => [k, r.name]))]]], save: v => B.setMember(t.id, {role: v.role}), after: () => ({route: 'b.team', query: {}, say: 'Role changed.'})}; },
 
-  fees: p => settingsForm(p, 'fees', 'What Grabt charges', [number('commission', 'Commission on marketplace sales (%)'), number('serviceFee', 'Service fee to shoppers (%)'), number('officeShare', 'Share of each delivery from offices (%)'), number('vat', 'VAT (%)'), number('adPrice', 'Ad plan a month')]),
-  plans: p => { const c = B.COUNTRIES[p.get('id')] ? p.get('id') : 'SA'; return settingsForm(p, 'yearly', 'Yearly fee', [amount('yearly', 'Fee a year', c), number('trial', 'Free trial (days)'), number('grace', 'Days to pay after a failed payment')]); },
+  fees: p => settingsForm(p, 'fees', 'What Grabt charges', [number('commission', 'Commission on marketplace sales (%)'), number('lowRate', 'Lower commission for small discounts (%)'), number('lowUnder', 'Lower commission below this discount (%)'), number('serviceFee', 'Service fee to shoppers (%)'), number('officeShare', 'Share of each delivery from offices (%)'), number('vat', 'VAT (%)'), number('adPrice', 'Ad plan a month')]),
+  plans: p => { const c = B.COUNTRIES[p.get('id')] ? p.get('id') : 'SA'; return settingsForm(p, 'yearly', 'Yearly fee', [amount('yearly', 'Each branch or warehouse, a year', c), number('freeUsers', 'Users included in each'), amount('extraUser', 'Each extra user, a year', c), number('trial', 'Free trial (days)'), number('grace', 'Days to pay after a failed payment')]); },
   commission: p => { const s = store(p.get('id')); return {need: 'settings.edit', title: 'Set commission', lead: `${s.name} · now ${B.rateOf(s.id)}%`, back: toStore(s), main: 'Save changes', defaults: {rate: s.commission ? String(s.commission.rate) : ''},
     cards: () => [['Commission', `Leave it empty for the standard ${B.feeTerms().commission}%. It applies to new orders.`, [number('rate', 'Commission (%)', {optional: true})]], ['Reason', '', [reasonField()]]],
     save: v => B.setStoreCommission(s.id, v.rate || '', v.reason), after: () => ({route: 'b.store', query: {id: s.id}, say: 'Commission saved.'})}; },
@@ -172,7 +172,7 @@ function complaintForm(p, how, title, main, say) {
 
 const METHODS = {SA: ['Mada', 'Apple Pay', 'Card', 'Cash on pickup', 'Cash on delivery'], EG: ['Vodafone Cash', 'Card', 'Cash on pickup', 'Cash on delivery']};
 function settingsForm(p, part, title, fields, methods = false) {
-  const c = B.COUNTRIES[p.get('id')] ? p.get('id') : 'SA', t = B.feeTerms(), s = {...B.load().settings[c], commission: t.commission, serviceFee: t.serviceFee, officeShare: t.officeShare, yearly: t.yearly[c]};
+  const c = B.COUNTRIES[p.get('id')] ? p.get('id') : 'SA', t = B.feeTerms(), s = {...B.load().settings[c], commission: t.commission, serviceFee: t.serviceFee, officeShare: t.officeShare, lowRate: t.lowRate, lowUnder: t.lowUnder, yearly: t.yearly[c], extraUser: t.extraUser[c], freeUsers: t.freeUsers[c]};
   return {need: 'settings.edit', title: `Edit ${title.toLowerCase()}`, lead: B.COUNTRIES[c].name, back: {label: 'Settings', route: 'b.settings', query: {c}}, main: 'Save changes',
     defaults: Object.fromEntries([...fields.map(f => [f.k, String(s[f.k])]), ...(methods ? METHODS[c].map((m, i) => [`m${i}`, s.methods.includes(m) ? '1' : '0']) : [])]),
     cards: v => [...(fields.length ? [[title, 'A new value applies from today. Earlier days keep the old one.', fields]] : []), ...(methods ? [['Shoppers pay by', 'At least one.', METHODS[c].map((m, i) => ({k: `m${i}`, label: m, type: 'check'}))]] : [])],

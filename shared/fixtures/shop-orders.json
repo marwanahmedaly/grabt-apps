@@ -3,7 +3,7 @@
   "today": "18 Oct 2026",
   "orders": [
     {
-      "id": "EX-1001",
+      "id": "EX-1001", "before": true,
       "owner": "store",
       "code": "YOG-018",
       "qty": 2,
@@ -220,7 +220,7 @@
       "method": "card"
     },
     {
-      "id": "EX-1012",
+      "id": "EX-1012", "before": true,
       "owner": "store",
       "code": "YOG-018",
       "qty": 1,
@@ -232,7 +232,7 @@
       "method": "card"
     },
     {
-      "id": "EX-1013",
+      "id": "EX-1013", "before": true,
       "owner": "store",
       "code": "YOG-018",
       "qty": 3,

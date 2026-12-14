@@ -26,15 +26,12 @@ function signedInMain(s) {
     `<p class="identity-text">${esc(fill(c.signedIn, {name: s.account.customer.name}))}</p></div>` +
     // The account rows: each opens its own screen (the payment methods, the addresses and the groups no longer sit on the profile page).
     `<nav class="row-list" aria-label="${esc(c.title)}">` +
-    rowLinkHtml(c.groupsRow, MY_GROUPS, 'from=profile') + rowLinkHtml(c.addressesRow, ADDRESSES) + rowLinkHtml(c.paymentsRow, PAYMENTS) + `</nav>` +
+    rowLinkHtml(c.groupsRow, MY_GROUPS, 'from=profile') + rowLinkHtml(c.addressesRow, ADDRESSES) + rowLinkHtml(c.paymentsRow, PAYMENTS) + rowLinkHtml(c.settings, SETTINGS) + rowLinkHtml(c.help, HELP) + `</nav>` +
     `<section class="shop-section" aria-labelledby="fav-h"><h2 class="shop-h2" id="fav-h">${esc(c.favourites)}</h2>` +
     (favourites.length === 0
-      ? emptyBlock({title: c.favouritesEmpty, text: c.favouritesEmptyText})
+      ? emptyBlock({title: c.favouritesEmpty, text: c.favouritesEmptyText, action: `<div class="shop-actions">${button({label: c.discover, variant: 'primary', route: DISCOVER})}</div>`})
       : `<div class="product-list">${favourites.map(it => productCardHtml(s, it, 'profile')).join('')}</div>`) + `</section>` +
-    `<div class="shop-actions">${button({label: c.discover, variant: 'primary', route: DISCOVER})}` +
-    `${button({label: c.settings, variant: 'secondary', route: SETTINGS})}` +
-    `${button({label: c.help, variant: 'secondary', route: HELP})}` +
-    `${button({label: c.signOut, variant: 'secondary', route: PROFILE_GUEST})}</div>`;
+    `<div class="shop-actions is-quiet">${button({label: c.signOut, variant: 'secondary', route: PROFILE_GUEST})}</div>`;
 }
 
 function guestMain(s) {

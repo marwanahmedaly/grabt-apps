@@ -1,6 +1,7 @@
 // What the retailer does every day on the marketplace (owner, 26 Nov 2026): the orders queue by pickup window with a pickup-code hand-over, missed pickups and
 // substitutions; closing the branch's group; the marketplace money; what sold and what did not; suggested listings; and what needs attention now (shop and Inventory
 // disagreeing, late pickups, groups closing). Reads Sales, Inventory, Offers and the market store; writes only through their own functions.
+import {isLowDiscount} from './grabt-link.js';
 import {loadSales, saveSales, setPicked, handOver, cancelOrder, createOrder, orderOf, saleableUnits, openSessions, TODAY_ISO, dayIso, netOf, totalsOf, handoverLines, isMarketOrder, isDelivery, marketPayOf, deliveryFeeOf, handoverTotal, payOf, timeNow, deliveryLate, readyToGo, unassign} from './sales-data.js';
 import {outcomeOf} from './offers-outcomes.js';
 import * as O from './offers-data.js';
@@ -113,7 +114,7 @@ export function substituteLine(S, demo, Of, order, {from, to, reason}, by, T = T
   const qty = l.ordered - l.picked;
   order.lines = order.lines.filter(x => x !== l || l.picked > 0);
   if (l.picked > 0) { l.ordered = l.picked; l.reserved = l.picked; }
-  order.lines.push({product: to, name: sub.product, unit: l.unit, price: O.priceAt(sub.original, sub.rate), ordered: qty, reserved: Math.min(qty, saleableUnits(demo, to)), picked: 0});
+  order.lines.push({product: to, name: sub.product, unit: l.unit, price: O.priceAt(sub.original, sub.rate), was: sub.original, ordered: qty, reserved: Math.min(qty, saleableUnits(demo, to)), picked: 0});
   if (!readyToGo(order)) unassign(order, 'An item was replaced');
   order.mk = {...mkOf(order), subs: [...(mkOf(order).subs || []), {from: l.name, to: sub.product, reason: String(reason).trim(), by: by.name}]};
   saveSales(S);
@@ -158,8 +159,8 @@ export function closeRound(M, S, demo, Of, id, by, T = T0()) {
     const lines = [];
     for (const x of rows.flatMap(row => row.parts)) {
       const same = lines.find(l => l.product === x.product);
-      if (!same) lines.push({product: x.product, name: x.name, unit: x.unit, price: x.price, qty: x.qty});
-      else { same.price = Math.floor((same.price * same.qty + x.price * x.qty) / (same.qty + x.qty)); same.qty += x.qty; }
+      if (!same) lines.push({product: x.product, name: x.name, unit: x.unit, price: x.price, was: x.was, qty: x.qty});
+      else { same.price = Math.floor((same.price * same.qty + x.price * x.qty) / (same.qty + x.qty)); same.was = Math.floor((same.was * same.qty + x.was * x.qty) / (same.qty + x.qty)); same.qty += x.qty; }
     }
     const shopId = m.key === 'shop' ? `EX-${(M.seq.shopOrder = (M.seq.shopOrder || 2000) + 1)}` : '';
     const res = createOrder(S, demo, {walkin: shopId ? `Marketplace customer · ${shopId}` : `${m.name} · group ${r.id}`, channel: 'Online', pickup: dayIso(0), note: shopId ? `Marketplace order ${shopId}` : `Group ${r.id} · ${m.name}`, method: 'delivery', address: m.address, market: true, lines},
@@ -188,7 +189,7 @@ const saleOfOrder = (S, o) => (o.sale ? S.sales.find(x => x.id === o.sale) : nul
 export const orderValue = (S, o) => { const sale = saleOfOrder(S, o); return sale ? sale.total - (sale.service || 0) : totalsOf(handoverLines(o)).total + deliveryFeeOf(o); };
 // A day's money: sales include the delivery fees; Grabt's fee is on the goods only; cash is already in the register, so the bank pays the rest less the fee.
 const withMoney = (d, settled = 0) => {
-  const delivery = d.delivery || 0, cash = d.cash || 0, fee = feeOf(d.sales - delivery, d.date), bank = d.sales - cash - fee + settled;
+  const delivery = d.delivery || 0, cash = d.cash || 0, fee = feeOf(d.sales - delivery, d.date, d.low || 0), bank = d.sales - cash - fee + settled;
   const status = settled && !bank ? 'paid' : d.status !== 'expected' ? d.status : bank < 0 ? 'topay' : 'expected';
   return {...d, delivery, cash, fee, settled, status, net: d.sales - fee, bank, refunds: 0};
 };
@@ -201,6 +202,7 @@ export function daysOf(M, S) {
     const office = !!o.delivery?.byGrabt, fee = sale ? sale.fee || 0 : deliveryFeeOf(o);
     d.orders += 1; d.sales += orderValue(S, o) - (office ? fee : 0); d.delivery += office ? 0 : fee;
     d.cash += office ? (o.delivery.handover || {}).paid || 0 : sale ? sale.payments.filter(p => p.method === 'cash' || p.method === 'cod').reduce((n, p) => n + p.amount, 0) : 0;
+    d.low = (d.low || 0) + (sale ? sale.lines : handoverLines(o)).filter(l => isLowDiscount(l.was, l.price, o.handedOn)).reduce((n, l) => n + l.qty * l.price - (l.off || 0), 0);
     byDay.set(o.handedOn, d);
   }
   const rows = M.payouts.map(p => withMoney(p, M.settled?.[p.date]));

@@ -76,7 +76,7 @@
   ],
   "items": [
     {
-      "code": "YOG-018", "ratingExample": {"percent": 92, "count": 24},
+      "code": "YOG-018", "ratingExample": {"percent": 88, "count": 24, "dist": [16, 5, 1, 1, 1]},
       "category": "dairy",
       "picture": "yogurt.jpg",
       "pictureAlt": "Photo of a bowl of plain yogurt",
@@ -120,7 +120,7 @@
       "lowest30": 6
     },
     {
-      "code": "MLK-021",
+      "code": "MLK-021", "ratingExample": {"percent": 100, "count": 10},
       "category": "dairy",
       "branch": "OLY",
       "size": "1 L",
@@ -144,7 +144,7 @@
       "lowest30": 4
     },
     {
-      "code": "EGG-012",
+      "code": "EGG-012", "ratingExample": {"percent": 89, "count": 28},
       "category": "dairy",
       "branch": "OLY",
       "size": "Tray of 12",
@@ -164,7 +164,7 @@
       "lowest30": 12
     },
     {
-      "code": "APL-004",
+      "code": "APL-004", "ratingExample": {"percent": 92, "count": 50},
       "category": "fruit",
       "branch": "OLY",
       "size": "1 kg bag",
@@ -188,7 +188,7 @@
       "lowest30": 5
     },
     {
-      "code": "ORA-007",
+      "code": "ORA-007", "ratingExample": {"percent": 94, "count": 17},
       "category": "fruit",
       "branch": "OLY",
       "size": "1 kg bag",
@@ -208,7 +208,7 @@
       "lowest30": 4
     },
     {
-      "code": "LAB-005",
+      "code": "LAB-005", "ratingExample": {"percent": 96, "count": 50},
       "category": "dairy",
       "branch": "MLZ",
       "size": "400 g",
@@ -228,7 +228,7 @@
       "lowest30": 7
     },
     {
-      "code": "CHE-002",
+      "code": "CHE-002", "ratingExample": {"percent": 86, "count": 59},
       "category": "dairy",
       "branch": "MLZ",
       "size": "200 g",
@@ -252,7 +252,7 @@
       "lowest30": 9
     },
     {
-      "code": "GRA-011",
+      "code": "GRA-011", "ratingExample": {"percent": 98, "count": 50},
       "category": "fruit",
       "branch": "MLZ",
       "size": "500 g",
@@ -272,7 +272,7 @@
       "lowest30": 8
     },
     {
-      "code": "PAS-016",
+      "code": "PAS-016", "ratingExample": {"percent": 100, "count": 12},
       "category": "supermarket",
       "branch": "OLY",
       "size": "500 g",
@@ -292,7 +292,7 @@
       "lowest30": 7
     },
     {
-      "code": "CHO-013",
+      "code": "CHO-013", "ratingExample": {"percent": 94, "count": 49},
       "category": "sweets",
       "branch": "OLY",
       "size": "100 g",
@@ -308,7 +308,7 @@
       "lowest30": 9
     },
     {
-      "code": "BRD-006",
+      "code": "BRD-006", "ratingExample": {"percent": 91, "count": 53},
       "category": "bakery",
       "branch": "OLY",
       "size": "600 g",
@@ -328,7 +328,7 @@
       "lowest30": 5
     },
     {
-      "code": "ICE-003",
+      "code": "ICE-003", "ratingExample": {"percent": 92, "count": 40},
       "category": "icecream",
       "branch": "OLY",
       "size": "750 ml",
@@ -352,7 +352,7 @@
       "lowest30": 16
     },
     {
-      "code": "BAN-109",
+      "code": "BAN-109", "ratingExample": {"percent": 87, "count": 31},
       "category": "fruit",
       "picture": "bananas.jpg",
       "pictureAlt": "Photo of a bunch of bananas on display",
@@ -372,7 +372,7 @@
       "lowest30": 6
     },
     {
-      "code": "MLK-121",
+      "code": "MLK-121", "ratingExample": {"percent": 100, "count": 36},
       "category": "dairy",
       "branch": "RWD",
       "size": "1 L",
@@ -396,7 +396,7 @@
       "lowest30": 4
     },
     {
-      "code": "EGG-112",
+      "code": "EGG-112", "ratingExample": {"percent": 95, "count": 44},
       "category": "dairy",
       "branch": "RWD",
       "size": "Tray of 12",
@@ -416,7 +416,7 @@
       "lowest30": 12
     },
     {
-      "code": "APL-104",
+      "code": "APL-104", "ratingExample": {"percent": 95, "count": 37},
       "category": "fruit",
       "branch": "RWD",
       "size": "1 kg bag",
@@ -440,7 +440,7 @@
       "lowest30": 5
     },
     {
-      "code": "CRF-01",
+      "code": "CRF-01", "ratingExample": {"percent": 87, "count": 38},
       "category": "icecream",
       "branch": "CRF",
       "size": "500 g",
@@ -464,7 +464,7 @@
       "lowest30": null
     },
     {
-      "code": "CRF-02",
+      "code": "CRF-02", "ratingExample": {"percent": 100, "count": 11},
       "category": "icecream",
       "branch": "CRF",
       "size": "1 kg",
@@ -488,7 +488,7 @@
       "lowest30": null
     },
     {
-      "code": "CRF-03",
+      "code": "CRF-03", "ratingExample": {"percent": 100, "count": 14},
       "category": "icecream",
       "branch": "CRF",
       "size": "450 g",
@@ -512,7 +512,7 @@
       "lowest30": null
     },
     {
-      "code": "CRF-04",
+      "code": "CRF-04", "ratingExample": {"percent": 96, "count": 23},
       "category": "icecream",
       "branch": "CRF",
       "size": "450 g",
@@ -536,7 +536,7 @@
       "lowest30": null
     },
     {
-      "code": "CRF-05",
+      "code": "CRF-05", "ratingExample": {"percent": 96, "count": 27},
       "category": "icecream",
       "branch": "CRF",
       "size": "1 kg",
@@ -560,7 +560,7 @@
       "lowest30": null
     },
     {
-      "code": "ALC-01",
+      "code": "ALC-01", "ratingExample": {"percent": 97, "count": 58},
       "category": "icecream",
       "branch": "ALC",
       "size": "2 × 400 g",
@@ -584,7 +584,7 @@
       "lowest30": 16
     },
     {
-      "code": "ALC-02",
+      "code": "ALC-02", "ratingExample": {"percent": 96, "count": 46},
       "category": "icecream",
       "branch": "ALC",
       "size": "3 × 400 g",
@@ -608,7 +608,7 @@
       "lowest30": 24
     },
     {
-      "code": "ALC-03",
+      "code": "ALC-03", "ratingExample": {"percent": 100, "count": 26},
       "category": "icecream",
       "branch": "ALC",
       "size": "4 × 60 g",
@@ -633,7 +633,7 @@
       "lowest30": 12
     },
     {
-      "code": "ALC-04",
+      "code": "ALC-04", "ratingExample": {"percent": 93, "count": 58},
       "category": "icecream",
       "branch": "ALC",
       "size": "",
@@ -657,7 +657,7 @@
       "lowest30": 4.49
     },
     {
-      "code": "ALC-05",
+      "code": "ALC-05", "ratingExample": {"percent": 100, "count": 57},
       "category": "icecream",
       "branch": "ALC",
       "size": "465 g",
@@ -681,7 +681,7 @@
       "lowest30": 8.99
     },
     {
-      "code": "ALC-06",
+      "code": "ALC-06", "ratingExample": {"percent": 86, "count": 43},
       "category": "icecream",
       "branch": "ALC",
       "size": "465 g",
@@ -705,7 +705,7 @@
       "lowest30": 9.99
     },
     {
-      "code": "ALC-07",
+      "code": "ALC-07", "ratingExample": {"percent": 100, "count": 11},
       "category": "icecream",
       "branch": "ALC",
       "size": "465 g",
@@ -730,7 +730,7 @@
       "lowest30": 8.99
     },
     {
-      "code": "ALC-08",
+      "code": "ALC-08", "ratingExample": {"percent": 98, "count": 48},
       "category": "icecream",
       "branch": "ALC",
       "size": "465 g",
@@ -754,7 +754,7 @@
       "lowest30": 8.99
     },
     {
-      "code": "ALC-09",
+      "code": "ALC-09", "ratingExample": {"percent": 90, "count": 10},
       "category": "icecream",
       "branch": "ALC",
       "size": "427 g",
@@ -778,7 +778,7 @@
       "lowest30": 9.99
     },
     {
-      "code": "ALC-10",
+      "code": "ALC-10", "ratingExample": {"percent": 100, "count": 23},
       "category": "icecream",
       "branch": "ALC",
       "size": "100 g",
@@ -802,7 +802,7 @@
       "lowest30": 4.49
     },
     {
-      "code": "ALC-11",
+      "code": "ALC-11", "ratingExample": {"percent": 95, "count": 19},
       "category": "icecream",
       "branch": "ALC",
       "size": "100 g",
@@ -826,7 +826,7 @@
       "lowest30": 3.99
     },
     {
-      "code": "ALC-12",
+      "code": "ALC-12", "ratingExample": {"percent": 95, "count": 60},
       "category": "icecream",
       "branch": "ALC",
       "size": "100 g",
@@ -850,7 +850,7 @@
       "lowest30": 3.99
     },
     {
-      "code": "ALC-13",
+      "code": "ALC-13", "ratingExample": {"percent": 97, "count": 29},
       "category": "icecream",
       "branch": "ALC",
       "size": "100 g",
@@ -874,7 +874,7 @@
       "lowest30": 3.99
     },
     {
-      "code": "ALC-14",
+      "code": "ALC-14", "ratingExample": {"percent": 94, "count": 54},
       "category": "icecream",
       "branch": "ALC",
       "size": "440 g",
@@ -898,7 +898,7 @@
       "lowest30": 9.99
     },
     {
-      "code": "ALC-15",
+      "code": "ALC-15", "ratingExample": {"percent": 95, "count": 20},
       "category": "icecream",
       "branch": "ALC",
       "size": "",
@@ -922,7 +922,7 @@
       "lowest30": 6.99
     },
     {
-      "code": "ALC-16",
+      "code": "ALC-16", "ratingExample": {"percent": 98, "count": 59},
       "category": "icecream",
       "branch": "ALC",
       "size": "4 pack",
@@ -946,7 +946,7 @@
       "lowest30": 6.99
     },
     {
-      "code": "YOG-118",
+      "code": "YOG-118", "ratingExample": {"percent": 97, "count": 31},
       "category": "dairy",
       "picture": "yogurt.jpg",
       "pictureAlt": "Photo of a bowl of plain yogurt",
@@ -966,7 +966,7 @@
       ]
     },
     {
-      "code": "LAB-105",
+      "code": "LAB-105", "ratingExample": {"percent": 87, "count": 31},
       "category": "dairy",
       "picture": "labneh.jpg",
       "pictureAlt": "Photo of labneh with pita bread",
@@ -986,7 +986,7 @@
       ]
     },
     {
-      "code": "GRA-111",
+      "code": "GRA-111", "ratingExample": {"percent": 100, "count": 19},
       "category": "fruit",
       "picture": "grapes.jpg",
       "pictureAlt": "Photo of a bunch of grapes on the vine",
@@ -1006,7 +1006,7 @@
       ]
     },
     {
-      "code": "CHE-102",
+      "code": "CHE-102", "ratingExample": {"percent": 100, "count": 53},
       "category": "dairy",
       "picture": "cheese.jpg",
       "pictureAlt": "Photo of a block of cheese on a wooden board",
@@ -1030,7 +1030,7 @@
       ]
     },
     {
-      "code": "PAS-116",
+      "code": "PAS-116", "ratingExample": {"percent": 89, "count": 55},
       "category": "supermarket",
       "picture": "pasta.jpg",
       "pictureAlt": "Photo of spaghetti being cooked in a pot",
@@ -1050,7 +1050,7 @@
       ]
     },
     {
-      "code": "ORA-107",
+      "code": "ORA-107", "ratingExample": {"percent": 94, "count": 16},
       "category": "fruit",
       "picture": "oranges.jpg",
       "pictureAlt": "Photo of oranges",
@@ -1070,7 +1070,7 @@
       ]
     },
     {
-      "code": "HLT-031",
+      "code": "HLT-031", "ratingExample": {"percent": 90, "count": 21},
       "category": "health",
       "picture": "vitamin-c.jpg",
       "pictureAlt": "Photo of medicine tablets and packs",
@@ -1263,7 +1263,7 @@
   },
   "branches": [
     {
-      "code": "OLY",
+      "code": "OLY", "ratingExample": {"percent": 93, "count": 43},
       "name": "Al Olaya branch",
       "address": "Olaya Street, Al Olaya district",
       "lat": 24.6955,
@@ -1281,7 +1281,7 @@
       "pickupMinutes": "5–15 min"
     },
     {
-      "code": "MLZ",
+      "code": "MLZ", "ratingExample": {"percent": 88, "count": 40},
       "name": "Malaz branch",
       "address": "Calle Malaz, 14",
       "lat": 24.691,
@@ -1300,7 +1300,7 @@
       "pickupMinutes": "5–15 min"
     },
     {
-      "code": "RWD",
+      "code": "RWD", "ratingExample": {"percent": 91, "count": 53},
       "name": "Rawdah branch",
       "address": "Calle Rawdah, 7",
       "lat": 24.6694,
@@ -1346,7 +1346,7 @@
       "pickupMinutes": "5–15 min"
     },
     {
-      "code": "ALC",
+      "code": "ALC", "ratingExample": {"percent": 91, "count": 55},
       "name": "Alcampo",
       "address": "Calle Norte, 2",
       "lat": 24.7,

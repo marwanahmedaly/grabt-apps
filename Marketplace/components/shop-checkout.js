@@ -83,7 +83,10 @@ export function totalsFactsHtml(copy, t) {
 
 // The collection time of each line as facts: the item's name and its window (or the delivery time).
 export function pickupFactsHtml(s, rows, mode = s.mode) {
-  return `<dl class="shop-facts">` + rows.map(r => fact(r.item.product, slotTextOf(s, r.item, mode))).join('') + `</dl>`;
+  const slots = [...new Set(rows.map(r => slotTextOf(s, r.item, mode)))];
+  const facts = slots.length === 1 ? fact(mode === 'delivery' ? s.copy.checkout.timeLabel : s.copy.checkout.windowLabel, slots[0])
+    : rows.map(r => fact(r.item.product, slotTextOf(s, r.item, mode))).join('');
+  return `<dl class="shop-facts">${facts}</dl>`;
 }
 
 // The address the order goes to: the address parameter (an empty one is kept, so the screen can ask for it), else the state's address,

@@ -47,12 +47,16 @@
 .device.is-photo .shop-top :is(a,button,summary),.device.is-hero .shop-top :is(a,button,summary){pointer-events:auto}
 /* The header's round buttons: the reference's 34 px grey circle (the ::before) inside the 48 px button, which keeps the 48 px tap area and the 16 px side
    padding. The icon sits above the circle. The cart button keeps its own (wider) shape. */
-.shop-top .icon-btn:not(.cart-btn){background:transparent}
+.shop-top .icon-btn{background:transparent}
 /* The store's first step (the grey band with the chevron only, 10.0 to 10.45 s on the video): the back control has no circle yet. */
-.device:has(.skeleton-photo.is-light) .shop-top .icon-btn:not(.cart-btn)::before{background:transparent}
-.shop-top .icon-btn:not(.cart-btn)::before{content:"";position:absolute;left:50%;top:50%;width:var(--size-34);height:var(--size-34);transform:translate(-50%,-50%);border-radius:50%;background:var(--surface-subtle)}
-.shop-top .icon-btn:not(.cart-btn) .icon{position:relative}
-.device.is-photo .shop-top .icon-btn:not(.cart-btn)::before{background:var(--color-heroButton)}
+.device:has(.skeleton-photo.is-light) .shop-top .icon-btn::before{background:transparent}
+.shop-top .icon-btn::before{content:"";position:absolute;left:50%;top:50%;width:var(--control-40);height:var(--control-40);transform:translate(-50%,-50%);border-radius:50%;background:var(--surface-subtle)}
+.shop-top .icon-btn .icon{position:relative}
+.device .cart-btn .cart-count{position:absolute;top:0;right:0}
+.device .cart-btn{position:relative}
+.device .cart-count{border-radius:var(--radius-24)}
+.home-hub .cart-count{background:var(--surface-default);color:var(--action-primary)}
+.device.is-photo .shop-top .icon-btn::before{background:var(--color-heroButton)}
 /* The titled top row (list screens, 15 Nov 2026): the title on the left, the notifications and cart buttons on the right, in one row. The row is as tall
    as its 48 px buttons. The title's box is the row's height with the space above and below its 30 px line centred, so its text sits 24 px above the
    content: the row's bottom padding is 24 px less the centring space (both from tokens). The bell matches the cart's grey circle. */
@@ -61,17 +65,15 @@
 /* The body starts at the row's padding (above), not at the body's own top padding: the title is no longer in the body. */
 .shop-top.is-titled+.shop-main{padding-top:0}
 .shop-top.is-titled .top-heading{flex:1;min-width:0;padding-block:calc((var(--control-48) - var(--type-shop-title-lh)) / 2);overflow-wrap:anywhere}
-.shop-top .icon-btn.bell-btn{background:var(--surface-subtle)}
-.shop-top .icon-btn.bell-btn::before{display:none}
 
-.shop-main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:var(--space-8) var(--space-16) var(--space-24);display:flex;flex-direction:column;gap:var(--space-24)}
+.shop-main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:var(--space-8) var(--space-16) var(--space-24);display:flex;flex-direction:column;gap:var(--space-32)}
 /* A child of the scrolling screen keeps its own height (a picture with overflow hidden would otherwise shrink to nothing). */
 .shop-main>*{flex-shrink:0}
 .shop-main.is-bleed{padding:0 0 var(--space-24)}
-.shop-body{display:flex;flex-direction:column;gap:var(--space-24);padding:0 var(--space-16)}
+.shop-body{display:flex;flex-direction:column;gap:var(--space-32);padding:0 var(--space-16)}
 
 /* The headings and the search row start 13 px in, as the reference's (the page gutter is 16 px less the 3 px of --size-3). */
-.shop-title{margin:0 calc(var(--size-3) * -1);font-family:var(--type-shop-title-family);font-size:var(--type-shop-title-size);line-height:var(--type-shop-title-lh);font-weight:var(--type-shop-title-weight)}
+.shop-title{margin:0;font-family:var(--type-shop-title-family);font-size:var(--type-shop-title-size);line-height:var(--type-shop-title-lh);font-weight:var(--type-shop-title-weight)}
 /* The list page title (a variant of .shop-title, as the reference's Groceries title). */
 .shop-title.is-list{font-size:var(--type-shop-list-title-size);line-height:var(--type-shop-list-title-lh);font-weight:var(--type-shop-list-title-weight);letter-spacing:var(--type-shop-list-title-tracking)}
 .shop-h2{margin:0;font-family:var(--type-shop-h2-family);font-size:var(--type-shop-h2-size);line-height:var(--type-shop-h2-lh);font-weight:var(--type-shop-h2-weight);letter-spacing:var(--type-shop-h2-tracking)}
@@ -81,7 +83,7 @@
 /* The Groceries brand heading's spacing, as the reference's (a variant of .shop-h2). */
 .shop-h2.is-spaced{letter-spacing:var(--type-shop-h2-spaced-tracking)}
 .shop-intro{margin:0;color:var(--text-secondary);font-family:var(--type-shop-body-family);font-size:var(--type-shop-body-size);line-height:var(--type-shop-body-lh)}
-.shop-section{display:flex;flex-direction:column;gap:var(--space-24)}
+.shop-section{display:flex;flex-direction:column;gap:var(--space-12)}
 .shop-section>.shop-h2,.shop-section>.section-title,.shop-section>.section-head{margin-inline:calc(var(--size-3) * -1)}
 .rate-block{display:flex;flex-direction:column;gap:var(--space-16)}
 .section-title{display:flex;flex-direction:column;gap:var(--space-4)}
@@ -103,6 +105,7 @@
 .shop-chip::before,.shop-controls .dd-trigger::before{content:"";position:absolute;left:0;right:0;top:calc((var(--control-28) - var(--control-48)) / 2);bottom:calc((var(--control-28) - var(--control-48)) / 2)}
 .address-trigger::before{content:"";position:absolute;left:0;right:0;top:calc((var(--control-32) - var(--control-48)) / 2);bottom:calc((var(--control-32) - var(--control-48)) / 2)}
 .shop-chip.is-on{background:var(--color-orange);border-color:var(--color-orange);color:var(--text-primary)}
+.offers-filters .shop-chip.is-on{background:var(--text-primary);border-color:var(--text-primary);color:var(--surface-default)}
 /* The Pickup chip, on, is yellow (the reference's, measured at 21.0 s: (254, 186, 67) on the chip). */
 .shop-chip.is-pickup.is-on{background:var(--color-yellow);border-color:var(--color-yellow)}
 
@@ -139,7 +142,7 @@
 .logo-tile.is-large{left:var(--space-16);bottom:calc(var(--size-80) / -2);width:var(--size-80);height:var(--size-80)}
 .logo-tile.is-large .shop-art{width:var(--control-48);height:var(--control-48)}
 /* A retailer logo (a PNG from the reference) fills a rounded square, as the reference's logo tiles do. */
-.logo-tile.is-brand{width:var(--size-56);height:var(--size-56);border:0;border-radius:var(--radius-12);overflow:hidden;background:var(--surface-default)}
+.logo-tile.is-brand{width:var(--size-56);height:var(--size-56);border:0;border-radius:var(--radius-16);overflow:hidden;background:var(--surface-default)}
 .logo-tile.is-brand.is-large{width:var(--size-80);height:var(--size-80)}
 .sponsored-tag.is-plain{border:0;padding:0;color:var(--text-secondary)}
 .sponsored-tag{display:inline-flex;align-self:flex-start;padding:var(--space-4) var(--space-8);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-4);color:var(--text-secondary);font-family:var(--type-shop-tag-family);font-size:var(--type-shop-badge-size);line-height:var(--type-shop-badge-lh);font-weight:var(--weight-label)}
@@ -148,12 +151,12 @@
 .value-block{display:flex;flex-direction:column;gap:var(--space-16)}
 .search-pill.is-link{color:var(--text-secondary);text-decoration:none}
 .search-hint{flex:1 1 auto;min-width:0}
-.search-clear{flex:none;margin-block:calc((var(--control-40) - var(--control-48)) / 2)}
+.search-clear{flex:none}
 .group-progress+.progress-marks{position:relative;height:var(--space-24);margin:0;padding:0;list-style:none}
 .progress-mark{position:absolute;top:0;transform:translateX(-50%);color:var(--text-secondary);font-size:var(--type-shop-meta-size);line-height:var(--type-shop-meta-lh)}
 .progress-mark.is-reached{color:var(--text-primary);font-weight:var(--weight-title)}
 .progress-mark:last-child{transform:translateX(-100%)}
-.group-teaser{display:flex;flex-direction:column;align-items:stretch;gap:var(--space-16);padding:var(--space-24);background:var(--color-orangeSoft);border-radius:var(--radius-16)}
+.group-teaser{display:flex;flex-direction:column;align-items:stretch;gap:var(--space-16);padding:var(--space-16);background:var(--color-orangeSoft);border-radius:var(--radius-16)}
 .group-teaser-text{display:flex;flex-direction:column;gap:var(--space-4);min-width:0}
 .group-teaser-text .product-meta{margin:0}
 .group-teaser .btn{width:100%}
@@ -164,16 +167,15 @@
 .switch-row[aria-checked="true"] .switch-track{background:var(--text-action)}
 .switch-row[aria-checked="true"] .switch-thumb{left:calc(100% - var(--space-24) - var(--size-2))}
 .faq-item{background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16)}
-.faq-item+.faq-item{margin-top:var(--space-16)}
-.faq-item summary{display:flex;align-items:center;justify-content:space-between;gap:var(--space-16);padding:var(--space-24);cursor:pointer;list-style:none;font-weight:var(--weight-label)}
+.faq-item summary{display:flex;align-items:center;justify-content:space-between;gap:var(--space-16);padding:var(--space-16);cursor:pointer;list-style:none;font-weight:var(--weight-label)}
 .faq-item summary::-webkit-details-marker{display:none}
 .faq-item[open] summary{padding-bottom:var(--space-8)}
-.faq-item p{margin:0;padding:0 var(--space-24) var(--space-24)}
+.faq-item p{margin:0;padding:0 var(--space-16) var(--space-16)}
 .skeleton-list{display:flex;flex-direction:column;gap:var(--space-16)}
-.skeleton-item{display:flex;flex-direction:column;gap:var(--space-8);padding:var(--space-24);background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16)}
-.skeleton.is-chip{width:30%;height:var(--space-24);border-radius:var(--radius-8)}
-.skeleton.is-title{width:55%;height:var(--space-16)}
-.skeleton.is-meta{width:40%}
+.skeleton-item{display:flex;flex-direction:column;gap:var(--space-8);padding:var(--space-16);background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16)}
+.skeleton.is-chip{width:30%;height:var(--space-24);border-radius:var(--radius-24)}
+.skeleton.is-title{width:55%;height:var(--space-16);border-radius:var(--radius-4)}
+.skeleton.is-meta{width:40%;border-radius:var(--radius-4)}
 .card-walk-text{display:flex;flex-direction:column;min-width:0}
 .card-expiry{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-4) var(--space-8)}
 .product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-16)}
@@ -202,15 +204,14 @@
 .search-row .btn{width:auto}
 /* The chip row (Filter, Pickup, Sort by) scrolls sideways when it is wider than the screen. */
 .shop-controls{display:flex;gap:calc(var(--space-8) + var(--size-3));align-items:center;overflow-x:auto;padding-bottom:0;scrollbar-width:none}
-.shop-panel{display:flex;flex-direction:column;gap:var(--space-16);padding:var(--space-24);background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16)}
+.shop-panel{display:flex;flex-direction:column;gap:var(--space-16);padding:var(--space-16);background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16)}
 .shop-actions{display:flex;flex-direction:column;gap:var(--space-8)}
 /* Buttons and fields: 48 px high, pill-shaped (radius 24), one line. */
 .shop-page .btn{height:var(--control-48);min-width:0;width:100%;border-radius:var(--radius-24);font-weight:var(--weight-label)}
 .shop-page .input,.shop-page .dd-trigger{height:var(--control-48)}
 .shop-page .dd-list [role="option"]{min-height:var(--control-48);display:flex;align-items:center}
 
-.method-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--space-24)}
-.method-item{display:flex;align-items:center;justify-content:space-between;gap:var(--space-8);padding:var(--space-24);background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16)}
+.method-item{display:flex;align-items:center;justify-content:space-between;gap:var(--space-8);padding:var(--space-16);background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16)}
 .method-label{margin:0;font-weight:var(--weight-label)}
 .method-detail{margin:0;color:var(--text-secondary);font-family:var(--type-shop-meta-family);font-size:var(--type-shop-meta-size);line-height:var(--type-shop-meta-lh)}
 .identity{display:flex;align-items:center;gap:var(--space-16)}
@@ -237,9 +238,9 @@
 
 /* Top bar: the spacer keeps the cart on the right when there is no back button. */
 .top-spacer{flex:1}
-/* The cart is round while it is empty and a pill when it shows a count (the count stays inside the button). */
-.cart-btn{width:auto;min-width:var(--control-48);gap:var(--space-4);border-radius:var(--radius-24)}
-.cart-count{display:inline-flex;align-items:center;justify-content:center;min-width:var(--space-20);height:var(--space-20);padding:0 var(--space-4);border-radius:var(--radius-8);background:var(--action-primary);color:var(--text-primary);font-family:var(--type-shop-tag-family);font-size:var(--type-shop-badge-size);line-height:var(--type-shop-badge-lh);font-weight:var(--weight-title)}
+/* The cart is round like the other top buttons; its count sits on the corner. */
+.cart-btn{gap:var(--space-4)}
+.cart-count{display:inline-flex;align-items:center;justify-content:center;min-width:var(--space-20);height:var(--space-20);padding:0 var(--space-4);border-radius:var(--radius-4);background:var(--action-primary);color:var(--text-primary);font-family:var(--type-shop-tag-family);font-size:var(--type-shop-badge-size);line-height:var(--type-shop-badge-lh);font-weight:var(--weight-title)}
 
 /* Toast: inside the phone frame, above the tab bar. */
 .shop-toast{position:absolute;left:var(--space-16);right:var(--space-16);bottom:calc(var(--control-48) + var(--space-32));display:flex;align-items:center;gap:var(--space-8);margin:0;padding:var(--space-12) var(--space-16);background:var(--color-ink);color:var(--color-white);border-radius:var(--radius-16);font-family:var(--type-shop-label-family);font-size:var(--type-shop-label-size);line-height:var(--type-shop-label-lh);font-weight:var(--weight-label);z-index:30}
@@ -286,7 +287,7 @@
 @keyframes store-photo-in{from{opacity:0}to{opacity:1}}
 .item-body.is-empty{flex:1;margin-top:calc(var(--radius-24) * -2);border-radius:50% 50% 0 0 / var(--size-6) var(--size-6) 0 0}
 /* The content under the picture is a white curve that overlaps the picture's bottom edge. Its first row starts below the category tile. */
-.item-body{position:relative;display:flex;flex-direction:column;gap:var(--space-24);margin-top:calc(var(--radius-24) * -1);padding-top:calc(var(--size-80) + var(--space-8));background:var(--surface-shop-sheet);border-radius:var(--radius-24) var(--radius-24) 0 0}
+.item-body{position:relative;display:flex;flex-direction:column;gap:var(--space-32);margin-top:calc(var(--radius-24) * -1);padding-top:calc(var(--size-80) + var(--space-8));background:var(--surface-shop-sheet);border-radius:var(--radius-24) var(--radius-24) 0 0}
 .device.is-photo .item-body>*:not(.item-tabs):not(.footer-link.is-fees):not(.buy-foot){margin-inline:var(--space-16)}
 .shop-stock{display:flex;flex-direction:column;gap:var(--space-4);font-weight:var(--weight-label)}
 .shop-stock p{margin:0}
@@ -306,7 +307,8 @@
 .info-value{margin:0;font-family:var(--type-shop-price-family);font-size:var(--type-shop-price-size);line-height:var(--type-shop-price-lh);font-weight:var(--type-shop-price-weight)}
 /* The store's facts: four icons across, each with its value under it (the reference's row). */
 .info-row.is-icons{--facts:4;--fact-pitch:var(--size-96);display:grid;grid-template-columns:repeat(var(--facts),var(--fact-pitch));justify-content:center;gap:0;margin:0 calc(var(--space-16) * -1);padding:var(--space-16) 0}
-.info-row.is-icons.is-three{--facts:3;--fact-pitch:var(--size-128)}
+.info-row.is-icons.is-one{--facts:1;--fact-pitch:var(--size-128)}
+.info-row.is-icons.is-two{--facts:2;--fact-pitch:var(--size-128)}
 .info-row.is-icons .info-cell{align-items:center;text-align:center;gap:var(--space-4);min-width:0}
 .info-row.is-icons .icon{width:var(--size-icon);height:var(--size-icon);color:var(--text-primary)}
 .info-row.is-icons .info-value{font-family:var(--type-shop-label-family);font-size:var(--type-shop-fact-size);line-height:var(--type-shop-fact-lh);font-weight:var(--type-shop-fact-weight)}
@@ -321,15 +323,15 @@
 /* The cart's lines: one card under another, full width (the shop's product grid is two columns, which wrapped the names and the meta on a phone). */
 .cart-lines{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-16)}
 /* The cart by store: one group per store, 24 px apart; each group's head, mode choice, fee, lines and subtotal 16 px apart. */
-.cart-groups{display:flex;flex-direction:column;gap:var(--space-24)}
-.cart-group{display:flex;flex-direction:column;gap:var(--space-16);padding:var(--space-24);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16)}
+.cart-groups{display:flex;flex-direction:column;gap:var(--space-12)}
+.cart-group{display:flex;flex-direction:column;gap:var(--space-16);padding:var(--space-16);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16)}
 .cart-group-head{display:flex;flex-direction:column;gap:var(--space-4)}
-.cart-line{display:flex;flex-direction:column;gap:var(--space-16);padding:var(--space-24);background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16)}
+.cart-line{display:flex;flex-direction:column;gap:var(--space-16);padding:var(--space-16);background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16)}
 .cart-line-head{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--space-8)}
 /* In the two-column product list a card is narrow: when the one-line price does not fit beside the name, it drops under the name. */
 .product-list .cart-line-head{flex-wrap:wrap}
 .cart-line-head.has-thumb{justify-content:flex-start;gap:var(--space-16)}
-.cart-thumb{display:block;flex:none;width:var(--size-56);height:var(--size-56);overflow:hidden;border-radius:var(--radius-8);background:var(--surface-subtle)}
+.cart-thumb{display:block;flex:none;width:var(--size-56);height:var(--size-56);overflow:hidden;border-radius:var(--radius-4);background:var(--surface-subtle)}
 .cart-thumb .cart-photo{display:block;width:100%;height:100%;object-fit:cover}
 .cart-thumb .basket-collage{height:100%;gap:var(--size-2);border-radius:0}
 .cart-line-main{display:flex;flex-direction:column;gap:var(--space-4);flex:1 1 auto;min-width:0}
@@ -338,19 +340,20 @@
 .cart-line-foot .stepper{flex:0 1 var(--size-160);min-width:0}
 .cart-line-foot .btn{flex:none}
 .cart-line .field-help{margin:0}
-.shop-facts{display:flex;flex-direction:column;gap:var(--space-8);margin:0}
+.shop-facts{display:flex;flex-direction:column;gap:var(--space-8);margin:0;padding:var(--space-16);background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16)}
+.cart-group .shop-facts,.shop-panel .shop-facts,.summary-card .shop-facts,.offer-card .shop-facts,.group-card .shop-facts{padding:0;background:transparent;border:0;border-radius:0}
 .shop-facts .fact{display:flex;justify-content:space-between;gap:var(--space-8)}
 .shop-page .fact dt{margin:0;color:var(--text-secondary);font-family:var(--type-shop-body-family);font-size:var(--type-shop-body-size);line-height:var(--type-shop-body-lh)}
 .shop-page .fact dd{margin:0;font-weight:var(--weight-label)}
 
 /* A plain note on a screen (the add-card screen): cream surface, ink text, no status colour. */
-.shop-notice{display:flex;flex-direction:column;gap:var(--space-8);padding:var(--space-24);background:var(--surface-subtle);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16)}
+.shop-notice{display:flex;flex-direction:column;gap:var(--space-8);padding:var(--space-16);background:var(--surface-subtle);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16)}
 .shop-notice-title{margin:0;font-weight:var(--weight-label)}
 .shop-notice-text{margin:0;color:var(--text-secondary)}
 
 /* Checkout: payment method options (radio cards), with the check mark on the chosen one. */
-.method-options{display:flex;flex-direction:column;gap:var(--space-24)}
-.method-option{display:flex;align-items:center;justify-content:space-between;gap:var(--space-8);min-height:var(--control-48);padding:var(--space-24);background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16);cursor:pointer}
+.method-options{display:flex;flex-direction:column;gap:var(--space-12)}
+.method-option{display:flex;align-items:center;justify-content:space-between;gap:var(--space-8);min-height:var(--control-48);padding:var(--space-16);background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16);cursor:pointer}
 .method-option.is-selected{border-color:var(--action-primary);border-width:var(--stroke-width)}
 .method-text{display:flex;flex-direction:column;gap:var(--space-4);min-width:0}
 .method-text .method-label,.method-text .method-detail{margin:0}
@@ -362,7 +365,6 @@
 .shop-page .footer-primary .field-help{margin:var(--space-8) 0 0;color:var(--text-secondary);font-family:var(--type-shop-meta-family);font-size:var(--type-shop-meta-size);line-height:var(--type-shop-meta-lh)}
 
 /* Group buying (flow 71): the price steps as cards (the chip beside the step), the group's progress bar and its status. */
-.group-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--space-8)}
 .group-step{display:flex;align-items:center;justify-content:space-between;gap:var(--space-8);padding:var(--space-12) var(--space-16);background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16)}
 .group-step-text{display:flex;flex-direction:column;gap:var(--space-4);min-width:0}
 .group-step-label{margin:0;font-weight:var(--weight-label)}
@@ -375,15 +377,15 @@
 /* Orders and support (flows 72 to 77): the order card and its status row, the status timeline (a mark, the words, done or to do), the
    note cards (notifications, questions and answers), the report's text area, and the helper text of a check row. */
 .shop-page .check-text .field-help{display:block;margin-top:var(--space-4);color:var(--text-secondary);font-family:var(--type-shop-meta-family);font-size:var(--type-shop-meta-size);line-height:var(--type-shop-meta-lh)}
-.order-list{display:flex;flex-direction:column;gap:var(--space-24)}
-.order-card{display:flex;flex-direction:column;gap:var(--space-16);padding:var(--space-24);background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16);color:var(--text-primary);text-decoration:none}
+.order-list{display:flex;flex-direction:column;gap:var(--space-12)}
+.order-card{display:flex;flex-direction:column;gap:var(--space-16);padding:var(--space-16);background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16);color:var(--text-primary);text-decoration:none}
 .order-main{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-8);min-width:0}
 .order-name{display:flex;flex-direction:column;gap:var(--space-4);min-width:0}
 .order-card .product-meta{margin:0}
 .order-card.has-thumb{flex-direction:row;align-items:flex-start;gap:var(--space-16)}
 .order-body{display:flex;flex-direction:column;gap:var(--space-8);min-width:0;flex:1 1 auto}
 .order-code{margin:0;font-family:var(--type-shop-name-family);font-size:var(--type-shop-name-size);line-height:var(--type-shop-name-lh);font-weight:var(--weight-title)}
-.pickup-card{display:flex;flex-direction:column;gap:var(--space-4);padding:var(--space-24);background:var(--color-orangeSoft);border-radius:var(--radius-16)}
+.pickup-card{display:flex;flex-direction:column;gap:var(--space-4);padding:var(--space-16);background:var(--color-orangeSoft);border-radius:var(--radius-16)}
 .pickup-card .product-meta{margin:0}
 .pickup-card-code{margin:0;color:var(--color-orangeInk);font-family:var(--type-shop-h2-family);font-size:var(--size-40);line-height:var(--size-40);font-weight:var(--weight-heading);letter-spacing:var(--size-2)}
 .order-chip-row{display:flex}
@@ -395,8 +397,7 @@
 .timeline-text{display:flex;flex-direction:column;gap:var(--space-4);min-width:0}
 .timeline-label{margin:0;font-weight:var(--weight-label)}
 .timeline-text .product-meta{margin:0}
-.note-card{position:relative;display:flex;flex-direction:column;gap:var(--space-4);padding:var(--space-24);color:inherit;text-decoration:none;background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16)}
-.note-list{display:flex;flex-direction:column;gap:var(--space-16)}
+.note-card{position:relative;display:flex;flex-direction:column;gap:var(--space-4);padding:var(--space-16);color:inherit;text-decoration:none;background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16)}
 .note-card.is-unread{padding-left:var(--space-32)}
 .note-card.is-unread .note-title{font-weight:var(--weight-title)}
 .note-dot{position:absolute;top:calc(var(--space-24) + var(--size-3));left:var(--space-12);width:var(--size-7);height:var(--size-7);border-radius:50%;background:var(--color-shopDot)}
@@ -407,7 +408,8 @@
 .shop-page textarea.input{height:auto;min-height:var(--size-160);padding:var(--space-12) var(--space-16);font:inherit;resize:vertical}
 
 /* Home (flow 65): the hero is a solid orange band (the brand's orange), with the branch pill on it and the five services as tiles in one row (hubHtml's fit). No pattern and no wave. */
-.home-hub{display:flex;flex-direction:column;align-items:center;gap:var(--space-24);padding:0 var(--space-16) var(--space-24);background:var(--color-orange);color:var(--text-primary)}
+.home-hub{display:flex;flex-direction:column;align-items:center;gap:var(--space-16);padding:0 var(--space-16) var(--space-16);background:var(--color-orange);color:var(--text-primary)}
+.home-hub>.search-pill{align-self:stretch;background:var(--surface-default)}
 .hub-address{align-self:center;padding-top:var(--space-4)}
 /* On the orange band the pill is white at about 40% (the hero's pill fill). */
 .hub-address .address-trigger{background:var(--surface-hero-pill)}
@@ -437,7 +439,7 @@
 /* The category label in a white pill, as the reference's labels are, on the colour hero. */
 
 /* The offer: the largest approved saving (from the data), with the hero picture. */
-.offer-card{display:flex;align-items:center;gap:var(--space-16);padding:var(--space-24);background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16)}
+.offer-card{display:flex;align-items:center;gap:var(--space-16);padding:var(--space-16);background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16)}
 .offer-text{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-8);flex:1;min-width:0}
 .offer-art{display:block;flex:none;width:var(--size-120);height:var(--size-120);overflow:hidden;border-radius:var(--radius-16)}
 .offer-text .shop-h2{text-wrap:balance}
@@ -445,7 +447,9 @@
 .dot{display:inline-flex;align-items:center;justify-content:center;width:var(--control-48);height:var(--control-48);padding:0 var(--space-16);background:transparent;border:0;cursor:pointer}
 .dot-mark{display:block;width:var(--space-8);height:var(--space-8);border-radius:50%;background:var(--border-default)}
 .dot[aria-current="true"] .dot-mark{background:var(--text-primary)}
-.section-head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-8)}
+.section-head{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:var(--space-8)}
+.section-head>.section-title{flex:1 1 auto;min-width:0}
+.section-head>.round-arrow{flex:none}
 
 /* Round thumbnails of the items: a grid, so the row fits the screen (no sideways scroll). */
 .round-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--size-120),1fr));gap:var(--space-16);justify-items:center}
@@ -457,7 +461,11 @@
 
 /* Horizontal tiles (available to pick up, the reference's top-brand cards): a picture, the name and the price. They scroll sideways;
    each tile keeps its width and snaps to the start. */
-.tile-row{display:flex;gap:var(--space-16);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:var(--space-4)}
+.tile-row{display:flex;gap:var(--space-16);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:var(--space-4)}
+.tile-row::-webkit-scrollbar{display:none}
+.pick-photo .basket-collage{height:100%;gap:var(--size-2);border-radius:0}
+.pick-photo .basket-collage .photo-tag{left:auto;right:var(--space-8)}
+.pick-photo .basket-collage .logo-tile{left:var(--space-8);right:auto}
 .pick-tile{display:flex;flex:0 0 var(--size-160);flex-direction:column;gap:var(--space-8);min-width:0;color:var(--text-primary);text-decoration:none;scroll-snap-align:start}
 .pick-photo{position:relative;display:block;height:var(--size-120);border-radius:var(--radius-16);overflow:hidden;background:var(--surface-subtle)}
 .pick-photo .shop-art{display:block;width:100%;height:100%}
@@ -469,8 +477,8 @@
 .pick-price s{color:var(--text-secondary);font-family:var(--type-shop-meta-family);font-weight:var(--weight-body)}
 
 /* Pick-up window cards (the reference's store list): an icon, the window and the count of items, and a chevron. */
-.window-list{display:flex;flex-direction:column;gap:var(--space-24)}
-.window-card{display:flex;align-items:center;gap:var(--space-16);padding:var(--space-24);background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16);color:var(--text-primary);text-decoration:none}
+.window-list{display:flex;flex-direction:column;gap:var(--space-12)}
+.window-card{display:flex;align-items:center;gap:var(--space-16);padding:var(--space-16);background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16);color:var(--text-primary);text-decoration:none}
 .window-icon{display:inline-flex;flex:none;align-items:center;justify-content:center;width:var(--control-48);height:var(--control-48);border-radius:50%;background:var(--color-greenSoft);color:var(--status-success)}
 .window-icon .icon{width:var(--size-icon);height:var(--size-icon)}
 .window-text{display:flex;flex:1;flex-direction:column;gap:var(--space-4);min-width:0}
@@ -483,8 +491,8 @@
 /* The map (flow 79): a schematic picture with two pins, a card for each branch with its distance, and the store's link to it. */
 .map-figure{margin:0}
 .map-figure .shop-art{display:block;width:100%;height:auto;border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16)}
-.map-legend{display:flex;flex-direction:column;gap:var(--space-24);margin:0;padding:0;list-style:none}
-.map-row{display:flex;align-items:center;gap:var(--space-16);padding:var(--space-24);background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16)}
+.map-legend{display:flex;flex-direction:column;gap:var(--space-12);margin:0;padding:0;list-style:none}
+.map-row{display:flex;align-items:center;gap:var(--space-16);padding:var(--space-16);background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16)}
 .map-row[aria-current="true"]{border-color:var(--action-primary)}
 .map-text{display:flex;flex:1;flex-direction:column;gap:var(--space-8);min-width:0}
 .map-name{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-8);margin:0;font-family:var(--type-shop-name-family);font-size:var(--type-shop-name-size);line-height:var(--type-shop-name-lh);font-weight:var(--weight-title)}
@@ -495,7 +503,7 @@
 .map-link .icon{width:var(--size-icon);height:var(--size-icon)}
 
 /* The shop banner (Home's group banner, Discover's best promotion): a green band, an icon on a cream circle, and white text. */
-.shop-banner{display:flex;align-items:center;gap:var(--space-16);padding:var(--space-24);background:var(--status-success);color:var(--color-white);border-radius:var(--radius-16)}
+.shop-banner{display:flex;align-items:center;gap:var(--space-16);padding:var(--space-16);background:var(--status-success);color:var(--color-white);border-radius:var(--radius-16)}
 .banner-icon{display:inline-flex;flex:none;align-items:center;justify-content:center;width:var(--control-48);height:var(--control-48);border-radius:50%;background:var(--color-cream);color:var(--status-success)}
 .banner-icon .icon{width:var(--size-icon);height:var(--size-icon)}
 .banner-text-col{display:flex;flex:1;flex-direction:column;gap:var(--space-8);min-width:0}
@@ -505,7 +513,7 @@
 
 /* Discover: the search pill (a field with a leading icon), the filter pill, and the count with Reset. The reference's search is grey, with
    no outline; its focus shows as a ring inside the pill. */
-.search-pill{display:flex;align-items:center;gap:var(--space-8);min-height:var(--control-40);padding:0 var(--space-8) 0 var(--space-16);background:var(--surface-shop-search);border:0;border-radius:var(--radius-24);box-shadow:inset 0 0 0 var(--stroke-width) var(--color-shellDeep)}
+.search-pill{display:flex;align-items:center;gap:var(--space-8);min-height:var(--control-48);padding:0 var(--space-8) 0 var(--space-16);background:var(--surface-shop-search);border:0;border-radius:var(--radius-24);box-shadow:inset 0 0 0 var(--stroke-width) var(--color-shellDeep)}
 .search-pill:focus-within{box-shadow:inset 0 0 0 var(--stroke-width) var(--focus-ring)}
 .search-pill .input{flex:1;min-width:0;padding:0;border:0;background:transparent;box-shadow:none;font-family:var(--type-shop-body-family);font-size:var(--type-shop-body-size);line-height:var(--type-shop-body-lh)}
 .search-icon{display:inline-flex;flex:none;width:var(--size-21);height:var(--size-21);color:var(--text-secondary)}
@@ -524,7 +532,7 @@
 .device.is-stuck .sticky-band{box-shadow:var(--shadow-chip)}
 .sticky-band.is-chips{top:calc(var(--control-48) + var(--space-8))}
 .sticky-band.is-chips .shop-controls{margin-inline:calc(var(--size-6) * -1)}
-.sticky-band.list-head{flex-direction:row;align-items:center;padding-inline:calc(var(--space-16) - var(--size-3))}
+.sticky-band.list-head{flex-direction:row;align-items:center;padding-inline:var(--space-16)}
 .list-head .shop-field{flex:1;min-width:0}
 .shop-controls>*{flex:none}
 .shop-controls .btn{width:auto;padding:0 var(--space-24)}
@@ -547,6 +555,11 @@
 .item-hero{position:relative}
 /* The category tile over the picture is .logo-tile (the card and the store page share it). */
 .item-title-row{display:flex;align-items:center;justify-content:space-between;gap:var(--space-8)}
+.item-head,.item-get{display:flex;flex-direction:column;gap:var(--space-8)}
+.item-get{gap:var(--space-12)}
+.item-head>*,.item-get>*{margin-block:0}
+.item-meta{margin:0;color:var(--text-secondary);font-family:var(--type-shop-meta-family);font-size:var(--type-shop-meta-size);line-height:var(--type-shop-meta-lh)}
+.item-meta .map-link{margin:0}
 .item-title-row .shop-title{min-width:0}
 .round-arrow{display:inline-flex;flex:none;align-items:center;justify-content:center;width:var(--control-48);height:var(--control-48);background:var(--surface-subtle);border:0;border-radius:50%;color:var(--text-primary);text-decoration:none}
 .round-arrow .icon{width:var(--size-icon);height:var(--size-icon)}
@@ -575,7 +588,7 @@
 .segmented.is-boxes .seg > span{position:relative;top:calc(var(--size-2) / -2)}
 /* The reference's mode boxes: the icon sits at the left (its centre 21 px in, the box edge measured on the reference's 11.6 s frame) and the label starts 47 px in, the same in both boxes.
    The box keeps its 16 px padding; the icon is pulled 7 px back. The box's tap area is 48 px: the ::before adds 3 px above and below the 42 px box. */
-.segmented.is-boxes .seg{position:relative;min-height:var(--control-42);justify-content:flex-start;gap:var(--space-16);border:var(--border-width) solid var(--color-shopBoxBorder);border-radius:var(--radius-8);background:var(--surface-default);color:var(--text-primary)}
+.segmented.is-boxes .seg{position:relative;min-height:var(--control-42);justify-content:flex-start;gap:var(--space-16);border:var(--border-width) solid var(--color-shopBoxBorder);border-radius:var(--radius-4);background:var(--surface-default);color:var(--text-primary)}
 .segmented.is-boxes .seg::before{content:"";position:absolute;inset:calc(var(--size-3) * -1) 0}
 .segmented.is-boxes .seg.is-on{background:var(--surface-default);color:var(--text-primary);border:var(--stroke-width) solid var(--text-primary)}
 .segmented.is-boxes .seg .icon{width:var(--size-icon);height:var(--size-icon);margin-inline-start:calc(var(--space-8) * -1 + var(--size-2) / 2)}
@@ -583,7 +596,7 @@
 /* The top bar's title: empty space until the picture has scrolled away (it keeps the buttons apart), then the name on a white bar. */
 .top-title{flex:1;min-width:0;overflow:hidden;opacity:0;font-family:var(--type-shop-name-family);font-size:var(--type-shop-name-size);line-height:var(--type-shop-name-lh);font-weight:var(--weight-label);white-space:nowrap;text-overflow:ellipsis}
 .device.is-photo.is-scrolled .top-title{opacity:1}
-.device.is-photo.is-scrolled .shop-top .icon-btn:not(.cart-btn)::before{background:var(--surface-subtle)}
+.device.is-photo.is-scrolled .shop-top .icon-btn::before{background:var(--surface-subtle)}
 .device.is-photo.is-scrolled .shop-top{background:var(--surface-shop-sheet)}
 
 /* The store page's round buttons over the picture (the favourite toggle and the ⋮ menu), under the top bar. The menu is a native
@@ -595,7 +608,7 @@
 .disclosure summary::-webkit-details-marker{display:none}
 .disclosure-list{position:absolute;top:calc(var(--control-40) + var(--space-8));left:0;z-index:5;display:flex;flex-direction:column;min-width:var(--size-240);padding:var(--space-8);background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16)}
 .hero-actions .disclosure-list{left:auto;right:0}
-.menu-item{display:flex;align-items:center;min-height:var(--control-48);padding:0 var(--space-16);border-radius:var(--radius-8);color:var(--text-primary);font-family:var(--type-shop-label-family);font-size:var(--type-shop-label-size);line-height:var(--type-shop-label-lh);font-weight:var(--weight-label);text-decoration:none}
+.menu-item{display:flex;align-items:center;min-height:var(--control-48);padding:0 var(--space-16);border-radius:var(--radius-4);color:var(--text-primary);font-family:var(--type-shop-label-family);font-size:var(--type-shop-label-size);line-height:var(--type-shop-label-lh);font-weight:var(--weight-label);text-decoration:none}
 /* The address menu: each address is two lines, its label and its text; the current address is tinted. */
 .address-menu .menu-item{flex-direction:column;align-items:flex-start;justify-content:center;gap:var(--space-4);padding:var(--space-8) var(--space-16)}
 .address-menu .menu-item-text{font-family:var(--type-shop-meta-family);font-size:var(--type-shop-meta-size);line-height:var(--type-shop-meta-lh);font-weight:var(--weight-body);color:var(--text-secondary)}
@@ -631,7 +644,7 @@
 /* The Top brands grid (the reference's): two columns of three cards, filled top to bottom, scrolling sideways. */
 .brand-row{display:grid;grid-template-rows:repeat(3,auto);grid-auto-flow:column;grid-auto-columns:var(--size-272);gap:var(--size-10) calc(var(--space-12) + var(--size-2));margin-inline:calc(var(--size-3) * -1);overflow-x:auto;padding-bottom:0;scrollbar-width:none}
 .brand-card{display:grid;flex:none;grid-template-columns:var(--size-56) minmax(0,1fr);align-items:center;gap:var(--space-12);width:var(--size-272);height:var(--size-84);padding:var(--space-12);color:inherit;text-decoration:none;background:var(--surface-default);border:0;border-radius:var(--radius-16);box-shadow:var(--shadow-brand-card)}
-.brand-logo{display:flex;align-items:center;justify-content:center;width:var(--size-56);height:var(--size-56);overflow:hidden;background:var(--surface-default);border-radius:var(--radius-12)}
+.brand-logo{display:flex;align-items:center;justify-content:center;width:var(--size-56);height:var(--size-56);overflow:hidden;background:var(--surface-default);border-radius:var(--radius-16)}
 .brand-logo .shop-art{display:block;width:100%;height:100%}
 /* A brand whose logo is not loaded yet (the brands step): an empty tile with a light outline, as the reference's. */
 .brand-logo.is-blank{background:transparent;box-shadow:0 0 0 var(--size-2) var(--color-shellBack)}
@@ -745,7 +758,6 @@
 .step-clock.is-playing{animation-name:groceries-hold;animation-timing-function:linear;animation-fill-mode:both}
 .step-clock.is-shell.is-playing{animation-duration:var(--motion-groceries-shell)}
 .step-clock.is-head.is-playing{animation-duration:var(--motion-groceries-head)}
-.step-clock.is-brands.is-playing{animation-duration:var(--motion-groceries-brands)}
 .step-clock.is-icons.is-playing{animation-duration:var(--motion-groceries-icons)}
 .step-clock.is-logos.is-playing{animation-duration:var(--motion-groceries-logos)}
 @keyframes groceries-hold{from{opacity:1}to{opacity:1}}
@@ -762,35 +774,23 @@
 /* Groceries: the top row (back and the branch menu), the condensed head (back and search on one row, shown once the title has scrolled out),
    and the on state of a chip (solid, as the reference's Pickup chip). Each back is hidden in the other head, so one back is visible. */
 /* The top row: back at the left, the branch pill centred on the page (the reference's 11.5 to 21 s frames). */
-.groceries-top{display:grid;grid-template-columns:var(--size-36) minmax(0,1fr) var(--control-40);align-items:center;gap:var(--space-8)}
-.groceries-top .address-menu{justify-self:center}
 /* The Reset of the pickup list is a grey chip, as the reference's (34 px high, the chip's type, 48 px tap area). */
 .btn.btn-chip{position:relative;flex:none;width:auto;height:var(--size-34);min-width:0;padding:0 var(--space-16);border:0;border-radius:var(--radius-24);background:var(--color-pillGrey);color:var(--text-primary);font-family:var(--type-shop-label-family);font-size:var(--type-shop-label-size);line-height:var(--type-shop-label-lh);font-weight:var(--weight-label)}
 .btn.btn-chip::before{content:"";position:absolute;left:0;right:0;top:calc((var(--size-34) - var(--control-48)) / 2);bottom:calc((var(--size-34) - var(--control-48)) / 2)}
 /* Groceries sits as the reference's does (measured with a 10 px ruler on the frame): the top row 8 px up, the title close under it, the search close
    under the title, and the chips close under the category labels (the body gap between rows is 24 px). */
-.groceries-top{margin-top:calc(var(--space-8) * -1 + var(--space-4))}
-.groceries-top + .shop-title{margin-top:calc(var(--space-24) * -1 + var(--space-4) + var(--size-3))}
-.groceries-top + .shop-title + .list-head{margin-top:calc(var(--space-16) * -1 + var(--space-4))}
 .shop-title + .list-head{margin-top:calc(var(--space-16) * -1)}
-.cat-row + .sticky-band.is-chips{margin-top:calc(var(--space-24) * -1 + var(--space-4))}
+.cat-row + .sticky-band.is-chips{margin-top:calc(var(--space-32) * -1 + var(--space-12))}
 /* The Groceries list's fit to the reference's 3.8 s frame (12 Nov 2026): the title 1 px higher, the category row 2 px higher, the chips 1 px higher than the rules above; the search field stays put. */
-.groceries-top + .shop-title.is-list{margin-top:calc(var(--space-24) * -1 + var(--space-4) + var(--size-3) - var(--size-1))}
-.groceries-top + .shop-title.is-list + .list-head{margin-top:calc(var(--space-16) * -1 + var(--space-4) + var(--size-1))}
 .shop-title.is-list + .list-head + .cat-row{margin-top:calc(var(--size-2) * -1)}
-.shop-title.is-list + .list-head + .cat-row + .sticky-band.is-chips{margin-top:calc(var(--space-24) * -1 + var(--space-4) + var(--size-1))}
+.shop-title.is-list + .list-head + .cat-row + .sticky-band.is-chips{margin-top:calc(var(--space-32) * -1 + var(--space-12))}
 /* The back button and the search field are drawn at 40 px (the reference's are about 36); their touch area is 48 px, as the chips' is. */
-.groceries-top .icon-btn,.list-head .head-back{width:var(--control-40);height:var(--control-40);padding:0}
 /* The top row's back circle is the reference's 36 px; its touch area stays 48 px. */
-.groceries-top .icon-btn{width:var(--size-36);height:var(--size-36)}
-.groceries-top .icon-btn::before{inset:calc((var(--size-36) - var(--control-48)) / 2)}
-.groceries-top .icon-btn::before,.list-head .head-back::before,.list-head .search-pill::before{content:"";position:absolute;inset:calc((var(--control-40) - var(--control-48)) / 2)}
 .list-head .search-pill{position:relative;height:var(--control-40)}
 /* The Groceries search bar is 36 px high, 2 px lower than the head's top padding, as the reference's (11.5 to 21 s frames). */
 .list-head.is-short{padding-top:calc(var(--space-8) + var(--size-2))}
 .list-head.is-short .search-pill{height:var(--size-37);min-height:var(--size-37)}
 /* The pickup list's count row sits lower, and its list 8 px further below the count row, as the reference's 21 s frame. */
-.shop-section.is-results.is-list{margin-top:0;gap:var(--space-16)}
 .shop-page .list-head.is-short .search-pill .input{height:var(--size-36)}
 .shop-page .list-head .search-pill .input{height:var(--control-40)}
 /* Clear search sits inside the 40 px pill: it is drawn at 32 px and its 48 px touch area comes from ::before, as the chips' does. */
@@ -798,7 +798,6 @@
 .search-pill .btn::before{content:"";position:absolute;left:0;right:0;top:calc((var(--control-32) - var(--control-48)) / 2);bottom:calc((var(--control-32) - var(--control-48)) / 2)}
 .list-head .head-back{display:none}
 .device.is-compact .list-head .head-back{display:inline-flex}
-.device.is-compact .groceries-top{display:none}
 /* The compact head (the title has scrolled out) is the search row alone at the top of the screen, with no band padding: the reference's 8 s and
    9 s frames put the search text at 57 to 65 and the chip row's text at 98 to 107 (measured 12 Nov 2026). */
 .device.is-compact .sticky-band.list-head{padding-block:0}
@@ -857,7 +856,6 @@
 .offer-card.is-bare .offer-art{margin:calc(var(--space-24) * -1 + var(--space-4)) calc(var(--space-8) * -1) calc(var(--space-8) * -1) auto}
 .shop-h2.is-welcome{font-family:var(--type-shop-welcome-family);font-size:var(--type-shop-welcome-size);line-height:var(--type-shop-welcome-lh);font-weight:var(--type-shop-welcome-weight);text-wrap:wrap}
 /* The store header follows the reference: the photo ends one size-80 below the status bar, and the name sits one space-24 below it. */
-.store-hero + .item-body .item-title-row{margin-top:calc(var(--space-8) * -1)}
 .store-hero + .item-body .shop-title{font-weight:var(--type-shop-store-name-weight);letter-spacing:var(--type-shop-store-name-tracking)}
 /* Store page, as the reference: product rows are 120 px tiles, and the Delivery/Pickup boxes sit one space-16 below the name. */
 .store-section .product-row{grid-auto-columns:var(--size-100);gap:var(--size-10)}
@@ -872,14 +870,12 @@
 .store-section .product-row .price-now{font-family:var(--type-shop-meta-family);font-size:var(--type-shop-meta-size);line-height:var(--type-shop-price-lh);font-weight:var(--type-shop-meta-weight)}
 /* The store grid's vertical rhythm as the video's (measured on the 31 s frame, 11 Nov 2026): the name 8 px under the picture, the price right under the
    name, the next row 12 px under the price (the card's own bottom space, no row gap), and the heading 18 px above the grid. */
-.store-section{gap:calc(var(--space-24) - var(--size-6))}
+.store-section{gap:var(--space-12)}
 /* The first section's heading sits 6 px lower than the tab row's bottom, as the reference (11.5 s frame, the heading and the picture both move). */
-.store-tabs + .store-section{margin-top:var(--size-6)}
 /* The store's top, as the reference's 24 s frame (12 Nov 2026, before the page scrolls). Ink positions are within 1 px of it (bbox): the title at 158,
    the delivery row at 215, the promotion pill at 339 (18 px tall, with its tag glyph), the notice's first line at 376 (13 px lines), the tab text at 433,
    and the first heading at 502. The pill's and the notice's left edges sit 2 px right of the reference's; that is not changed. */
 .store-hero + .item-body .store-promo .price-tag{padding-block:var(--size-2)}
-.store-hero + .item-body .price-note + .store-tabs + .store-section{margin-top:calc(var(--size-6) - var(--size-7))}
 .store-section .product-grid{row-gap:0}
 .store-section .product-grid .product-body{gap:0;padding-top:var(--size-9)}
 /* The row card's name and price read as the grid's (11.5 s frame): 9 px under the picture, no gap between name and price, no space under the price. */
@@ -887,10 +883,7 @@
 .store-section .product-grid .product-name{line-height:var(--type-shop-grid-name-lh)}
 /* The grid's prices are the meta role too (the video's price is the regular weight, about 12 px: its ink matches this role, not the bold price role). */
 .store-section .product-grid .price-now{font-family:var(--type-shop-meta-family);font-size:var(--type-shop-meta-size);line-height:var(--type-shop-price-lh);font-weight:var(--type-shop-meta-weight)}
-.store-hero + .item-body .mode-group{margin-top:calc(var(--size-14) * -1)}
 /* The store's four facts: no rules around them, and each value stays on one line (the reference's row). */
-.store-hero + .item-body .info-row.is-icons{border-top:0;border-bottom:0}
-.store-hero + .item-body .info-row.is-icons .info-value{white-space:nowrap}
 /* The store's add button: a 32 px box with the button's 16 px side padding, and its visible circle 28 px inside it (::after, behind the icon), as the reference (11.5 s frame). The 48 px touch area is added by ::before. */
 .store-section .add-btn{width:var(--control-32);height:var(--control-32);background:transparent;top:calc(100cqw - var(--control-32) + var(--size-2) - var(--space-8));right:calc(var(--space-8) - var(--size-2))}
 .store-section .add-btn::after{content:"";position:absolute;z-index:-1;inset:var(--size-2);border-radius:50%;background:var(--surface-default)}
@@ -916,10 +909,7 @@
 /* The delivery fee: the struck fee, and the red Free tag under it (the reference's stacked fact). */
 .fee-stack{display:flex;flex-direction:column;align-items:center;gap:var(--space-4)}
 /* The store header, as the reference: the facts sit close under the boxes, and the note sits close under the promo pill. */
-.store-hero + .item-body .info-row.is-icons{margin-top:calc(var(--space-8) * -1);padding-top:var(--space-4);padding-bottom:var(--size-2)}
 .store-promo .price-tag{padding-top:0;padding-bottom:0}
-.store-hero + .item-body .store-promo{margin-top:calc(var(--space-4) * -1);translate:calc(var(--size-2) * -1) 0}
-.store-hero + .item-body .store-promo + .price-note{margin-top:calc(var(--size-6) * -1);line-height:var(--type-shop-note-lh);translate:calc(var(--size-2) * -1) 0}
 /* The store page: the status row floats over the picture, which runs to the top of the phone (the reference). The picture keeps its height from the top bar down. */
 .device.is-status-over .status-bar{position:absolute;top:0;left:0;right:0;z-index:2;background:transparent}
 .device.is-status-over.is-scrolled .status-bar{background:var(--surface-default)}
@@ -935,7 +925,7 @@
 .service-row::-webkit-scrollbar{display:none}
 .service-tile{display:flex;flex:none;flex-direction:column;align-items:flex-start;gap:var(--space-8);width:var(--size-120);padding:var(--space-12);background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16);color:var(--text-primary);text-decoration:none;font-family:var(--type-shop-meta-family);font-size:var(--type-shop-meta-size);line-height:var(--type-shop-meta-lh);font-weight:var(--weight-label)}
 .service-tile.is-off{color:var(--text-secondary)}
-.service-art{display:flex;flex:none;width:var(--control-48);height:var(--control-48);overflow:hidden;border-radius:var(--radius-12)}
+.service-art{display:flex;flex:none;width:var(--control-48);height:var(--control-48);overflow:hidden;border-radius:var(--radius-16)}
 .service-art .shop-art{display:block;width:100%;height:100%}
 .service-label{min-width:0}
 /* The Home hero's row (hubHtml's fit prop): five equal columns across the band. Each service is a circle with a light orange to cream gradient, holding its cut-out picture, and its name under it. */
@@ -954,7 +944,6 @@
 .collection-photo .shop-art{display:block;width:100%;height:100%}
 .collection-name{font-family:var(--type-shop-meta-family);font-size:var(--type-shop-meta-size);line-height:var(--type-shop-meta-lh);font-weight:var(--weight-label)}
 /* The pickup results (a variant of the section): the count row sits 8 px above its first card, as the reference, and its top is pulled up to the reference's row (the chip band's foot). */
-.shop-section.is-results{gap:var(--space-8);margin-top:calc(var(--space-8) * -1)}
 /* A pickup card (the reference's result list): the name sits 8 px under the picture, 12 px above the facts, and the walk icon is 14 px. */
 .store-card.is-pickup .store-body{padding:var(--size-7) 0 0;gap:0}
 /* The pickup list's rating: a thumb in a tint, the percentage bold, the count muted (the reference's card, 21 s frame). */
@@ -966,20 +955,15 @@
 .rating-text strong{font-weight:var(--weight-title)}
 .rating-count{margin-inline-start:var(--size-2);color:var(--text-secondary);font-size:var(--type-shop-tag-size);line-height:var(--type-shop-tag-lh)}
 /* The pickup list sits 13 px in, as the reference's headings and cards (the same as the count row). */
-.shop-section.is-results.is-list>.store-list{margin-inline:calc(var(--size-3) * -1)}
 .store-card.is-pickup .product-meta{color:var(--text-primary);margin-top:var(--size-2);letter-spacing:var(--type-shop-meta-pickup-tracking)}
 /* The pickup card's walk mark sits inline on the text's baseline, its glyph centred about 5 px above it (the reference's card line). */
 .store-card.is-pickup .walk-line{display:inline}
 .store-card.is-pickup .walk-line .icon{display:inline-block;vertical-align:calc(var(--size-3) * -1);margin-inline:calc(var(--size-3) * -1) var(--size-2);width:var(--space-16);height:var(--space-16)}
 /* The tabs sit 12 px above the gap after the crossed-out note (the reference's tab text at 433 px, 12 Nov 2026). Only the screens with a note. */
-.store-hero + .item-body .price-note + .item-tabs{margin-top:calc(var(--size-12) * -1)}
 /* Match the video (the user's choice): the partner row sits closer to its heading (space-16, the nearest token to the video). */
 /* The partner row starts 8 px higher (space-8 less): its heading sits 8 px under the welcome picture's edge, as the reference's. The tiles sit 17 px under the heading (size-10 plus size-7; the reference's tags start 17 px under the heading's text), measured on the 0.5 s frame. */
-.shop-section.is-brands{gap:calc(var(--size-10) + var(--size-7));margin-top:calc(var(--space-8) * -1)}
 /* The partner row's page dots sit close under the tiles, as the reference's (their 48 px touch areas overlap the tiles' foot, which takes no taps). Their marks sit 8 px higher than before (space-32 less): the reference's marks are centred at 744 px. */
-.shop-section.is-brands .carousel-dots{margin-top:calc(var(--space-32) * -1);gap:0}
 /* The marks sit 11 px apart (size-9 plus size-2), as the reference's: each dot after the first overlaps the one before by 37 px (11 less its 48 px tap area), so the tap areas still stand 48 px. A gap cannot be negative, so the overlap is a margin. */
-.shop-section.is-brands .dot+.dot{margin-left:calc(var(--size-9) + var(--size-2) - var(--control-48))}
 /* A store card while its list loads: two grey lines under the grey photo (storeCardSkeletonHtml). */
 .store-card.is-loading .skeleton{display:block;height:var(--space-16);margin:var(--space-8) 0 0}
 .store-card.is-loading .skeleton.is-short{width:60%}
@@ -992,7 +976,7 @@
    keep their place, and their size, at each zoom. The chosen pin is centred in the band between the chips and the foot (--anchor-y, placeOffersBand). */
 .shop-main.is-map{padding:var(--space-8) 0 var(--space-16)}
 .shop-main.is-map>.offers-screen{flex:1 1 auto;min-height:0}
-.offers-screen{display:flex;flex-direction:column;gap:var(--space-24)}
+.offers-screen{display:flex;flex-direction:column;gap:var(--space-12)}
 .offers-head,.offers-screen>.shop-field{margin-inline:var(--space-16)}
 .offers-head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-12)}
 .offers-head .shop-title{margin:0;text-wrap:balance}
@@ -1031,16 +1015,16 @@
 .offers-card.offers-none{flex:none;width:auto;margin:0 var(--space-12)}
 .offers-card .shop-actions{margin:0}
 .offers-card-link{display:flex;gap:var(--space-12);min-width:0;color:var(--text-primary);text-decoration:none}
-.offers-card-photo{flex:none;width:var(--size-72);height:var(--size-72);border-radius:var(--radius-12);overflow:hidden;background:var(--surface-subtle)}
+.offers-card-photo{flex:none;width:var(--size-72);height:var(--size-72);border-radius:var(--radius-16);overflow:hidden;background:var(--surface-subtle)}
 .offers-card-photo .shop-photo{display:block;width:100%;height:100%}
 .offers-card-text{display:flex;flex-direction:column;justify-content:center;gap:var(--space-4);min-width:0}
 .offers-card-name{overflow:hidden;font-family:var(--type-shop-name-family);font-size:var(--type-shop-name-size);line-height:var(--type-shop-name-lh);font-weight:var(--type-shop-name-weight);text-overflow:ellipsis;white-space:nowrap}
 .offers-card-meta{font-family:var(--type-shop-meta-family);font-size:var(--type-shop-meta-size);line-height:var(--type-shop-meta-lh);color:var(--text-secondary)}
 .offers-card-deal{font-family:var(--type-shop-label-family);font-size:var(--type-shop-label-size);line-height:var(--type-shop-label-lh);font-weight:var(--type-shop-label-weight);color:var(--color-orangeInk)}
-.offers-credit{align-self:flex-end;margin-inline:var(--space-12);padding:var(--space-4) var(--space-8);border-radius:var(--radius-8);background:var(--surface-default);color:var(--text-secondary);font-family:var(--type-shop-meta-family);font-size:var(--type-shop-meta-size);line-height:var(--type-shop-meta-lh)}
+.offers-credit{align-self:flex-end;margin-inline:var(--space-12);padding:var(--space-4) var(--space-8);border-radius:var(--radius-4);background:var(--surface-default);color:var(--text-secondary);font-family:var(--type-shop-meta-family);font-size:var(--type-shop-meta-size);line-height:var(--type-shop-meta-lh)}
 
 /* The strip under the Home hero's categories: a fixed-height map, with the count at its top-left and the button at its foot (the pins sit between). */
-.hub-map{position:relative;width:100%;height:calc(var(--size-200) + var(--space-16));overflow:hidden;border-radius:var(--radius-16)}
+.hub-map{position:relative;width:100%;height:var(--size-134);overflow:hidden;border-radius:var(--radius-16)}
 .offers-count{position:absolute;z-index:3;top:var(--space-12);left:var(--space-12);padding:var(--space-4) var(--space-12);border-radius:var(--radius-24);background:var(--surface-default);color:var(--text-primary);font-family:var(--type-shop-label-family);font-size:var(--type-shop-chip-size);line-height:var(--type-shop-chip-lh);font-weight:var(--type-shop-chip-weight)}
 .hub-map-cta{position:absolute;z-index:3;left:50%;bottom:var(--space-8);transform:translateX(-50%)}
 
@@ -1053,18 +1037,17 @@
 .basket-card{display:flex;flex-direction:column;gap:var(--space-12);box-sizing:border-box;padding:var(--space-12);background:var(--surface-default);border-radius:var(--radius-16);color:var(--text-primary);text-decoration:none;scroll-snap-align:start}
 .basket-card.is-row{flex:none;width:var(--size-283)}
 .basket-card.is-tile{width:100%}
-.basket-collage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:var(--space-4);height:var(--size-140);overflow:hidden;border-radius:var(--radius-8);background:var(--surface-subtle)}
+.basket-collage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:var(--space-4);height:var(--size-140);overflow:hidden;border-radius:var(--radius-4);background:var(--surface-subtle)}
 .basket-card.is-tile .basket-collage{height:var(--size-200)}
 .basket-hero .basket-collage{height:var(--size-280);border-radius:0}
 /* The basket's market line sits 24 px under the collage (the item page's 88 px top padding is for its taller photo). */
 .basket-hero + .item-body{padding-top:calc(var(--size-80) + var(--space-8))}
 .basket-collage .shop-photo{display:block;width:100%;height:100%;min-height:0}
 .basket-text{display:flex;flex-direction:column;gap:var(--space-8)}
-.basket-items{display:flex;flex-direction:column;gap:var(--space-16)}
 .basket-item{display:flex;flex-direction:column}
 .basket-item-text{display:flex;flex-direction:column;gap:var(--space-4);min-width:0}
 /* A three-item basket fills its collage grid: its third photo spans both columns. */
-.basket-collage.is-three>:last-child{grid-column:1 / -1}
+.basket-collage.is-three>:nth-child(3){grid-column:1 / -1}
 
 /* The group sheet (components/shop-sheet.js): a bottom sheet over the phone frame, on a scrim. It is the frame's overlay (shopFrame), above the
    sticky foot (z 2) and below the home indicator (z 4) and the toast (z 30); its parameter (sheet=) opens and closes it. Flat: a white sheet with
@@ -1081,7 +1064,7 @@
 /* The open groups a customer can request to join (components/shop-group.js): one card each, with its button under the text. */
 .group-list{display:flex;flex-direction:column;gap:var(--space-16)}
 /* The standard card (24 px padding, 16 px between rows, a 1 px border), as the order card; it had 12 px and no border (23 Nov 2026, owner). */
-.group-card{display:flex;flex-direction:column;gap:var(--space-16);box-sizing:border-box;padding:var(--space-24);background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16)}
+.group-card{display:flex;flex-direction:column;gap:var(--space-16);box-sizing:border-box;padding:var(--space-16);background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16)}
 .group-card-text{display:flex;flex-direction:column;gap:var(--space-4);min-width:0}
 /* The join requests of the customer's own group (group-progress.js): one row per buyer, Approve and Decline stacked under the name. */
 .request-list{display:flex;flex-direction:column;gap:var(--space-16);margin:0;padding:0;list-style:none}
@@ -1089,12 +1072,29 @@
 .request-row .product-name{margin:0}
 .request-actions{display:flex;flex-direction:row;gap:var(--space-8)}
 .request-actions .btn{flex:1 1 0;min-width:0}
-.row-list{display:flex;flex-direction:column;gap:var(--space-16)}
-.group-row{display:flex;align-items:center;justify-content:space-between;gap:var(--space-16);padding:var(--space-16) var(--space-24);color:inherit;text-decoration:none;background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16)}
+.row-list,.basket-items,.note-list,.product-list.is-rows,.group-lines,.group-steps,.method-list,.faq-list,.switch-list{display:flex;flex-direction:column;gap:0;margin:0;padding:0;list-style:none;background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16);overflow:hidden}
+/* Rows of one kind share one card (R17): a row has no card of its own, only a line above it. */
+.row-list>*,.basket-items>*,.note-list>*,.product-list.is-rows>*,.group-lines>*,.group-steps>*,.method-list>*,.faq-list>*,.switch-list>*{margin:0;padding:var(--space-16);background:transparent;border:0;border-radius:0;box-shadow:none}
+.row-list>*+*,.basket-items>*+*,.note-list>*+*,.product-list.is-rows>*+*,.group-lines>*+*,.group-steps>*+*,.method-list>*+*,.faq-list>*+*,.switch-list>*+*{border-top:var(--border-width) solid var(--border-default)}
+.faq-list>.faq-item{padding:0}
+.note-list>.note-card.is-unread{padding-left:var(--space-32)}
+/* Quiet actions as rows of one card: the labels stay buttons. */
+.shop-actions.is-rows{gap:0;background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16);overflow:hidden}
+.shop-actions.is-rows>.btn{justify-content:space-between;background:transparent;border:0;border-radius:0;box-shadow:none;padding:0 var(--space-16)}
+.shop-actions.is-rows>.btn+.btn{border-top:var(--border-width) solid var(--border-default)}
+.shop-actions.is-rows>.btn::after{content:"\203A";color:var(--text-secondary)}
+/* The next step of a task screen stays at the foot (R18). */
+.shop-actions.is-foot{position:sticky;bottom:calc(var(--space-24) * -1);z-index:3;margin:auto calc(var(--space-16) * -1) calc(var(--space-24) * -1);padding:var(--space-12) var(--space-16) var(--space-16);background:var(--surface-shop-sheet);border-top:var(--border-width) solid var(--border-default)}
+.shop-actions.is-quiet>.btn{background:transparent;border-color:transparent;box-shadow:none;color:var(--text-secondary)}
+.shop-title-row{display:flex;align-items:center;justify-content:space-between;gap:var(--space-8)}
+.text-action{min-height:var(--control-48);padding:0 var(--space-4);background:none;border:0;color:var(--text-action);font:inherit;font-weight:var(--weight-label);cursor:pointer}
+.summary-card{display:flex;flex-direction:column;gap:var(--space-12);padding:var(--space-16);background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16)}
+.summary-card>*{margin:0}
+.group-row{display:flex;align-items:center;justify-content:space-between;gap:var(--space-16);padding:var(--space-16);color:inherit;text-decoration:none;background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16)}
 .group-row>span{display:flex;flex-direction:column;gap:var(--space-4)}
 .product-list.is-rows{grid-template-columns:minmax(0,1fr)}
 .address-chips{display:flex;flex-wrap:wrap;gap:var(--space-8)}
-.code-row{display:flex;align-items:center;justify-content:space-between;gap:var(--space-16);padding:var(--space-16) var(--space-24);background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16)}
+.code-row{display:flex;align-items:center;justify-content:space-between;gap:var(--space-16);padding:var(--space-16);background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16)}
 .code-text{display:flex;flex-direction:column;gap:var(--space-4);min-width:0}
 .code-text .product-meta{margin:0}
 .code-value{margin:0;font-family:var(--type-shop-name-family);font-size:var(--type-shop-name-size);line-height:var(--type-shop-name-lh);font-weight:var(--weight-title);overflow-wrap:anywhere}
@@ -1136,38 +1136,54 @@
 
 /* The choice cards of checkout step one (windows, Group buying, Single order): a title with its radio mark, a badge, a meta line, a body and small print. */
 .choice-list{display:flex;flex-direction:column;gap:var(--space-16)}
-.choice-card{display:flex;flex-direction:column;gap:var(--space-8);padding:var(--space-24);background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16);cursor:pointer}
+.choice-card{display:flex;flex-direction:column;gap:var(--space-8);padding:var(--space-16);background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16);cursor:pointer}
 .choice-card.is-selected{border-color:var(--action-primary);border-width:var(--stroke-width)}
 .choice-head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-16)}
 .choice-title{margin:0;font-family:var(--type-shop-title-family);font-size:var(--type-shop-card-title-size);line-height:var(--type-shop-card-title-lh);font-weight:var(--type-shop-card-title-weight)}
 .choice-mark{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--space-24);height:var(--space-24);border:var(--stroke-width) solid var(--border-default);border-radius:50%;color:var(--color-white)}
 .choice-card.is-selected .choice-mark{background:var(--action-primary);border-color:var(--action-primary)}
 .choice-mark .icon{width:var(--space-16);height:var(--space-16)}
-.choice-badge{align-self:flex-start;margin:0;padding:var(--space-4) var(--space-8);background:var(--color-greenSoft);color:var(--color-green);border-radius:var(--radius-8);font-family:var(--type-shop-label-family);font-size:var(--type-shop-label-size);line-height:var(--type-shop-label-lh);font-weight:var(--type-shop-label-weight)}
+.choice-badge{align-self:flex-start;margin:0;padding:var(--space-4) var(--space-8);background:var(--color-greenSoft);color:var(--color-green);border-radius:var(--radius-4);font-family:var(--type-shop-label-family);font-size:var(--type-shop-label-size);line-height:var(--type-shop-label-lh);font-weight:var(--type-shop-label-weight)}
 .choice-meta,.choice-body{margin:0;color:var(--text-secondary);font-family:var(--type-shop-meta-family);font-size:var(--type-shop-meta-size);line-height:var(--type-shop-meta-lh)}
 .choice-rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-8) var(--space-16);margin:var(--space-8) 0 0;padding:var(--space-16) 0 0;list-style:none;border-top:var(--border-width) solid var(--border-default)}
 .choice-rules li{display:flex;align-items:flex-start;gap:var(--space-8);font-family:var(--type-shop-meta-family);font-size:var(--type-shop-meta-size);line-height:var(--type-shop-meta-lh)}
 .choice-rules .icon{flex:none;width:var(--space-16);height:var(--space-16);color:var(--color-green)}
 .choice-small{margin:0;color:var(--text-secondary);font-family:var(--type-shop-meta-family);font-size:var(--type-shop-meta-size);line-height:var(--type-shop-meta-lh)}
 
-.group-lines{display:flex;flex-direction:column;gap:var(--space-16);margin:0;padding:0;list-style:none}
 .group-line .product-meta,.group-line .product-name{margin:0}
 
-/* A fire offer's timer: a chip over the bottom-left of a photo and a strip under the price. Ink on cream, so it does not compete with the red discount tag. */
-.fire-chip{position:absolute;left:var(--space-8);bottom:var(--space-8);z-index:1;display:inline-flex;align-items:center;gap:var(--space-4);padding:var(--space-4) var(--space-8);background:var(--color-cream);color:var(--text-primary);border-radius:var(--radius-8);font-family:var(--type-shop-tag-family);font-size:var(--type-shop-tag-size);line-height:var(--type-shop-tag-lh);font-weight:var(--weight-title);white-space:nowrap}
-.fire-chip .icon{width:var(--space-16);height:var(--space-16);color:var(--color-orange)}
+/* A fire offer's timer: a live countdown bar under a photo, never over it, orange with ink words, red with white words in the last hour (14 Dec 2026). */
+.fire-chip{position:absolute;left:0;right:0;bottom:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);height:var(--control-32);box-sizing:border-box;padding:0 var(--space-8);background:var(--color-orange);color:var(--color-ink);font-family:var(--type-shop-tag-family);font-size:var(--type-shop-tag-size);line-height:var(--type-shop-tag-lh);font-weight:var(--weight-title);white-space:nowrap}
+.fire-chip.is-last{background:var(--color-shopTagRed);color:var(--color-white)}
+.fire-lead{display:inline-flex;align-items:center;gap:var(--space-4)}
+.fire-chip .icon{width:var(--space-16);height:var(--space-16)}
+.fire-count{margin-inline-start:auto;font-size:var(--type-shop-name-size);font-variant-numeric:tabular-nums}
+.store-section .product-row .fire-label{display:none}
+.product-card:has(.fire-chip) .add-btn{top:calc(100cqw - var(--control-48) - var(--control-32) - var(--space-8))}
 .pick-photo,.basket-collage{position:relative}
-.fire-strip{display:flex;flex-direction:column;gap:var(--space-8);padding:var(--space-16);background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16)}
-.fire-head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-16)}
-.fire-title{display:inline-flex;align-items:center;gap:var(--space-8);font-family:var(--type-shop-title-family);font-weight:var(--weight-title)}
-.fire-title .icon{width:var(--space-20);height:var(--space-20);color:var(--color-orange)}
-.fire-time{color:var(--text-secondary)}
+/* The picture keeps its own room: the bar gets a strip of its own below it. */
+.product-photo:has(.fire-chip),.pick-photo:has(.fire-chip),.basket-collage:has(.fire-chip){box-sizing:border-box;padding-bottom:var(--control-32)}
+.pick-photo:has(.fire-chip){height:calc(var(--size-120) + var(--control-32))}
+.basket-collage:has(.fire-chip){height:calc(var(--size-140) + var(--control-32))}
+.pick-photo>.basket-collage:has(.fire-chip){height:100%}
+.fire-strip{display:flex;flex-direction:column;gap:var(--space-12);padding:var(--space-16);background:var(--color-orangeSoft);border-radius:var(--radius-16)}
+.fire-strip .fire-chip,.fire-strip .fire-chip.is-last{position:static;height:auto;padding:0;background:transparent;color:var(--color-orangeInk);font-size:var(--type-shop-name-size)}
+.fire-strip .fire-chip.is-last{color:var(--color-shopTagRed)}
+.fire-strip .fire-count{font-size:var(--type-shop-h2-size);line-height:var(--type-shop-h2-lh);color:var(--color-ink)}
+.fire-strip .fire-chip.is-last .fire-count{color:var(--color-shopTagRed)}
+.fire-strip .fire-bar{background:var(--color-white)}
+.pick-left{font-family:var(--type-shop-meta-family);font-size:var(--type-shop-meta-size);line-height:var(--type-shop-meta-lh);font-weight:var(--weight-title);color:var(--color-shopTagRed)}
+.shop-h2.is-fire{display:flex;align-items:center;gap:var(--space-8)}
+.shop-h2.is-fire .icon{flex:none;width:var(--space-24);height:var(--space-24);color:var(--color-orange)}
 .fire-bar{height:var(--space-8);border-radius:var(--radius-4);background:var(--surface-subtle);overflow:hidden}
 .fire-fill{display:block;height:100%;background:var(--color-orange)}
 
 /* The cards (16 Nov 2026): one price line, a promo code as outlined text (the discount tag is the only red one), the market's logo on the photo, and a light ring on the heart
    and add buttons so they read on a white photo. */
 .promo-code{display:inline-flex;align-items:center;padding:var(--size-2) var(--space-4);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-4);color:var(--text-primary);font-family:var(--type-shop-tag-family);font-size:var(--type-shop-tag-size);line-height:var(--type-shop-tag-lh);font-weight:var(--weight-title);white-space:normal;max-width:100%}
+/* The code is noticed (owner, 14 Dec 2026): an orange coupon, dashed, with the tag icon. */
+.promo-code{gap:var(--space-4);padding:var(--space-4) var(--space-8);background:var(--color-orangeSoft);border:var(--size-2) dashed var(--color-orange);color:var(--color-orangeInk);font-weight:700}
+.promo-code .icon{width:var(--size-14);height:var(--size-14);flex:none}
 .fav-btn,.add-btn{border:var(--border-width) solid var(--border-default)}
 .product-photo .logo-tile{left:var(--space-8);top:calc(var(--space-8) * 2 + var(--space-16) + var(--size-9));bottom:auto;width:var(--control-32);height:var(--control-32)}
 .product-photo .logo-tile .shop-art{width:var(--space-16);height:var(--space-16)}
@@ -1181,7 +1197,7 @@
 .market-text{display:flex;flex-direction:column;gap:var(--space-4);min-width:0}
 
 /* Checkout, Delivery (23 Nov 2026): the Group buying card's live strip and the small map under the address. Tokens only. */
-.choice-live{display:flex;align-items:center;gap:var(--space-8);margin:0;padding:var(--space-8) var(--space-16);background:var(--color-greenSoft);color:var(--color-green);border-radius:var(--radius-8);font-family:var(--type-shop-label-family);font-size:var(--type-shop-label-size);line-height:var(--type-shop-label-lh);font-weight:var(--type-shop-label-weight)}
+.choice-live{display:flex;align-items:center;gap:var(--space-8);margin:0;padding:var(--space-8) var(--space-16);background:var(--color-greenSoft);color:var(--color-green);border-radius:var(--radius-4);font-family:var(--type-shop-label-family);font-size:var(--type-shop-label-size);line-height:var(--type-shop-label-lh);font-weight:var(--type-shop-label-weight)}
 .choice-live-dot{flex:none;width:var(--space-8);height:var(--space-8);border-radius:50%;background:var(--color-green)}
 .map-peek{position:relative;overflow:hidden;height:calc(var(--space-96) + var(--space-48));border-radius:var(--radius-16);background:var(--surface-shop-sheet)}
 .map-peek-img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 40%}
@@ -1208,3 +1224,149 @@
 .choice-more summary::-webkit-details-marker{display:none}
 .choice-more[open] .choice-rules{margin-top:var(--space-8)}
 .choice-more .choice-rules{border-top:0;padding-top:0}
+
+/* 14 Dec 2026 review fixes: no card inside the store's card in the cart, a touch area for the small map link, and the range line is text. */
+.cart-group .cart-line{padding:var(--space-16) 0 0;border:0;border-top:var(--border-width) solid var(--border-default);border-radius:0;background:transparent}
+.map-link{position:relative}
+.map-link::before{content:"";position:absolute;left:50%;top:50%;width:var(--control-48);height:var(--control-48);transform:translate(-50%,-50%)}
+.shop-main>p.branch-pill{border:0;background:transparent;box-shadow:none;padding:0;color:var(--text-secondary);font-weight:var(--weight-body)}
+
+.info-row.is-icons.is-one{justify-content:start}
+.info-row.is-one .info-cell{display:flex;flex-direction:row;align-items:center;gap:var(--space-16);text-align:left}
+.info-row.is-one .info-value{display:flex;align-items:center;margin:0}
+
+/* One left edge (R3): section headings start where the cards do, and the search field takes a full touch height. */
+.shop-section>.shop-h2,.shop-section>.section-title,.shop-section>.section-head{margin-inline:0}
+.search-pill .input{min-height:var(--control-48)}
+
+.shop-page .list-head.is-short .search-pill .input{min-height:0}
+
+/* The shared parts from app.css, as the shop uses them: status chips and fields 24, cards 16; the space around them comes from the layout, not from their own margins. */
+.shop-page .chip{border-radius:var(--radius-24);padding-inline:var(--space-12)}
+.shop-page .notice,.shop-page .alert,.shop-page .form-card,.shop-page .empty-block{border-radius:var(--radius-16)}
+.shop-page .shop-main .notice,.shop-page .shop-main .alert{margin:0}
+.shop-page .input,.shop-page .stepper{border-radius:var(--radius-24)}
+.shop-page textarea.input{border-radius:var(--radius-16)}
+.shop-page .shop-section>.section-head{margin-block:0}
+.shop-page .card-title{font-size:var(--type-shop-h2-size);line-height:var(--type-shop-h2-lh)}
+.row-list>.group-row{background:transparent;border-width:0;border-radius:0}
+.row-list>.group-row+.group-row{border-top-width:var(--border-width)}
+
+/* The product page (14 Dec 2026): a clean, taller photo; the price line; the use-by chip; one card for how to get it and from whom. */
+.item-hero.is-product .item-photo .shop-art,.item-hero.is-product .item-photo.skeleton-photo{height:var(--size-280)}
+.device.is-photo .item-hero.is-product+.item-body{padding-top:var(--space-24)}
+.item-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--space-8)}
+.item-price .price-tag{border-radius:var(--radius-24);padding:var(--space-4) var(--space-12);align-self:center}
+.item-flags{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-12)}
+.use-chip{display:inline-flex;align-items:center;gap:var(--space-8);padding:var(--space-8) var(--space-12);background:var(--surface-subtle);color:var(--text-primary);border-radius:var(--radius-24);font-family:var(--type-shop-tag-family);font-size:var(--type-shop-tag-size);line-height:var(--type-shop-tag-lh);font-weight:var(--weight-title)}
+.use-chip.is-soon{background:var(--color-orangeSoft);color:var(--color-orangeInk)}
+.use-chip .icon{width:var(--space-16);height:var(--space-16)}
+.get-card{background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16);overflow:hidden}
+.get-card ul{margin:0;padding:0;list-style:none}
+.get-card .get-row{display:flex;align-items:center;justify-content:flex-start;gap:var(--space-12);min-height:var(--control-48);margin:0;padding:var(--space-12) var(--space-16);background:transparent;border:0;border-radius:0;color:var(--text-primary);text-decoration:none}
+.get-card ul .get-row+.get-row,.get-card .seller-row{border-top:var(--border-width) solid var(--border-default)}
+.get-row .icon{flex:none;width:var(--size-icon);height:var(--size-icon)}
+.get-text{flex:1;min-width:0}
+.get-value{color:var(--color-green)}
+.get-row.is-off{color:var(--text-secondary)}
+.product-row.is-more{grid-auto-columns:var(--size-160)}
+.buy-bar-row .stepper{flex:none;width:auto}
+
+.pick-rating{font-family:var(--type-shop-meta-family);font-size:var(--type-shop-meta-size);line-height:var(--type-shop-meta-lh);color:var(--text-secondary)}
+/* As the approved drawing: the page's rounded top edge lies over the foot of the photo; the date chip is amber; the buy bar is white. */
+.device.is-photo .item-hero.is-product+.item-body{margin-top:calc(var(--space-32) * -1 - var(--radius-24))}
+.use-chip.is-soon{background:color-mix(in srgb,var(--color-factAmber) 22%,var(--color-cream));color:color-mix(in srgb,var(--color-factAmber) 38%,var(--color-ink))}
+.item-hero.is-product+.item-body .buy-foot{background:var(--surface-default);border-top:var(--border-width) solid var(--border-default)}
+
+/* The market page (14 Dec 2026), as the approved drawing: a short cover under a rounded sheet, the market's head, filters, baskets and products. */
+.device .store-hero.is-page .item-photo{height:calc(var(--size-140) + var(--control-40))}
+.device .store-hero.is-page .item-photo .shop-art{height:100%}
+.device.is-photo .store-hero.is-page+.item-body{margin-top:calc(var(--space-32) * -1 - var(--radius-24));padding-top:var(--space-16);gap:var(--space-16)}
+.market-head{display:flex;align-items:center;gap:var(--space-12)}
+.market-head .logo-tile{position:static;flex:none}
+.market-head>div{min-width:0}
+.market-head .shop-title,.market-head .item-meta{margin:0}
+.market-baskets{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-12)}
+.buy-foot .btn.cart-bar{display:flex;justify-content:space-between;width:100%;padding-inline:var(--space-24)}
+.store-hero.is-page+.item-body .buy-foot{background:var(--surface-default);border-top:var(--border-width) solid var(--border-default)}
+/* A countdown basket keeps one bar under its picture (not a second gap inside the collage); baskets side by side match in height, without the logo. */
+.pick-tile.is-basket .pick-photo:has(.fire-chip){padding-bottom:0}
+.pick-photo>.basket-collage:has(.fire-chip){padding-bottom:var(--control-32)}
+.market-baskets .pick-photo{height:calc(var(--size-120) + var(--control-32))}
+.market-baskets .logo-tile{display:none}
+/* The market page's chips pin under its compact top bar, as Discover's pin under its search. */
+.device.is-photo .store-hero.is-page+.item-body>.sticky-band.is-chips:not(.buy-foot){top:calc(var(--control-48) + var(--control-32));margin-inline:0}
+.store-hero+.item-body .shop-controls .shop-chip{min-width:var(--space-48);justify-content:center}
+
+/* Type scale (owner, 14 Dec 2026), checked by tests/shop-type.html. Seven styles: Title 24/700 Manrope; Heading 18/700 Manrope;
+   Price 16/700 Manrope; Strong 14/600 Inter; Body 14/400 Inter; Caption 12/400 Inter; Label 12/600 Inter. The pickup code alone is 40/700.
+   Three weights only, so the extra-bold the shared parts name is bold here. */
+:root{--weight-heading:700}
+.device .order-code,.device .fire-count,.device .fire-label,.device .shop-intro strong,.device .shop-h3,.device .note-title,.device .price-tag,.device .promo-code,.device .cart-count,.device .use-chip,.device .use-chip.is-soon{font-weight:var(--weight-label)}
+.device .empty-block h2,.device .choice-title{font-family:var(--type-shop-name-family)}
+.device .form-card .card-title{font-family:var(--type-shop-h2-family);font-size:var(--type-shop-h2-size);font-weight:var(--weight-title)}
+.device .fire-strip .fire-count{font-family:var(--type-shop-h2-family);font-weight:var(--weight-title)}
+.device .item-title-row .item-unit{font-family:var(--type-shop-body-family);font-size:var(--type-shop-body-size);font-weight:var(--weight-body);line-height:var(--type-shop-body-lh)}
+.device .pick-price s,.device .product-card s{font-family:var(--type-shop-meta-family);font-size:var(--type-shop-meta-size);font-weight:var(--weight-body)}
+/* Discover's top row (14 Dec 2026): Home's address menu, bell and cart, on the cream page. */
+.hub-top.list-top .address-trigger{background:var(--surface-default);border:var(--border-width) solid var(--border-default)}
+.hub-top.list-top .icon-btn{background:var(--surface-shop-chip)}
+.list-top+.list-head{margin-top:calc(var(--space-24) * -1)}
+/* The basket page (14 Dec 2026), as the product page: the collage under the sheet, the items with their pictures, the other baskets two to a row. */
+.item-hero.is-collage .item-photo,.item-hero.is-collage .basket-collage{height:var(--size-280);border-radius:0}
+.basket-lines{margin:0;padding:0;list-style:none;background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16)}
+.basket-line{display:flex;align-items:center;gap:var(--space-12);padding:var(--space-12) var(--space-16)}
+.basket-line+.basket-line{border-top:var(--border-width) solid var(--border-default)}
+.basket-line .basket-line-photo{flex:none;width:var(--control-48);height:var(--control-48);border-radius:var(--radius-16);overflow:hidden}
+.basket-line-photo .shop-photo,.basket-line-photo .shop-art{width:100%;height:100%;object-fit:cover}
+.basket-line-text{display:flex;flex:1;flex-direction:column;min-width:0}
+.basket-line .product-meta{margin:0}
+.more-baskets{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-12)}
+.more-baskets .pick-photo{height:calc(var(--size-120) + var(--control-32))}
+/* Ratings open their reviews (14 Dec 2026): the rating is its own button beside the card's link, with a chevron to say it opens. */
+.rating-link{display:inline-flex;align-items:center;gap:var(--space-4);align-self:flex-start;min-height:var(--space-24);padding:0;margin:0;background:none;border:0;font:inherit;color:inherit;text-align:start;cursor:pointer}
+.rating-link .product-meta,.rating-link .pick-rating{margin:0}
+.rating-link>.icon,.rating-link>svg{width:var(--space-16);height:var(--space-16);flex:none;color:var(--text-secondary)}
+.rated{display:flex;flex-direction:column}
+.rated.is-pick{flex:0 0 var(--size-160);gap:var(--space-4);min-width:0}
+.rated.is-pick>.pick-tile{flex:none}
+.rated.is-market{flex:none;background:var(--surface-default);border-radius:var(--radius-16)}
+.rated.is-market>.market-card{padding-bottom:0;background:none}
+.rated.is-market>.rating-link{margin-inline-start:calc(var(--space-16) * 2 + var(--control-48) + var(--space-8));margin-bottom:var(--space-8)}
+.rated.is-basket-row,.rated.is-basket-tile{background:var(--surface-default);border-radius:var(--radius-16)}
+.rated.is-basket-row{flex:none;width:var(--size-283)}
+.rated.is-basket-tile{width:100%}
+.rated>.basket-card{padding-bottom:0;background:none;width:100%}
+.rated[class*="is-basket"]>.rating-link{margin:0 var(--space-12) var(--space-8)}
+.product-card>.rating-link{margin:0 var(--space-12) var(--space-8)}
+.store-card>.rating-link{margin:0 var(--space-16) var(--space-8)}
+.star-mark{display:inline-flex;color:var(--action-primary);vertical-align:text-bottom}
+.star-mark .icon,.star-mark path,.star-btn.is-on path,.stars .is-on path{fill:currentColor}
+.star-mark .icon{width:var(--space-16);height:var(--space-16)}
+.review-summary{display:flex;align-items:center;gap:var(--space-16);padding:var(--space-16);background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16)}
+.review-average{display:flex;flex-direction:column;align-items:center;gap:var(--space-4)}
+.review-average p{margin:0}
+.review-bars{flex:1;min-width:0}
+.review-bar-row{display:flex;align-items:center;gap:var(--space-8);width:100%;min-height:var(--space-32);padding:0 var(--space-4);background:none;border:0;border-radius:var(--radius-4);font-family:var(--type-shop-meta-family);font-size:var(--type-shop-meta-size);line-height:var(--type-shop-meta-lh);color:var(--text-primary);cursor:pointer}
+.review-bar-row.is-on{background:var(--surface-subtle)}
+.review-bar{flex:1;height:var(--space-8);background:var(--surface-subtle);border-radius:var(--radius-24);overflow:hidden}
+.review-bar-row.is-on .review-bar{background:var(--surface-default)}
+.review-bar span{display:block;height:100%;background:var(--action-primary)}
+.review-bar-count{min-width:var(--space-24);text-align:end}
+.stars{display:inline-flex;color:var(--border-default)}
+.stars .is-on{color:var(--action-primary)}
+.stars .icon{display:block;width:var(--space-16);height:var(--space-16)}
+.stars path{fill:currentColor}
+.review-list{list-style:none;margin:0;padding:0;background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16)}
+.review-row{display:flex;flex-direction:column;gap:var(--space-4);padding:var(--space-12) var(--space-16)}
+.review-row+.review-row{border-top:var(--border-width) solid var(--border-default)}
+.review-row p{margin:0}
+.review-top{display:flex;align-items:center;justify-content:space-between;gap:var(--space-8)}
+.star-pick{display:flex;gap:var(--space-4)}
+.star-btn{width:var(--control-48);height:var(--control-48);display:inline-flex;align-items:center;justify-content:center;padding:0;background:none;border:0;color:var(--text-secondary);cursor:pointer}
+.star-btn.is-on{color:var(--action-primary)}
+.star-btn .icon{width:var(--space-32);height:var(--space-32)}
+.rate-comment{box-sizing:border-box;width:100%;padding:var(--space-12);background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16);font-family:var(--type-shop-meta-family);font-size:var(--input-size,16px);color:var(--text-primary);resize:vertical}
+.rating-link{position:relative}
+.rating-link::before{content:"";position:absolute;inset:calc(var(--space-12) * -1) 0}
+.device .rating-link strong,.device .rating-text strong,.device .product-meta strong,.device .rate-block strong{font-weight:var(--weight-label)}

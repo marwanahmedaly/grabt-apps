@@ -3,7 +3,7 @@
 // levels. The customer is charged from their saved payment when the group closes. When they have just confirmed (joined=1) the group is saved in this tab and the screen
 // says so. A closed group has no group price, so the items are at the approved price. The primary is Back to cart while other markets are in the cart, otherwise Back to
 // Discover; Leave group (secondary, with the fee warning) is there while the group is open.
-import {mountShop} from '../../components/shop.js';
+import {mountShop, splitActionsHtml} from '../../components/shop.js';
 import {button, esc, notice, emptyBlock} from '../../components/ui.js';
 import {fill} from '../../components/discount.js';
 import {saveMyGroup, saveSessionEvent} from '../../components/shop-data.js';
@@ -41,10 +41,10 @@ mountShop({
     // Reaching the top level makes the group reached, whatever the state said; a closed group stays closed.
     const status = view.status === 'expired' ? 'expired' : buyers >= market.top ? 'reached' : 'open';
     const mine = {group: market.code, buyers, glines: market.glines, cart: rest};
-    const primary = rest ? button({label: c.backToCartGroup, variant: 'primary', route: CART, query: {cart: rest}})
-      : button({label: s.copy.checkout.backToDiscover, variant: 'primary', route: DISCOVER});
-    const actions = status === 'expired' ? primary
-      : primary + button({label: c.leave, variant: 'secondary', route: LEAVE, query: mine}) + `<p class="field-help">${esc(fill(c.memberNote, {fine: s.catalog.group.leaveFine}))}</p>`;
+    // The orange button is a real next step only: the other markets' cart, or finding items once the group has closed. The arrow at the top goes back.
+    const primary = rest ? button({label: c.backToCartGroup, variant: 'primary', route: CART, query: {cart: rest}}) : '';
+    const actions = status === 'expired' ? (primary || button({label: s.copy.checkout.backToDiscover, variant: 'primary', route: DISCOVER}))
+      : primary + button({label: c.leave, variant: 'secondary', route: LEAVE, query: mine});
     const items = market.lines.length > 0
       ? `<section class="shop-section" aria-labelledby="items-h"><h2 class="shop-h2" id="items-h">${esc(c.yourItems)}</h2>${groupItemsHtml(s, market, market.lines, status === 'expired' ? 1 : buyers)}</section>` : '';
     return {
@@ -53,11 +53,11 @@ mountShop({
       heading: c.joinedTitle, main:
         `<h2 class="shop-h2">${esc(market.name)}</h2>` +
         (joined ? notice({title: c.groupJoinedConfirm, text: fill(buyers - 1 === 0 ? c.joinedNew : c.joinedText, {store: market.name}), tone: 'success'}) : '') +
-        progressHtml(s, market, buyers, status) + (status === 'expired' ? '' : minBlockHtml(s, market, market.lines.length > 0 ? buyerAmountOf(s, market, market.lines, buyers).goods : 0)) +
-        `<div class="shop-actions">${actions}</div>` +
+        `<div class="summary-card">` + progressHtml(s, market, buyers, status) + (status === 'expired' ? '' : minBlockHtml(s, market, market.lines.length > 0 ? buyerAmountOf(s, market, market.lines, buyers).goods : 0)) + `</div>` +
         items +
         `<section class="shop-section" aria-labelledby="steps-h"><h2 class="shop-h2" id="steps-h">${esc(c.levelsTitle)}</h2>` +
-        levelsListHtml(s, market, buyers, {closed: status === 'expired'}) + `</section>`,
+        levelsListHtml(s, market, buyers, {closed: status === 'expired'}) + `</section>` +
+        splitActionsHtml(actions, status === 'expired' ? '' : `<p class="field-help">${esc(fill(c.memberNote, {fine: s.catalog.group.leaveFine}))}</p>`),
     };
   },
 });

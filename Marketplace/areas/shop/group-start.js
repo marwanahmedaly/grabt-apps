@@ -7,7 +7,7 @@ import {mountShop} from '../../components/shop.js';
 import {button, esc, footerPrimary} from '../../components/ui.js';
 import {fill} from '../../components/discount.js';
 import {sourceOf} from '../../components/shop-data.js';
-import {groupDelivers, marketGroupOf, groupCodeOfBranch, buyerOf, buyerFormHtml, groupRulesHtml, groupItemsHtml, levelsListHtml, groupBackOf, backToCheckoutText, buyerAmountOf, minBlockHtml, closesAtOf, leftOutHtml} from '../../components/shop-group.js';
+import {groupDelivers, marketGroupOf, groupCodeOfBranch, buyerOf, buyerFormHtml, groupRulesHtml, groupItemsHtml, levelsListHtml, groupBackOf, buyerAmountOf, minBlockHtml, closesAtOf, leftOutHtml} from '../../components/shop-group.js';
 
 const INVITE = 's71.group-invite';
 
@@ -27,17 +27,17 @@ mountShop({
       tab: null,
       back: {route: back.route, label: s.copy.shell.back, query: back.query},
       heading: c.startTitle, main:
-        `<p class="product-meta">${esc(fill(c.groupAtStore, {store: market.name}))}</p>` +
-        `<p class="shop-intro">${esc(c.startText)}</p>` +
-        `<section class="shop-section" aria-labelledby="rules-h"><h2 class="shop-h2" id="rules-h">${esc(c.rulesTitle)}</h2>${groupRulesHtml(s, market)}</section>` +
-        `<section class="shop-section" aria-labelledby="items-h"><h2 class="shop-h2" id="items-h">${esc(c.yourItems)}</h2>${groupItemsHtml(s, market, market.lines, 1)}${leftOutHtml(s, market)}</section>` +
+        `<div class="item-head"><p class="product-meta">${esc(fill(c.groupAtStore, {store: market.name}))}</p>` +
+        `<p class="shop-intro">${esc(c.startText)}</p></div>` +
+        (market.lines.length ? `<section class="shop-section" aria-labelledby="items-h"><h2 class="shop-h2" id="items-h">${esc(c.yourItems)}</h2>${groupItemsHtml(s, market, market.lines, 1)}${leftOutHtml(s, market)}</section>` : leftOutHtml(s, market)) +
         `<section class="shop-section" aria-labelledby="min-h"><h2 class="shop-h2" id="min-h">${esc(c.minTitle)}</h2>${minBlockHtml(s, market, own)}</section>` +
         `<section class="shop-section" aria-labelledby="steps-h"><h2 class="shop-h2" id="steps-h">${esc(c.levelsTitle)}</h2>${levelsListHtml(s, market, 1)}</section>` +
+        `<section class="shop-section" aria-labelledby="rules-h"><h2 class="shop-h2" id="rules-h">${esc(c.rulesTitle)}</h2>${groupRulesHtml(s, market)}</section>` +
         `<p class="product-meta">${esc(fill(c.closes, {closes: closesAtOf(s, market)}))}</p>` + buyerFormHtml(s, b) +
-        `<div class="shop-actions">${b.agreed && market.lines.length > 0 && groupDelivers(s, market)
+        `<div class="shop-actions is-foot">${b.agreed && market.lines.length > 0 && groupDelivers(s, market)
           ? button({label: c.start, variant: 'primary', route: INVITE, query: {group: market.code, buyers: 1, glines: market.glines, cart: rest, join: market.live ? market.live.token : '', address: b.address || s.address.text, phone: params.get('phone') || s.account.customer.phone || ''}})
           : footerPrimary(button({label: c.start, variant: 'primary', disabled: true}), !groupDelivers(s, market) ? fill(c.noDelivery, {store: market.name}) : market.lines.length === 0 ? fill(c.noItemsToGroup, {store: market.name}) : c.agreeReason)}` +
-        `${button({label: backToCheckoutText(s, market), variant: 'secondary', route: back.route, query: back.query})}</div>`,
+        `</div>`,
     };
   },
 });

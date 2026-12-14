@@ -14,7 +14,7 @@ export const TODAY_ISO = '2026-10-18';
 export const ERP_STORE = 'S-101';
 import * as OF from './offers-data.js';
 import {peekDemo, loadDemo} from './demo-data.js';
-import {grabtSuspended, grabtHolds, suspendByGrabt, reopenByGrabt, holdOffer, releaseOffer, deliverMessage, takeRefund, grabtDrives, setDriversBy, setGrabtRates, grabtTerms, setGrabtTerms, commissionRate, serviceFeeRate, hiddenVotes, hideVote, showVote} from './grabt-link.js';
+import {grabtSuspended, grabtHolds, suspendByGrabt, reopenByGrabt, holdOffer, releaseOffer, deliverMessage, takeRefund, grabtDrives, setDriversBy, setGrabtRates, grabtTerms, setGrabtTerms, yearlyBill, commissionRate, serviceFeeRate, hiddenVotes, hideVote, showVote} from './grabt-link.js';
 import {marketReports} from './market-feedback.js';
 import {shopOrderIdOf, pushShopStatus, groupCodeOf, buyerOf} from './market-data.js';
 import {resolveReport, allVotesOf, allOrders} from './shop-data.js';
@@ -22,7 +22,7 @@ import {loadMessaging, BUNDLES} from './messaging-data.js';
 import {loadChannels, APPS, APP_STATUS} from './channels-data.js';
 import * as OG from './org-data.js';
 import {TYPES, READY, typeFrom} from './business-types.js';
-const KEY = 'grabt.demo.brain.v6', WHO = 'grabt.demo.brain.who', WHERE = 'grabt.demo.brain.country';
+const KEY = 'grabt.demo.brain.v7', WHO = 'grabt.demo.brain.who', WHERE = 'grabt.demo.brain.country';
 
 /* ---------- words ---------- */
 export const COUNTRIES = {SA: {name: 'Saudi Arabia', currency: 'SAR'}, EG: {name: 'Egypt', currency: 'EGP'}};
@@ -95,7 +95,7 @@ function seed() {
       branches: [branch('Al Rawdah', 'Jeddah'), branch('Al Safa', 'Jeddah')], team: [person('Faisal Nasser', 'Owner'), person('Huda Salem', 'Store manager'), person('Yara Fahd', 'Cashier', 'invited')]}),
     store('S-103', 'Sunrise Bakery', 'Custom', 'SA', 'Riyadh', 'Mona Saleh', '2026-05-20', paidSince('2026-06-03', '2027-06-03'), {drivers: 'own', products: 86, account: bank('Sunrise Bakery', '2093'),
       branches: [branch('Al Nakheel', 'Riyadh')], team: [person('Mona Saleh', 'Owner'), person('Karim Adel', 'Cashier')]}),
-    store('S-104', 'Palm Pharmacy', 'Pharmacy', 'SA', 'Dammam', 'Dr. Nabil Omar', '2026-06-11', {status: 'grace', model: 'year', since: '2025-10-14', renews: '2026-10-14', due: {amount: 100, on: '2026-10-14'}}, {products: 1240, account: bank('Palm Pharmacy', '5520'),
+    store('S-104', 'Palm Pharmacy', 'Pharmacy', 'SA', 'Dammam', 'Dr. Nabil Omar', '2026-06-11', {status: 'grace', model: 'year', since: '2025-10-14', renews: '2026-10-14', due: {amount: 300, on: '2026-10-14'}}, {products: 1240, account: bank('Palm Pharmacy', '5520'),
       branches: [branch('Al Faisaliyah', 'Dammam')], team: [person('Dr. Nabil Omar', 'Owner'), person('Reem Hassan', 'Store manager')]}),
     store('S-105', 'Najd Grocers', 'Market', 'SA', 'Riyadh', 'Turki Majed', '2026-04-08', paidSince('2026-04-22', '2027-04-22'), {drivers: 'own', products: 530, account: bank('Najd Grocers Est.', '9034'),
       branches: [branch('Al Wurud', 'Riyadh'), branch('Al Yarmuk', 'Riyadh', 'Branch', 'closed')], team: [person('Turki Majed', 'Owner')]}),
@@ -109,7 +109,7 @@ function seed() {
       branches: [branch('Nasr City', 'Cairo'), branch('Maadi', 'Cairo')], team: [person('Ahmed Fathy', 'Owner'), person('Salma Gamal', 'Store manager')]}),
     store('S-202', 'Delta Dairy', 'Market', 'EG', 'Alexandria', 'Mariam Adly', '2026-05-12', paidSince('2026-05-26', '2027-05-26'), {drivers: 'own', products: 143, account: {method: 'Wallet', holder: 'Mariam Adly', last4: '6612', changedOn: '2026-05-12'},
       branches: [branch('Smouha', 'Alexandria')], team: [person('Mariam Adly', 'Owner')]}),
-    store('S-203', 'Zamalek Bites', 'Custom', 'EG', 'Cairo', 'Hany Lotfy', '2026-07-19', {status: 'closed', model: 'year', since: '2025-10-02', renews: '2026-10-02', due: {amount: 1000, on: '2026-10-02'}}, {products: 37, account: bank('Zamalek Bites', '8841'),
+    store('S-203', 'Zamalek Bites', 'Custom', 'EG', 'Cairo', 'Hany Lotfy', '2026-07-19', {status: 'closed', model: 'year', since: '2025-10-02', renews: '2026-10-02', due: {amount: 2500, on: '2026-10-02'}}, {products: 37, account: bank('Zamalek Bites', '8841'),
       branches: [branch('Zamalek', 'Cairo')], team: [person('Hany Lotfy', 'Owner')]}),
     store('S-204', 'Heliopolis Mart', 'Market', 'EG', 'Cairo', 'Dina Samir', '2026-10-15', {status: 'trial', model: '', trialEnds: '2026-10-29'}, {products: 0,
       branches: [branch('Korba', 'Cairo')], team: [person('Dina Samir', 'Owner', 'invited')]}),
@@ -124,6 +124,8 @@ function seed() {
   led('S-102', '2026-10-15', 'fee', -142.05, '10% commission on online orders', '3 orders');
   led('S-102', '2026-10-04', 'sales', 2200, 'Online orders paid by card', '4 orders');
   led('S-102', '2026-10-04', 'fee', -220, '10% commission on online orders', '4 orders');
+  led('S-102', '2026-10-16', 'sales', 600, 'Online orders paid by card', '2 orders');
+  led('S-102', '2026-10-16', 'fee', -30, '5% commission, small discounts', '2 orders');
   led('S-102', '2026-10-06', 'payout', -1980, 'Payout sent to the bank', 'GP-1040');
   led('S-103', '2026-10-13', 'sales', 980, 'Online orders paid by card', '11 orders');
   led('S-103', '2026-10-13', 'fee', -98, '10% commission on online orders', '11 orders');
@@ -152,10 +154,10 @@ function seed() {
   ];
 
   const invoices = [
-    ['INV-2609-01', 'S-102', '2026-10-01', 'September', 748.05, 'paid', 'fee'], ['INV-2606-02', 'S-103', '2026-06-03', '2026–2027', 100, 'paid', 'sub'],
-    ['INV-2610-03', 'S-104', '2026-10-14', '2026–2027', 100, 'failed', 'sub'], ['INV-2609-04', 'S-105', '2026-10-01', 'September', 621.5, 'topay', 'fee'],
-    ['INV-2609-05', 'S-201', '2026-10-01', 'September', 2600, 'paid', 'fee'], ['INV-2610-06', 'S-203', '2026-10-02', '2026–2027', 1000, 'failed', 'sub'],
-    ['INV-2610-07', 'S-106', '2026-10-09', '2026–2027', 100, 'topay', 'sub'], ['INV-2610-08', 'S-102', '2026-10-04', '2026–2027', 100, 'paid', 'sub'],
+    ['INV-2609-01', 'S-102', '2026-10-01', 'September', 748.05, 'paid', 'fee'], ['INV-2606-02', 'S-103', '2026-06-03', '2026–2027', 300, 'paid', 'sub'],
+    ['INV-2610-03', 'S-104', '2026-10-14', '2026–2027', 300, 'failed', 'sub'], ['INV-2609-04', 'S-105', '2026-10-01', 'September', 621.5, 'topay', 'fee'],
+    ['INV-2609-05', 'S-201', '2026-10-01', 'September', 2600, 'paid', 'fee'], ['INV-2610-06', 'S-203', '2026-10-02', '2026–2027', 2500, 'failed', 'sub'],
+    ['INV-2610-07', 'S-106', '2026-10-09', '2026–2027', 250, 'topay', 'sub'], ['INV-2610-08', 'S-102', '2026-10-04', '2026–2027', 500, 'paid', 'sub'],
   ].map(([id, storeId, on, period, amount, status, kind]) => ({id, store: storeId, on, period, amount, status, kind}));
 
   const messages = [
@@ -197,7 +199,7 @@ function seed() {
 
   const order = (id, storeId, shopper, on, type, subtotal, pay, status, more = {}) => {
     const delivery = type === 'pickup' ? 0 : storeId.startsWith('S-2') ? 30 : type === 'group' ? 8 : 12;
-    const service = cents(subtotal * 0.05);
+    const service = cents(subtotal * 0.10);
     return {id, store: storeId, shopper, on, type, subtotal, delivery, service, total: cents(subtotal + delivery + service), pay, status, driver: '', by: 'grabt', late: false, ...more};
   };
   const orders = [
@@ -433,6 +435,9 @@ export const rateOf = id => (id === ERP_STORE ? commissionRate(TODAY_ISO) : rawS
 export const paysText = s => (s.plan.model === 'year' ? `Yearly fee and ${rateOf(s.id)}% commission` : s.plan.status === 'trial' ? 'Free trial' : 'Not paid');
 export const lastOrderOf = id => (id === ERP_STORE ? ownOrders().map(o => o.on) : load().orders.filter(o => o.store === id).map(o => o.on)).sort().pop() || '';
 export const priceOf = c => grabtTerms().yearly[c];
+// A store's yearly fee: its open branches and warehouses, and its users above the ones they include.
+export const billOf = s => (s.id === ERP_STORE ? yearlyBill(s.country, OG.activeBranches(OG.loadOrg()).length, TM.activeMembers(TM.loadTeam()).length)
+  : yearlyBill(s.country, s.branches.filter(b => b.status === 'open').length, s.team.filter(m => m.status === 'active').length));
 
 /* ---------- what Grabt earns ---------- */
 // October from the records: commission booked, yearly fees taken, Grabt's share of the offices' delivery fees, service fees and ads.
@@ -516,7 +521,7 @@ export const setStoreCommission = (id, rate, reason) => done('settings.edit', ()
   if (id === ERP_STORE) setGrabtTerms({custom: [...grabtTerms().custom, {rate: own, from: TODAY_ISO}]});
   log(`Set the commission to ${own === null ? 'the standard' : own + '%'}`, id, 'Stores', reason.trim());
 });
-export const feeTerms = () => { const t = grabtTerms(); return {commission: t.commission.at(-1).rate, serviceFee: serviceFeeRate(), officeShare: t.officeShare, yearly: t.yearly}; };
+export const feeTerms = () => { const t = grabtTerms(); return {commission: t.commission.at(-1).rate, serviceFee: serviceFeeRate(), officeShare: t.officeShare, yearly: t.yearly, extraUser: t.extraUser, freeUsers: t.freeUsers, lowRate: t.lowCommission.at(-1).rate, lowUnder: t.lowCommission.at(-1).under}; };
 
 /* ---------- the log ---------- */
 function log(what, storeId, module, reason = '') {
@@ -957,14 +962,18 @@ export const setMember = (id, change) => done('team.manage', () => {
 export const saveSettings = (c, part, v) => done('settings.edit', () => {
   // What Grabt charges is kept where the store app and the shop read it.
   const t = grabtTerms(), pct = x => Number(x) >= 0 && Number(x) <= 100;
-  if (['commission', 'serviceFee', 'officeShare'].some(k => k in v && (String(v[k]).trim() === '' || !pct(v[k])))) return {error: 'Enter each percentage from 0 to 100.'};
+  if (['commission', 'lowRate', 'lowUnder', 'serviceFee', 'officeShare'].some(k => k in v && (String(v[k]).trim() === '' || !pct(v[k])))) return {error: 'Enter each percentage from 0 to 100.'};
   const bad = Object.entries(v).find(([k, x]) => k !== 'methods' && !(Number(x) >= 0 && String(x).trim() !== ''));
   if (bad) return {error: 'Enter a number in every field.'};
   const s = load().settings[c];
   if ('commission' in v && Number(v.commission) !== t.commission.at(-1).rate) setGrabtTerms({commission: [...t.commission, {rate: Number(v.commission), from: TODAY_ISO}]});
   if ('serviceFee' in v) setGrabtTerms({officeShare: Number(v.officeShare), ...(Number(v.serviceFee) !== serviceFeeRate() ? {serviceFee: [...t.serviceFee, {rate: Number(v.serviceFee), from: TODAY_ISO}]} : {})});
-  if ('yearly' in v) setGrabtTerms({yearly: {...t.yearly, [c]: Number(v.yearly)}});
-  Object.entries(v).filter(([k]) => !['commission', 'serviceFee', 'officeShare', 'yearly'].includes(k)).forEach(([k, x]) => { s[k] = k === 'methods' ? x : Number(x); });
+  if ('lowRate' in v) {
+    const last = t.lowCommission.at(-1), rule = {rate: Number(v.lowRate), under: Number(v.lowUnder)};
+    if (rule.rate !== last.rate || rule.under !== last.under) setGrabtTerms({lowCommission: [...t.lowCommission, {...rule, from: TODAY_ISO}]});
+  }
+  if ('yearly' in v) setGrabtTerms({yearly: {...t.yearly, [c]: Number(v.yearly)}, extraUser: {...t.extraUser, [c]: Number(v.extraUser)}, freeUsers: {...t.freeUsers, [c]: Number(v.freeUsers)}});
+  Object.entries(v).filter(([k]) => !['commission', 'lowRate', 'lowUnder', 'serviceFee', 'officeShare', 'yearly', 'extraUser', 'freeUsers'].includes(k)).forEach(([k, x]) => { s[k] = k === 'methods' ? x : Number(x); });
   if (c === 'SA') setGrabtRates(s.delivery, s.minOrder);
   log(`Changed ${part} for ${COUNTRIES[c].name}`, null, 'Settings');
 });

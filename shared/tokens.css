@@ -77,9 +77,9 @@
   --weight-label: 600;
   --weight-title: 700;
   --weight-heading: 800;
-  --type-shop-card-title-size: 16px;
+  --type-shop-card-title-size: 14px;
   --type-shop-card-title-lh: 22px;
-  --type-shop-card-title-weight: 700;
+  --type-shop-card-title-weight: 600;
   --action-hover: var(--color-orangeHover);
   --status-success: var(--color-green);
   --status-warning: var(--color-amber);
@@ -155,20 +155,20 @@
   --type-shop-title-family: "Manrope", system-ui, sans-serif;
   --type-shop-title-weight: 700;
   /* The product name and its unit on the item page (16 Nov 2026, owner's request): one size for both, a little above the shop title. */
-  --type-shop-item-name-size: 28px;
+  --type-shop-item-name-size: 24px;
   --type-shop-item-name-lh: 34px;
   /* The list page title (Groceries): the reference's title is 119 px wide on its 3.5, 3.8 and 4.0 s frames, which 26 px at weight 800 with -0.5 px tracking matches (12 Nov 2026). Other shop titles keep the role above. */
   --type-shop-list-title-size: 24px;
   --type-shop-list-title-lh: 28px;
-  --type-shop-list-title-weight: 800;
+  --type-shop-list-title-weight: 700;
   --type-shop-list-title-tracking: -0.5px;
   /* The store's name, as the reference's: its glyphs are wider at the same cap height, so weight 800 with 0.8 px tracking matches its width (12 Nov 2026). */
-  --type-shop-store-name-weight: 800;
+  --type-shop-store-name-weight: 700;
   --type-shop-store-name-tracking: 0.8px;
   --type-shop-h2-size: 18px;
   --type-shop-h2-lh: 24px;
   --type-shop-h2-family: "Manrope", system-ui, sans-serif;
-  --type-shop-h2-weight: 800;
+  --type-shop-h2-weight: 700;
   /* The heading's tracking: the reference's "Top sellers" is 98 px wide, the same heading at 800 with this tracking measures 97 (measured on the 11.6 s frame). */
   --type-shop-h2-tracking: 0.2px;
   --type-shop-section-tracking: 0.6px;
@@ -177,7 +177,7 @@
   --type-shop-name-family: "Inter", system-ui, sans-serif;
   --type-shop-name-weight: 600;
   /* The partner (brand) card's name: the reference's name is 133 px wide and heavier, which 700 weight with 0.4 px tracking matches on its 3.8 s frame (12 Nov 2026). Other names keep the role above. */
-  --type-shop-brand-name-weight: 700;
+  --type-shop-brand-name-weight: 600;
   --type-shop-brand-name-tracking: 0.4px;
   /* The shop chips (Groceries and Discover): 12 px at weight 600, as the reference's chip labels (Category's text is 56 px wide there, 12 Nov 2026). */
   --type-shop-chip-size: 12px;
@@ -186,8 +186,8 @@
   /* The Groceries brand heading and its line, with the reference's spacing: "Top brands" is 103 px wide with 0.8 px tracking, and the line 147 px with 0.25 px (12 Nov 2026). */
   --type-shop-h2-spaced-tracking: 0.8px;
   --type-shop-status-spaced-tracking: 0.25px;
-  --type-shop-price-size: 14px;
-  --type-shop-price-lh: 20px;
+  --type-shop-price-size: 16px;
+  --type-shop-price-lh: 22px;
   --type-shop-price-family: "Manrope", system-ui, sans-serif;
   --type-shop-price-weight: 700;
   --type-shop-label-size: 14px;
@@ -216,7 +216,7 @@
   --type-shop-tabbar-size: 12px;
   --type-shop-tabbar-lh: 13px;
   --type-shop-tabbar-weight: 400;
-  --type-shop-tabbar-current-weight: 700;
+  --type-shop-tabbar-current-weight: 600;
   /* The store's facts under the icons ("100% (12)", "30-50 min"): 10.5 px, measured on the reference's 11.5 s frame ("100% (12)" is 48 px wide there, 61 px at 13 px). */
   --type-shop-fact-size: 12px;
   --type-shop-fact-lh: 16px;
@@ -235,15 +235,15 @@
   --type-shop-badge-size: 12px;
   --type-shop-badge-lh: 16px;
   --type-shop-tag-family: "Inter", system-ui, sans-serif;
-  --type-shop-tag-weight: 700;
+  --type-shop-tag-weight: 600;
   /* Home welcome headline, measured on the reference's 0.5 s frame (11 Nov 2026): the first line is 188 px wide and its top is 25 px below the pill's; at 19.5px on a 24.5px line ours measures 189 px wide, 1 px lower. */
-  --type-shop-welcome-size: 20px;
+  --type-shop-welcome-size: 18px;
   --type-shop-welcome-lh: 26px;
   --type-shop-welcome-family: "Manrope", system-ui, sans-serif;
   --type-shop-welcome-weight: 700;
   /* The banner title (the welcome gift on Groceries and Discover): 19 px at weight 800, as the reference's title (its width and stem, 8.3 s frame). */
-  --type-shop-banner-title-size: 20px;
-  --type-shop-banner-title-weight: 800;
+  --type-shop-banner-title-size: 18px;
+  --type-shop-banner-title-weight: 700;
 }
 
 /* Web-only tokens (6 Nov 2026). Not Figma variables yet.
