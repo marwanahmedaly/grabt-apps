@@ -10,7 +10,7 @@ import {addPoints, usableOn, balanceOf, valueOf} from './loyalty-data.js';
 import {priceAt as rateAt} from './discount.js';
 import {companyName} from './settings-data.js';
 import {beforeVat, belowCost} from './vat.js';
-import {loadMarket, closedToday, windowOf as storeWindow, openRound, stepsFor, priceLine, groupingOff, joinRound, leaveRound, basketPhase, basketBlock, promoPhase, ALIAS, inventoryCodeOf, shopCodeOf, OWN_STORE as OWN, SHOP_ITEMS, PRESETS, feeSar, singleMinSar} from './market-store.js';
+import {loadMarket, closedToday, windowOf as storeWindow, openRound, stepsFor, ladderOf, priceLine, groupingOff, joinRound, leaveRound, basketPhase, basketBlock, promoPhase, ALIAS, inventoryCodeOf, shopCodeOf, OWN_STORE as OWN, SHOP_ITEMS, PRESETS, feeSar, singleMinSar} from './market-store.js';
 import {MAIN, HERE} from './place.js';
 import {grabtSuspended, grabtHold} from './grabt-link.js';
 
@@ -70,17 +70,16 @@ export function overlay(catalog, shared) {
   const demo = peekDemo(), O = loadOffers(), M = loadMarket();
   if (!demo) return {catalog, shared};
   const batches = {...shared.batches};
-  // The branch's group: any item of this branch that can be sold in it now (it is kept in Inventory and on offer) can join, with or without a group price.
+  // The branch's group: any item of this branch that is on sale can join, with or without a group price of its own (the default ladder gives it steps, components/shop-group-steps.js).
   const round = openRound(M), others = round ? round.members.filter(x => x.key !== 'shop') : [], mine = round ? round.members.find(x => x.key === 'shop') : null;
-  const canJoin = code => !priceLine(M, code, 1, 1, demo, O).why;
   const items = catalog.items.map(raw => {
     if (raw.branch !== OWN_STORE) return raw;
     const ic = inventoryCodeOf(raw.code), b = batchOf(demo, ic), fb = shared.batches[raw.code];
     // A suspended store sells nothing, kept in Inventory or not.
-    if (grabtSuspended() && fb) { batches[raw.code] = {...fb, listingExample: {...fb.listingExample, qty: 0}}; return {...raw, groupSteps: []}; }
+    if (grabtSuspended() && fb) { batches[raw.code] = {...fb, listingExample: {...fb.listingExample, qty: 0}}; return {...raw, groupSteps: [], noGroup: true}; }
     if (!b || !fb) return raw;
     const o = listedOffer(ic, demo, O);
-    if (!o) { batches[raw.code] = {...fb, units: Math.max(fb.units, 0), listingExample: {...fb.listingExample, qty: 0}}; return {...raw, groupSteps: []}; }
+    if (!o) { batches[raw.code] = {...fb, units: Math.max(fb.units, 0), listingExample: {...fb.listingExample, qty: 0}}; return {...raw, groupSteps: [], noGroup: true}; }
     const original = o.original / 100, price = priceAt(o.original, o.rate) / 100, cost = Math.min(Number(costOf(b)) / 100, Math.floor(beforeVat(price) * 100) / 100);   // the shop stops on a price under cost, so for a loss it floors the cost at the offer price before VAT (the real cost stays in Inventory)
     const nb = {...fb, original, cost, units: b.places ? available(b) : b.onHand, listingExample: {...fb.listingExample, qty: Math.max(0, Math.min(shopUnitsOf(o, demo), saleableUnits(demo, b.productCode)))}};
     batches[raw.code] = nb;
@@ -88,7 +87,7 @@ export function overlay(catalog, shared) {
     const entry = {...raw, approvedRate: o.rate, groupSteps: steps};
     if (!shared.presets.includes(o.rate)) entry.customApproval = {rate: o.rate, requestedBy: o.by, approvedBy: o.decidedBy};
     return entry;
-  }).map(e => (e.branch === OWN_STORE && !canJoin(e.code) ? {...e, groupSteps: []} : e));
+  });
   // The store profile, the pickup windows and the retailer's promotion codes (components/market-store.js).
   const st = M.store, S0 = loadSales();
   // The market's own name is the business name kept in Settings.
@@ -97,7 +96,7 @@ export function overlay(catalog, shared) {
   // What the customer's app knows about this branch's group: the other members and their goods, when it closes, and the customer's own items in it.
   const code = 'GRP-' + OWN_STORE, without = o2 => { const c = {...(o2 || {})}; delete c[code]; return c; };
   const goods = others.reduce((n, m) => n + m.lines.reduce((k, l) => k + priceLine(M, l.code, l.qty, round.members.length, demo, O).total, 0), 0) / 100;
-  const group = {...catalog.group, minOrder: Number(st.minOrder), windowHours: Number(st.groupHours), freeDeliveryFrom: Number(st.freeFrom), leaveFine: Number(st.leaveFine), rangeKm: Number(st.rangeKm),
+  const group = {...catalog.group, defaultSteps: {...(catalog.group.defaultSteps || {}), [OWN_STORE]: ladderOf(M)}, minOrder: Number(st.minOrder), windowHours: Number(st.groupHours), freeDeliveryFrom: Number(st.freeFrom), leaveFine: Number(st.leaveFine), rangeKm: Number(st.rangeKm),
     buyers: {...without(catalog.group.buyers), ...(others.length ? {[code]: others.length} : {})}, amounts: {...without(catalog.group.amounts), ...(others.length ? {[code]: goods} : {})},
     live: {[code]: {member: !!mine, lines: mine ? mine.lines.map(l => `${l.code}:${l.qty}`).join(',') : '', closes: round ? closeText(round.closes) : '', token: round ? round.id : `after-${M.seq.group}`, off: groupingOff(M)}},
     mineLines: mine ? mine.lines.map(l => `${l.code}:${l.qty}`).join(',') : ''};

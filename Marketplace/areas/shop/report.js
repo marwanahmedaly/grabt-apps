@@ -41,8 +41,7 @@ mountShop({
       tab: null,
       back,
       heading: c.title,
-      main: `<p class="shop-intro">${esc(fill(c.intro, {id}))}</p>` + kinds + field +
-        `<div class="shop-actions">${send}</div>`,
+      main: `<p class="shop-intro">${esc(fill(c.intro, {id}))}</p>` + kinds + `<div class="form-stack">${field}<div class="shop-actions">${send}</div></div>`,
     };
   },
 });

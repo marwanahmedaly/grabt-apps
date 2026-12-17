@@ -37,6 +37,14 @@
     try { sessionStorage.setItem(KEY, JSON.stringify(mark)); } catch (err) { /* no store (a private window): the move shows as forward */ }
   });
 
+  // A page that is drawn before the browser reveals it makes the browser abort its transition ("Page already revealed"); the move then just shows without the slide. Each promise of the
+  // transition is caught here, so the abort is not an unhandled error in the console (17 Dec 2026 review).
+  window.addEventListener('pagereveal', function (e) {
+    var vt = e.viewTransition;
+    if (!vt) return;
+    ['ready', 'finished', 'updateCallbackDone'].forEach(function (k) { if (vt[k] && vt[k].catch) vt[k].catch(function () {}); });
+  });
+
   var move = {kind: 'forward'};
   try {
     var saved = sessionStorage.getItem(KEY);

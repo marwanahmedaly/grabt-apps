@@ -18,12 +18,13 @@
 }
 
 /* Focus: every control shows a ring when it has the keyboard focus. */
-.shop-page a:focus-visible,.shop-page button:focus-visible,.shop-page input:focus-visible,.shop-page select:focus-visible,.shop-page textarea:focus-visible{outline:var(--stroke-width) solid var(--focus-ring);outline-offset:var(--space-4)}
+.shop-page a:focus-visible,.shop-page button:focus-visible,.shop-page input:focus-visible,.shop-page select:focus-visible,.shop-page textarea:focus-visible,.shop-page summary:focus-visible,.shop-page .switch-row:focus-visible,.shop-page [role="button"]:focus-visible,.shop-page [tabindex="0"]:focus-visible{outline:var(--stroke-width) solid var(--focus-ring);outline-offset:var(--space-4)}
 
 .device-screen{display:flex;flex-direction:column;flex:1;min-height:0}
 .status-bar{flex:none;height:var(--control-40);display:flex;align-items:center;justify-content:space-between;padding:0 var(--space-24);font-family:var(--type-shop-label-family);font-size:var(--type-shop-label-size);line-height:var(--type-shop-label-lh);font-weight:var(--type-shop-label-weight)}
 /* The time sits in the red recording pill of the reference's frames (measured (231, 57, 49) at 11.6 s, pill 36 to 98 wide, 9 to 29 high). */
-.status-time{display:inline-flex;align-items:center;height:calc(var(--size-10) * 2);margin-inline-start:var(--space-12);padding:0 calc(var(--space-12) + var(--size-2));border-radius:var(--size-10);background:var(--color-shopStatusRed);color:var(--color-white)}
+.status-time{display:inline-flex;align-items:center;height:calc(var(--size-10) * 2);margin-inline-start:var(--space-12);padding:0;background:none;color:var(--text-primary)}
+/* The clock is plain text (17 Dec 2026 review): the red recording pill of the reference read as an alert, and the phone's own status row is not the shop's to draw in colour. */
 /* The status icons sit in the status row's centre, as the reference's (signal, Wi-Fi, battery; the height is the status row's text size). */
 .status-icons{display:flex;align-items:center;gap:var(--space-4);color:var(--text-primary)}
 .status-icons svg{display:block;width:auto;height:var(--size-14)}
@@ -41,7 +42,7 @@
 /* The hero band: the status row sits on the orange band that opens Home. The top bar floats over the band, so the
    branch pill sits where the reference's does. The photo layout: the top bar floats over the picture that opens the item. */
 .device.is-hero .status-bar{background:var(--color-orange)}
-.device.is-photo .shop-top,.device.is-hero .shop-top{position:absolute;top:var(--control-40);left:0;right:0;z-index:2;background:transparent}
+.device.is-photo .shop-top,.device.is-hero .shop-top{position:absolute;top:var(--control-40);inset-inline-start:0;inset-inline-end:0;z-index:2;background:transparent}
 /* The floating bar takes clicks only on its own controls (links, buttons and the More menu's summary). Its empty band over the hero (the branch pill sits under it) lets the clicks through. */
 .device.is-photo .shop-top,.device.is-hero .shop-top{pointer-events:none}
 .device.is-photo .shop-top :is(a,button,summary),.device.is-hero .shop-top :is(a,button,summary){pointer-events:auto}
@@ -52,7 +53,7 @@
 .device:has(.skeleton-photo.is-light) .shop-top .icon-btn::before{background:transparent}
 .shop-top .icon-btn::before{content:"";position:absolute;left:50%;top:50%;width:var(--control-40);height:var(--control-40);transform:translate(-50%,-50%);border-radius:50%;background:var(--surface-subtle)}
 .shop-top .icon-btn .icon{position:relative}
-.device .cart-btn .cart-count{position:absolute;top:0;right:0}
+.device .cart-btn .cart-count{position:absolute;top:0;inset-inline-end:0}
 .device .cart-btn{position:relative}
 .device .cart-count{border-radius:var(--radius-24)}
 .home-hub .cart-count{background:var(--surface-default);color:var(--action-primary)}
@@ -66,11 +67,11 @@
 .shop-top.is-titled+.shop-main{padding-top:0}
 .shop-top.is-titled .top-heading{flex:1;min-width:0;padding-block:calc((var(--control-48) - var(--type-shop-title-lh)) / 2);overflow-wrap:anywhere}
 
-.shop-main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:var(--space-8) var(--space-16) var(--space-24);display:flex;flex-direction:column;gap:var(--space-32)}
+.shop-main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:var(--space-8) var(--space-16) var(--space-24);display:flex;flex-direction:column;gap:var(--space-24)}
 /* A child of the scrolling screen keeps its own height (a picture with overflow hidden would otherwise shrink to nothing). */
 .shop-main>*{flex-shrink:0}
 .shop-main.is-bleed{padding:0 0 var(--space-24)}
-.shop-body{display:flex;flex-direction:column;gap:var(--space-32);padding:0 var(--space-16)}
+.shop-body{display:flex;flex-direction:column;gap:var(--space-24);padding:0 var(--space-16)}
 
 /* The headings and the search row start 13 px in, as the reference's (the page gutter is 16 px less the 3 px of --size-3). */
 .shop-title{margin:0;font-family:var(--type-shop-title-family);font-size:var(--type-shop-title-size);line-height:var(--type-shop-title-lh);font-weight:var(--type-shop-title-weight)}
@@ -87,7 +88,8 @@
 .shop-section>.shop-h2,.shop-section>.section-title,.shop-section>.section-head{margin-inline:calc(var(--size-3) * -1)}
 .rate-block{display:flex;flex-direction:column;gap:var(--space-16)}
 .section-title{display:flex;flex-direction:column;gap:var(--space-4)}
-.shop-main{scrollbar-width:thin;scrollbar-color:var(--border-default) transparent}
+.shop-main{scrollbar-width:none}
+.shop-main::-webkit-scrollbar{display:none}
 .shop-status{margin:0;color:var(--text-secondary);font-family:var(--type-shop-meta-family);font-size:var(--type-shop-meta-size);line-height:var(--type-shop-meta-lh)}
 /* The Groceries brand section's line: the reference's spacing, and one pixel lower (a variant of .shop-status). */
 .shop-status.is-spaced{letter-spacing:var(--type-shop-status-spaced-tracking);margin-top:var(--size-1)}
@@ -102,8 +104,8 @@
 .pickup-runner circle,.pickup-runner path{fill:currentColor}
 /* The chip row's controls (the plain chips, the dropdown triggers and the branch pill) are drawn 32 px high, as the reference's chips are.
    Their tap area is 48 px (the phone touch rule), made by the ::before that reaches 8 px above and below. */
-.shop-chip::before,.shop-controls .dd-trigger::before{content:"";position:absolute;left:0;right:0;top:calc((var(--control-28) - var(--control-48)) / 2);bottom:calc((var(--control-28) - var(--control-48)) / 2)}
-.address-trigger::before{content:"";position:absolute;left:0;right:0;top:calc((var(--control-32) - var(--control-48)) / 2);bottom:calc((var(--control-32) - var(--control-48)) / 2)}
+.shop-chip::before,.shop-controls .dd-trigger::before{content:"";position:absolute;inset-inline-start:0;inset-inline-end:0;top:calc((var(--control-28) - var(--control-48)) / 2);bottom:calc((var(--control-28) - var(--control-48)) / 2)}
+.address-trigger::before{content:"";position:absolute;inset-inline-start:0;inset-inline-end:0;top:calc((var(--control-32) - var(--control-48)) / 2);bottom:calc((var(--control-32) - var(--control-48)) / 2)}
 .shop-chip.is-on{background:var(--color-orange);border-color:var(--color-orange);color:var(--text-primary)}
 .offers-filters .shop-chip.is-on{background:var(--text-primary);border-color:var(--text-primary);color:var(--surface-default)}
 /* The Pickup chip, on, is yellow (the reference's, measured at 21.0 s: (254, 186, 67) on the chip). */
@@ -122,7 +124,7 @@
 /* A retailer's real logo (components/shop.js logoHtml) fills its tile, scaled to fit inside the tile's padding, so the tile keeps its size. */
 .brand-mark{display:block;width:100%;height:100%;padding:var(--space-4);box-sizing:border-box;object-fit:contain}
 /* The discount tag sits on the picture's top left, as the reference's -10% label does. */
-.photo-tag{position:absolute;top:var(--space-8);left:var(--space-8);z-index:1}
+.photo-tag{position:absolute;top:var(--space-8);inset-inline-start:var(--space-8);z-index:1}
 .product-body{display:flex;flex-direction:column;gap:var(--space-4);padding:var(--space-12)}
 .product-name{margin:0;font-family:var(--type-shop-name-family);font-size:var(--type-shop-name-size);line-height:var(--type-shop-name-lh);font-weight:var(--type-shop-name-weight)}
 .product-meta{margin:0;color:var(--text-secondary);font-family:var(--type-shop-meta-family);font-size:var(--type-shop-meta-size);line-height:var(--type-shop-meta-lh)}
@@ -130,20 +132,23 @@
 /* Card controls: the favourite toggle (pressed = orange heart) sits at the picture's top right, the add button (+) at its bottom right,
    both outside the link. The category's tile sits over the picture's bottom left. The sponsored tag shows only when an item carries it. */
 .fav-btn,.add-btn{position:absolute;z-index:1;display:inline-flex;align-items:center;justify-content:center;width:var(--control-48);height:var(--control-48);padding:0 var(--space-16);background:var(--surface-default);border:0;border-radius:50%;color:var(--text-primary);cursor:pointer}
-.fav-btn{top:var(--space-8);right:var(--space-8)}
+.fav-btn{top:var(--space-8);inset-inline-end:var(--space-8)}
 /* The picture is square, so its bottom edge is the card width below the top: the add button sits on the picture, not on the text. */
-.add-btn{top:calc(100cqw - var(--control-48) - var(--space-8));right:var(--space-8)}
+.add-btn{top:calc(100cqw - var(--control-48) - var(--space-8));inset-inline-end:var(--space-8)}
 .add-btn:disabled{color:var(--color-disabled);cursor:default}
 .fav-btn .icon,.add-btn .icon,.icon-btn .icon{width:var(--size-icon);height:var(--size-icon)}
 .fav-btn[aria-pressed="true"],.icon-btn[aria-pressed="true"]{color:var(--action-primary)}
 .fav-btn[aria-pressed="true"] .icon path,.icon-btn[aria-pressed="true"] .icon path{fill:currentColor}
-.logo-tile{position:absolute;left:var(--space-16);bottom:var(--space-16);z-index:1;display:flex;align-items:center;justify-content:center;width:var(--control-48);height:var(--control-48);background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:50%}
+.logo-tile{position:absolute;inset-inline-start:var(--space-16);bottom:var(--space-16);z-index:1;display:flex;align-items:center;justify-content:center;width:var(--control-48);height:var(--control-48);background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:50%}
 .logo-tile .shop-art{display:block;width:var(--control-32);height:var(--control-32)}
-.logo-tile.is-large{left:var(--space-16);bottom:calc(var(--size-80) / -2);width:var(--size-80);height:var(--size-80)}
+.logo-tile.is-large{inset-inline-start:var(--space-16);bottom:calc(var(--size-80) / -2);width:var(--size-80);height:var(--size-80)}
 .logo-tile.is-large .shop-art{width:var(--control-48);height:var(--control-48)}
 /* A retailer logo (a PNG from the reference) fills a rounded square, as the reference's logo tiles do. */
 .logo-tile.is-brand{width:var(--size-56);height:var(--size-56);border:0;border-radius:var(--radius-16);overflow:hidden;background:var(--surface-default)}
 .logo-tile.is-brand.is-large{width:var(--size-80);height:var(--size-80)}
+/* The store's mark in a card's seller line: 16 px, in the text flow, not on the photo. */
+.logo-tile.is-inline,.logo-tile.is-brand.is-inline{position:static;flex:none;width:var(--space-16);height:var(--space-16);border:0;border-radius:var(--radius-4);margin-inline-end:var(--space-4)}
+.logo-tile.is-inline .shop-art{width:var(--space-16);height:var(--space-16)}
 .sponsored-tag.is-plain{border:0;padding:0;color:var(--text-secondary)}
 .sponsored-tag{display:inline-flex;align-self:flex-start;padding:var(--space-4) var(--space-8);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-4);color:var(--text-secondary);font-family:var(--type-shop-tag-family);font-size:var(--type-shop-badge-size);line-height:var(--type-shop-badge-lh);font-weight:var(--weight-label)}
 /* The product grid (the store page's more-from grid) is the same two-column grid as the product list. */
@@ -163,9 +168,9 @@
 .switch-row{display:flex;align-items:center;justify-content:space-between;gap:var(--space-16);width:100%;padding:var(--space-16) 0;cursor:pointer}
 .switch-text{display:flex;flex-direction:column;gap:var(--space-4);min-width:0}
 .switch-track{position:relative;flex:none;width:var(--control-48);height:var(--size-28);background:var(--border-default);border-radius:var(--radius-24)}
-.switch-thumb{position:absolute;top:var(--size-2);left:var(--size-2);width:var(--space-24);height:var(--space-24);background:var(--surface-default);border-radius:50%}
+.switch-thumb{position:absolute;top:var(--size-2);inset-inline-start:var(--size-2);width:var(--space-24);height:var(--space-24);background:var(--surface-default);border-radius:50%}
 .switch-row[aria-checked="true"] .switch-track{background:var(--text-action)}
-.switch-row[aria-checked="true"] .switch-thumb{left:calc(100% - var(--space-24) - var(--size-2))}
+.switch-row[aria-checked="true"] .switch-thumb{inset-inline-start:calc(100% - var(--space-24) - var(--size-2))}
 .faq-item{background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16)}
 .faq-item summary{display:flex;align-items:center;justify-content:space-between;gap:var(--space-16);padding:var(--space-16);cursor:pointer;list-style:none;font-weight:var(--weight-label)}
 .faq-item summary::-webkit-details-marker{display:none}
@@ -183,9 +188,9 @@
 /* The price: the price now and the original struck out on one line, then the discount tag and the saving. */
 .price-block{display:flex;flex-direction:column;gap:var(--space-4)}
 .price-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--space-4) var(--space-8);margin:0}
-.price-now{font-family:var(--type-shop-price-family);font-size:var(--type-shop-price-size);line-height:var(--type-shop-price-lh);font-weight:var(--type-shop-price-weight)}
-.price-now.is-large{font-size:var(--type-shop-title-size);line-height:var(--type-shop-title-lh)}
-.price-label{margin-right:var(--space-4);color:var(--text-secondary);font-family:var(--type-shop-meta-family);font-size:var(--type-shop-meta-size);line-height:var(--type-shop-meta-lh);font-weight:var(--weight-label)}
+.price-now{font-family:var(--type-shop-name-family);font-size:var(--type-shop-name-size);line-height:var(--type-shop-name-lh);font-weight:var(--type-shop-name-weight)}
+.price-now.is-large{font-family:var(--type-shop-title-family);font-size:var(--type-shop-title-size);line-height:var(--type-shop-title-lh);font-weight:var(--type-shop-title-weight)}
+.price-label{margin-inline-end:var(--space-4);color:var(--text-secondary);font-family:var(--type-shop-meta-family);font-size:var(--type-shop-meta-size);line-height:var(--type-shop-meta-lh);font-weight:var(--weight-label)}
 .price-was{color:var(--text-secondary);font-family:var(--type-shop-meta-family);font-size:var(--type-shop-meta-size);line-height:var(--type-shop-meta-lh)}
 .price-save{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-8)}
 .price-saved{color:var(--status-success);font-family:var(--type-shop-meta-family);font-size:var(--type-shop-meta-size);line-height:var(--type-shop-meta-lh);font-weight:var(--weight-label)}
@@ -194,7 +199,7 @@
 /* A promo code on a product card wraps inside the card (a long code such as BANANA30 otherwise runs past the card's edge). */
 .product-meta .price-tag{white-space:normal;max-width:100%}
 /* A price tag with its tag glyph (the store's promotion pill, as the reference): the glyph is 14 px (its ink about 10 px), 2 px from the pill's edge, 4 px from the words. */
-.price-tag.is-with-icon{gap:var(--space-4);padding-left:var(--size-2);padding-right:calc(var(--space-4) + var(--size-2))}
+.price-tag.is-with-icon{gap:var(--space-4);padding-inline-start:var(--size-2);padding-inline-end:calc(var(--space-4) + var(--size-2))}
 .price-tag.is-with-icon .icon{width:var(--size-14);height:var(--size-14)}
 
 .shop-field{display:flex;flex-direction:column;gap:var(--space-8)}
@@ -203,7 +208,8 @@
 .search-row .input{flex:1;min-width:0}
 .search-row .btn{width:auto}
 /* The chip row (Filter, Pickup, Sort by) scrolls sideways when it is wider than the screen. */
-.shop-controls{display:flex;gap:calc(var(--space-8) + var(--size-3));align-items:center;overflow-x:auto;padding-bottom:0;scrollbar-width:none}
+.shop-controls{display:flex;gap:calc(var(--space-8) + var(--size-3));align-items:center;overflow-x:auto;padding-block:calc((var(--control-48) - var(--control-28)) / 2);margin-block:calc((var(--control-28) - var(--control-48)) / 2);scrollbar-width:none}
+/* A sideways row clips its children, so the 48 px touch area of a 28 px chip needs room inside the row (R11, 17 Dec 2026 hit-test): the row pads 10 px above and below and takes the same back in its margin, so the layout does not move. */
 .shop-panel{display:flex;flex-direction:column;gap:var(--space-16);padding:var(--space-16);background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16)}
 .shop-actions{display:flex;flex-direction:column;gap:var(--space-8)}
 /* Buttons and fields: 48 px high, pill-shaped (radius 24), one line. */
@@ -232,9 +238,20 @@
 .tab-icon .icon path:not([style*="stroke"]){stroke-width:var(--size-2)}
 /* The green dot at the top right of the icon: a news dot with a ring in the bar's colour, so it reads on the icon's edge. */
 /* The dot sits 5 px under the icon box's top and 13 px in from its right, 9 px across (the reference's Discover and Profile dots). */
-.tab-dot{position:absolute;top:calc(var(--size-2) + var(--size-3));right:calc(var(--size-6) + var(--size-7));width:var(--size-7);height:var(--size-7);border-radius:var(--radius-24);background:var(--color-shopDot);box-shadow:0 0 0 var(--border-width) var(--surface-default)}
+.tab-dot{position:absolute;top:calc(var(--size-2) + var(--size-3));inset-inline-end:calc(var(--size-6) + var(--size-7));width:var(--size-7);height:var(--size-7);border-radius:var(--radius-24);background:var(--color-shopDot);box-shadow:0 0 0 var(--border-width) var(--surface-default)}
 .tab-item.is-current{color:var(--text-primary);font-weight:var(--type-shop-tabbar-current-weight)}
 .tab-item.is-current .tab-icon{background:transparent;color:var(--action-primary)}
+/* Slide 2: the current tab is one cream pill round the icon and its label, the label in orange. */
+.tab-item.is-current{background:var(--color-orangeSoft);border-radius:var(--radius-16);color:var(--color-orangeInk)}
+.tab-item{color:var(--text-primary);font-weight:var(--type-shop-tabbar-current-weight)}
+.tab-item.is-current{color:var(--color-orangeInk)}
+.tab-item{margin-inline:var(--space-4)}
+/* The current pill hugs its label: at least 64 px wide, wider for a long name such as Stores Map, so the text never touches the pill's edge. */
+.tab-item.is-current{justify-self:center;margin-inline:0;min-width:var(--space-64);padding-inline:var(--space-8)}
+/* The owner's tab artwork (slide 2): drawn as supplied, larger than a line icon; the current tab sits on the cream pill with a bold label. */
+.tab-icon .tab-art{width:var(--size-28);height:var(--size-28)}
+.tab-item{white-space:nowrap;padding-inline:0}
+.tab-icon:has(.tab-art){width:var(--control-48);height:var(--control-32)}
 
 /* Top bar: the spacer keeps the cart on the right when there is no back button. */
 .top-spacer{flex:1}
@@ -243,7 +260,7 @@
 .cart-count{display:inline-flex;align-items:center;justify-content:center;min-width:var(--space-20);height:var(--space-20);padding:0 var(--space-4);border-radius:var(--radius-4);background:var(--action-primary);color:var(--text-primary);font-family:var(--type-shop-tag-family);font-size:var(--type-shop-badge-size);line-height:var(--type-shop-badge-lh);font-weight:var(--weight-title)}
 
 /* Toast: inside the phone frame, above the tab bar. */
-.shop-toast{position:absolute;left:var(--space-16);right:var(--space-16);bottom:calc(var(--control-48) + var(--space-32));display:flex;align-items:center;gap:var(--space-8);margin:0;padding:var(--space-12) var(--space-16);background:var(--color-ink);color:var(--color-white);border-radius:var(--radius-16);font-family:var(--type-shop-label-family);font-size:var(--type-shop-label-size);line-height:var(--type-shop-label-lh);font-weight:var(--weight-label);z-index:30}
+.shop-toast{position:absolute;inset-inline-start:var(--space-16);inset-inline-end:var(--space-16);bottom:calc(var(--control-48) + var(--space-32));display:flex;align-items:center;gap:var(--space-8);margin:0;padding:var(--space-12) var(--space-16);background:var(--color-ink);color:var(--color-white);border-radius:var(--radius-16);font-family:var(--type-shop-label-family);font-size:var(--type-shop-label-size);line-height:var(--type-shop-label-lh);font-weight:var(--weight-label);z-index:30}
 .shop-toast-icon{display:inline-flex;flex:none;width:var(--space-16);height:var(--space-16)}
 .shop-toast-icon .icon{width:var(--space-16);height:var(--space-16);color:var(--color-white)}
 
@@ -287,7 +304,7 @@
 @keyframes store-photo-in{from{opacity:0}to{opacity:1}}
 .item-body.is-empty{flex:1;margin-top:calc(var(--radius-24) * -2);border-radius:50% 50% 0 0 / var(--size-6) var(--size-6) 0 0}
 /* The content under the picture is a white curve that overlaps the picture's bottom edge. Its first row starts below the category tile. */
-.item-body{position:relative;display:flex;flex-direction:column;gap:var(--space-32);margin-top:calc(var(--radius-24) * -1);padding-top:calc(var(--size-80) + var(--space-8));background:var(--surface-shop-sheet);border-radius:var(--radius-24) var(--radius-24) 0 0}
+.item-body{position:relative;display:flex;flex-direction:column;gap:var(--space-24);margin-top:calc(var(--radius-24) * -1);padding-top:calc(var(--size-80) + var(--space-8));background:var(--surface-shop-sheet);border-radius:var(--radius-24) var(--radius-24) 0 0}
 .device.is-photo .item-body>*:not(.item-tabs):not(.footer-link.is-fees):not(.buy-foot){margin-inline:var(--space-16)}
 .shop-stock{display:flex;flex-direction:column;gap:var(--space-4);font-weight:var(--weight-label)}
 .shop-stock p{margin:0}
@@ -304,7 +321,7 @@
 .info-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-16);padding:var(--space-16) 0;border-top:var(--border-width) solid var(--border-default);border-bottom:var(--border-width) solid var(--border-default)}
 .info-cell{display:flex;flex-direction:column;gap:var(--space-8);min-width:0}
 .info-label{margin:0;color:var(--text-secondary);font-family:var(--type-shop-meta-family);font-size:var(--type-shop-meta-size);line-height:var(--type-shop-meta-lh);font-weight:var(--weight-label)}
-.info-value{margin:0;font-family:var(--type-shop-price-family);font-size:var(--type-shop-price-size);line-height:var(--type-shop-price-lh);font-weight:var(--type-shop-price-weight)}
+.info-value{margin:0;font-family:var(--type-shop-name-family);font-size:var(--type-shop-name-size);line-height:var(--type-shop-name-lh);font-weight:var(--type-shop-name-weight)}
 /* The store's facts: four icons across, each with its value under it (the reference's row). */
 .info-row.is-icons{--facts:4;--fact-pitch:var(--size-96);display:grid;grid-template-columns:repeat(var(--facts),var(--fact-pitch));justify-content:center;gap:0;margin:0 calc(var(--space-16) * -1);padding:var(--space-16) 0}
 .info-row.is-icons.is-one{--facts:1;--fact-pitch:var(--size-128)}
@@ -398,11 +415,11 @@
 .timeline-label{margin:0;font-weight:var(--weight-label)}
 .timeline-text .product-meta{margin:0}
 .note-card{position:relative;display:flex;flex-direction:column;gap:var(--space-4);padding:var(--space-16);color:inherit;text-decoration:none;background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16)}
-.note-card.is-unread{padding-left:var(--space-32)}
-.note-card.is-unread .note-title{font-weight:var(--weight-title)}
-.note-dot{position:absolute;top:calc(var(--space-24) + var(--size-3));left:var(--space-12);width:var(--size-7);height:var(--size-7);border-radius:50%;background:var(--color-shopDot)}
+.note-card.is-unread{padding-inline-start:var(--space-32)}
+.note-card.is-unread .note-title{font-weight:var(--weight-label)}
+.note-dot{position:absolute;top:calc(var(--space-24) + var(--size-3));inset-inline-start:var(--space-12);width:var(--size-7);height:var(--size-7);border-radius:50%;background:var(--color-shopDot)}
 .note-time{color:var(--text-secondary)}
-.bell-btn.has-new::after{content:"";position:absolute;top:var(--space-8);right:var(--space-8);width:var(--size-7);height:var(--size-7);border-radius:50%;background:var(--color-shopDot);box-shadow:0 0 0 var(--size-2) var(--surface-subtle)}
+.bell-btn.has-new::after{content:"";position:absolute;top:var(--space-8);inset-inline-end:var(--space-8);width:var(--size-7);height:var(--size-7);border-radius:50%;background:var(--color-shopDot);box-shadow:0 0 0 var(--size-2) var(--surface-subtle)}
 .note-title{margin:0;font-family:var(--type-shop-name-family);font-size:var(--type-shop-name-size);line-height:var(--type-shop-name-lh);font-weight:var(--weight-label)}
 .note-card .product-meta{margin:0}
 .shop-page textarea.input{height:auto;min-height:var(--size-160);padding:var(--space-12) var(--space-16);font:inherit;resize:vertical}
@@ -464,16 +481,16 @@
 .tile-row{display:flex;gap:var(--space-16);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:var(--space-4)}
 .tile-row::-webkit-scrollbar{display:none}
 .pick-photo .basket-collage{height:100%;gap:var(--size-2);border-radius:0}
-.pick-photo .basket-collage .photo-tag{left:auto;right:var(--space-8)}
-.pick-photo .basket-collage .logo-tile{left:var(--space-8);right:auto}
+.pick-photo .basket-collage .photo-tag{inset-inline-start:auto;inset-inline-end:var(--space-8)}
+.pick-photo .basket-collage .logo-tile{inset-inline-start:var(--space-8);inset-inline-end:auto}
 .pick-tile{display:flex;flex:0 0 var(--size-160);flex-direction:column;gap:var(--space-8);min-width:0;color:var(--text-primary);text-decoration:none;scroll-snap-align:start}
 .pick-photo{position:relative;display:block;height:var(--size-120);border-radius:var(--radius-16);overflow:hidden;background:var(--surface-subtle)}
 .pick-photo .shop-art{display:block;width:100%;height:100%}
 /* The store's logo box on a tile: a small round mark at the top left of the picture. */
-.pick-photo .logo-tile{left:var(--space-8);top:var(--space-8);bottom:auto;width:var(--control-32);height:var(--control-32)}
+.pick-photo .logo-tile{inset-inline-start:var(--space-8);top:var(--space-8);bottom:auto;width:var(--control-32);height:var(--control-32)}
 .pick-photo .logo-tile .shop-art{width:var(--space-16);height:var(--space-16)}
 .pick-name{font-family:var(--type-shop-name-family);font-size:var(--type-shop-name-size);line-height:var(--type-shop-name-lh);font-weight:var(--weight-label)}
-.pick-price{font-family:var(--type-shop-price-family);font-size:var(--type-shop-price-size);line-height:var(--type-shop-price-lh);font-weight:var(--type-shop-price-weight)}
+.pick-price{font-family:var(--type-shop-name-family);font-size:var(--type-shop-name-size);line-height:var(--type-shop-name-lh);font-weight:var(--type-shop-name-weight)}
 .pick-price s{color:var(--text-secondary);font-family:var(--type-shop-meta-family);font-weight:var(--weight-body)}
 
 /* Pick-up window cards (the reference's store list): an icon, the window and the count of items, and a chevron. */
@@ -499,7 +516,7 @@
 .legend-pin{display:block;flex:none;width:var(--space-16);height:var(--space-16);border-radius:50%}
 .legend-pin.is-orange{background:var(--action-primary)}
 .legend-pin.is-green{background:var(--status-success)}
-.map-link{display:inline-flex;align-items:center;margin-left:var(--space-8);color:var(--text-action);vertical-align:middle}
+.map-link{display:inline-flex;align-items:center;margin-inline-start:var(--space-8);color:var(--text-action);vertical-align:middle}
 .map-link .icon{width:var(--size-icon);height:var(--size-icon)}
 
 /* The shop banner (Home's group banner, Discover's best promotion): a green band, an icon on a cream circle, and white text. */
@@ -513,7 +530,7 @@
 
 /* Discover: the search pill (a field with a leading icon), the filter pill, and the count with Reset. The reference's search is grey, with
    no outline; its focus shows as a ring inside the pill. */
-.search-pill{display:flex;align-items:center;gap:var(--space-8);min-height:var(--control-48);padding:0 var(--space-8) 0 var(--space-16);background:var(--surface-shop-search);border:0;border-radius:var(--radius-24);box-shadow:inset 0 0 0 var(--stroke-width) var(--color-shellDeep)}
+.search-pill{display:flex;align-items:center;gap:var(--space-8);min-height:var(--control-48);padding-block:0;padding-inline:var(--space-16) var(--space-8);background:var(--surface-shop-search);border:0;border-radius:var(--radius-24);box-shadow:inset 0 0 0 var(--stroke-width) var(--color-shopControlEdge)}
 .search-pill:focus-within{box-shadow:inset 0 0 0 var(--stroke-width) var(--focus-ring)}
 .search-pill .input{flex:1;min-width:0;padding:0;border:0;background:transparent;box-shadow:none;font-family:var(--type-shop-body-family);font-size:var(--type-shop-body-size);line-height:var(--type-shop-body-lh)}
 .search-icon{display:inline-flex;flex:none;width:var(--size-21);height:var(--size-21);color:var(--text-secondary)}
@@ -540,10 +557,10 @@
 .shop-controls .dd{width:auto;position:static}
 .shop-controls .dd-trigger{gap:calc(var(--space-12) + var(--size-1));height:var(--control-28);position:relative;border:0;border-radius:var(--radius-24);background:var(--surface-shop-chip);padding:0 var(--space-12);font-family:var(--type-shop-label-family);font-size:var(--type-shop-chip-size);line-height:var(--type-shop-chip-lh);font-weight:var(--type-shop-chip-weight)}
 /* The chip row's dropdowns show a thin chevron (the reference's), not the shared triangle. */
-.shop-controls .dd-trigger::after{width:var(--space-8);height:var(--space-8);border-top:0;border-left:0;border-right:var(--size-1) solid var(--text-primary);border-bottom:var(--size-1) solid var(--text-primary);transform:translate(calc(var(--size-2) * -1), calc(var(--size-2) * -1)) rotate(45deg)}
+.shop-controls .dd-trigger::after{width:var(--space-8);height:var(--space-8);border-top:0;border-inline-start:0;border-inline-end:var(--size-1) solid var(--text-primary);border-bottom:var(--size-1) solid var(--text-primary);transform:translate(calc(var(--size-2) * -1), calc(var(--size-2) * -1)) rotate(45deg)}
 /* The chip row scrolls sideways, and a scrolling box clips what opens from it. Its menus are placed against the sticky block instead
    (it is positioned), so an open menu shows in full under the chips, on the gutter. */
-.sticky-band.is-chips .dd-menu{top:calc(100% + var(--space-8));left:var(--space-16);right:var(--space-16);width:auto;min-width:0}
+.sticky-band.is-chips .dd-menu{top:calc(100% + var(--space-8));inset-inline-start:var(--space-16);inset-inline-end:var(--space-16);width:auto;min-width:0}
 /* The category row scrolls sideways on Discover; each link keeps its width (on Home the links spread across the hero). */
 /* The sideways rows (categories, chips, brands) scroll by touch; their bars are hidden, as on a phone. */
 .cat-row.is-scroll{justify-content:flex-start;gap:0;margin-inline-start:calc(var(--space-16) * -1);padding-inline-start:calc(var(--space-16) - var(--space-8));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:0;scrollbar-width:none}
@@ -579,7 +596,7 @@
 .fulfil-row.is-off{color:var(--text-secondary)}
 .segmented{display:flex;overflow:hidden;background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-24)}
 .seg{display:inline-flex;flex:1;align-items:center;justify-content:center;min-height:var(--control-48);margin:0;padding:0 var(--space-16);background:transparent;border:0;color:var(--text-primary);font-family:var(--type-shop-label-family);font-size:var(--type-shop-label-size);line-height:var(--type-shop-label-lh);font-weight:var(--weight-label);cursor:pointer}
-.seg+.seg{border-left:var(--border-width) solid var(--border-default)}
+.seg+.seg{border-inline-start:var(--border-width) solid var(--border-default)}
 .seg.is-on{background:var(--color-orangeSoft);color:var(--text-action)}
 /* The store's mode choice: two boxes (the reference's Delivery and Pickup), each with its mark; the chosen box has the 2 px dark border. */
 /* Measured on the reference's 11.6 s frame by ink box: the boxes sit 1 px higher than the flow puts them, and their labels 1 px higher still
@@ -601,17 +618,17 @@
 
 /* The store page's round buttons over the picture (the favourite toggle and the ⋮ menu), under the top bar. The menu is a native
    disclosure; its items sit in a card over the picture. */
-.hero-actions{position:absolute;top:calc(var(--control-40) + var(--space-16));right:var(--space-16);z-index:2;display:flex;gap:var(--space-8)}
+.hero-actions{position:absolute;top:calc(var(--control-40) + var(--space-16));inset-inline-end:var(--space-16);z-index:2;display:flex;gap:var(--space-8)}
 /* A disclosure menu (the ⋮ menu and the branch menu): the summary opens a card of links under it. */
 .disclosure{position:relative}
 .disclosure summary{list-style:none;cursor:pointer}
 .disclosure summary::-webkit-details-marker{display:none}
-.disclosure-list{position:absolute;top:calc(var(--control-40) + var(--space-8));left:0;z-index:5;display:flex;flex-direction:column;min-width:var(--size-240);padding:var(--space-8);background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16)}
-.hero-actions .disclosure-list{left:auto;right:0}
+.disclosure-list{position:absolute;top:calc(var(--control-40) + var(--space-8));inset-inline-start:0;z-index:5;display:flex;flex-direction:column;min-width:var(--size-240);padding:var(--space-8);background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16)}
+.hero-actions .disclosure-list{inset-inline-start:auto;inset-inline-end:0}
 .menu-item{display:flex;align-items:center;min-height:var(--control-48);padding:0 var(--space-16);border-radius:var(--radius-4);color:var(--text-primary);font-family:var(--type-shop-label-family);font-size:var(--type-shop-label-size);line-height:var(--type-shop-label-lh);font-weight:var(--weight-label);text-decoration:none}
 /* The address menu: each address is two lines, its label and its text; the current address is tinted. */
 .address-menu .menu-item{flex-direction:column;align-items:flex-start;justify-content:center;gap:var(--space-4);padding:var(--space-8) var(--space-16)}
-.address-menu .menu-item-text{font-family:var(--type-shop-meta-family);font-size:var(--type-shop-meta-size);line-height:var(--type-shop-meta-lh);font-weight:var(--weight-body);color:var(--text-secondary)}
+.address-menu .menu-item-text{font-family:var(--type-shop-meta-family);font-size:var(--type-shop-meta-size);line-height:var(--type-shop-meta-lh);font-weight:var(--weight-body);color:var(--text-primary)}
 .address-menu .menu-item[aria-current="true"]{background:var(--surface-shop-chip)}
 /* Also sold by (the item page): one row per other store that sells the product. */
 .also-list{display:flex;flex-direction:column;gap:var(--space-8);margin:0;padding:0;list-style:none}
@@ -653,8 +670,8 @@
    and right. The heart's button is the 48 touch area; its white disc is the ::before, drawn 8 in from the button's edge. */
 .store-row{display:flex;gap:var(--size-10);margin-inline:calc(var(--size-3) * -1);overflow-x:auto;padding-bottom:var(--space-4)}
 .store-row .store-card{flex:none;width:var(--size-283)}
-.store-photo .logo-tile{left:var(--size-6);bottom:var(--size-6);width:var(--size-56);height:var(--size-56)}
-.store-card .fav-btn{top:0;right:0;background:none}
+.store-photo .logo-tile{inset-inline-start:var(--size-6);bottom:var(--size-6);width:var(--size-56);height:var(--size-56)}
+.store-card .fav-btn{top:0;inset-inline-end:0;background:none}
 .store-card .fav-btn::before{content:"";position:absolute;z-index:-1;inset:var(--space-8);border-radius:50%;background:var(--surface-default)}
 .store-list{display:flex;flex-direction:column;gap:var(--space-16)}
 .store-body{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-4);padding:var(--space-12) 0}
@@ -674,7 +691,7 @@
 .store-tabs .item-tab{margin-bottom:0;padding-top:var(--space-4);border-bottom:var(--border-width) solid var(--border-default)}
 .store-tabs .item-tab[aria-current="true"]{padding-top:var(--size-6);border-bottom:var(--size-3) solid var(--text-primary)}
 /* The store's -10% tag takes its size and padding from the shared price tag (tokens.css). */
-.store-section .price-tag{white-space:normal;text-align:left}
+.store-section .price-tag{white-space:normal;text-align:start}
 /* The grid's tag line starts 4 px higher than the flow puts it, and the next row follows it (the reference's 27 s frame, measured from the picture's top: the tag at 218.5, the flow at 222; the next row 15.5 px under the tag's foot). */
 .store-section .product-grid .price-save{margin-top:calc(var(--space-4) * -1)}
 
@@ -685,7 +702,7 @@
 .top-walk{display:inline-flex;align-items:center;vertical-align:middle}
 .top-walk .icon{width:var(--size-14);height:var(--size-14)}
 .shop-top .more-menu{position:relative}
-.shop-top .more-menu .disclosure-list{left:auto;right:0}
+.shop-top .more-menu .disclosure-list{inset-inline-start:auto;inset-inline-end:0}
 /* The store's hero shrinks with the scroll: its picture runs from --size-280 down to --size-200 as --hero-p goes from 0 to 1. */
 .store-hero .item-photo{height:calc(var(--size-80) - var(--hero-p, 0) * (var(--size-80) - var(--control-32)))}
 /* The store's retailer logo sits on the picture's bottom edge, at the reference's size (56); the title follows the picture closely. */
@@ -735,7 +752,7 @@
 .is-shell.is-opening .shell-bar,.is-shell.is-opening .shell-round,.is-shell.is-opening .shell-pill,.is-shell.is-opening .shell-card,.is-shell.is-opening .shell-line{animation:shell-darken var(--motion-groceries-shell-darken) var(--motion-ease-shell) both}
 @keyframes shell-darken{from{background:var(--color-shellLight)}to{background:var(--color-shellDeep)}}
 .shell-bar{border-radius:var(--radius-24)}
-.shell-bar.is-title{margin:var(--size-1) 0 0 var(--size-10);width:var(--size-174);height:var(--size-37)}
+.shell-bar.is-title{margin-block-start:var(--size-1);margin-inline-start:var(--size-10);width:var(--size-174);height:var(--size-37)}
 .shell-bar.is-search{margin:calc(var(--space-16) + var(--size-5)) calc(var(--space-16) - var(--size-3)) 0;height:var(--size-37)}
 .shell-row.is-round{margin:calc(var(--space-24) + var(--size-7)) 0 0 calc(var(--space-16) + var(--size-2));gap:calc(var(--space-24) + var(--size-2))}
 .shell-round{width:var(--size-57);height:var(--size-57);border-radius:50%}
@@ -776,14 +793,14 @@
 /* The top row: back at the left, the branch pill centred on the page (the reference's 11.5 to 21 s frames). */
 /* The Reset of the pickup list is a grey chip, as the reference's (34 px high, the chip's type, 48 px tap area). */
 .btn.btn-chip{position:relative;flex:none;width:auto;height:var(--size-34);min-width:0;padding:0 var(--space-16);border:0;border-radius:var(--radius-24);background:var(--color-pillGrey);color:var(--text-primary);font-family:var(--type-shop-label-family);font-size:var(--type-shop-label-size);line-height:var(--type-shop-label-lh);font-weight:var(--weight-label)}
-.btn.btn-chip::before{content:"";position:absolute;left:0;right:0;top:calc((var(--size-34) - var(--control-48)) / 2);bottom:calc((var(--size-34) - var(--control-48)) / 2)}
+.btn.btn-chip::before{content:"";position:absolute;inset-inline-start:0;inset-inline-end:0;top:calc((var(--size-34) - var(--control-48)) / 2);bottom:calc((var(--size-34) - var(--control-48)) / 2)}
 /* Groceries sits as the reference's does (measured with a 10 px ruler on the frame): the top row 8 px up, the title close under it, the search close
    under the title, and the chips close under the category labels (the body gap between rows is 24 px). */
-.shop-title + .list-head{margin-top:calc(var(--space-16) * -1)}
-.cat-row + .sticky-band.is-chips{margin-top:calc(var(--space-32) * -1 + var(--space-12))}
+.shop-title + .list-head{margin-top:calc(var(--space-8) * -1)}
+.cat-row + .sticky-band.is-chips{margin-top:calc(var(--space-24) * -1 - var(--space-16))}
 /* The Groceries list's fit to the reference's 3.8 s frame (12 Nov 2026): the title 1 px higher, the category row 2 px higher, the chips 1 px higher than the rules above; the search field stays put. */
-.shop-title.is-list + .list-head + .cat-row{margin-top:calc(var(--size-2) * -1)}
-.shop-title.is-list + .list-head + .cat-row + .sticky-band.is-chips{margin-top:calc(var(--space-32) * -1 + var(--space-12))}
+.shop-title.is-list + .list-head + .cat-row{margin-top:calc(var(--space-16) * -1)}
+.shop-title.is-list + .list-head + .cat-row + .sticky-band.is-chips{margin-top:calc(var(--space-24) * -1 - var(--space-16))}
 /* The back button and the search field are drawn at 40 px (the reference's are about 36); their touch area is 48 px, as the chips' is. */
 /* The top row's back circle is the reference's 36 px; its touch area stays 48 px. */
 .list-head .search-pill{position:relative;height:var(--control-40)}
@@ -795,7 +812,7 @@
 .shop-page .list-head .search-pill .input{height:var(--control-40)}
 /* Clear search sits inside the 40 px pill: it is drawn at 32 px and its 48 px touch area comes from ::before, as the chips' does. */
 .search-pill .btn{position:relative;height:var(--control-32)}
-.search-pill .btn::before{content:"";position:absolute;left:0;right:0;top:calc((var(--control-32) - var(--control-48)) / 2);bottom:calc((var(--control-32) - var(--control-48)) / 2)}
+.search-pill .btn::before{content:"";position:absolute;inset-inline-start:0;inset-inline-end:0;top:calc((var(--control-32) - var(--control-48)) / 2);bottom:calc((var(--control-32) - var(--control-48)) / 2)}
 .list-head .head-back{display:none}
 .device.is-compact .list-head .head-back{display:inline-flex}
 /* The compact head (the title has scrolled out) is the search row alone at the top of the screen, with no band padding: the reference's 8 s and
@@ -844,16 +861,16 @@
 .section-art-tile{display:inline-flex;flex:none;align-items:center;justify-content:center;width:calc(var(--size-56) + var(--size-2));height:calc(var(--size-56) + var(--size-2));margin-inline-start:var(--space-4);translate:0 var(--size-2);border-radius:50%;background:var(--color-soft)}
 .section-art-tile .section-art{width:var(--control-40)}
 /* The info mark after the section title (the reference's Your local shops): a bare glyph beside the words, not a round button. Its tap area is the padding. */
-.section-head-title .icon-btn.is-inline{flex:none;width:auto;height:auto;padding:var(--space-8);margin:calc(var(--space-8) * -1) calc(var(--space-8) * -1) calc(var(--space-8) * -1) calc(var(--size-6) * -1);background:none}
+.section-head-title .icon-btn.is-inline{flex:none;width:auto;height:auto;padding:var(--space-8);margin-block:calc(var(--space-8) * -1);margin-inline-end:calc(var(--space-8) * -1);margin-inline-start:calc(var(--size-6) * -1);background:none}
 .section-head-title .icon-btn.is-inline .icon{width:var(--space-16);height:var(--space-16)}
 
 /* The Home welcome block is bare (no card), the product photos are the shop's own art, and the hub labels stay on one line. */
 .offer-card.is-bare{background:transparent;border:0;padding:0;border-radius:0;box-shadow:none;align-items:flex-start}
 /* The welcome text starts 13 px in and 4 px down, as the reference's (the same inset as the shop's headings). */
-.offer-card.is-bare .offer-text{flex:none;width:var(--size-200);margin:var(--space-4) 0 0 calc(var(--size-3) * -1)}
+.offer-card.is-bare .offer-text{flex:0 1 var(--size-200);min-width:0;margin-block-start:var(--space-4);margin-inline-start:calc(var(--size-3) * -1)}
 .offer-card.is-bare .price-tag{padding-top:0;padding-bottom:0;line-height:var(--type-shop-meta-lh)}
 /* The welcome picture sits 4 px lower and 8 px further right than before (the reference's 0.5 s frame; the offset search matches it within 1 px). */
-.offer-card.is-bare .offer-art{margin:calc(var(--space-24) * -1 + var(--space-4)) calc(var(--space-8) * -1) calc(var(--space-8) * -1) auto}
+.offer-card.is-bare .offer-art{flex:none;margin-block:calc(var(--space-24) * -1 + var(--space-4)) calc(var(--space-8) * -1);margin-inline:auto calc(var(--space-8) * -1)}
 .shop-h2.is-welcome{font-family:var(--type-shop-welcome-family);font-size:var(--type-shop-welcome-size);line-height:var(--type-shop-welcome-lh);font-weight:var(--type-shop-welcome-weight);text-wrap:wrap}
 /* The store header follows the reference: the photo ends one size-80 below the status bar, and the name sits one space-24 below it. */
 .store-hero + .item-body .shop-title{font-weight:var(--type-shop-store-name-weight);letter-spacing:var(--type-shop-store-name-tracking)}
@@ -885,14 +902,14 @@
 .store-section .product-grid .price-now{font-family:var(--type-shop-meta-family);font-size:var(--type-shop-meta-size);line-height:var(--type-shop-price-lh);font-weight:var(--type-shop-meta-weight)}
 /* The store's four facts: no rules around them, and each value stays on one line (the reference's row). */
 /* The store's add button: a 32 px box with the button's 16 px side padding, and its visible circle 28 px inside it (::after, behind the icon), as the reference (11.5 s frame). The 48 px touch area is added by ::before. */
-.store-section .add-btn{width:var(--control-32);height:var(--control-32);background:transparent;top:calc(100cqw - var(--control-32) + var(--size-2) - var(--space-8));right:calc(var(--space-8) - var(--size-2))}
+.store-section .add-btn{width:var(--control-32);height:var(--control-32);background:transparent;top:calc(80cqw - var(--control-32) + var(--size-2) - var(--space-8));inset-inline-end:calc(var(--space-8) - var(--size-2))}
 .store-section .add-btn::after{content:"";position:absolute;z-index:-1;inset:var(--size-2);border-radius:50%;background:var(--surface-default)}
 .store-section .add-btn::before{content:"";position:absolute;inset:calc(var(--space-8) * -1)}
 .store-section .add-btn .icon{width:var(--space-16);height:var(--space-16)}
 /* A hub label may wrap inside its cell (the reference wraps "Pharmacy & Beauty"), so no label runs into the next. */
 /* A partner tile's tag sits over the tile's top-left corner, as the reference's -40% tags. */
 .brand-offer.is-partner{position:relative}
-.brand-offer.is-partner .price-tag{position:absolute;top:calc(var(--size-3) * -1);left:0;z-index:1;align-self:auto;padding:0 var(--space-4);line-height:var(--type-shop-meta-lh)}
+.brand-offer.is-partner .price-tag{position:absolute;top:calc(var(--size-3) * -1);inset-inline-start:0;z-index:1;align-self:auto;padding:0 var(--space-4);line-height:var(--type-shop-meta-lh)}
 /* The store's four facts: each icon sits in a tinted circle, as the reference (the tint follows the fact). */
 .info-row.is-icons .info-icon{display:inline-flex;align-items:center;justify-content:center;width:var(--size-30);height:var(--size-30);border-radius:50%;background:var(--color-factAmber)}
 /* The reference's fact glyphs are about 22 px inside a 30 px circle (11.5 s frame). */
@@ -911,7 +928,7 @@
 /* The store header, as the reference: the facts sit close under the boxes, and the note sits close under the promo pill. */
 .store-promo .price-tag{padding-top:0;padding-bottom:0}
 /* The store page: the status row floats over the picture, which runs to the top of the phone (the reference). The picture keeps its height from the top bar down. */
-.device.is-status-over .status-bar{position:absolute;top:0;left:0;right:0;z-index:2;background:transparent}
+.device.is-status-over .status-bar{position:absolute;top:0;inset-inline-start:0;inset-inline-end:0;z-index:2;background:transparent}
 .device.is-status-over.is-scrolled .status-bar{background:var(--surface-default)}
 .device.is-status-over .store-hero .item-photo{height:calc(var(--size-80) + var(--control-48) - var(--hero-p, 0) * (var(--size-80) + var(--control-48) - var(--control-32)))}
 /* The store page's sticky tabs stick below the top bar (the scrolling screen starts at the top of the phone). */
@@ -949,7 +966,7 @@
 /* The pickup list's rating: a thumb in a tint, the percentage bold, the count muted (the reference's card, 21 s frame). */
 /* The rating is one line of text (inline, not a flex row, so its text reads "100% (12)"); the thumb's circle sits on the baseline, a little above it. */
 .rating-text{display:inline}
-.rating-text .rating-icon{vertical-align:calc(var(--size-3) * -1);margin-right:var(--space-4)}
+.rating-text .rating-icon{vertical-align:calc(var(--size-3) * -1);margin-inline-end:var(--space-4)}
 .rating-icon{display:inline-flex;align-items:center;justify-content:center;width:var(--size-14);height:var(--size-14);border-radius:50%;background:var(--color-factTeal)}
 .rating-icon .icon{flex:none;width:var(--space-16);height:var(--space-16)}
 .rating-text strong{font-weight:var(--weight-title)}
@@ -999,11 +1016,11 @@
 .offer-pin.is-static{pointer-events:none}
 
 /* The filter chips over the map's top edge: one row that scrolls sideways. */
-.offers-filters{position:absolute;z-index:2;left:0;right:0;top:var(--space-12);padding:0 var(--space-12);pointer-events:auto}
+.offers-filters{position:absolute;z-index:2;inset-inline-start:0;inset-inline-end:0;top:var(--space-12);padding:calc((var(--control-48) - var(--control-28)) / 2) var(--space-12);pointer-events:auto}
 .offers-filters::-webkit-scrollbar{display:none}
 
 /* The foot of the map: the zoom and centre tools (right, above the cards), the store cards (or the empty state), and the credit (right, under them). */
-.offers-foot{position:absolute;z-index:2;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:var(--space-8);padding-bottom:var(--space-12);pointer-events:none}
+.offers-foot{position:absolute;z-index:2;inset-inline-start:0;inset-inline-end:0;bottom:0;display:flex;flex-direction:column;gap:var(--space-8);padding-bottom:var(--space-12);pointer-events:none}
 .offers-foot>*{pointer-events:auto}
 .offers-tools{display:flex;justify-content:flex-end;gap:var(--space-8);padding:0 var(--space-12)}
 .offers-tool{background:var(--surface-default);box-shadow:var(--shadow-chip)}
@@ -1025,7 +1042,7 @@
 
 /* The strip under the Home hero's categories: a fixed-height map, with the count at its top-left and the button at its foot (the pins sit between). */
 .hub-map{position:relative;width:100%;height:var(--size-134);overflow:hidden;border-radius:var(--radius-16)}
-.offers-count{position:absolute;z-index:3;top:var(--space-12);left:var(--space-12);padding:var(--space-4) var(--space-12);border-radius:var(--radius-24);background:var(--surface-default);color:var(--text-primary);font-family:var(--type-shop-label-family);font-size:var(--type-shop-chip-size);line-height:var(--type-shop-chip-lh);font-weight:var(--type-shop-chip-weight)}
+.offers-count{position:absolute;z-index:3;top:var(--space-12);inset-inline-start:var(--space-12);padding:var(--space-4) var(--space-12);border-radius:var(--radius-24);background:var(--surface-default);color:var(--text-primary);font-family:var(--type-shop-label-family);font-size:var(--type-shop-chip-size);line-height:var(--type-shop-chip-lh);font-weight:var(--type-shop-chip-weight)}
 .hub-map-cta{position:absolute;z-index:3;left:50%;bottom:var(--space-8);transform:translateX(-50%)}
 
 /* Market baskets (flow 81 and the shelves that show them, components/shop-basket.js). A card is a link: a collage of its items' photos (two by two),
@@ -1077,7 +1094,7 @@
 .row-list>*,.basket-items>*,.note-list>*,.product-list.is-rows>*,.group-lines>*,.group-steps>*,.method-list>*,.faq-list>*,.switch-list>*{margin:0;padding:var(--space-16);background:transparent;border:0;border-radius:0;box-shadow:none}
 .row-list>*+*,.basket-items>*+*,.note-list>*+*,.product-list.is-rows>*+*,.group-lines>*+*,.group-steps>*+*,.method-list>*+*,.faq-list>*+*,.switch-list>*+*{border-top:var(--border-width) solid var(--border-default)}
 .faq-list>.faq-item{padding:0}
-.note-list>.note-card.is-unread{padding-left:var(--space-32)}
+.note-list>.note-card.is-unread{padding-inline-start:var(--space-32)}
 /* Quiet actions as rows of one card: the labels stay buttons. */
 .shop-actions.is-rows{gap:0;background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16);overflow:hidden}
 .shop-actions.is-rows>.btn{justify-content:space-between;background:transparent;border:0;border-radius:0;box-shadow:none;padding:0 var(--space-16)}
@@ -1098,7 +1115,7 @@
 .code-text{display:flex;flex-direction:column;gap:var(--space-4);min-width:0}
 .code-text .product-meta{margin:0}
 .code-value{margin:0;font-family:var(--type-shop-name-family);font-size:var(--type-shop-name-size);line-height:var(--type-shop-name-lh);font-weight:var(--weight-title);overflow-wrap:anywhere}
-.group-how,.group-terms{margin:0;padding-left:var(--space-24);display:flex;flex-direction:column;gap:var(--space-8);color:var(--text-secondary)}
+.group-how,.group-terms{margin:0;padding-inline-start:var(--space-24);display:flex;flex-direction:column;gap:var(--space-8);color:var(--text-secondary)}
 .shop-h3{margin:0;font-family:var(--type-shop-name-family);font-size:var(--type-shop-name-size);line-height:var(--type-shop-name-lh);font-weight:var(--weight-title)}
 /* The group link on the invite and progress screens: one unbroken address, wrapped where it must be. */
 .shop-link{margin:0;overflow-wrap:anywhere;color:var(--text-primary);font-family:var(--type-shop-body-family);font-size:var(--type-shop-body-size);line-height:var(--type-shop-body-lh)}
@@ -1114,7 +1131,7 @@
 .item-title-row .shop-title,.item-unit{font-size:var(--type-shop-item-name-size);line-height:var(--type-shop-item-name-lh)}
 .item-unit{flex:none;color:var(--text-secondary);font-family:var(--type-shop-title-family);font-weight:var(--weight-body)}
 .item-title-row{flex-wrap:wrap}
-.item-hero .logo-link{position:absolute;left:var(--space-16);bottom:calc(var(--size-80) / -2);z-index:1;display:block;border-radius:50%}
+.item-hero .logo-link{position:absolute;inset-inline-start:var(--space-16);bottom:calc(var(--size-80) / -2);z-index:1;display:block;border-radius:50%}
 .item-hero .logo-link .logo-tile{position:static}
 /* The market's logo over the picture of an item or a basket is a circle with the logo inside it. */
 .item-hero .logo-tile.is-large.is-brand{border:var(--border-width) solid var(--border-default);border-radius:50%}
@@ -1153,13 +1170,13 @@
 .group-line .product-meta,.group-line .product-name{margin:0}
 
 /* A fire offer's timer: a live countdown bar under a photo, never over it, orange with ink words, red with white words in the last hour (14 Dec 2026). */
-.fire-chip{position:absolute;left:0;right:0;bottom:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);height:var(--control-32);box-sizing:border-box;padding:0 var(--space-8);background:var(--color-orange);color:var(--color-ink);font-family:var(--type-shop-tag-family);font-size:var(--type-shop-tag-size);line-height:var(--type-shop-tag-lh);font-weight:var(--weight-title);white-space:nowrap}
+.fire-chip{position:absolute;inset-inline-start:0;inset-inline-end:0;bottom:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);height:var(--control-32);box-sizing:border-box;padding:0 var(--space-8);background:var(--color-orange);color:var(--color-ink);font-family:var(--type-shop-tag-family);font-size:var(--type-shop-tag-size);line-height:var(--type-shop-tag-lh);font-weight:var(--weight-title);white-space:nowrap}
 .fire-chip.is-last{background:var(--color-shopTagRed);color:var(--color-white)}
 .fire-lead{display:inline-flex;align-items:center;gap:var(--space-4)}
 .fire-chip .icon{width:var(--space-16);height:var(--space-16)}
 .fire-count{margin-inline-start:auto;font-size:var(--type-shop-name-size);font-variant-numeric:tabular-nums}
 .store-section .product-row .fire-label{display:none}
-.product-card:has(.fire-chip) .add-btn{top:calc(100cqw - var(--control-48) - var(--control-32) - var(--space-8))}
+.product-card:has(.fire-chip) .add-btn{top:calc(80cqw - var(--control-48) - var(--control-32) - var(--space-8))}
 .pick-photo,.basket-collage{position:relative}
 /* The picture keeps its own room: the bar gets a strip of its own below it. */
 .product-photo:has(.fire-chip),.pick-photo:has(.fire-chip),.basket-collage:has(.fire-chip){box-sizing:border-box;padding-bottom:var(--control-32)}
@@ -1172,7 +1189,7 @@
 .fire-strip .fire-count{font-size:var(--type-shop-h2-size);line-height:var(--type-shop-h2-lh);color:var(--color-ink)}
 .fire-strip .fire-chip.is-last .fire-count{color:var(--color-shopTagRed)}
 .fire-strip .fire-bar{background:var(--color-white)}
-.pick-left{font-family:var(--type-shop-meta-family);font-size:var(--type-shop-meta-size);line-height:var(--type-shop-meta-lh);font-weight:var(--weight-title);color:var(--color-shopTagRed)}
+.pick-left{display:block;margin-block-start:var(--space-4)}
 .shop-h2.is-fire{display:flex;align-items:center;gap:var(--space-8)}
 .shop-h2.is-fire .icon{flex:none;width:var(--space-24);height:var(--space-24);color:var(--color-orange)}
 .fire-bar{height:var(--space-8);border-radius:var(--radius-4);background:var(--surface-subtle);overflow:hidden}
@@ -1185,11 +1202,11 @@
 .promo-code{gap:var(--space-4);padding:var(--space-4) var(--space-8);background:var(--color-orangeSoft);border:var(--size-2) dashed var(--color-orange);color:var(--color-orangeInk);font-weight:700}
 .promo-code .icon{width:var(--size-14);height:var(--size-14);flex:none}
 .fav-btn,.add-btn{border:var(--border-width) solid var(--border-default)}
-.product-photo .logo-tile{left:var(--space-8);top:calc(var(--space-8) * 2 + var(--space-16) + var(--size-9));bottom:auto;width:var(--control-32);height:var(--control-32)}
+.product-photo .logo-tile{inset-inline-start:var(--space-8);top:calc(var(--space-8) * 2 + var(--space-16) + var(--size-9));bottom:auto;width:var(--control-32);height:var(--control-32)}
 .product-photo .logo-tile .shop-art{width:var(--space-16);height:var(--space-16)}
-.basket-collage .photo-tag{top:var(--space-8);left:var(--space-8)}
-.basket-collage .logo-tile{left:auto;right:var(--space-8);top:var(--space-8);bottom:auto;width:var(--control-32);height:var(--control-32)}
-.pick-photo .photo-tag.is-end{left:auto;right:var(--space-8)}
+.basket-collage .photo-tag{top:var(--space-8);inset-inline-start:var(--space-8)}
+.basket-collage .logo-tile{inset-inline-start:auto;inset-inline-end:var(--space-8);top:var(--space-8);bottom:auto;width:var(--control-32);height:var(--control-32)}
+.pick-photo .photo-tag.is-end{inset-inline-start:auto;inset-inline-end:var(--space-8)}
 .pick-time{color:var(--text-secondary);font-family:var(--type-shop-meta-family);font-size:var(--type-shop-meta-size);line-height:var(--type-shop-meta-lh)}
 .market-row{display:flex;gap:var(--space-16);overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:var(--space-4)}
 .market-card{display:flex;flex:none;align-items:center;gap:var(--space-16);padding:var(--space-16);background:var(--surface-default);border-radius:var(--radius-16);color:var(--text-primary);text-decoration:none;scroll-snap-align:start}
@@ -1203,7 +1220,7 @@
 .map-peek-img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 40%}
 .map-peek-pin{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:var(--space-8);margin:0;padding:var(--space-8) var(--space-16);background:var(--color-ink);color:var(--color-white);border-radius:var(--radius-16);font-family:var(--type-shop-label-family);font-size:var(--type-shop-label-size);line-height:var(--type-shop-label-lh);font-weight:var(--type-shop-label-weight)}
 .map-peek-pin .icon{width:var(--space-16);height:var(--space-16)}
-.map-peek-credit{position:absolute;right:var(--space-8);bottom:var(--space-4);margin:0;font-family:var(--type-shop-meta-family);font-size:var(--type-shop-tabbar-size);line-height:var(--type-shop-tabbar-lh);color:var(--text-secondary)}
+.map-peek-credit{position:absolute;inset-inline-end:var(--space-8);bottom:var(--space-4);margin:0;font-family:var(--type-shop-meta-family);font-size:var(--type-shop-tabbar-size);line-height:var(--type-shop-tabbar-lh);color:var(--text-secondary)}
 
 /* Category photographs in the round category links (23 Nov 2026): a photo fills the round; a cut-out (PNG) sits whole inside it. */
 .cat-round .cat-photo{display:block;width:100%;height:100%;object-fit:cover}
@@ -1232,7 +1249,7 @@
 .shop-main>p.branch-pill{border:0;background:transparent;box-shadow:none;padding:0;color:var(--text-secondary);font-weight:var(--weight-body)}
 
 .info-row.is-icons.is-one{justify-content:start}
-.info-row.is-one .info-cell{display:flex;flex-direction:row;align-items:center;gap:var(--space-16);text-align:left}
+.info-row.is-one .info-cell{display:flex;flex-direction:row;align-items:center;gap:var(--space-16);text-align:start}
 .info-row.is-one .info-value{display:flex;align-items:center;margin:0}
 
 /* One left edge (R3): section headings start where the cards do, and the search field takes a full touch height. */
@@ -1347,7 +1364,7 @@
 .review-average{display:flex;flex-direction:column;align-items:center;gap:var(--space-4)}
 .review-average p{margin:0}
 .review-bars{flex:1;min-width:0}
-.review-bar-row{display:flex;align-items:center;gap:var(--space-8);width:100%;min-height:var(--space-32);padding:0 var(--space-4);background:none;border:0;border-radius:var(--radius-4);font-family:var(--type-shop-meta-family);font-size:var(--type-shop-meta-size);line-height:var(--type-shop-meta-lh);color:var(--text-primary);cursor:pointer}
+.review-bar-row{display:flex;align-items:center;gap:var(--space-8);width:100%;min-height:var(--control-48);padding:0 var(--space-4);background:none;border:0;border-radius:var(--radius-4);font-family:var(--type-shop-meta-family);font-size:var(--type-shop-meta-size);line-height:var(--type-shop-meta-lh);color:var(--text-primary);cursor:pointer}
 .review-bar-row.is-on{background:var(--surface-subtle)}
 .review-bar{flex:1;height:var(--space-8);background:var(--surface-subtle);border-radius:var(--radius-24);overflow:hidden}
 .review-bar-row.is-on .review-bar{background:var(--surface-default)}
@@ -1370,3 +1387,223 @@
 .rating-link{position:relative}
 .rating-link::before{content:"";position:absolute;inset:calc(var(--space-12) * -1) 0}
 .device .rating-link strong,.device .rating-text strong,.device .product-meta strong,.device .rate-block strong{font-weight:var(--weight-label)}
+
+/* The hold line of the payment step: one calm line of caption text (17 Dec 2026). */
+.shop-hold{margin:0;color:var(--text-secondary);font-family:var(--type-shop-meta-family);font-size:var(--type-shop-meta-size);line-height:var(--type-shop-meta-lh)}
+.shop-toast-action{margin-inline-start:auto;flex:none;position:relative;min-height:var(--control-32);padding:0 var(--space-8);background:none;border:0;color:var(--color-white);font:inherit;text-decoration:underline;cursor:pointer}
+.shop-toast-action::before{content:"";position:absolute;inset:calc((var(--control-48) - var(--control-32)) / -2) 0}
+/* Remove and the promo row are quiet text actions in the cart (17 Dec 2026, R5 and R13): only Check out is a button. Their 48 px touch area stays. */
+.cart-line-foot .btn-ghost,.cart-group .shop-actions .btn-ghost{border-color:transparent;background:none;text-decoration:underline;text-underline-offset:var(--size-3)}
+
+/* Arabic and right to left (17 Dec 2026, owner's instruction). The page sets lang="ar" and dir="rtl" (components/shop-lang.js). Layout uses logical properties
+   (start and end), so it mirrors by itself; what is below is the rest: the Arabic font (Manrope and Inter have no Arabic letters), no letter spacing (it breaks the
+   joins of Arabic letters), and the arrows that point along the reading direction. Photos, maps and their pins do not mirror. */
+html[lang="ar"] body.shop-page{
+  --type-shop-title-family:"IBM Plex Sans Arabic","Inter",system-ui,sans-serif;
+  --type-shop-h2-family:var(--type-shop-title-family);--type-shop-name-family:var(--type-shop-title-family);--type-shop-price-family:var(--type-shop-title-family);
+  --type-shop-label-family:var(--type-shop-title-family);--type-shop-body-family:var(--type-shop-title-family);--type-shop-meta-family:var(--type-shop-title-family);
+  --type-shop-tag-family:var(--type-shop-title-family);--type-shop-welcome-family:var(--type-shop-title-family);
+  --type-h1-family:var(--type-shop-title-family);--type-h2-family:var(--type-shop-title-family);--type-label-family:var(--type-shop-title-family);--type-body-family:var(--type-shop-title-family);
+  font-family:var(--type-shop-title-family)}
+html[lang="ar"] body.shop-page *{letter-spacing:0 !important}
+html[dir="rtl"] .shop-page .icon.is-dir{transform:scaleX(-1)}
+/* The phone's status row and the map stay as drawn: the clock and signal icons are the device's, and a map has no reading direction. */
+html[dir="rtl"] .status-bar,html[dir="rtl"] .shop-art,html[dir="rtl"] .offers-stage{direction:ltr}
+
+/* Card controls (17 Dec 2026 review, finding 7): the heart is the quieter control. Its disc is 32 across (drawn by ::before) inside the same 48 touch area; Add keeps the full 48 disc,
+   so the eye reads Add first. Where a place already drew its own heart disc (the small tiles), that rule is the same size and stays. */
+.product-card>.fav-btn,.pick-photo .fav-btn{background:transparent;box-shadow:none;border:0}
+.product-card>.fav-btn::before,.pick-photo .fav-btn::before{content:"";position:absolute;inset:50% auto auto 50%;width:var(--control-32);height:var(--control-32);transform:translate(-50%,-50%);border-radius:50%;background:var(--surface-default);z-index:-1}
+
+/* Accessibility pass (17 Dec 2026 review, WCAG 2.2 AA). A focused control is never left under the fixed bottom bar (2.4.11): the scroller keeps room below it. The address pill shrinks and
+   cuts its label with an ellipsis before the header row overflows on a 320 wide screen (1.4.10). */
+.shop-main{scroll-padding-block-end:calc(var(--control-48) * 3)}
+.hub-address{min-width:0;flex:0 1 auto}
+.hub-address .address-menu,.hub-address .address-trigger{max-width:100%}
+.address-trigger>span:not(.icon){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Reduced motion (17 Dec 2026 review, WCAG 2.3.3 and good practice): a customer who asks the system for less motion gets none of the shop's entrance and loading animations. */
+@media (prefers-reduced-motion: reduce){.shop-page *,.shop-page *::before,.shop-page *::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;animation-delay:0s !important;transition-duration:0.01ms !important;scroll-behavior:auto !important}}
+
+/* The rating comment is a text field: its edge is at least 3 to 1 (WCAG 1.4.11), like the search field. */
+.rate-comment{border-color:var(--color-shopControlEdge)}
+
+/* A compact banner (the promotion on Offers, 17 Dec 2026 review, R1): no round icon and less padding, so the products still start on the first screen. */
+.shop-banner.is-compact{padding:var(--space-12) var(--space-16);gap:var(--space-12)}
+.shop-banner.is-compact .banner-icon{display:none}
+
+/* Address menu and Addresses page (Slides item 2, 17 Dec 2026): the menu ends with two actions; each address card has its Use and Edit buttons side by side. */
+.address-menu .menu-item.is-action{display:flex;flex-direction:row;justify-content:flex-start;align-items:center;gap:var(--space-8);min-height:var(--control-48);text-align:start}
+.address-menu .menu-item.is-action .icon{flex:none;color:var(--action-primary)}
+.address-menu .menu-item.is-action .menu-item-label{color:var(--text-primary)}
+.address-actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-8)}
+
+/* The stock tag (Slides item 3, 17 Dec 2026, R36): "N left" is quiet text in a tag; "Only N left" is the warning colour; "Sold out" is grey. */
+.stock-tag{display:inline-flex;align-items:center;padding:var(--size-2) var(--space-4);border-radius:var(--radius-4);background:var(--color-cream);color:var(--text-secondary);font-family:var(--type-shop-tag-family);font-size:var(--type-shop-tag-size);line-height:var(--type-shop-tag-lh);font-weight:var(--weight-label)}
+.stock-tag.is-low{background:var(--color-redSoft);color:var(--color-red)}
+.stock-tag.is-out{background:var(--surface-muted,var(--color-cream));color:var(--text-secondary)}
+
+/* A banner that is a link (Slides item 4, 17 Dec 2026): the Popular banner on Offers. Same green band; the arrow at the end shows it opens something. */
+a.shop-banner.is-link{text-decoration:none;color:var(--color-white)}
+a.shop-banner.is-link>.icon{flex:none;width:var(--size-icon);height:var(--size-icon)}
+.shop-banner.is-slim{padding-block:var(--space-8);min-height:var(--control-48);align-items:center}
+
+/* The quick filters row (item 5): a second chip row under the controls; it scrolls sideways like them. */
+.shop-controls.is-quick{padding-top:var(--space-8)}
+/* Spacing (owner, 17 Dec 2026): the quick sort row belongs to the filter row above it (12 px apart, not the 32 px between sections), and the next section sits 24 px under it. */
+.sticky-band.is-chips + .shop-controls.is-quick{margin-top:calc(var(--space-24) * -1 - var(--space-4))}
+
+/* The first-open poster on Home (item 6 corrected, 17 Dec 2026): a card on a dim scrim over the phone frame, with its picture, a close X and one button. */
+.promo-poster{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:var(--space-24);background:color-mix(in srgb,var(--color-ink) 60%,transparent)}
+.promo-card{position:relative;display:flex;flex-direction:column;width:100%;max-height:100%;overflow:auto;background:var(--surface-shop-canvas);border-radius:var(--radius-24)}
+.promo-photo{position:relative;aspect-ratio:4 / 3;overflow:hidden;background:var(--color-cream)}
+.promo-photo .shop-photo{width:100%;height:100%;object-fit:cover}
+.promo-body{display:flex;flex-direction:column;gap:var(--space-8);padding:var(--space-16)}
+.promo-body .banner-label{color:var(--text-secondary)}
+.promo-close{position:absolute;z-index:1;inset-block-start:var(--space-8);inset-inline-end:var(--space-8)}
+/* The ad-picture poster (R39): a 4 to 5 picture as the card; the close X sits above its corner on the scrim, the code chip and the Grab now button over its calm foot. */
+.promo-card.is-ad{overflow:visible;aspect-ratio:4 / 5;background:transparent}
+.promo-ad{display:block;width:100%;height:100%;object-fit:cover;border-radius:var(--radius-24)}
+.promo-card.is-ad .promo-close{inset-block-start:calc((var(--control-40) + var(--space-8)) * -1);background:var(--color-white)}
+.promo-ad-code{position:absolute;inset-inline:0;inset-block-end:var(--size-100);margin:0 auto;width:max-content;padding:var(--space-4) var(--space-16);background:var(--color-white);border:var(--border-width) solid var(--color-orange);border-radius:var(--radius-24);color:var(--text-primary);font-family:var(--type-shop-label-family);font-size:var(--type-shop-label-size);line-height:var(--type-shop-label-lh);font-weight:var(--weight-label)}
+.promo-card.is-ad .shop-actions{position:absolute;inset-inline:var(--space-24);inset-block-end:var(--space-16)}
+.promo-card.is-ad .shop-actions .btn{background:var(--color-ink);color:var(--color-white)}
+
+/* Today's Fire Deals (item 4 corrected, 17 Dec 2026): wide slides that snap, with dots under them, as the reference's "offers before expiry" carousel. */
+.deal-carousel{display:flex;gap:var(--space-16);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deal-carousel::-webkit-scrollbar{display:none}
+.deal-slide{display:flex;flex:none;flex-direction:column;gap:var(--space-4);width:calc(100% - var(--space-32));scroll-snap-align:start;text-decoration:none;color:var(--text-primary)}
+.deal-photo{position:relative;display:block;aspect-ratio:16 / 9;overflow:hidden;border-radius:var(--radius-16);background:var(--color-cream)}
+.deal-photo .shop-photo{width:100%;height:100%;object-fit:cover}
+.deal-name{font-family:var(--type-shop-h2-family);font-size:var(--type-shop-h2-size);line-height:var(--type-shop-h2-lh);font-weight:var(--weight-title)}
+.deal-dots{display:flex;justify-content:center;gap:var(--space-8);padding-top:var(--space-8)}
+.deal-dot{width:var(--space-8);height:var(--space-8);border-radius:50%;background:var(--color-shopControlEdge)}
+.deal-dot.is-on{background:var(--action-primary)}
+
+/* The Retailers list (items 7 and 9, 17 Dec 2026): one row for each store, as the reference's restaurants list: the logo, the name, the branch and distance, the rating and its top offer. */
+/* Retailers list (R42): the same white card as Home's Retailers row, stacked 12 px apart, the offer as a soft chip, a chevron at the end. */
+.retailer-list{display:flex;flex-direction:column;gap:var(--space-12)}
+.shop-count + .retailer-list{margin-top:calc(var(--space-12) * -1)}
+.retailer-row{display:flex;align-items:center;gap:var(--space-16);padding:var(--space-16);background:var(--surface-default);border-radius:var(--radius-16);color:var(--text-primary);text-decoration:none}
+.retailer-row .logo-tile{position:static;flex:none}
+.retailer-text{display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:var(--space-4);min-width:0}
+.retailer-tags{display:flex;flex-wrap:wrap;gap:var(--space-8);padding-top:var(--space-4)}
+.offer-chip{display:inline-block;padding:var(--space-4) var(--space-12);background:var(--color-orangeSoft);border-radius:var(--radius-24);color:var(--color-orangeInk);font-family:var(--type-shop-label-family);font-size:var(--type-shop-label-size);line-height:var(--type-shop-label-lh);font-weight:var(--weight-label)}
+.retailer-go{display:inline-flex;flex:none;color:var(--text-primary)}
+[dir="rtl"] .retailer-go .icon{transform:scaleX(-1)}
+
+/* The dates card and the store block on the offer page (items 10 to 12, 17 Dec 2026). The shelf life is a bar (a progress element), full while fresh. */
+/* Spacing (R52): the pickup, dates and store cards of a product page are one stack, 16 px apart (the body's 24 px gap less 8), and the dates card keeps its rows' own padding. */
+.item-body>.dates-card,.item-body>.store-card{margin-block-start:calc(var(--space-8) * -1)}
+.dates-card{padding:0;gap:0}
+.store-card ul,.dates-card ul{margin:0;padding:0;list-style:none}
+.store-card li+li{border-block-start:var(--border-width) solid var(--border-default)}
+.store-card .get-row,.store-card .disclosure>summary{width:100%;min-height:var(--control-48);text-align:start;cursor:pointer}
+.store-card .seller-row{border-top:0}
+.store-card .logo-tile,.store-card .logo-tile.is-brand{position:static;flex:none;width:var(--control-48);height:var(--control-48);margin:0}
+.store-card .get-text{display:flex;flex-direction:column}
+.store-card .disclosure>summary{display:flex;align-items:center;gap:var(--space-12);padding:var(--space-12) var(--space-16);list-style:none}
+.store-card .disclosure>summary::-webkit-details-marker{display:none}
+.store-card .disclosure .disclosure-list{position:static;box-shadow:none;border:0;padding:0 var(--space-16) var(--space-16)}
+.validity{width:100%;height:var(--space-8);appearance:none;border:0;border-radius:var(--radius-8);background:var(--color-shopControlEdge);overflow:hidden}
+.validity::-webkit-progress-bar{background:var(--color-shopControlEdge)}
+.validity::-webkit-progress-value{background:var(--status-success);border-radius:var(--radius-8)}
+.validity::-moz-progress-bar{background:var(--status-success)}
+.dates-card .get-value{color:var(--text-secondary)}
+
+/* My Orders (items 14 to 17, 17 Dec 2026): the orange underlined View details on each card; the VAT invoice's QR sits centred. */
+.order-more{align-self:flex-start;color:var(--text-action);font-family:var(--type-shop-label-family);font-size:var(--type-shop-label-size);line-height:var(--type-shop-label-lh);text-decoration:underline;text-underline-offset:var(--space-4)}
+.vat-qr .qr-code{margin-inline:auto}
+
+/* Account menu, promo codes and chat (items 18 to 20, 17 Dec 2026). */
+.choice-rules.is-single{grid-template-columns:1fr;border-top:0;padding-top:0}
+.promo-list,.chat-list{display:flex;flex-direction:column;gap:var(--space-12);margin:0;padding:0;list-style:none}
+.promo-row{display:flex;align-items:center;justify-content:space-between;gap:var(--space-16);padding:var(--space-16);background:var(--surface-default);border:var(--border-width) solid var(--border-default);border-radius:var(--radius-16)}
+.promo-row p{margin:0}
+.chat-line{display:flex;flex-direction:column;gap:var(--space-4);max-width:85%;padding:var(--space-12) var(--space-16);border-radius:var(--radius-16);background:var(--surface-default);border:var(--border-width) solid var(--border-default)}
+.chat-line.is-me{align-self:flex-end;background:var(--color-orangeSoft);border-color:transparent}
+.chat-line p{margin:0}
+
+/* Directions (item 21, 17 Dec 2026): the line from the address to the store on the street map; the card at the foot is the offers map's card. */
+.route-line{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.route-line line{stroke:var(--color-orange);stroke-width:var(--space-4);stroke-linecap:round;stroke-dasharray:var(--space-8) var(--space-8);vector-effect:non-scaling-stroke}
+.route-card{width:auto;margin:0 var(--space-12)}
+.route-card p{margin:0}
+
+/* The Popular banner on Offers (item 4, rebuilt in the final review 17 Dec 2026): text on the start side, up to three product pictures on the end side,
+   the whole banner one link. Photos shrink before they can push the page wider. */
+.popular-banner{display:flex;align-items:center;justify-content:space-between;gap:var(--space-12);min-width:0;padding:var(--space-16);background:var(--color-orangeSoft);border-radius:var(--radius-16);color:var(--text-primary);text-decoration:none;overflow:hidden}
+.popular-text{display:flex;flex-direction:column;gap:var(--space-8);min-width:0;flex:1 1 auto}
+.popular-title{font-family:var(--type-shop-h2-family);font-size:var(--type-shop-h2-size);line-height:var(--type-shop-h2-lh);font-weight:var(--weight-heading)}
+.popular-line{font-family:var(--type-shop-meta-family);font-size:var(--type-shop-meta-size);line-height:var(--type-shop-meta-lh);color:var(--text-secondary)}
+.popular-cta{display:inline-flex;align-items:center;gap:var(--space-4);align-self:flex-start;color:var(--text-action);font-family:var(--type-shop-label-family);font-size:var(--type-shop-label-size);line-height:var(--type-shop-label-lh);text-decoration:underline;text-underline-offset:var(--space-4)}
+.popular-cta .icon{width:var(--space-16);height:var(--space-16)}
+.popular-photos{display:flex;flex:0 1 auto;min-width:0;max-width:50%}
+.popular-photos>*{flex:0 1 var(--size-56);width:var(--size-56);min-width:0;height:var(--size-56);border-radius:var(--radius-16);overflow:hidden;border:var(--border-width) solid var(--surface-default);background:var(--surface-default)}
+.popular-photos>*+*{margin-inline-start:calc(var(--space-12) * -1)}
+.popular-photos img{display:block;width:100%;height:100%;object-fit:cover}
+
+/* The area list (address form): the browser's own arrow is replaced by a chevron at the end of the field, the same size as the other icons; the select keeps its own list. */
+.select-wrap{position:relative;display:block}
+.select-wrap .input{appearance:none;-webkit-appearance:none;padding-inline-end:calc(var(--space-16) + var(--size-icon) + var(--space-8));cursor:pointer}
+.select-wrap .icon{position:absolute;inset-inline-end:var(--space-16);top:50%;width:var(--size-icon);height:var(--size-icon);margin-top:calc(var(--size-icon) / -2);color:var(--text-primary);pointer-events:none}
+/* A form's fields sit close together (16 px), not a page section's 32 px apart: the fields are one group (address form). */
+.form-stack{display:flex;flex-direction:column;gap:var(--space-16)}
+/* Location block of the address form: the button, its note and messages, the map with the pin; then "or fill it in" before the fields. */
+.gps-block{display:flex;flex-direction:column;gap:var(--space-8)}
+.gps-block .btn{width:100%;gap:var(--space-8)}
+.gps-block .btn .icon{width:var(--size-icon);height:var(--size-icon)}
+.gps-block .field-help{margin:0}
+.gps-map{position:relative;height:var(--size-160);border-radius:var(--radius-16);overflow:hidden;border:var(--border-width) solid var(--border-default, var(--border))}
+.gps-map .offers-viewport{position:absolute;inset:0}
+.gps-or{margin:0;text-align:center;color:var(--text-secondary);font-family:var(--type-shop-meta-family);font-size:var(--type-shop-meta-size);line-height:var(--type-shop-meta-lh)}
+.form-stack>.shop-actions{margin-top:var(--space-8)}
+
+/* The full product tile (R50, 17 Dec 2026, the owner's picture): the size and the use-by date on one line with a dot between, the stock left on its own line in
+   orange ink, the price, the code tag; then a rule and the store's round logo with its name and distance; the rating last, with no chevron. The photo's
+   corners are round, so the Hurry and Ends in bar (kept as it is) is round at its bottom corners. */
+.product-card .card-expiry>span:first-child:not(:last-child)::after{content:" \00B7"}
+.product-card .stock-tag{flex:0 0 100%;padding:0;background:transparent;color:var(--color-orangeInk);border-radius:0}
+.product-card .stock-tag.is-out{color:var(--text-secondary)}
+.product-card .card-walk{margin-top:var(--space-4);padding-top:var(--space-8);border-top:var(--border-width) solid var(--border-default);gap:var(--space-8)}
+.product-card .logo-tile.is-inline,.product-card .logo-tile.is-brand.is-inline{width:var(--space-24);height:var(--space-24);margin:0;border:var(--border-width) solid var(--border-default);border-radius:50%;overflow:hidden;background:var(--surface-default)}
+.product-card .logo-tile.is-inline .shop-art,.product-card .logo-tile.is-inline img,.product-card .logo-tile.is-inline svg{width:100%;height:100%;object-fit:contain}
+.product-card>.rating-link>.icon:last-child{display:none}
+:root[dir="rtl"] .product-card .card-expiry>span:first-child:not(:last-child)::after{content:none}
+
+/* Home's sideways rows use the same full tile (R50), at the grid's width, one after another. */
+.tile-row>.product-card{flex:0 0 var(--size-160);scroll-snap-align:start}
+
+/* The basket is the same full tile (R50): its collage is the photo, filling the square, and it sits at the tile's width in every row and grid. */
+.product-card.is-basket .basket-collage{position:absolute;inset:0;height:auto;border-radius:0}
+.product-card.is-basket .product-photo{position:relative}
+.product-card.is-basket .photo-tag{z-index:1}
+.basket-row>.product-card,.tile-row>.product-card.is-basket{flex:0 0 var(--size-160);scroll-snap-align:start}
+.market-baskets>.product-card,.more-baskets>.product-card{width:auto}
+.product-photo:has(.fire-chip) .basket-collage{inset:0 0 var(--control-32) 0}
+
+/* The promo banner row (R51): ad pictures in a sideways row; the next one peeks in at the edge. */
+.promo-banners{min-width:0}
+.banner-track{display:flex;gap:var(--space-12);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:var(--space-4)}
+.banner-track::-webkit-scrollbar{display:none}
+.promo-banner{flex:0 0 calc(100% - var(--space-32));aspect-ratio:16 / 9;overflow:hidden;border-radius:var(--radius-16);background:var(--color-cream);scroll-snap-align:start}
+.promo-banner-photo{display:block;width:100%;height:100%;object-fit:cover}
+
+/* 18 Dec 2026 (R58): past order cards carry Reorder; receipts and VAT invoices read as a paper sheet on grey. */
+.order-item{display:flex;flex-direction:column;gap:var(--space-8)}
+.order-chip-row{align-items:center;justify-content:space-between;gap:var(--space-8)}
+.paper-bg{background:var(--surface-subtle);border-radius:var(--radius-16);padding:var(--space-16)}
+.paper{background:var(--surface-default);border:var(--border-width) solid var(--border-default);padding:var(--space-16);display:flex;flex-direction:column;gap:var(--space-16)}
+.paper-title,.paper-sub{text-align:center;margin:0}
+
+/* 18 Dec 2026 (R59): a shorter product and basket card. The picture is 5 to 4 (the add button follows its bottom edge), the stock and the rating share one line. */
+.product-card .product-photo{aspect-ratio:5 / 4}
+.product-card .add-btn{top:calc(80cqw - var(--control-48) - var(--space-8))}
+.product-card:has(.fire-chip) .add-btn{top:calc(80cqw - var(--control-48) - var(--control-32) - var(--space-8))}
+.product-body.is-name{padding-bottom:var(--space-4)}
+.product-body.is-price{padding-top:var(--space-4)}
+.card-row{display:flex;align-items:center;gap:var(--space-12);padding:0 var(--space-12)}
+.product-card .card-row .stock-tag{flex:none}
+.product-card>.card-row .rating-link{margin:0;align-self:center}
+.store-section .product-card .add-btn{top:calc(80cqw - var(--control-32) + var(--size-2) - var(--space-8))}
+.product-card .card-row .rating-link>.icon:last-child{display:none}

@@ -25,6 +25,24 @@
           }
         },
         {
+          "route": "s65.home-promo",
+          "label": "Home, first open: the promo banner on top",
+          "status": "built-pending-review",
+          "page": "areas/shop/home.html",
+          "view": {
+            "promoSeen": false
+          }
+        },
+        {
+          "route": "s65.home-promo-closed",
+          "label": "Home after the promo is closed (stays closed on this device)",
+          "status": "built-pending-review",
+          "page": "areas/shop/home.html",
+          "view": {
+            "promoSeen": true
+          }
+        },
+        {
           "route": "s65.home-loading",
           "label": "Home loading",
           "status": "built-pending-review",
@@ -97,6 +115,67 @@
           "status": "built-pending-review",
           "page": "areas/shop/discover.html",
           "view": {}
+        },
+        {
+          "route": "s65.discover-popular",
+          "label": "Offers filtered to Popular: the most ordered items, the chip on",
+          "status": "built-pending-review",
+          "page": "areas/shop/discover.html",
+          "view": {
+            "popular": "1"
+          }
+        },
+        {
+          "route": "s65.discover-nearest",
+          "label": "Offers sorted by Nearest: the quick filter on",
+          "status": "built-pending-review",
+          "page": "areas/shop/discover.html",
+          "view": {
+            "sort": "nearest"
+          }
+        },
+        {
+          "route": "s65.discover-top-rated",
+          "label": "Offers sorted by Top rated: the quick filter on",
+          "status": "built-pending-review",
+          "page": "areas/shop/discover.html",
+          "view": {
+            "sort": "top-rated"
+          }
+        },
+        {
+          "route": "s65.retailers",
+          "label": "Retailers: every store in range, nearest first",
+          "status": "built-pending-review",
+          "page": "areas/shop/retailers.html",
+          "view": {}
+        },
+        {
+          "route": "s65.retailers-top-rated",
+          "label": "Retailers sorted by Top rated",
+          "status": "built-pending-review",
+          "page": "areas/shop/retailers.html",
+          "view": {
+            "sort": "top-rated"
+          }
+        },
+        {
+          "route": "s65.retailers-discount",
+          "label": "Retailers sorted by Biggest discount",
+          "status": "built-pending-review",
+          "page": "areas/shop/retailers.html",
+          "view": {
+            "sort": "discount"
+          }
+        },
+        {
+          "route": "s65.retailers-search-empty",
+          "label": "Retailers, a search that finds none",
+          "status": "built-pending-review",
+          "page": "areas/shop/retailers.html",
+          "view": {
+            "q": "zzz"
+          }
         },
         {
           "route": "s65.discover-search",
@@ -269,6 +348,16 @@
           }
         },
         {
+          "route": "s70.profile-favourites-top-rated",
+          "label": "Profile, favourites sorted by Top rated",
+          "status": "built-pending-review",
+          "page": "areas/shop/favourites.html",
+          "view": {
+            "guest": false,
+            "fsort": "top-rated"
+          }
+        },
+        {
           "route": "s70.profile-guest",
           "label": "Profile, not signed in",
           "status": "built-pending-review",
@@ -281,10 +370,42 @@
           "route": "s70.profile-favourites-empty",
           "label": "Profile, no favourites",
           "status": "built-pending-review",
-          "page": "areas/shop/profile.html",
+          "page": "areas/shop/favourites.html",
           "view": {
             "guest": false,
             "fav": ""
+          }
+        },
+        {
+          "route": "s70.favourites",
+          "label": "Favourite offers",
+          "status": "built-pending-review",
+          "page": "areas/shop/favourites.html",
+          "view": {}
+        },
+        {
+          "route": "s70.promo-codes",
+          "label": "Promo codes",
+          "status": "built-pending-review",
+          "page": "areas/shop/promo-codes.html",
+          "view": {}
+        },
+        {
+          "route": "s70.promo-codes-error",
+          "label": "Promo codes, a code that is not known",
+          "status": "built-pending-review",
+          "page": "areas/shop/promo-codes.html",
+          "view": {
+            "add": "NOPE99"
+          }
+        },
+        {
+          "route": "s70.promo-codes-expired",
+          "label": "Promo codes, an expired code",
+          "status": "built-pending-review",
+          "page": "areas/shop/promo-codes.html",
+          "view": {
+            "add": "OLDDEAL"
           }
         },
         {
@@ -293,6 +414,80 @@
           "status": "built-pending-review",
           "page": "areas/shop/addresses.html",
           "view": {}
+        },
+        {
+          "route": "s70.addresses-added",
+          "label": "Addresses: a fourth address the customer added (Gym, Al Sulaymaniyah) is the current one",
+          "status": "built-pending-review",
+          "page": "areas/shop/addresses.html",
+          "view": {
+            "addrs": "n1~Gym~Prince%20Turki%20Road%2012~sulaymaniyah",
+            "addr": "n1"
+          }
+        },
+        {
+          "route": "s70.address-form",
+          "label": "New address: an empty form; Save is off with its reason",
+          "status": "built-pending-review",
+          "page": "areas/shop/address-form.html",
+          "view": {}
+        },
+        {
+          "route": "s70.address-invalid",
+          "label": "New address: a name and a street that are too short show the field errors",
+          "status": "built-pending-review",
+          "page": "areas/shop/address-form.html",
+          "view": {
+            "an": "A",
+            "as": "x"
+          }
+        },
+        {
+          "route": "s70.address-edit",
+          "label": "Edit address: Work opens with its name, street and area; Save is on",
+          "status": "built-pending-review",
+          "page": "areas/shop/address-form.html",
+          "view": {
+            "edit": "work"
+          }
+        },
+        {
+          "route": "s70.address-gps",
+          "label": "New address with the phone's location found (Al Olaya)",
+          "status": "built-pending-review",
+          "page": "areas/shop/address-form.html",
+          "view": {
+            "gl": "24.69350,46.68700",
+            "an": "Home"
+          }
+        },
+        {
+          "route": "s70.address-gps-denied",
+          "label": "New address, location denied",
+          "status": "built-pending-review",
+          "page": "areas/shop/address-form.html",
+          "view": {
+            "gs": "denied"
+          }
+        },
+        {
+          "route": "s70.address-gps-unavailable",
+          "label": "New address, location not found",
+          "status": "built-pending-review",
+          "page": "areas/shop/address-form.html",
+          "view": {
+            "gs": "unavailable"
+          }
+        },
+        {
+          "route": "s70.address-edit-custom",
+          "label": "Edit address: an address the customer added can also be deleted",
+          "status": "built-pending-review",
+          "page": "areas/shop/address-form.html",
+          "view": {
+            "edit": "n1",
+            "addrs": "n1~Gym~Prince%20Turki%20Road%2012~sulaymaniyah"
+          }
         },
         {
           "route": "s70.payments",
@@ -383,7 +578,47 @@
             "from": "home"
           }
         },
-        {"route": "s67.item-rate", "label": "Rating an item from a collected order", "status": "built-pending-review", "page": "areas/shop/item.html", "view": {"code": "LAB-005", "stars": "4"}},
+        {
+          "route": "s67.item-low-stock",
+          "label": "Item with only 2 left: the warning tag",
+          "status": "built-pending-review",
+          "page": "areas/shop/item.html",
+          "view": {
+            "code": "LAB-105",
+            "from": "home"
+          }
+        },
+        {
+          "route": "s67.item-similar-on",
+          "label": "Item with Notify me of similar offers turned on",
+          "status": "built-pending-review",
+          "page": "areas/shop/item.html",
+          "view": {
+            "code": "LAB-105",
+            "from": "home",
+            "similar": "1"
+          }
+        },
+        {
+          "route": "s67.item-sold-out",
+          "label": "Item that is sold out: grey tag, Add is off with its reason",
+          "status": "built-pending-review",
+          "page": "areas/shop/item.html",
+          "view": {
+            "code": "ICE-003",
+            "from": "home"
+          }
+        },
+        {
+          "route": "s67.item-rate",
+          "label": "Rating an item from a collected order",
+          "status": "built-pending-review",
+          "page": "areas/shop/item.html",
+          "view": {
+            "code": "LAB-005",
+            "stars": "4"
+          }
+        },
         {
           "route": "s67.item-in-cart",
           "label": "Item already in cart",
@@ -460,6 +695,39 @@
           "view": {
             "cart": "YOG-018:2,MLK-021:1",
             "promo": "MILK20",
+            "promoOpen": "1"
+          }
+        },
+        {
+          "route": "s68.cart-account-code",
+          "label": "Cart with an account promo code (10% off a first order)",
+          "status": "built-pending-review",
+          "page": "areas/shop/cart.html",
+          "view": {
+            "cart": "YOG-018:2,MLK-021:1",
+            "promo": "WELCOME10",
+            "promoOpen": "1"
+          }
+        },
+        {
+          "route": "s68.cart-account-code-used",
+          "label": "Cart with a code already used",
+          "status": "built-pending-review",
+          "page": "areas/shop/cart.html",
+          "view": {
+            "cart": "YOG-018:2,MLK-021:1",
+            "promo": "EID20",
+            "promoOpen": "1"
+          }
+        },
+        {
+          "route": "s68.cart-account-code-expired",
+          "label": "Cart with an expired code",
+          "status": "built-pending-review",
+          "page": "areas/shop/cart.html",
+          "view": {
+            "cart": "YOG-018:2,MLK-021:1",
+            "promo": "SUMMER15",
             "promoOpen": "1"
           }
         },
@@ -596,7 +864,7 @@
         },
         {
           "route": "s69.pickup-delivery-work",
-          "label": "Pickup or delivery at the Work address: the address field shows Example address 2, Malaz",
+          "label": "Pickup or delivery at the Work address: the address field shows Al Malaz Street 38, Malaz",
           "status": "built-pending-review",
           "page": "areas/shop/checkout-pickup.html",
           "view": {
@@ -719,7 +987,7 @@
             "ordered": "YOG-018:4:10,APL-004:1:10",
             "method": "card",
             "mode": "delivery",
-            "address": "Example address 1, Al Olaya"
+            "address": "King Fahd Road 214, Al Olaya"
           },
           "status": "built-pending-review"
         },
@@ -1029,6 +1297,62 @@
             "id": "EX-1007",
             "branch": "MLZ"
           }
+        },
+        {
+          "route": "s73.directions",
+          "label": "Directions to the store for a ready pickup order",
+          "status": "built-pending-review",
+          "page": "areas/shop/directions.html",
+          "view": {
+            "id": "EX-1006"
+          }
+        },
+        {
+          "route": "s73.directions-going",
+          "label": "Directions, walk started",
+          "status": "built-pending-review",
+          "page": "areas/shop/directions.html",
+          "view": {
+            "id": "EX-1006",
+            "go": "1"
+          }
+        },
+        {
+          "route": "s73.directions-none",
+          "label": "Directions for an order that is not ready",
+          "status": "built-pending-review",
+          "page": "areas/shop/directions.html",
+          "view": {
+            "id": "EX-1007"
+          }
+        },
+        {
+          "route": "s73.vat-invoice",
+          "label": "VAT invoice",
+          "status": "built-pending-review",
+          "page": "areas/shop/vat-invoice.html",
+          "view": {
+            "id": "EX-1007",
+            "branch": "MLZ"
+          }
+        },
+        {
+          "route": "s73.vat-invoice-delivery",
+          "label": "VAT invoice of a delivered order",
+          "status": "built-pending-review",
+          "page": "areas/shop/vat-invoice.html",
+          "view": {
+            "id": "EX-0974"
+          }
+        },
+        {
+          "route": "s73.vat-invoice-none",
+          "label": "VAT invoice before collection",
+          "status": "built-pending-review",
+          "page": "areas/shop/vat-invoice.html",
+          "view": {
+            "id": "EX-1006"
+          }
         }
       ]
     },
@@ -1196,12 +1520,39 @@
           }
         },
         {
+          "route": "s76.policies",
+          "label": "Policies",
+          "status": "built-pending-review",
+          "page": "areas/shop/help.html",
+          "view": {
+            "topic": "policies"
+          }
+        },
+        {
           "route": "s76.privacy",
           "label": "Privacy",
           "status": "built-pending-review",
           "page": "areas/shop/help.html",
           "view": {
             "topic": "privacy"
+          }
+        },
+        {
+          "route": "s76.returns",
+          "label": "Return policy",
+          "status": "built-pending-review",
+          "page": "areas/shop/help.html",
+          "view": {
+            "topic": "returns"
+          }
+        },
+        {
+          "route": "s76.chat",
+          "label": "Chat with Grabt",
+          "status": "built-pending-review",
+          "page": "areas/shop/help.html",
+          "view": {
+            "topic": "chat"
           }
         }
       ]
@@ -1214,17 +1565,27 @@
       "states": [
         {
           "route": "s77.settings",
-          "label": "Settings",
+          "label": "Language and country",
           "status": "built-pending-review",
           "page": "areas/shop/settings.html",
           "view": {}
         },
         {
-          "route": "s77.settings-off",
-          "label": "Settings, order updates off",
+          "route": "s77.notifications",
+          "label": "Notifications",
           "status": "built-pending-review",
           "page": "areas/shop/settings.html",
           "view": {
+            "topic": "notifications"
+          }
+        },
+        {
+          "route": "s77.settings-off",
+          "label": "Notifications, order updates off",
+          "status": "built-pending-review",
+          "page": "areas/shop/settings.html",
+          "view": {
+            "topic": "notifications",
             "updates": "off"
           }
         }
@@ -1244,6 +1605,15 @@
           "view": {}
         },
         {
+          "route": "s78.store-biggest-discount",
+          "label": "Store sorted by Biggest discount: the quick filter on",
+          "status": "built-pending-review",
+          "page": "areas/shop/store.html",
+          "view": {
+            "qsort": "discount"
+          }
+        },
+        {
           "route": "s78.store-out-of-range",
           "label": "Store out of range of the Home address (Carrefour, direct link): notice, add buttons off",
           "status": "built-pending-review",
@@ -1252,10 +1622,42 @@
             "branch": "CRF"
           }
         },
-        {"route": "s78.store-filter", "label": "Store with the Dairy filter on", "status": "built-pending-review", "page": "areas/shop/store.html", "view": {"category": "dairy"}},
-        {"route": "s78.store-offers", "label": "Store with the Promotions category on", "status": "built-pending-review", "page": "areas/shop/store.html", "view": {"category": "promotions"}},
-        {"route": "s78.store-no-match", "label": "Store search with no match", "status": "built-pending-review", "page": "areas/shop/store.html", "view": {"q": "zzz"}},
-        {"route": "s78.store-cart", "label": "Store with items in this market cart: the cart bar", "status": "built-pending-review", "page": "areas/shop/store.html", "view": {"cart": "YOG-018:2,MLK-021:1"}},
+        {
+          "route": "s78.store-filter",
+          "label": "Store with the Dairy filter on",
+          "status": "built-pending-review",
+          "page": "areas/shop/store.html",
+          "view": {
+            "category": "dairy"
+          }
+        },
+        {
+          "route": "s78.store-offers",
+          "label": "Store with the Promotions category on",
+          "status": "built-pending-review",
+          "page": "areas/shop/store.html",
+          "view": {
+            "category": "promotions"
+          }
+        },
+        {
+          "route": "s78.store-no-match",
+          "label": "Store search with no match",
+          "status": "built-pending-review",
+          "page": "areas/shop/store.html",
+          "view": {
+            "q": "zzz"
+          }
+        },
+        {
+          "route": "s78.store-cart",
+          "label": "Store with items in this market cart: the cart bar",
+          "status": "built-pending-review",
+          "page": "areas/shop/store.html",
+          "view": {
+            "cart": "YOG-018:2,MLK-021:1"
+          }
+        },
         {
           "route": "s78.store-enter",
           "label": "Store, opening (grey picture band, back chevron only, no icons)",
@@ -1491,8 +1893,28 @@
             "from": "home"
           }
         },
-        {"route": "s81.basket-in-cart", "label": "Basket already in the cart", "status": "built-pending-review", "page": "areas/shop/basket.html", "view": {"code": "BSK-01", "from": "home", "cart": "BSK-01:2"}},
-        {"route": "s81.basket-all-in-cart", "label": "Every basket left is in the cart: the button is off", "status": "built-pending-review", "page": "areas/shop/basket.html", "view": {"code": "BSK-01", "from": "home", "cart": "BSK-01:8"}},
+        {
+          "route": "s81.basket-in-cart",
+          "label": "Basket already in the cart",
+          "status": "built-pending-review",
+          "page": "areas/shop/basket.html",
+          "view": {
+            "code": "BSK-01",
+            "from": "home",
+            "cart": "BSK-01:2"
+          }
+        },
+        {
+          "route": "s81.basket-all-in-cart",
+          "label": "Every basket left is in the cart: the button is off",
+          "status": "built-pending-review",
+          "page": "areas/shop/basket.html",
+          "view": {
+            "code": "BSK-01",
+            "from": "home",
+            "cart": "BSK-01:8"
+          }
+        },
         {
           "route": "s81.basket-group",
           "label": "Basket from a market with pickup only",

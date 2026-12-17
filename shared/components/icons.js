@@ -125,6 +125,8 @@ const SHOP_ICONS = {
   star: 'M 10 2.5 L 12.3 7.2 L 17.5 8 L 13.7 11.6 L 14.6 16.8 L 10 14.4 L 5.4 16.8 L 6.3 11.6 L 2.5 8 L 7.7 7.2 Z',
   thumb: 'M 3 9 L 6 9 L 6 17 L 3 17 Z M 6 9 L 9 3 C 10.2 3 10.6 4.2 10.4 5.4 L 9.8 8 L 15 8 C 16 8 16.6 9 16.3 10 L 15 15.2 C 14.7 16.3 14 17 13 17 L 6 17',
   chevron: 'M 8 4 L 13 10 L 8 16',
+  // The drop-down's arrow (the address form's area list): points down in both reading directions.
+  chevronDown: 'M 4.5 7.5 L 10 13 L 15.5 7.5',
   info: 'M 10 3 A 7 7 0 1 0 10 17 A 7 7 0 1 0 10 3 Z M 10 9 L 10 14 M 10 6 L 10 6.5',
   check: 'M 4 10.5 L 8 14.5 L 16 6',
   tag: 'M 3 3 L 10 3 L 17 10 L 10 17 L 3 10 Z M 6.5 6.5 L 6.6 6.5',
@@ -179,30 +181,33 @@ const SHOP_GLYPHS = {
 
 // The five tab glyphs (23 Nov 2026, the owner's flat-icon reference): heavy black shapes with one yellow accent, rounded ends, friendly. The yellow is a token.
 const Y = 'style="stroke:var(--color-yellow)"';
-SHOP_GLYPHS.tabHome = {sw: 1.7, body: '<path d="M 3 9.2 L 10 2.9 L 17 9.2 L 17 15.8 C 17 17.1 16.1 18 14.8 18 L 5.2 18 C 3.9 18 3 17.1 3 15.8 Z"/>' +
-  `<path d="M 10 12 L 10 18" ${Y} stroke-width="2.4"/>`};
-SHOP_GLYPHS.tabMap = {sw: 1.7, body: '<path d="M 10 18 C 10 18 4 12.6 4 8.2 A 6 6 0 0 1 16 8.2 C 16 12.6 10 18 10 18 Z"/>' + `<path d="M 10 8.2 L 10 8.3" ${Y} stroke-width="3"/>`};
-SHOP_GLYPHS.tabDiscover = {sw: 1.7, body: '<path d="M 8.8 3 A 5.8 5.8 0 1 0 8.8 14.6 A 5.8 5.8 0 1 0 8.8 3 Z M 13 13 L 17 17"/>' + `<path d="M 6.6 8.8 L 11 8.8" ${Y} stroke-width="2"/>`};
-SHOP_GLYPHS.tabOrders = {sw: 1.7, body: '<path d="M 5.5 3 L 14.5 3 C 15.3 3 16 3.7 16 4.5 L 16 17 L 14.5 15.8 L 13 17 L 11.5 15.8 L 10 17 L 8.5 15.8 L 7 17 L 5.5 15.8 L 4 17 L 4 4.5 C 4 3.7 4.7 3 5.5 3 Z M 7 7 L 12.4 7 M 7 10.2 L 10.4 10.2"/>'};
+SHOP_GLYPHS.tabHome = {sw: 1.7, body: '<path d="M 3 8.2 L 17 8.2 L 15.5 16.4 C 15.3 17.3 14.6 18 13.7 18 L 6.3 18 C 5.4 18 4.7 17.3 4.5 16.4 Z"/><path d="M 6.6 8.2 C 6.6 4.8 8 3 10 3 C 12 3 13.4 4.8 13.4 8.2"/>' + `<path d="M 10 11.2 L 10 15" ${Y} stroke-width="2"/>`}; // the Grabt basket (17 Dec 2026, Slides item 1)
 SHOP_GLYPHS.tabProfile = {sw: 1.7, body: '<path d="M 10 2.8 A 3.8 3.8 0 1 0 10 10.4 A 3.8 3.8 0 1 0 10 2.8 Z"/>' + `<path d="M 8.3 7 C 9.2 7.8 10.8 7.8 11.7 7" ${Y}/>` + '<path d="M 3.2 17.4 C 3.2 14.4 5.8 12.8 10 12.8 C 14.2 12.8 16.8 14.4 16.8 17.4"/>'};
 
 // The same five glyphs filled, for the current tab (23 Nov 2026, the founder's reference: the solid house is the active Home): a solid shape in the ink, the yellow accent kept,
 // and any inner detail cut out in the bar's white (the yellow accent is for the outline icons).
 const W = 'style="stroke:var(--surface-default)"';
-SHOP_GLYPHS.tabHomeOn = {sw: 1.7, body: '<path d="M 2.8 9.2 L 10 2.9 L 17.2 9.2 L 17.2 15.8 C 17.2 17.1 16.3 18 15 18 L 5 18 C 3.7 18 2.8 17.1 2.8 15.8 Z" style="fill:currentColor"/>' +
-  `<path d="M 10 12 L 10 18" ${W} stroke-width="2.4"/>`};
-SHOP_GLYPHS.tabMapOn = {sw: 1.7, body: '<path d="M 10 18 C 10 18 4 12.6 4 8.2 A 6 6 0 0 1 16 8.2 C 16 12.6 10 18 10 18 Z" style="fill:currentColor"/>' + `<path d="M 10 8.2 L 10 8.3" ${W} stroke-width="3"/>`};
-SHOP_GLYPHS.tabDiscoverOn = {sw: 1.7, body: '<path d="M 8.8 3 A 5.8 5.8 0 1 0 8.8 14.6 A 5.8 5.8 0 1 0 8.8 3 Z" style="fill:currentColor"/><path d="M 13 13 L 17 17"/>' + `<path d="M 6.6 8.8 L 11 8.8" ${W} stroke-width="2"/>`};
-SHOP_GLYPHS.tabOrdersOn = {sw: 1.7, body: '<path d="M 5.5 3 L 14.5 3 C 15.3 3 16 3.7 16 4.5 L 16 17 L 14.5 15.8 L 13 17 L 11.5 15.8 L 10 17 L 8.5 15.8 L 7 17 L 5.5 15.8 L 4 17 L 4 4.5 C 4 3.7 4.7 3 5.5 3 Z" style="fill:currentColor"/>' +
-  `<path d="M 7 7 L 12.4 7 M 7 10.2 L 10.4 10.2" ${W}/>`};
+SHOP_GLYPHS.tabHomeOn = {sw: 1.7, body: '<path d="M 3 8.2 L 17 8.2 L 15.5 16.4 C 15.3 17.3 14.6 18 13.7 18 L 6.3 18 C 5.4 18 4.7 17.3 4.5 16.4 Z" style="fill:currentColor"/><path d="M 6.6 8.2 C 6.6 4.8 8 3 10 3 C 12 3 13.4 4.8 13.4 8.2"/>' + `<path d="M 10 11.2 L 10 15" ${W} stroke-width="2"/>`};
 SHOP_GLYPHS.tabProfileOn = {sw: 1.7, body: '<path d="M 10 2.8 A 3.8 3.8 0 1 0 10 10.4 A 3.8 3.8 0 1 0 10 2.8 Z" style="fill:currentColor"/>' + `<path d="M 8.3 7 C 9.2 7.8 10.8 7.8 11.7 7" ${W}/>` +
   '<path d="M 3.2 17.4 C 3.2 14.4 5.8 12.8 10 12.8 C 14.2 12.8 16.8 14.4 16.8 17.4 Z" style="fill:currentColor"/>'};
 
+// 17 Dec 2026 (Slides feedback, item 1): Offers is a price tag with two sparks, Stores Map a pin with a leaf, My Orders a receipt with a box.
+SHOP_GLYPHS.tabDiscover = {sw: 1.7, body: '<path d="M 3.5 9.6 L 3.5 4.9 C 3.5 3.9 4.3 3.2 5.2 3.2 L 9.9 3.2 L 16.8 10.1 L 10.1 16.8 Z"/>' + `<path d="M 6.8 6.8 L 6.9 6.8" ${Y} stroke-width="2.4"/><path d="M 13.2 2.6 L 14 4.2 M 16.2 5.4 L 17.8 6.2" ${Y} stroke-width="1.5"/>`};
+SHOP_GLYPHS.tabDiscoverOn = {sw: 1.7, body: '<path d="M 3.5 9.6 L 3.5 4.9 C 3.5 3.9 4.3 3.2 5.2 3.2 L 9.9 3.2 L 16.8 10.1 L 10.1 16.8 Z" style="fill:currentColor"/>' + `<path d="M 6.8 6.8 L 6.9 6.8" ${W} stroke-width="2.4"/><path d="M 13.2 2.6 L 14 4.2 M 16.2 5.4 L 17.8 6.2" ${Y} stroke-width="1.5"/>`};
+SHOP_GLYPHS.tabMap = {sw: 1.7, body: '<path d="M 9.5 18 C 9.5 18 3.5 12.6 3.5 8.4 A 6 6 0 0 1 15.5 8.4 C 15.5 12.6 9.5 18 9.5 18 Z"/>' + `<path d="M 9.5 8.4 L 9.5 8.5" ${Y} stroke-width="3"/><path d="M 13.6 3.4 C 16.2 3 17.6 4.2 17.8 5.8 C 15.6 6.2 14 5.6 13.6 3.4 Z" ${Y} stroke-width="1.2"/>`};
+SHOP_GLYPHS.tabMapOn = {sw: 1.7, body: '<path d="M 9.5 18 C 9.5 18 3.5 12.6 3.5 8.4 A 6 6 0 0 1 15.5 8.4 C 15.5 12.6 9.5 18 9.5 18 Z" style="fill:currentColor"/>' + `<path d="M 9.5 8.4 L 9.5 8.5" ${W} stroke-width="3"/><path d="M 13.6 3.4 C 16.2 3 17.6 4.2 17.8 5.8 C 15.6 6.2 14 5.6 13.6 3.4 Z" ${Y} stroke-width="1.2"/>`};
+const RECEIPT = 'M 5.5 3 L 14.5 3 C 15.3 3 16 3.7 16 4.5 L 16 17 L 14.5 15.8 L 13 17 L 11.5 15.8 L 10 17 L 8.5 15.8 L 7 17 L 5.5 15.8 L 4 17 L 4 4.5 C 4 3.7 4.7 3 5.5 3 Z';
+const BOX = 'M 7 7.6 L 10 6.2 L 13 7.6 L 13 11 L 10 12.4 L 7 11 Z M 7 7.6 L 10 9 L 13 7.6 M 10 9 L 10 12.4';
+SHOP_GLYPHS.tabOrders = {sw: 1.7, body: `<path d="${RECEIPT}"/><path d="${BOX}" ${Y} stroke-width="1.3"/>`};
+SHOP_GLYPHS.tabOrdersOn = {sw: 1.7, body: `<path d="${RECEIPT}" style="fill:currentColor"/><path d="${BOX}" ${W} stroke-width="1.3"/>`};
+
+// The icons that point along the reading direction (back, forward chevron): they mirror when the page reads right to left (shop.css, .is-dir).
+const DIRECTIONAL = ['back', 'chevron'];
 export function shopIcon(name) {
   if (SHOP_GLYPHS[name]) {
-    return `<svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">` +
+    return `<svg class="icon${DIRECTIONAL.includes(name) ? ' is-dir' : ''}" viewBox="0 0 20 20" aria-hidden="true" focusable="false">` +
       `<g fill="none" stroke="currentColor" stroke-width="${SHOP_GLYPHS[name].sw}" stroke-linecap="round" stroke-linejoin="round">${SHOP_GLYPHS[name].body}</g></svg>`;
   }
-  return `<svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">` +
+  return `<svg class="icon${DIRECTIONAL.includes(name) ? ' is-dir' : ''}" viewBox="0 0 20 20" aria-hidden="true" focusable="false">` +
     `<path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" d="${SHOP_ICONS[name]}"/></svg>`;
 }

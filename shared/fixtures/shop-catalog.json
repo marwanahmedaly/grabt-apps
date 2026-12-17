@@ -328,7 +328,7 @@
       "lowest30": 5
     },
     {
-      "code": "ICE-003", "ratingExample": {"percent": 92, "count": 40},
+      "code": "ICE-003", "listedQty": 0, "ratingExample": {"percent": 92, "count": 40},
       "category": "icecream",
       "branch": "OLY",
       "size": "750 ml",
@@ -966,7 +966,7 @@
       ]
     },
     {
-      "code": "LAB-105", "ratingExample": {"percent": 87, "count": 31},
+      "code": "LAB-105", "listedQty": 2, "ratingExample": {"percent": 87, "count": 31},
       "category": "dairy",
       "picture": "labneh.jpg",
       "pictureAlt": "Photo of labneh with pita bread",
@@ -1006,7 +1006,7 @@
       ]
     },
     {
-      "code": "CHE-102", "ratingExample": {"percent": 100, "count": 53},
+      "code": "CHE-102", "listedQty": 3, "ratingExample": {"percent": 100, "count": 53},
       "category": "dairy",
       "picture": "cheese.jpg",
       "pictureAlt": "Photo of a block of cheese on a wooden board",
@@ -1224,6 +1224,12 @@
     }
   ],
   "group": {
+    "defaultSteps": {
+      "*": [
+        {"buyers": 3, "rate": 10},
+        {"buyers": 5, "rate": 20}
+      ]
+    },
     "closesAt": "19 Oct, 20:00",
     "exampleBuyers": {
       "open": 3,

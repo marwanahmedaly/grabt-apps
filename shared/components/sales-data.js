@@ -78,7 +78,7 @@ function seed() {
       // added today, nothing bought yet
       {id: 'C-006', name: 'Maha Saad', phone: '0556102030', marketing: false, consentOn: '', createdOn: '2026-10-18', lastVisit: ''},
       // the person who uses the Grabt shop in this prototype (the same phone number)
-      {id: 'C-050', name: 'Example customer', phone: '0550000000', marketing: false, consentOn: '', createdOn: '2026-10-05', lastVisit: ''},
+      {id: 'C-050', name: 'Sara Al-Qahtani', phone: '0550000000', marketing: false, consentOn: '', createdOn: '2026-10-05', lastVisit: ''},
       {id: 'C-051', name: 'Yousef Anwar', phone: '0551112001', marketing: true, consentOn: '2026-01-10', createdOn: '2026-01-10', lastVisit: '2026-05-02'},
       {id: 'C-052', name: 'Dana Mubarak', phone: '0551112002', marketing: false, consentOn: '', createdOn: '2026-01-10', lastVisit: '2026-06-14'},
       {id: 'C-053', name: 'Hessa Qasim', phone: '0551112003', marketing: true, consentOn: '2026-01-10', createdOn: '2026-01-10', lastVisit: '2026-06-29'},

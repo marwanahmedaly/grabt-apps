@@ -8,14 +8,17 @@
 // and checkout (step one) takes the choice, with no delivery fee yet. The cart has no bag button (it is the cart); the count is a line under the
 // title. Back returns to the screen the cart was opened from (opener, openerq), else Discover. Every change is a URL state, so a cart opened by its
 // URL shows the same groups as a click through. The lines of stores out of range of the address were removed when the address changed (a toast).
-import {mountShop, priceBlockHtml, expiryChipHtml, logoTileHtml} from '../../components/shop.js';
+import {mountShop, priceBlockHtml, expiryChipHtml, logoTileHtml, stockTagHtml} from '../../components/shop.js';
 import {button, emptyBlock, stepper, esc, fact} from '../../components/ui.js';
 import {fill} from '../../components/discount.js';
 import {money} from '../../components/shop-money.js';
 import {lineThumbHtml} from '../../components/shop-basket.js';
-import {cartAllTotals, cartWithQty, pickupView, scopeOf, promoFor, removeMyGroup} from '../../components/shop-data.js';
+import {checkCode} from '../../components/shop-promos.js';
+import {readSaved} from '../../components/shop-promos.js';
+import {shopLang} from '../../components/shop-lang.js';
+import {cartAllTotals, cartWithQty, pickupView, scopeOf, promoFor, removeMyGroup, storeLinesOf, cartText} from '../../components/shop-data.js';
 import {shopIcon} from '../../components/icons.js';
-import {myGroupEntries} from '../../components/shop-group.js';
+import {myGroupEntries, marketGroupOf, groupCodeOfBranch, buyersOf, groupSavingOf, closeTimeOf} from '../../components/shop-group.js';
 
 const DISCOVER = 's65.discover';
 const CHECKOUT = 's69.pickup';
@@ -39,7 +42,7 @@ function lineHtml(s, lines, r, promo, store) {
   const tagText = r.promoOn && promo ? `${promo.code} ${fill(s.copy.price.tag, {rate: r.rate})}` : '';
   return `<article class="cart-line">` +
     `<div class="cart-line-head has-thumb">${lineThumbHtml(r.item)}<div class="cart-line-main"><h3 class="product-name">${esc(name)}</h3>` +
-    `<p class="product-meta card-expiry"><span>${esc(fill(c.unit, {price: money(r.unit)}))}</span>${r.item.basket ? '' : expiryChipHtml(s.copy, s, r.item.expires)}</p>` +
+    `<p class="product-meta card-expiry"><span>${esc(fill(c.unit, {price: money(r.unit)}))}</span>${r.item.basket ? '' : expiryChipHtml(s.copy, s, r.item.expires)}${r.left <= 3 && r.left > 0 ? stockTagHtml(s.copy, r.left, '') : ''}</p>` +
     priceBlockHtml(s.copy, lineFigures(r), {tag: !r.item.basket, tagText}) + `</div></div>` +
     `<div class="cart-line-foot">` +
     stepper({
@@ -51,7 +54,7 @@ function lineHtml(s, lines, r, promo, store) {
       plusLabel: fill(c.increase, {item: spoken}),
       plusDisabled: atLimit,
     }) +
-    button({label: c.remove, variant: 'secondary', compact: true, set: 'cart=' + cartWithQty(lines, r.item.code, 0), aria: fill(c.removeItem, {item: spoken})}) +
+    button({label: c.remove, variant: 'ghost', compact: true, set: 'cart=' + cartWithQty(lines, r.item.code, 0) + '&removed=' + r.item.code + ':' + r.qty, aria: fill(c.removeItem, {item: spoken})}) +
     `</div>` + (atLimit ? `<p class="field-help">${esc(c.limit)}</p>` : '') + `</article>`;
 }
 
@@ -65,10 +68,21 @@ function groupHtml(s, lines, g, t, promo, code, promoOpen, shared) {
     `<div class="cart-group-head"><span class="seller-logo">${logoTileHtml(os.branchLogo)}</span><div><h2 class="shop-h2" id="cart-${esc(g.code)}-h">${esc(name)}</h2>` +
     `<p class="product-meta">${esc(os.branch === name ? os.branchDistance : `${os.branch} · ${os.branchDistance}`)}</p></div></div>` +
     `<div class="cart-lines">${t.rows.map(r => lineHtml(s, lines, r, promo, shared.has(r.item.product) ? name : '')).join('')}</div>` +
-    promoHtml(s, g, t, code, promoOpen) +
-    `<dl class="shop-facts">${t.service ? fact(c.itemsTotal, money(t.total)) + fact(c.serviceFee, money(t.service)) : ''}${fact(c.groupSubtotal, money(Math.round((t.total + t.service) * 100) / 100))}</dl>` +
+    promoHtml(s, g, t, code, promoOpen) + groupLineHtml(s, lines, g) +
+    `<dl class="shop-facts">${t.service ? fact(c.itemsTotal, money(t.total)) + fact(c.serviceFee, money(t.service)) : ''}${t.savings > 0 ? fact(c.youSave, money(t.savings)) : ''}${t.codeOff ? fact(fill(c.promoLine, {code: t.codeName}), `−${money(t.codeOff)}`) : ''}${fact(c.groupSubtotal, money(Math.round((t.total + t.service - t.codeOff) * 100) / 100))}</dl>` +
     `<div class="shop-actions">${button({label: fill(c.checkoutAt, {store: name}), variant: 'primary', route: CHECKOUT, query: {store: g.code, window: '', how: ''}})}</div>` +
     `</section>`;
+}
+
+// The one line about group buying (R55): what the customer would save by joining the neighbours' group at this market; nothing when it saves nothing.
+function groupLineHtml(s, lines, g) {
+  const os = scopeOf(s, g.code);
+  const market = marketGroupOf(s, groupCodeOfBranch(g.code), cartText(storeLinesOf(s, lines, g.code)));
+  if (!market || market.lines.length === 0 || !os.branchDelivery.offered) return '';
+  const save = groupSavingOf(s, market, market.lines, buyersOf(s, market) + 1);
+  const c = s.copy.group;
+  return `<div class="shop-actions">${button({label: save.total > 0 ? fill(c.cartSave, {saved: money(save.total)}) : c.cartJoin, variant: 'secondary', route: CHECKOUT, query: {store: g.code, window: '', how: 'group', modes: `${g.code}:delivery`}})}</div>` +
+    `<p class="field-help">${esc(save.total <= 0 ? c.cartJoinSub + ' ' : save.free ? c.gjFree + ' · ' : '')}${esc(fill(c.cartSaveSub, {closes: closeTimeOf(s, market)}))}</p>`;
 }
 
 // The promo code: a row that opens the field. The field is open when the row was tapped (promoOpen), when the promo parameter is in the URL (typed
@@ -78,13 +92,20 @@ function promoHtml(s, g, t, code, open) {
   const c = s.copy.cart;
   const id = `promo-${g.code}`;
   if (!open) {
-    return `<div class="shop-actions">${button({label: c.promoToggle, variant: 'secondary', set: 'promoOpen=1', aria: fill(c.promoToggleFor, {store: scopeOf(s, g.code).branch})})}</div>`;
+    return `<div class="shop-actions">${button({label: c.promoToggle, variant: 'ghost', set: 'promoOpen=1', aria: fill(c.promoToggleFor, {store: scopeOf(s, g.code).branch})})}</div>`;
   }
   let message = c.promoHelp;
   let error = false;
   if (code) {
     const found = promoFor(s, code);
-    if (!found) {
+    // Not an item promotion: it may be one of the customer's account codes (Account, Promo codes).
+    const account = found ? null : checkCode(s, code);
+    if (!found && account.kind === 'ok') {
+      message = fill(c.promoAccountApplied, {code: account.code.code, percent: account.code.percent, amount: money(t.codeOff)});
+    } else if (!found && ['expired', 'used', 'firstOnly'].includes(account.kind)) {
+      message = fill(c[{expired: 'promoExpired', used: 'promoUsed', firstOnly: 'promoFirstOnly'}[account.kind]], {code: account.code.code});
+      error = true;
+    } else if (!found) {
       message = c.promoInvalid;
       error = true;
     } else if (!t.promoApplied) {
@@ -98,7 +119,16 @@ function promoHtml(s, g, t, code, open) {
   return `<div class="form-field${error ? ' has-error' : ''}"><label for="${esc(id)}">${esc(fill(c.promoLabelFor, {store: scopeOf(s, g.code).branch}))}</label>` +
     `<input class="input" id="${esc(id)}" type="text" data-param="promo" data-key="${esc(id)}" value="${esc(code)}" autocomplete="off"` +
     `${error ? ' aria-invalid="true"' : ''} aria-describedby="${esc(id)}-help">` +
-    `<p class="${error ? 'field-error' : 'field-help'}" id="${esc(id)}-help">${esc(message)}</p></div>`;
+    `<p class="${error ? 'field-error' : 'field-help'}" id="${esc(id)}-help">${esc(message)}</p></div>` + savedCodesHtml(s, code);
+}
+
+// The customer's saved codes that can be used now, one tap each (they fill the field).
+function savedCodesHtml(s, code) {
+  const c = s.copy.cart, lang = shopLang();
+  const mine = (s.account.promoCodes || []).filter(k => (k.saved || readSaved().includes(k.code)) && checkCode(s, k.code).kind === 'ok');
+  if (mine.length === 0) return '';
+  return `<div class="address-chips" role="group" aria-label="${esc(c.promoSaved)}">` + mine.map(k =>
+    `<button class="shop-chip${k.code === String(code).trim().toUpperCase() ? ' is-on' : ''}" type="button" data-set="promo=${esc(k.code)}" aria-label="${esc(fill(c.promoUse, {code: k.code, text: k.text[lang] || k.text.en}))}">${esc(k.code)} · ${k.percent}%</button>`).join('') + `</div>`;
 }
 
 // The customer's groups: one row that opens the Your groups screen (a group is not a cart line and is not in the total: the admin charges every buyer

@@ -46,17 +46,31 @@ export function orderQuantityOf(order) {
 }
 
 // The store and the pickup windows of an order: "Malaz branch · Evening · 17:00–20:00".
+// The VAT in an order's total: shop prices include VAT (Saudi rate, 15%). The VAT invoice shows the price before VAT, the VAT and the total.
+export const VAT_PERCENT = 15;
+// Example values for the paper documents (the prototype takes no payment): the time the order was placed, and the seller's tax number, both steady for the same order or seller.
+const digitsOf = text => [...String(text)].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) % 1000003, 7);
+export const timeOf = id => { const n = digitsOf(id); return `${String(9 + n % 12).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}`; };
+export const taxNumberOf = seller => { const n = String(digitsOf(seller)).padStart(6, '0'); return `3100 ${n} 0000 03`; };
+export function vatOf(payable) {
+  const vat = Math.round(payable * VAT_PERCENT / (100 + VAT_PERCENT) * 100) / 100;
+  return {vat, net: Math.round((payable - vat) * 100) / 100};
+}
+
 export function orderWhereOf(s, order) {
   const items = order.lines.map(l => sourceOf(s, l.code)).filter(Boolean);
   const store = items.length ? s.stores.get(items[0].branch) : null;
   // An order placed from a market's checkout has the one window the customer chose; the example orders carry their items' own windows.
   const windows = order.window || [...new Set(items.map(it => it.pickupLabel).filter(Boolean))].join(', ');
-  return {store: store ? store.name : '', windows};
+  return {store: store ? store.name : '', brand: store ? (store.brand || '') : '', windows};
 }
 
 // The order card: a link to the order's detail (flow 73) with its picture (thumb, from the caller), its number, its date, its status, its quantity and its
 // total. A pickup order that is ready also shows where and when to collect it, and its code: the details a customer opens the card for.
 export function orderCardHtml(s, order, {thumb = ''} = {}) {
+  return orderCardInnerHtml(s, order, {thumb});
+}
+function orderCardInnerHtml(s, order, {thumb = ''} = {}) {
   const c = s.copy.orders;
   const query = new URLSearchParams({id: order.id}).toString();
   const collect = order.status === 'ready' && order.mode !== 'delivery';
@@ -65,13 +79,17 @@ export function orderCardHtml(s, order, {thumb = ''} = {}) {
   return `<a class="order-card${thumb ? ' has-thumb' : ''}" href="#" data-route-to="${esc(ORDER_ROUTE)}" data-query="${esc(query)}">` +
     thumb +
     `<div class="order-body"><div class="order-main">${statusChipOf(c, order.status, order.mode)}` +
-    `<div class="order-name"><h3 class="product-name">${esc(orderTitleOf(s, order))}</h3>` +
-    `<p class="product-meta">${esc(fill(c.cardMeta, {id: order.id, date: order.date}))}</p></div></div>` +
+    // The order is named by its store (17 Dec 2026 review): customers recognise an order by where and when, then by what.
+    `<div class="order-name"><h3 class="product-name">${esc(where.brand || where.store || orderTitleOf(s, order))}</h3>` +
+    `<p class="product-meta">${esc(fill(c.cardMeta, {id: order.id, date: order.date}))}</p>` +
+    ((where.brand || where.store) ? `<p class="product-meta">${esc(orderTitleOf(s, order))}</p>` : '') + `</div></div>` +
     (collect ? `<p class="product-meta">${esc(fill(c.cardWhere, {store: where.store, window: where.windows}))}</p><p class="order-code">${esc(fill(c.cardCode, {code: order.pickupCode}))}</p>` : '') +
     // A delivery on its way shows where it goes, and the code the driver asks for once it is out.
     (order.mode === 'delivery' && isOpenStatus(order.status) ? `<p class="product-meta">${esc(fill(c.cardDeliverTo, {address: order.address || ''}))}</p>` : '') +
     (order.mode === 'delivery' && order.status === 'out' ? `<p class="order-code">${esc(fill(c.cardDeliveryCode, {code: order.pickupCode}))}</p>` : '') +
-    `<p class="product-meta">${esc(fill(c.cardTotal, {quantity: fill(c.quantity, {count: orderQuantityOf(order)}), total: money(total)}))}</p></div></a>`;
+    `<p class="product-meta">${esc(fill(c.cardTotal, {quantity: fill(c.quantity, {count: orderQuantityOf(order)}), total: money(total)}))}</p>` +
+    // Slide 14: every card ends in the orange underlined "View details" (the whole card opens the order).
+    `<span class="order-more">${esc(c.viewDetails)}</span></div></a>`;
 }
 
 // The status timeline: the steps the order goes through, and whether each is done (the words say it, not the colour alone).

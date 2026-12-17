@@ -6,17 +6,28 @@ import {button, esc, footerPrimary} from '../../components/ui.js';
 
 const HELP = 's76.help';
 const PROFILE = 's70.profile';
-const TOPIC_ROUTES = {faq: 's76.faq', contact: 's76.contact', terms: 's76.terms', privacy: 's76.privacy'};
+const POLICIES = 's76.policies';
+const POLICY_TOPICS = ['returns', 'privacy', 'terms'];
+const TOPIC_ROUTES = {faq: 's76.faq', policies: POLICIES, contact: 's76.contact', terms: 's76.terms', privacy: 's76.privacy', returns: 's76.returns', chat: 's76.chat'};
 
 mountShop({
   defaultRoute: HELP,
   build: ({s, view, params}) => {
     const c = s.copy.help;
     const topic = view.topic || '';
-    const back = topic in TOPIC_ROUTES ? {route: HELP, label: s.copy.shell.back} : {route: PROFILE, label: s.copy.shell.back};
-    if (topic === 'faq') {
+    // A topic opened from the Account menu (from=profile) goes back there; one opened from the Help hub goes back to it.
+    const fromProfile = params.get('from') === 'profile' || view.from === 'profile';
+    // A policy opened from Policies goes back to it; everything else goes back to the Account.
+    const back = POLICY_TOPICS.includes(topic) && !fromProfile ? {route: POLICIES, label: s.copy.shell.back} : {route: PROFILE, label: s.copy.shell.back};
+    // Policies: one list of the three policies (R56).
+    if (topic === 'policies') {
+      return {tab: null, back, heading: c.policiesTitle, main: `<p class="shop-intro">${esc(c.policiesIntro)}</p><nav class="row-list" aria-label="${esc(c.policiesTitle)}">` +
+        POLICY_TOPICS.map(k => rowLinkHtml(k === 'returns' ? s.copy.profile.returnsRow : k === 'privacy' ? s.copy.profile.privacyRow : c.termsTitle, TOPIC_ROUTES[k])).join('') + `</nav>`};
+    }
+    // FAQ, and the Help route the info links of the shop open (the hub is gone: it only repeated the Account rows).
+    if (topic === 'faq' || topic === '' || !(topic in TOPIC_ROUTES || POLICY_TOPICS.includes(topic) || topic === 'contact' || topic === 'chat')) {
       // The questions open one by one (one column, a native disclosure).
-      return {tab: null, back, heading: c.faqTitle, main:
+      return {tab: null, back, heading: topic === 'faq' ? c.faqTitle : c.faqTitleHelp, main:
         `<div class="faq-list">${c.faqItems.map(it => `<details class="faq-item"><summary>${esc(it.q)}</summary><p class="shop-intro">${esc(it.a)}</p></details>`).join('')}</div>`};
     }
     // Contact: a message form. Send message is off until there are 10 characters (a shorter text is a field error and stays); it goes back to Help with a notice.
@@ -30,17 +41,29 @@ mountShop({
       const send = n >= 10
         ? button({label: c.contactSend, variant: 'primary', route: HELP, query: {notice: 'contactSent', message: ''}})
         : footerPrimary(button({label: c.contactSend, variant: 'primary', disabled: true}), short ? '' : c.contactTooShort);
-      return {tab: null, back, heading: c.contactTitle, main: `<p class="shop-intro">${esc(c.contactText)}</p>` + field +
-        `<div class="shop-actions">${send}</div>`};
+      return {tab: null, back, heading: c.contactTitle, main: `<p class="shop-intro">${esc(c.contactText)}</p>` +
+        `<div class="form-stack">${field}<div class="shop-actions">${send}</div></div>`};
+    }
+    // Chat (slide 20): the conversation is kept for this browser; the customer's message is answered once with an example reply.
+    if (topic === 'chat') {
+      const KEY = 'grabt-shop-chat';
+      let log; try { log = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { log = null; }
+      if (!Array.isArray(log) || log.length === 0) log = [{from: 'support', text: c.chatGreeting}];
+      const sent = params.get('send');
+      if (sent && sent.trim()) {
+        const last = log[log.length - 2];
+        if (!(last && last.from === 'me' && last.text === sent.trim())) log = [...log, {from: 'me', text: sent.trim()}, {from: 'support', text: c.chatReply}];
+      }
+      try { localStorage.setItem(KEY, JSON.stringify(log)); } catch (e) { /* this page only */ }
+      const draft = params.has('msg') ? params.get('msg') : (view.msg || '');
+      const bubbles = log.map(m => `<li class="chat-line is-${m.from}"><p class="product-meta">${esc(m.from === 'me' ? c.chatYou : c.chatSupport)}</p><p class="chat-text">${esc(m.text)}</p></li>`).join('');
+      return {tab: null, back, heading: c.chatTitle, main: `<p class="shop-intro">${esc(c.chatIntro)}</p><ul class="chat-list" aria-live="polite">${bubbles}</ul>` +
+        `<div class="form-stack"><div class="form-field"><label for="msg">${esc(c.chatLabel)}</label><textarea class="input" id="msg" data-param="msg" data-key="msg" rows="3">${esc(draft)}</textarea></div>` +
+        `<div class="shop-actions">${button({label: c.chatSend, variant: 'primary', route: 's76.chat', query: {send: draft, msg: ''}, disabled: !draft.trim()})}</div></div>`};
     }
     if (topic in TOPIC_ROUTES) {
-      const [title, text] = {contact: [c.contactTitle, c.contactText], terms: [c.termsTitle, c.termsText], privacy: [c.privacyTitle, c.privacyText]}[topic];
+      const [title, text] = {contact: [c.contactTitle, c.contactText], terms: [c.termsTitle, c.termsText], privacy: [c.privacyTitle, c.privacyText], returns: [c.returnsTitle, c.returnsText]}[topic];
       return {tab: null, back, heading: title, main: `<p class="shop-intro">${esc(text)}</p>`};
     }
-    // Every topic is a row with a chevron, as the Profile's; Contact comes first.
-    const links = ['contact', 'faq', 'terms', 'privacy'].map(k => rowLinkHtml(c[k], TOPIC_ROUTES[k])).join('');
-    return {tab: null, back, heading: c.title, main:
-      `<p class="shop-intro">${esc(c.intro)}</p>` +
-      `<nav class="row-list" aria-label="${esc(c.title)}">${links}</nav>`};
   },
 });

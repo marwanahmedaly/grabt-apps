@@ -9,6 +9,7 @@ import {loadOffers, saveOffers, isLive, stateOf, endedForGood, batchOf, priceAt,
 import {dayIso} from './sales-data.js';
 import {loadTeam} from './team-data.js';
 import {belowCost} from './vat.js';
+import {mergeGroupSteps} from './shop-group-steps.js';
 import {placeStore, MAIN, HERE} from './place.js';
 
 const KEY = 'grabt.demo.marketstore.v5';
@@ -28,7 +29,7 @@ export const BASE_STEPS = {'YOG-018': [[1, 10], [4, 20], [8, 30]], 'BAN-009': [[
 const hours = (open = '08:00', close = '22:00') => [open, close];
 const seed = () => ({
   store: {name: 'Al Olaya branch', address: 'Olaya Street, Al Olaya district', hours: {mon: hours(), tue: hours(), wed: hours(), thu: hours(), fri: hours('14:00'), sat: hours(), sun: hours()},
-    delivery: true, groupBuying: true, fee: '5', singleMin: '20', fromMin: '25', toMin: '35', pickupFrom: '5', pickupTo: '15', rangeKm: '5', minOrder: '100', groupHours: '2', freeFrom: '3', leaveFine: '10', updatedBy: 'Layla Haddad', updatedOn: '2026-10-14'},
+    delivery: true, groupBuying: true, fee: '5', singleMin: '20', fromMin: '25', toMin: '35', pickupFrom: '5', pickupTo: '15', rangeKm: '5', minOrder: '100', groupHours: '2', freeFrom: '3', leaveFine: '10', defaultAt3: '10', defaultAt5: '20', updatedBy: 'Layla Haddad', updatedOn: '2026-10-14'},
   windows: [
     {id: 'morning', label: 'Morning', from: '08:00', to: '11:00', capacity: 6, active: true},
     {id: 'midday', label: 'Midday', from: '11:00', to: '14:00', capacity: 6, active: true},
@@ -135,6 +136,8 @@ export function storeProblems(v) {
   if (!/^\d{1,2}$/.test(String(v.groupHours || '')) || Number(v.groupHours) < 1 || Number(v.groupHours) > 24) e.groupHours = 'Enter the group window in hours, 1 to 24.';
   if (!/^\d{1,2}$/.test(String(v.freeFrom || '')) || Number(v.freeFrom) < 2 || Number(v.freeFrom) > 20) e.freeFrom = 'Enter the number of buyers for free delivery, 2 to 20.';
   if (!/^\d{1,3}$/.test(String(v.leaveFine || '')) || Number(v.leaveFine) > 100) e.leaveFine = 'Enter the fine for leaving a group in SAR, 0 to 100.';
+  for (const [k, at] of [['defaultAt3', 3], ['defaultAt5', 5]]) if (v[k] !== undefined && !(['0', ...PRESETS.map(String)].includes(String(v[k])))) e[k] = `Enter the discount for ${at} buyers: 0 for none, or an approved rate (${PRESETS.join(', ')}).`;
+  if (v.defaultAt3 !== undefined && v.defaultAt5 !== undefined && Number(v.defaultAt5) < Number(v.defaultAt3)) e.defaultAt5 = 'The discount for 5 buyers cannot be less than the one for 3 buyers.';
   return e;
 }
 export function saveStore(M, v, by, T = T0()) {
@@ -143,7 +146,7 @@ export function saveStore(M, v, by, T = T0()) {
   const h = {}; for (const [k] of DAYS) h[k] = v['o_' + k] === '' ? null : [v['o_' + k], v['c_' + k]];
   if (v.drivers !== undefined) setDriversBy(v.drivers);
   Object.assign(M.store, {name: String(v.name).trim(), hours: h, delivery: v.delivery === true || v.delivery === 'yes', fee: String(v.fee), singleMin: String(v.singleMin), fromMin: String(v.fromMin), toMin: String(v.toMin), pickupFrom: String(v.pickupFrom), pickupTo: String(v.pickupTo),
-    ...(v.groupBuying === undefined ? {} : {groupBuying: v.groupBuying === true || v.groupBuying === 'yes'}), rangeKm: String(v.rangeKm), minOrder: String(v.minOrder), groupHours: String(v.groupHours), freeFrom: String(v.freeFrom), leaveFine: String(v.leaveFine), updatedBy: by.name, updatedOn: TODAY_ISO});
+    ...(v.groupBuying === undefined ? {} : {groupBuying: v.groupBuying === true || v.groupBuying === 'yes'}), rangeKm: String(v.rangeKm), minOrder: String(v.minOrder), groupHours: String(v.groupHours), freeFrom: String(v.freeFrom), leaveFine: String(v.leaveFine), ...(v.defaultAt3 === undefined ? {} : {defaultAt3: String(v.defaultAt3), defaultAt5: String(v.defaultAt5)}), updatedBy: by.name, updatedOn: TODAY_ISO});
   note(M, by, 'Changed the store profile'); saveMarket(M); return {ok: true};
 }
 
@@ -209,7 +212,19 @@ export const noGroupRoom = offer => (deeperThan(offer).length ? '' : `No approve
 // The item's group price steps, beyond its offer's own rate ([] = no group price).
 export const groupPriceOf = (M, code) => ((M.groupPrices || {})[code] || []).map(s => ({...s}));
 // The steps customers get: one member at the offer's rate, then the item's steps that are still deeper than it and not below cost.
-export const stepsFor = (M, code, offer) => [{buyers: 1, rate: Number(offer.rate)}, ...groupPriceOf(M, code).filter(s => deeperThan(offer).includes(s.rate))];
+// The market's default group ladder (Store tab): the discount at 3 buyers and at 5 buyers for any item; 0 leaves a step out. An item gets the better of its own group price and this ladder.
+export const ladderOf = M => [{buyers: 3, rate: Number(M.store.defaultAt3 ?? 10)}, {buyers: 5, rate: Number(M.store.defaultAt5 ?? 20)}].filter(s => s.rate > 0);
+export const stepsFor = (M, code, offer) => {
+  const deeper = deeperThan(offer);
+  return mergeGroupSteps({first: Number(offer.rate), own: groupPriceOf(M, code).filter(s => deeper.includes(s.rate)), defaults: ladderOf(M), ok: r => deeper.includes(r)});
+};
+// A basket's steps: its own and the default ladder, the better of the two, where every item stays at or above cost.
+export function basketStepsOf(M, basket, demo = peekDemo(), O = loadOffers()) {
+  const own = basket.steps && basket.steps.length ? basket.steps : [{buyers: 1, rate: basket.rate}];
+  const offers = basket.items.map(c => shownOffer(c, demo, O));
+  const ok = r => PRESETS.includes(r) && offers.every(o => o && !belowCost(priceAt(o.original, r), o.cost) && priceAt(o.original, r) < priceAt(o.original, basket.rate));
+  return mergeGroupSteps({first: Number(basket.rate), own: own.filter(s => s.buyers > 1), defaults: ladderOf(M), ok});
+}
 // A suggestion for a new group price: the catalog's usual steps that are deeper than the offer.
 export function defaultSteps(code, offer) {
   const ok = deeperThan(offer);
@@ -263,7 +278,7 @@ export function priceLine(M, code, qty, n, demo = peekDemo(), Of = loadOffers())
   for (const c of basket ? basket.items : [code]) {
     const o = shownOffer(c, demo, Of), b = demo && batchOf(demo, inventoryCodeOf(c));
     if (!o || !b) return {code, qty, name: basket ? basket.title : (b ? b.product : c), parts: [], total: 0, why: `${b ? b.product : c} is not on offer now.`};
-    const rate = basket ? (stepReached(basket.steps && basket.steps.length ? basket.steps : [{buyers: 1, rate: basket.rate}], n) || {rate: basket.rate}).rate : stepReached(stepsFor(M, c, o), Math.max(n, 1)).rate;
+    const rate = basket ? (stepReached(basketStepsOf(M, basket, demo, Of), n) || {rate: basket.rate}).rate : stepReached(stepsFor(M, c, o), Math.max(n, 1)).rate;
     parts.push({code: c, product: o.productCode, name: o.product, unit: 'Unit', price: priceAt(o.original, rate), was: o.original, qty, rate});
   }
   return {code, qty, name: basket ? basket.title : parts[0].name, parts, total: parts.reduce((t, x) => t + x.price * x.qty, 0), why: ''};
@@ -279,7 +294,7 @@ export const roundPhase = (M, r, demo = peekDemo(), Of = loadOffers()) => (r.sta
 // The next number of members at which a price in the group drops, or null.
 export function nextStepOf(M, r, demo = peekDemo(), Of = loadOffers()) {
   const codes = [...new Set(r.members.flatMap(m => m.lines.map(l => l.code)))];
-  const next = codes.flatMap(c => { const b = (M.baskets || []).find(x => x.id === c); if (b) return b.steps || []; const o = shownOffer(c, demo, Of); return o ? stepsFor(M, c, o) : []; }).map(x => x.buyers).filter(x => x > membersOf(r));
+  const next = codes.flatMap(c => { const b = (M.baskets || []).find(x => x.id === c); if (b) return basketStepsOf(M, b, demo, Of); const o = shownOffer(c, demo, Of); return o ? stepsFor(M, c, o) : []; }).map(x => x.buyers).filter(x => x > membersOf(r));
   return next.length ? Math.min(...next) : null;
 }
 

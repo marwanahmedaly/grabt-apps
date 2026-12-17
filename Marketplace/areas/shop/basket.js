@@ -1,12 +1,12 @@
 // Basket (flow 81, states s81.basket*): one market basket, laid out as the product page is (areas/shop/item.js), redrawn 14 Dec 2026 to the
 // owner's approved drawing. A basket is priced like an item; Add returns to the screen it came from (from) with the cart and a toast.
-import {mountShop, fireStripHtml, buyFootHtml, ratingHtml, ratingLinkHtml} from '../../components/shop.js';
+import {mountShop, fireStripHtml, buyFootHtml, ratingHtml, ratingLinkHtml, stockTagHtml, getCardHtml, sellerCardHtml} from '../../components/shop.js';
 import {basketCollageHtml, basketItemsHtml, basketCardHtml} from '../../components/shop-basket.js';
 import {button, esc, notice, stepper} from '../../components/ui.js';
 import {fill} from '../../components/discount.js';
-import {FROM_ROUTES, cartWithQty, itemByCode, scopeOf, unitsOf} from '../../components/shop-data.js';
+import {FROM_ROUTES, cartWithQty, itemByCode, scopeOf, unitsOf, daysLeftOf} from '../../components/shop-data.js';
 import {money} from '../../components/shop-money.js';
-import {shopIcon} from '../../components/icons.js';
+import {icon} from '../../components/icons.js';
 
 const DEFAULT_CODE = 'BSK-01';
 
@@ -60,16 +60,18 @@ function basketMain(s, v, lines) {
   const price = `<p class="item-price"><span class="price-now is-large"><span class="sr-only">${esc(s.copy.price.now)} </span>${esc(money(b.price))}</span>` +
     `<s class="price-was"><span class="sr-only">${esc(s.copy.price.before)} </span>${esc(money(b.itemsPrice))}</s>` +
     `<span class="price-tag">${esc(fill(s.copy.card.basketSave, {amount: money(b.youSave)}))}</span></p>`;
-  const stock = b.left > 0 ? `<p class="item-meta">${esc([fill(c.left, {count: left}), inCart > 0 ? fill(ci.inCart, {count: inCart}) : ''].filter(Boolean).join(' · '))}</p>` : '';
+  // The use-by chip and the stock, as the product page has them: the date is the item of the basket that expires first.
+  const first = b.items.reduce((best, it) => (daysLeftOf(s, it.expires) < daysLeftOf(s, best.expires) ? it : best), b.items[0]);
+  const days = daysLeftOf(s, first.expires);
+  const useBy = days === 0 ? ci.useByToday : fill(days === 1 ? ci.useByOne : ci.useByMany, {date: first.expires, count: days});
+  const stock = `<div class="item-flags"><span class="use-chip${days <= 7 ? ' is-soon' : ''}">${icon('calendar')}${esc(useBy)}</span>` +
+    `${b.left > 0 && left > 0 ? stockTagHtml(s.copy, left, fill(c.left, {count: left})) : (b.left === 0 ? stockTagHtml(s.copy, 0, fill(c.left, {count: 0})) : '')}` +
+    `${inCart > 0 ? `<span class="item-meta">${esc(fill(ci.inCart, {count: inCart}))}</span>` : ''}</div>`;
 
-  const row = (icon, text, value, off = false) => `<li class="get-row${off ? ' is-off' : ''}">${shopIcon(icon)}<span class="get-text">${esc(text)}</span><span class="get-value">${esc(value)}</span></li>`;
-  const d = os.branchDelivery;
+  // Pickup, delivery and the store: the product page's cards, built once (components/shop.js). A basket has no dates card: each item shows its own use-by date.
   const storeQuery = new URLSearchParams({branch: b.branch, from: 'basket', code: b.code, itemfrom: v.from}).toString();
-  const getCard = `<section class="get-card" aria-label="${esc(ci.modeLabel)}"><ul>` +
-    row('walk', `${ci.modePickup} ${String(b.pickupLabel).split(' · ').pop()}`, s.copy.store.free) +
-    (d.offered ? row('bike', `${ci.modeDelivery} ${d.minutes}`, os.firstOrder ? ci.freeFirst : money(d.fee)) : row('bike', ci.deliveryOff, '', true)) +
-    `</ul><a class="get-row seller-row" href="#" data-route-to="s78.store" data-query="${esc(storeQuery)}">${shopIcon('store')}` +
-    `<span class="get-text">${esc(b.brand)} · ${esc(store.distance)}</span>${shopIcon('chevron')}</a></section>`;
+  const cards = getCardHtml(s, {os, pickupLabel: b.pickupLabel}) +
+    sellerCardHtml(s, {os, logo: b.branchLogo, storeQuery, similarOn: v.similar === '1'});
 
   const rangeNotice = outOfRange ? notice({title: s.copy.shop.outOfRangeTitle, text: fill(s.copy.shop.outOfRangeText, {radius: s.radiusKm})}) : '';
   const others = s.browseBaskets.filter(x => x.code !== b.code);
@@ -81,9 +83,8 @@ function basketMain(s, v, lines) {
   return `<div class="item-hero is-product is-collage"><div class="item-photo">${basketCollageHtml(b)}</div></div>` +
     `<div class="item-body">` +
     `<div class="item-head"><h1 class="shop-title">${esc(b.product)}</h1><p class="item-meta">${meta}</p>` + price + stock + fireStripHtml(s, b.code) + `</div>` +
-    rangeNotice +
     `<section class="shop-section" aria-labelledby="items-h"><h2 class="shop-h2" id="items-h">${esc(c.itemsTitle)}</h2>${basketItemsHtml(s, b)}</section>` +
-    getCard + moreHtml +
+    rangeNotice + cards + moreHtml +
     `<a class="footer-link" href="#" data-route-to="s76.help">${esc(ci.footerInfo)}</a>` +
     foot +
     `</div>`;
@@ -96,6 +97,7 @@ mountShop({
       code: params.get('code') || view.code || DEFAULT_CODE,
       from: params.get('from') || view.from || 'home',
       qty: params.get('qty') || view.qty || '',
+      similar: params.get('similar') || view.similar || '',
     };
     const b = basketFor(s, v.code);
     // The top bar is the product page's: Back, the name once the picture has scrolled away, and the cart.

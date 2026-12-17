@@ -312,7 +312,7 @@ export async function mount({defaultRoute, render, flows = 'flows.json'}) {
         const keep = document.querySelector(`[data-key="${CSS.escape(focusKey)}"]`);
         keep?.focus({preventScroll: true});
         // A typed value keeps its caret at the end after the re-render, so the next key goes after the text.
-        if (keep && keep.tagName === 'INPUT') caretToEnd(keep);
+        if (keep && (keep.tagName === 'INPUT' || keep.tagName === 'TEXTAREA')) caretToEnd(keep);
       }
       if (focusId && !active.isConnected && (!document.activeElement || document.activeElement === document.body)) {
         const again = document.getElementById(focusId);

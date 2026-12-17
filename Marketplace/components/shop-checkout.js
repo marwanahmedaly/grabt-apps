@@ -38,7 +38,8 @@ export function storeModeHtml(view, lines, os, code) {
 }
 
 // The hold notice of the payment steps: the items are held for the customer for 10 minutes while they pay (the cart itself holds nothing).
-export const holdNoticeHtml = copy => notice({title: copy.checkout.holdTitle, text: copy.checkout.holdText});
+// One calm line, not a card (R1, 17 Dec 2026): the payment method and the total come first, so the hold is a line under the step, not a quarter of the screen.
+export const holdNoticeHtml = copy => `<p class="shop-hold" role="status">${esc(copy.checkout.holdLine)}</p>`;
 
 // The cart lines that ask for more than is left, as a list: the item, what is left and what the cart has (see shortLinesOf).
 export function shortLinesHtml(copy, lines) {
@@ -77,6 +78,7 @@ export function totalsFactsHtml(copy, t) {
     fact(copy.cart.savings, money(t.savings)) +
     (t.delivery ? fact(copy.cart.deliveryFee, t.fee > 0 ? money(t.fee) : copy.cart.deliveryFree) : '') +
     (t.service ? fact(copy.cart.serviceFee, money(t.service)) : '') +
+    (t.codeOff ? fact(fill(copy.cart.promoLine, {code: t.codeName}), `−${money(t.codeOff)}`) : '') +
     (t.pointsOff ? fact('Loyalty points', `−${money(t.pointsOff)}`) : '') +
     fact(copy.cart.total, money(t.payable)) + `</dl>`;
 }
@@ -122,7 +124,7 @@ function confirmedFiguresOf(s, o) {
   const mode = record ? (record.mode || 'pickup') : o.mode;
   const fee = record ? (record.fee || 0) : o.fee;
   const address = record ? (record.address || '') : o.address;
-  return {o, record, lines, mode, fee, address, t: orderTotals(s, lines, {mode, fee, pointsOff: record ? record.pointsOff : o.pointsOff, ...(record ? {serviceRate: record.serviceRate ?? serviceFeeRate(record.date)} : {})})};
+  return {o, record, lines, mode, fee, address, t: orderTotals(s, lines, {mode, fee, pointsOff: record ? record.pointsOff : o.pointsOff, promoCode: record ? record.promoCode : o.promoCode, ...(record ? {serviceRate: record.serviceRate ?? serviceFeeRate(record.date)} : {})})};
 }
 
 // One order's card: its number and collection, its lines and totals. A card of several orders has the store's heading. A pickup shows its code first and
@@ -151,11 +153,11 @@ function confirmedCardHtml(s, f, many) {
 }
 
 // The confirmation: the cards, the total paid when there is more than one order, and the payment method. Returns the html and the orders (for the actions).
-export function confirmationHtml(s, {idText, ordered, address, method, windowLabel = '', pointsOff = 0}) {
+export function confirmationHtml(s, {idText, ordered, address, method, windowLabel = '', pointsOff = 0, promoCode = ''}) {
   const c = s.copy.checkout;
   const lines = parseOrdered(ordered, s);
   const many = idText.includes(',');
-  const figures = checkoutOrdersOf(s, idText, lines, address).map(o => ({...confirmedFiguresOf(s, {...o, pointsOff}), windowLabel}));
+  const figures = checkoutOrdersOf(s, idText, lines, address).map(o => ({...confirmedFiguresOf(s, {...o, pointsOff, promoCode}), windowLabel}));
   const paid = figures.reduce((n, f) => n + f.t.payable, 0);
   const totalPaid = many ? `<dl class="shop-facts">${fact(c.totalPaid, money(Math.round(paid * 100) / 100))}</dl>` : '';
   return {

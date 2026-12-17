@@ -4,13 +4,16 @@
 // says so. A closed group has no group price, so the items are at the approved price. The primary is Back to cart while other markets are in the cart, otherwise Back to
 // Discover; Leave group (secondary, with the fee warning) is there while the group is open.
 import {mountShop, splitActionsHtml} from '../../components/shop.js';
-import {button, esc, notice, emptyBlock} from '../../components/ui.js';
+import {button, esc, notice, emptyBlock, fact, chip} from '../../components/ui.js';
 import {fill} from '../../components/discount.js';
-import {saveMyGroup, saveSessionEvent} from '../../components/shop-data.js';
-import {progressHtml, levelsListHtml, marketGroupOf, groupItemsHtml, buyersOf, buyerAmountOf, minBlockHtml, clockOf} from '../../components/shop-group.js';
+import {money} from '../../components/shop-money.js';
+import {saveMyGroup, saveSessionEvent, scopeOf} from '../../components/shop-data.js';
+import {marketGroupOf, buyersOf, buyerAmountOf, clockOf, closeTimeOf, groupSavingOf, groupBarHtml} from '../../components/shop-group.js';
 import {bridgeJoin} from '../../components/market-data.js';
 
 const LEAVE = 's71.group-leave';
+const INVITE = 's71.group-invite';
+const ORDERS = 's72.orders';
 const CART = 's68.cart';
 const DISCOVER = 's65.discover';
 
@@ -38,26 +41,31 @@ mountShop({
       if (shared) bridgeJoin(market.glines, {address: params.get('address') || s.address.text, phone: params.get('phone') || s.account.customer.phone || '', token, time: clockOf(s)});
       saveSessionEvent({id: `grp:${market.code}:joined${token ? `:${token}` : ''}`, kind: 'group-joined', group: market.code, buyers, glines: market.glines});
     }
-    // Reaching the top level makes the group reached, whatever the state said; a closed group stays closed.
+    // Reaching the top level makes the group full, whatever the state said; a closed group stays closed.
     const status = view.status === 'expired' ? 'expired' : buyers >= market.top ? 'reached' : 'open';
     const mine = {group: market.code, buyers, glines: market.glines, cart: rest};
-    // The orange button is a real next step only: the other markets' cart, or finding items once the group has closed. The arrow at the top goes back.
+    const closes = closeTimeOf(s, market);
+    const lines = market.lines;
+    const saved = groupSavingOf(s, market, lines, status === 'expired' ? 1 : buyers);
+    const paid = buyerAmountOf(s, market, lines, status === 'expired' ? 1 : buyers).total;
+    const statusChip = status === 'expired' ? chip('warning', c.statusClosed) : status === 'reached' ? chip('success', c.statusFull) : chip('neutral', c.statusOpen);
+    // The orange button is a real next step only: the other markets' cart, or the orders once the group has closed. The arrow at the top goes back.
     const primary = rest ? button({label: c.backToCartGroup, variant: 'primary', route: CART, query: {cart: rest}}) : '';
-    const actions = status === 'expired' ? (primary || button({label: s.copy.checkout.backToDiscover, variant: 'primary', route: DISCOVER}))
-      : primary + button({label: c.leave, variant: 'secondary', route: LEAVE, query: mine});
-    const items = market.lines.length > 0
-      ? `<section class="shop-section" aria-labelledby="items-h"><h2 class="shop-h2" id="items-h">${esc(c.yourItems)}</h2>${groupItemsHtml(s, market, market.lines, status === 'expired' ? 1 : buyers)}</section>` : '';
+    const actions = status === 'expired' ? (primary || button({label: c.viewOrders, variant: 'primary', route: ORDERS}))
+      : (primary || button({label: c.invite, variant: 'primary', route: INVITE, query: mine})) +
+        button({label: fill(c.leaveLink, {fine: money(s.catalog.group.leaveFine)}), variant: 'ghost', route: LEAVE, query: mine});
     return {
       tab: null,
       back: {route: rest ? CART : DISCOVER, label: s.copy.shell.back, query: rest ? {cart: rest} : {}},
-      heading: c.joinedTitle, main:
-        `<h2 class="shop-h2">${esc(market.name)}</h2>` +
+      heading: status === 'expired' ? c.statusClosed : c.inTitle, main:
+        `<p class="shop-intro">${esc(fill(c.inStore, {store: market.name, closes}))}</p>` +
         (joined ? notice({title: c.groupJoinedConfirm, text: fill(buyers - 1 === 0 ? c.joinedNew : c.joinedText, {store: market.name}), tone: 'success'}) : '') +
-        `<div class="summary-card">` + progressHtml(s, market, buyers, status) + (status === 'expired' ? '' : minBlockHtml(s, market, market.lines.length > 0 ? buyerAmountOf(s, market, market.lines, buyers).goods : 0)) + `</div>` +
-        items +
-        `<section class="shop-section" aria-labelledby="steps-h"><h2 class="shop-h2" id="steps-h">${esc(c.levelsTitle)}</h2>` +
-        levelsListHtml(s, market, buyers, {closed: status === 'expired'}) + `</section>` +
-        splitActionsHtml(actions, status === 'expired' ? '' : `<p class="field-help">${esc(fill(c.memberNote, {fine: s.catalog.group.leaveFine}))}</p>`),
+        `<div class="summary-card"><div class="group-status">${statusChip}</div>` +
+        (status === 'expired' ? `<p class="shop-intro">${esc(fill(c.closedPaid, {closes, total: money(paid)}))}</p><p class="product-meta">${esc(c.closedSingle)}</p>` : groupBarHtml(s, market, buyers)) +
+        `</div>` +
+        (status === 'expired' ? '' : `<dl class="shop-facts">${saved.total > 0 ? fact(c.saveSoFar, money(saved.total)) : ''}${fact(c.deliveryLabel, saved.free ? c.deliveryFreeWord : money(scopeOf(s, market.branch).branchDelivery.fee))}</dl>` +
+          (joined ? '' : `<p class="field-help">${esc(c.afterClose)}</p>`)) +
+        splitActionsHtml(actions, ''),
     };
   },
 });

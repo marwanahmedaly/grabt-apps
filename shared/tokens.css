@@ -52,11 +52,12 @@
   --color-crateSlat: color-mix(in srgb, var(--color-orange) 70%, var(--color-ink));
   --color-cabbage: var(--color-green);
   /* The shop's status pill (the time in the status row): the palette red. */
-  --color-shopStatusRed: var(--color-tagRed);
   /* The shop's text ink: the palette ink. */
   --color-shopInk: var(--color-ink);
   /* The mode boxes' border: a light tint of the palette ink on cream. */
   --color-shopBoxBorder: color-mix(in srgb, var(--color-ink) 16%, var(--color-cream));
+  /* The edge of a text field (17 Dec 2026 review, WCAG 1.4.11): at least 3 to 1 against the cream page. */
+  --color-shopControlEdge: color-mix(in srgb, var(--color-ink) 58%, var(--color-cream));
   /* The offers map's ring (the radius around the address): the ink at a half tint, so it reads on the street map (flow 80). */
   --color-shopMapRing: color-mix(in srgb, var(--color-ink) 55%, transparent);
   --color-yellow: #FFB945;
@@ -197,10 +198,8 @@
   --type-shop-body-size: 14px;
   --type-shop-body-lh: 20px;
   --type-shop-body-family: "Inter", system-ui, sans-serif;
-  --type-shop-body-weight: 400;
   --type-shop-meta-size: 12px;
   --type-shop-meta-lh: 16px;
-  --type-shop-note-lh: 13px;
   --type-shop-meta-family: "Inter", system-ui, sans-serif;
   --type-shop-meta-weight: 400;
   /* The category labels (Groceries and Discover): 11 px at weight 600 matches the reference's label widths, Supermarket 68 px and Promotions 61 px (12 Nov 2026). */
@@ -235,7 +234,6 @@
   --type-shop-badge-size: 12px;
   --type-shop-badge-lh: 16px;
   --type-shop-tag-family: "Inter", system-ui, sans-serif;
-  --type-shop-tag-weight: 600;
   /* Home welcome headline, measured on the reference's 0.5 s frame (11 Nov 2026): the first line is 188 px wide and its top is 25 px below the pill's; at 19.5px on a 24.5px line ours measures 189 px wide, 1 px lower. */
   --type-shop-welcome-size: 18px;
   --type-shop-welcome-lh: 26px;

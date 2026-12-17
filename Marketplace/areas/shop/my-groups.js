@@ -19,7 +19,7 @@ mountShop({
       tab: null,
       back,
       heading: c.myGroupsTitle,
-      main: `<p class="shop-intro">${esc(c.myGroupsText)}</p>` + myGroupCardsHtml(s, entries) +
+      main: `<p class="shop-intro">${esc(c.myGroupsText)}</p><h2 class="sr-only">${esc(c.myGroupsTitle)}</h2>` + myGroupCardsHtml(s, entries) +
         `<div class="shop-actions">${button({label: s.copy.checkout.discoverItems, variant: 'primary', route: DISCOVER})}</div>`,
     };
   },

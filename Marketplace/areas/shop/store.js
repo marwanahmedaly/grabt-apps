@@ -2,12 +2,12 @@
 // rating and distance; pickup and delivery in one card; a search of this market; then this market's filter chips (All, Offers, Baskets,
 // collections, categories) in Discover's chip design; the baskets as two small cards; then each product once in a two-column grid. the price note and Fees information come last. The top bar holds Back, the save heart and the cart; once something is in the cart a bar at
 // the foot shows the count and total. The loading states are the state's view, not a timer. The save toggle is the sfav parameter.
-import {mountShop, productCardHtml, logoTileHtml, pictureHtml, pickupHours, ratingHtml, savedCodesOf, toggledCodes, ratingLinkHtml, searchFieldHtml, ITEM_ROUTE, skeletonListHtml} from '../../components/shop.js';
+import {mountShop, productCardHtml, logoTileHtml, pictureHtml, pickupHours, ratingHtml, savedCodesOf, toggledCodes, ratingLinkHtml, searchFieldHtml, quickFiltersHtml, fireFilterChipHtml, ITEM_ROUTE, skeletonListHtml} from '../../components/shop.js';
 import {emptyBlock, esc, notice} from '../../components/ui.js';
 import {fill} from '../../components/discount.js';
 import {money} from '../../components/shop-money.js';
 import {shopIcon} from '../../components/icons.js';
-import {storeTopSellersOf, FROM_ROUTES, scopeOf, pickupView, fireOfferOf, sourceOf} from '../../components/shop-data.js';
+import {storeTopSellersOf, FROM_ROUTES, scopeOf, pickupView, fireOfferOf, sourceOf, sortItems} from '../../components/shop-data.js';
 import {basketCardHtml} from '../../components/shop-basket.js';
 import {artSvg} from '../../components/shop-art.js';
 import {currentParams, setParams} from '../../components/app.js';
@@ -57,16 +57,17 @@ function productsHtml(s, v) {
   const found = name => !words || name.toLowerCase().includes(words);
   const top = storeTopSellersOf(s).map(it => it.code);
   const rank = it => (it.left > 0 ? 0 : 1000) + (top.includes(it.code) ? top.indexOf(it.code) : 500);
-  const items = on.items.filter(it => found(it.product)).sort((a, b) => rank(a) - rank(b));
-  const baskets = on.baskets.filter(b => found(b.product));
+  const fire = it => v.fire !== '1' || fireOfferOf(s, it.code) !== null;
+  const items = sortItems(on.items.filter(it => found(it.product) && fire(it)).sort((a, b) => rank(a) - rank(b)), v.qsort, s.today);
+  const baskets = on.baskets.filter(b => found(b.product) && fire(b));
   const loading = v.cards === 'loading';
   const chip = f => {
     const isOn = f === on, clears = isOn && f.id !== 'all';
     return `<button class="shop-chip${isOn ? ' is-on' : ''}" type="button" data-set="category=${esc(clears ? 'all' : f.id)}" aria-pressed="${isOn}">` +
       `${f.icon ? shopIcon(f.icon) : ''}<span>${esc(f.label)}</span>${clears ? shopIcon('close') : ''}</button>`;
   };
-  const controls = s.storeItems.length === 0 ? ''
-    : `<div class="sticky-band is-chips"><div class="shop-controls" role="group" aria-label="${esc(c.sections)}">${filters.map(chip).join('')}</div></div>`;
+  // The store's section chips (All, Offers, Baskets, Breakfast, ...) are gone (owner, 17 Dec 2026, R57): the page shows the baskets, then every product, under one chip row.
+  const controls = '';
   const basketSection = baskets.length > 0
     ? `<section class="shop-section" aria-labelledby="sec-baskets-h"><h2 class="shop-h2" id="sec-baskets-h">${esc(c.baskets)}</h2><div class="market-baskets">` +
       baskets.map(b => basketCardHtml(s, b, {variant: 'pick', from: 'store', branch: s.branchCode, section: c.baskets})).join('') + `</div></section>`
@@ -79,7 +80,7 @@ function productsHtml(s, v) {
   const none = !basketSection && !itemSection
     ? (s.storeItems.length === 0 ? emptyBlock({title: s.copy.home.emptyTitle, text: s.copy.home.emptyText}) : emptyBlock({title: c.noMatch, text: c.noMatchText}))
     : '';
-  return {controls, body: basketSection + itemSection + none};
+  return {controls: controls + (items.length > 0 || baskets.length > 0 || v.qsort !== 'recommended' || v.fire === '1' ? quickFiltersHtml(s.copy.discover, {param: 'qsort', value: v.qsort, nearest: false, extra: fireFilterChipHtml(s.copy.discover, v.fire)}) : ''), body: basketSection + itemSection + none};
 }
 
 // The bar at the foot, once something is in the cart: how many and the total, as a way into the cart.
@@ -102,7 +103,7 @@ function storeMain(s, v) {
   if (v.net === 'enter' || v.net === 'loading') {
     const band = (v.net === 'enter' ? 'is-light' : 'is-dark') + (v.playing ? ' is-playing' : '');
     return `<div class="item-hero"><div class="item-photo skeleton-photo ${band}" aria-hidden="true"></div></div>` +
-      `<div class="item-body is-empty"><p class="sr-only" role="status" aria-busy="true">${esc(c.loading)}</p>${skeletonListHtml(2)}</div>`;
+      `<div class="item-body is-empty"><h1 class="sr-only">${esc(c.loading)}</h1><p class="sr-only" role="status" aria-busy="true">${esc(c.loading)}</p>${skeletonListHtml(2)}</div>`;
   }
   // The content step (the reference's, 10.70 to 11.05 s) plays with a grey backdrop behind the loaded layer; without play, the loaded layer in full.
   const playing = v.playing && v.cards === 'loading';
@@ -171,7 +172,7 @@ mountShop({
     // The choices are URL parameters, as on Discover; a sample state presets them.
     const pick = (key, fallback) => (params.has(key) ? params.get(key) : (view[key] ?? fallback));
     const v = {
-      q: pick('q', ''), category: pick('category', 'all'),
+      q: pick('q', ''), category: pick('category', 'all'), qsort: pick('qsort', 'recommended'), fire: pick('fire', 'any'),
       net: view.net || '',
       cards: view.cards || '',
       // A click plays the opening (play=1), and the loaded store fades its picture in after it (arrive=1).

@@ -7,6 +7,7 @@ import {distanceKm} from '../../components/shop-distance.js';
 
 const PROFILE = 's70.profile';
 const HOME = 's65.home';
+const FORM = 's70.address-form';
 
 mountShop({
   defaultRoute: 's70.addresses',
@@ -19,14 +20,16 @@ mountShop({
       const current = a.id === s.address.id;
       return `<article class="group-card"><div class="group-card-text"><h3 class="product-name">${esc(a.label)}</h3>` +
         `<p class="product-meta">${esc(a.text)}</p><p class="product-meta">${esc(range)}</p></div>` +
-        (current ? chip('success', c.currentAddress)
-          : button({label: fill(c.useAddress, {label: a.label}), variant: 'secondary', route: HOME, query: {addr: a.id}})) + `</article>`;
+        `<div class="address-actions">` + (current ? chip('success', c.currentAddress)
+          : button({label: fill(c.useAddress, {label: a.label}), variant: 'secondary', route: HOME, query: {addr: a.id}})) +
+        button({label: fill(c.editAddress, {label: a.label}), variant: 'ghost', route: FORM, query: {edit: a.id}}) + `</div></article>`;
     }).join('');
     return {
       tab: null,
       back: {route: PROFILE, label: s.copy.shell.back},
       heading: c.addressesTitle,
-      main: `<p class="shop-intro">${esc(c.addressesText)}</p><div class="group-list">${cards}</div>`,
+      main: `<p class="shop-intro">${esc(c.addressesText)}</p><h2 class="sr-only">${esc(c.addressesTitle)}</h2><div class="group-list">${cards}</div>` +
+        `<div class="shop-actions">${button({label: c.addAddress, variant: 'primary', route: FORM, query: {edit: ''}})}</div>`,
     };
   },
 });

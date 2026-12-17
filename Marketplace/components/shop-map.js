@@ -73,7 +73,7 @@ export function offersQuery({filter = 'all', zoom = 1, q = '', branch}) {
 
 // The map: the picture in a stage. The stylesheet zooms the stage about the centre and keeps it inside the viewport, and the address and the pins
 // sit inside the stage in percent of the picture, so they keep their place and their size at each zoom.
-function mapHtml(s, {zoom, centre, marks = '', label = '', anchorY = ''}) {
+export function mapHtml(s, {zoom, centre, marks = '', label = '', anchorY = ''}) {
   const home = placeOf(s, s.address.lat, s.address.lng);
   const picture = new URL(s.offersMap.image, MAP_IMAGE_DIR).href;
   const aspect = (s.offersMap.tilesX / s.offersMap.tilesY).toFixed(4);

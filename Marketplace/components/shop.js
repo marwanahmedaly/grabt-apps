@@ -4,11 +4,13 @@
 // from shop-data.js only. The cart is the cart URL parameter, or the state's preset. The favourites are the fav URL parameter (codes joined
 // by commas), or the state's preset, or the example customer's list. Every link on a shop screen carries the cart, the favourites, the
 // promo code and the payment method, so they survive a tab, a chip, a card or a checkout step.
+import {TAB_ART} from './shop-tab-art.js';
 import {mount} from './app.js';
 import {esc, chip, button, dropdown, emptyBlock, notice, skeletonCard} from './ui.js';
-import {shopIcon, statusIcon} from './icons.js';
+import {icon, shopIcon, statusIcon} from './icons.js';
 import {fill} from './discount.js';
 import {money} from './shop-money.js';
+import {shopLang, applyLang, localiseDom} from './shop-lang.js';
 import {loadShop, fireOfferOf, datesOf, daysLeftOf, TAB_ROUTES, cartLinesOf, cartText, cartWithQty, tabDotsOf, slotTextOf, scopeOf, productKeyOf, itemByCode, sourceOf, unitsOf} from './shop-data.js';
 import {notificationsOf} from './shop-notifications.js';
 import {distanceKm} from './shop-distance.js';
@@ -58,7 +60,7 @@ export function cartButtonHtml(copy, {cartCount = 0, cartQuery = ''}) {
 // on the right (15 Nov 2026). The notifications button shows with a heading, whether or not the screen has the cart (the cart screen has no cart
 // button, 15 Nov 2026); bell false hides it (the notifications screen itself). cartQuery is the cart button's query: where the cart was opened from.
 // Its tab, when it has one, goes to the notifications screen as from, so that screen's Back returns to the tab.
-export function shopFrame({copy, tab = null, back = null, heading = '', bell = true, bellNew = 0, bellQuery = '', main, cartCount = 0, cart = true, cartQuery = '', top = true, toast = '', layout = 'list', topTitle = '', topExtra = '', tabDots = {}, statusOver = false, mainClass = '', overlay = ''}) {
+export function shopFrame({copy, tab = null, back = null, heading = '', bell = true, bellNew = 0, bellQuery = '', main, cartCount = 0, cart = true, cartQuery = '', top = true, toast = '', toastAction = null, layout = 'list', topTitle = '', topExtra = '', tabDots = {}, statusOver = false, mainClass = '', overlay = ''}) {
   const titled = heading !== '';
   const backHtml = back
     ? `<button class="icon-btn" type="button" data-nav="back" data-route-to="${esc(back.route)}"${back.query ? ` data-query="${esc(new URLSearchParams(back.query).toString())}"` : ''} aria-label="${esc(back.label)}">${shopIcon('back')}</button>`
@@ -68,7 +70,7 @@ export function shopFrame({copy, tab = null, back = null, heading = '', bell = t
   const bellHtml = titled && bell && !back ? bellButtonHtml(copy, {tab, bellNew, bellQuery}) : '';
   const cartHtml = cartButtonHtml(copy, {cartCount, cartQuery});
   const toastHtml = toast
-    ? `<p class="shop-toast" role="status"><span class="shop-toast-icon">${statusIcon('success')}</span><span>${esc(toast)}</span></p>`
+    ? `<p class="shop-toast" role="status"><span class="shop-toast-icon">${statusIcon('success')}</span><span>${esc(toast)}</span>${toastAction ? `<button class="shop-toast-action" type="button" data-set="${esc(toastAction.set)}">${esc(toastAction.label)}</button>` : ''}</p>`
     : '';
   const bleed = layout === 'list' ? '' : ' is-bleed';
   // statusOver (the store page): the status row floats over the picture, which runs to the top of the phone, as the reference.
@@ -85,12 +87,12 @@ export function shopFrame({copy, tab = null, back = null, heading = '', bell = t
 // The tab icons drawn in the muted grey (the reference's Orders icon).
 const MUTED_TAB_ICONS = [];
 function tabBarHtml(copy, current, tabDots = {}) {
-  const items = [['home', copy.shell.tabHome], ['map', copy.shell.tabMap], ['discover', copy.shell.tabDiscover], ['orders', copy.shell.tabOrders], ['profile', copy.shell.tabProfile]];
+  const items = [['home', copy.shell.tabHome], ['discover', copy.shell.tabDiscover], ['map', copy.shell.tabMap], ['orders', copy.shell.tabOrders], ['profile', copy.shell.tabProfile]];
   return `<nav class="tabbar" aria-label="Shop">` + items.map(([key, label]) => {
     const on = key === current;
     const dot = tabDots[key];
     return `<a class="tab-item${on ? ' is-current' : ''}" href="#" data-route-to="${esc(TAB_ROUTES[key])}"${on ? ' aria-current="page"' : ''}>` +
-      `<span class="tab-icon${MUTED_TAB_ICONS.includes(key) ? ' is-muted' : ''}">${shopIcon('tab' + key[0].toUpperCase() + key.slice(1) + (on ? 'On' : ''))}${dot ? '<span class="tab-dot" aria-hidden="true"></span>' : ''}</span>` +
+      `<span class="tab-icon${MUTED_TAB_ICONS.includes(key) ? ' is-muted' : ''}">${TAB_ART[key]}</span>` +
       `<span>${esc(label)}</span>${dot ? `<span class="sr-only">, ${esc(dot)}</span>` : ''}</a>`;
   }).join('') + `</nav>`;
 }
@@ -121,7 +123,7 @@ export function favouritesFor(s, params, view) {
 // The cart and checkout screens set none (a Back never returns into checkout), and the carried values and the one-off ones (the toast, the sheet, the
 // state) are left out: the carried values come back on every link, and a toast or an open sheet is not part of the screen to return to.
 const NO_OPENER = /^s6[89]\./;
-const OPENER_LEFT_OUT = ['state', 'added', 'notice', 'sheet', 'cart', 'promo', 'method', 'modes', 'store', 'window', 'how', 'mode', 'addr', 'address', 'phone', 'slot', 'fav', 'sfav', 'opener', 'openerq'];
+const OPENER_LEFT_OUT = ['state', 'added', 'removed', 'notice', 'sheet', 'cart', 'promo', 'method', 'modes', 'store', 'window', 'how', 'mode', 'addr', 'addrs', 'address', 'phone', 'slot', 'fav', 'sfav', 'opener', 'openerq'];
 export function openerQuery(route, params, {none = NO_OPENER} = {}) {
   if (none.test(route)) return '';
   const own = new URLSearchParams([...params].filter(([key]) => !OPENER_LEFT_OUT.includes(key)));
@@ -185,6 +187,7 @@ function placeScroll(id, token, tabs, under) {
 export function mountShop({defaultRoute, build, beforeLoad = null, afterDraw = null}) {
   return mount({defaultRoute, flows: 'flows-shop.json', render: ({route, found, params}) => {
     if (beforeLoad) beforeLoad(params);
+    applyLang(shopLang(params));
     return loadShop(params, (found && found.state.view) || {}).then(loaded => {
     const view = (found && found.state.view) || {};
     // The cart's lines are the offers of the stores in range; the lines of other stores are dropped and counted (the address has changed).
@@ -194,6 +197,10 @@ export function mountShop({defaultRoute, build, beforeLoad = null, afterDraw = n
     const s = {...loaded, lines, favs, removedOutOfRange: cart.removed};
     const addedCode = params.get('added') || view.added || '';
     const added = sourceOf(s, addedCode);
+    // A line removed from the cart can be put back (R13, 17 Dec 2026: Remove sits next to the stepper, so a slip needs a way back): removed=CODE:QTY shows a toast with Undo.
+    const [removedCode, removedQty] = (params.get('removed') || '').split(':');
+    const removedItem = removedCode ? sourceOf(s, removedCode) : null;
+    const undoAction = removedItem ? {label: s.copy.cart.undo, set: 'cart=' + cartWithQty(lines, removedCode, Number(removedQty) || 1) + '&removed='} : null;
     const noticeKey = params.get('notice') || view.notice || '';
     const noticeText = noticeKey && s.copy.notices[noticeKey]
       ? fill(s.copy.notices[noticeKey], {id: params.get('id') || view.id || ''})
@@ -215,7 +222,8 @@ export function mountShop({defaultRoute, build, beforeLoad = null, afterDraw = n
         // The bell's Notifications return to the screen it was opened from, the cart included (the checkout has no bell).
         bellQuery: openerQuery(route, params, {none: /^s69\./}),
         bellNew: notificationsOf(s).filter(n => n.unread).length,
-        toast: added ? fill(s.copy.cart.added, {item: added.product}) : noticeText,
+        toast: removedItem ? fill(s.copy.cart.removedToast, {item: removedItem.product}) : added ? fill(s.copy.cart.added, {item: added.product}) : noticeText,
+        toastAction: undoAction,
         tabDots: tabDotsOf(s),
         ...parts,
       });
@@ -248,6 +256,7 @@ export function mountShop({defaultRoute, build, beforeLoad = null, afterDraw = n
         how: params.get('how') || view.how || '',
         addr: params.has('addr') ? params.get('addr') : (view.addr || ''),
         address: params.has('address') ? params.get('address') : (view.address || ''),
+        addrs: params.has('addrs') ? params.get('addrs') : (view.addrs || ''),
         phone: params.get('phone') || view.phone || '',
         opener: params.get('opener') || '',
         openerq: params.get('openerq') || '',
@@ -263,6 +272,7 @@ export function mountShop({defaultRoute, build, beforeLoad = null, afterDraw = n
     };
     draw();
     // A screen's own position after the draw (a named scroll state, such as the store's section), set from the view, not a timer.
+    localiseDom(document.getElementById('app'), shopLang(params));
     if (afterDraw) afterDraw({params, view});
     });
   }});
@@ -330,10 +340,12 @@ export function addressMenuHtml(s, {open = false} = {}) {
     return `<a class="menu-item" href="#" data-set="addr=${esc(a.id)}&branch=${esc(target)}"${current ? ' aria-current="true"' : ''}>` +
       `<span class="menu-item-label">${esc(a.label)}</span><span class="menu-item-text">${esc(a.text)}</span><span class="menu-item-text">${esc(range)}</span></a>`;
   }).join('');
+  const actions = `<a class="menu-item is-action" href="#" data-route-to="s70.address-form">${shopIcon('plus')}<span class="menu-item-label">${esc(s.copy.profile.addAddress)}</span></a>` +
+    `<a class="menu-item is-action" href="#" data-route-to="s70.addresses">${shopIcon('pin')}<span class="menu-item-label">${esc(s.copy.profile.editAddresses)}</span></a>`;
   return disclosureHtml({
     className: 'address-menu', summaryClass: 'address-trigger', label: `${s.copy.home.addressLabel}, ${s.address.text}`,
     summary: `${shopIcon('home')}<span>${esc(pillTextOf(s.address))}</span>${shopIcon('chevron')}`,
-    items,
+    items: items + actions,
     open,
   });
 }
@@ -372,8 +384,8 @@ export function priceBlockHtml(copy, item, {large = false, tagOnPhoto = false, t
     (reduced ? ` <s class="price-was"><span class="sr-only">${esc(copy.price.before)} </span>${esc(money(item.original))}</s>` : '') + '</p>' +
     // tagOnly (the store page's cards): the tag under the price, and no saving line, as the reference.
     (card ? '' : reduced ? (tagOnly ? `<p class="price-save">${tagHtml}</p>` :
-    `<p class="price-save">${tagOnPhoto ? '' : tagHtml}` +
-    `<span class="price-saved">${esc(fill(copy.price.save, {amount: money(item.saving)}))}</span></p>`) : '') +
+    // The reduction is said once (R2, 17 Dec 2026): the red tag when it sits under the price, the saving amount when the tag is on the photo or left out.
+    `<p class="price-save">${tagOnPhoto || !tagHtml ? `<span class="price-saved">${esc(fill(copy.price.save, {amount: money(item.saving)}))}</span>` : tagHtml}</p>`) : '') +
     (item.lowest30 && item.lowest30 !== item.original ? `<p class="product-meta price-30">${esc(fill(copy.card.lowest30, {price: money(item.lowest30)}))}</p>` : '') +
     `</div>`;
 }
@@ -497,7 +509,8 @@ export function tileHtml(s, item, from, section = '') {
     `<span class="pick-photo">${productPhotoHtml(item.photo)}${logoTileHtml(item.branchLogo)}<span class="photo-tag is-end"><span class="price-tag">${esc(fill(s.copy.price.off, {rate: item.rate}))}</span></span>${fireChipHtml(s, item.code)}</span>` +
     `<span class="pick-name">${esc(item.product)}</span>` +
     `<span class="pick-price">${esc(money(item.price))} <s>${esc(money(item.original))}</s></span>` +
-    `${item.left > 0 && item.left <= 3 && fireOfferOf(s, item.code) ? `<span class="pick-left">${esc(fill(s.copy.card.onlyLeft, {count: item.left}))}</span>` : ''}` +
+    // How many are left, on every tile (Slides item 3): the same stock tag as the cards.
+    `${item.left > 0 ? `<span class="pick-left">${stockTagHtml(s.copy, item.left, fill(s.copy.item.left, {count: item.left}))}</span>` : ''}` +
     `${shelfNameHtml(section)}</a>`,
     item.rating ? ratingLinkHtml(s.copy, 'item', item.code, `<span class="pick-rating">${ratingHtml(s.copy, item)}</span>`) : '');
 }
@@ -549,49 +562,27 @@ export function categoryRowHtml({categories, current, route, label, icons = true
 // scrolls (Filter, Pickup, Fire offers, Sort) and the Filter panel under it. v holds the choices; count is the number of items the panel's
 // Show button names; reset is what its Reset button does ({route} or {set}).
 export function listFiltersHtml(s, v, {count, reset}) {
+  // One chip row (owner, 17 Dec 2026, R57): Nearest, Top rated and Fire offers. The first two sort the list; Fire offers shows only the fire offers.
+  // It outlines while off and fills with an X while on, as the sort chips do. The Filter button, the Filter panel and the Pickup and Popular chips are gone.
   const c = s.copy.discover;
-  // Filter is the primary action of the list; while the panel is open its Show button is the primary one.
-  const filterButton = button({label: c.filter, variant: v.panel === 'filter' ? 'secondary' : 'primary', set: 'panel=filter'});
-  // The Pickup chip, as in the reference: outlined while no window is chosen (it opens the Filter panel, where the window is picked);
-  // filled with an X once one is chosen (the X clears it).
-  const picked = s.windows.find(w => w.value === v.pickup);
-  const pickupChip = picked
-    ? `<button class="shop-chip is-on" type="button" data-set="pickup=any" aria-label="${esc(fill(c.pickupClear, {window: picked.label}))}">` +
-      `<span>${esc(picked.label.split(' · ')[0])}</span>${shopIcon('close')}</button>`
-    : `<button class="shop-chip" type="button" data-set="panel=filter" aria-label="${esc(c.pickupChip)}">` +
-      `${shopIcon('walk')}<span>${esc(c.pickupChip)}</span></button>`;
-  // The Fire offers chip: outlined while off, filled with an X while on (the X clears it), as the Pickup chip.
-  const fireChip = v.fire === '1'
-    ? `<button class="shop-chip is-on" type="button" data-set="fire=any" aria-label="${esc(c.fireClear)}">${shopIcon('fire')}<span>${esc(c.fireChip)}</span>${shopIcon('close')}</button>`
-    : `<button class="shop-chip" type="button" data-set="fire=1" aria-label="${esc(c.fireChip)}">${shopIcon('fire')}<span>${esc(c.fireChip)}</span></button>`;
-  const sortMenu = dropdown({id: 'sort', label: c.sortTitle, value: v.sort, param: 'sort', defaultShowsLabel: true, options: [
-    {value: 'recommended', label: c.sortRecommended},
-    {value: 'ending', label: c.sortEnding},
-    {value: 'savings', label: c.sortSavings},
-    {value: 'price-low', label: c.sortPriceLow},
-    {value: 'price-high', label: c.sortPriceHigh},
-  ]});
+  return `<div class="sticky-band is-chips">` + quickFiltersHtml(c, {param: 'sort', value: v.sort, extra: fireFilterChipHtml(c, v.fire)}) + `</div>`;
+}
 
-  const panel = v.panel !== 'filter' ? '' :
-    `<section class="shop-panel" id="filter-panel" aria-labelledby="filter-h"><h2 class="shop-h2" id="filter-h">${esc(c.filterTitle)}</h2>` +
-    dropdown({id: 'savings', label: c.filterSavings, value: v.savings, param: 'savings', defaultShowsLabel: true, options: [
-      {value: 'any', label: c.savingsAny},
-      {value: '20', label: c.savings20},
-    ]}) +
-    dropdown({id: 'ending', label: c.filterEnding, value: v.ending, param: 'ending', defaultShowsLabel: true, options: [
-      {value: 'any', label: c.endingAny},
-      {value: '2', label: c.ending2},
-    ]}) +
-    dropdown({id: 'pickup', label: c.filterPickup, value: v.pickup, param: 'pickup', defaultShowsLabel: true, options: [
-      {value: 'any', label: c.pickupAny},
-      ...s.windows,
-    ]}) +
-    `<div class="shop-actions">` +
-    button({label: fill(count === 1 ? c.showOne : c.show, {count: count}), variant: 'primary', set: 'panel=none'}) +
-    button({label: c.reset, variant: 'secondary', ...reset}) +
-    `</div></section>`;
+// The Fire offers chip (R57): outlined while off, filled with an X while on (the X clears it). Shown beside the quick sorts on Offers and on a store.
+export function fireFilterChipHtml(c, fire) {
+  return fire === '1'
+    ? `<button class="shop-chip is-on" type="button" data-set="fire=any" aria-pressed="true" aria-label="${esc(c.fireClear)}">${shopIcon('fire')}<span>${esc(c.fireChip)}</span>${shopIcon('close')}</button>`
+    : `<button class="shop-chip" type="button" data-set="fire=1" aria-pressed="false" aria-label="${esc(c.fireChip)}">${shopIcon('fire')}<span>${esc(c.fireChip)}</span></button>`;
+}
 
-  return `<div class="sticky-band is-chips"><div class="shop-controls">${filterButton}${pickupChip}${fireChip}${sortMenu}</div></div>` + panel;
+// The quick filters row (Slides item 5, 17 Dec 2026): Nearest, Top rated and Biggest discount, the same on every list page. They sort the list and work
+// like the Popular chip: outlined while off, filled with an X while on (the X goes back to `off`, the list's own order). `param` is the URL parameter that holds the choice.
+export function quickFiltersHtml(c, {param = 'sort', value = '', off = 'recommended', nearest = true, extra = '', noDiscount = false} = {}) {
+  // Nearest is left out inside one store (every item is the same distance away).
+  const opts = [...(nearest ? [['nearest', c.quickNearest, 'pin']] : []), ['top-rated', c.quickTopRated, 'star'], ...(noDiscount ? [] : [['discount', c.quickDiscount, 'tag']])];
+  return `<div class="shop-controls is-quick" role="group" aria-label="${esc(c.quickLabel)}">` + opts.map(([id, label, icon]) => value === id
+    ? `<button class="shop-chip is-on" type="button" data-set="${param}=${off}" aria-pressed="true" aria-label="${esc(fill(c.quickClear, {name: label}))}">${shopIcon(icon)}<span>${esc(label)}</span>${shopIcon('close')}</button>`
+    : `<button class="shop-chip" type="button" data-set="${param}=${id}" aria-pressed="false">${shopIcon(icon)}<span>${esc(label)}</span></button>`).join('') + extra + `</div>`;
 }
 
 // The grey cards of the Top brands area while the Groceries list loads (the shell's cards; deep for the head step's deeper grey).
@@ -688,8 +679,9 @@ export function marketsNearYouHtml(s, {from = 'home'} = {}) {
   const markets = s.branches.filter(b => b.inRange).sort((a, b) => a.km - b.km);
   if (markets.length === 0) return '';
   const c = s.copy.home;
-  return `<section class="shop-section" aria-labelledby="markets-h"><div class="section-title"><h2 class="shop-h2" id="markets-h">${esc(c.marketsTitle)}</h2>` +
-    `<p class="shop-status">${esc(c.marketsText)}</p></div><div class="market-row">` + markets.map(b => {
+  return `<section class="shop-section" aria-labelledby="markets-h"><div class="section-head"><div class="section-title"><h2 class="shop-h2" id="markets-h">${esc(c.marketsTitle)}</h2>` +
+    `<p class="shop-status">${esc(c.marketsText)}</p></div>` +
+    `<a class="round-arrow" href="#" data-route-to="s65.retailers" aria-label="${esc(s.copy.retailers.seeAll)}">${shopIcon('chevron')}</a></div><div class="market-row">` + markets.map(b => {
       const query = new URLSearchParams({branch: b.code, ...(from && from !== 'home' ? {from} : {}), play: '1'}).toString();
       return ratedHtml('market', `<a class="market-card" href="#" data-route-to="s78.store-enter" data-query="${esc(query)}">${logoTileHtml(b.logo)}` +
         `<span class="market-text"><span class="product-name">${esc(b.brand || b.name)}</span>` +
@@ -761,14 +753,24 @@ export function storeCardSkeletonHtml() {
 // A banner: an optional round icon, a label, a title and a line of text, with no button. Discover's best promotion uses the icon form (the text beside the
 // icon). The yellow tone is the welcome gift (Groceries and Discover): one picture edge to edge, with the label and the title centred over it and the
 // body text under the picture, as the reference's welcome gift.
-export function bannerHtml({icon = '', tone = '', titleId, label = '', title, text = ''}) {
+export function bannerHtml({icon = '', tone = '', titleId, label = '', title, text = '', compact = false}) {
   const yellow = tone === 'yellow';
   const textHtml = text ? `<p class="banner-text">${esc(text)}</p>` : '';
-  return `<section class="shop-banner${yellow ? ' is-yellow' : ''}" aria-labelledby="${esc(titleId)}">` +
+  return `<section class="shop-banner${yellow ? ' is-yellow' : ''}${compact ? ' is-compact' : ''}" aria-labelledby="${esc(titleId)}">` +
     (icon ? `<span class="banner-icon" aria-hidden="true">${shopIcon(icon)}</span>` : '') +
     `<div class="banner-text-col">${yellow ? artSvg('welcome-band.svg', 'welcome-band-art', '', 'none') : ''}${label ? `<p class="banner-label">${esc(label)}</p>` : ''}` +
     `<h2 class="banner-title" id="${esc(titleId)}">${esc(title)}</h2>${yellow ? '' : textHtml}</div>` +
     (yellow ? textHtml : '') + '</section>';
+}
+
+// The promo banner row (R51, 17 Dec 2026, Slides item 6): ad pictures in a sideways row, under the categories on Home and at the top of Offers. Each is a finished ad
+// (made in Google Flow: the store's logo, the headline, the products, the discount and Grab now are in the picture, as the slide's Vichy banner), one link into Offers.
+// The picture says it all, so its words are also the link's name (alt).
+export function promoBannersHtml(s) {
+  const c = s.copy.banners;
+  return `<section class="promo-banners" aria-label="${esc(c.label)}"><div class="banner-track">` +
+    c.items.map(b => `<a class="promo-banner" href="#" data-route-to="${esc(DISCOVER_ROUTE)}" data-query="${esc(b.query)}">` +
+      `<img class="promo-banner-photo" src="${esc(new URL(b.photo, BANNER_PHOTOS).href)}" alt="${esc(b.alt)}" decoding="async"></a>`).join('') + `</div></section>`;
 }
 
 // A pick-up window with the number of items in it. The card opens Discover filtered to that window.
@@ -829,6 +831,7 @@ export function pictureHtml(file) {
 // wide, so a 2x screen takes the thumbnail and a 3x screen the full file (srcset density descriptors). full = true serves the full file only.
 // The path is resolved from this module, so it works from any shop page. The alt text names the product; the box is cut to cover (shop.css, .shop-photo).
 const PRODUCT_PHOTOS = new URL('../areas/shop/img/products/', import.meta.url);
+const BANNER_PHOTOS = new URL('../areas/shop/img/banners/', import.meta.url);
 export function productPhotoHtml(file, alt = '', className = '', full = false) {
   const large = new URL(file, PRODUCT_PHOTOS).href;
   const cls = `shop-art shop-photo${className ? ' ' + className : ''}`;
@@ -837,11 +840,11 @@ export function productPhotoHtml(file, alt = '', className = '', full = false) {
   return `<img class="${cls}" src="${esc(small)}" srcset="${esc(small)} 2x, ${esc(large)} 3x" alt="${esc(alt)}" decoding="async">`;
 }
 
-export function logoTileHtml(file, large = false) {
+export function logoTileHtml(file, large = false, inline = false) {
   // A branch with no logo file shows no tile. A retailer mark (brand-*.svg) takes the brand tile size; a branch's own mark does not.
   if (!file) return '';
   const brand = /^(brand-|data:)/.test(file) ? ' is-brand' : '';
-  return `<span class="logo-tile${large ? ' is-large' : ''}${brand}" aria-hidden="true">${logoHtml(file)}</span>`;
+  return `<span class="logo-tile${large ? ' is-large' : ''}${brand}${inline ? ' is-inline' : ''}" aria-hidden="true">${logoHtml(file)}</span>`;
 }
 
 // The rating line: the percentage and the number of ratings when the item has them, otherwise the reference's dash "--" in the store's facts, and no rating line on a card (no rating is invented).
@@ -854,6 +857,14 @@ export function ratingHtml(copy, item) {
   if (!item.rating) return esc(copy.card.noRating);
   return `<span class="star-mark">${shopIcon('star')}</span><span class="sr-only">${esc(copy.card.rated)} </span><strong>${esc(item.rating.average)}</strong> ` +
     `<span class="rating-count">(${esc(String(item.rating.count))}<span class="sr-only"> ${esc(copy.card.ratings)}</span>)</span>`;
+}
+
+// The stock tag (Slides item 3, 17 Dec 2026): how many are left, said the same way on every screen. 4 or more: "N left", quiet. 1 to 3: "Only N left",
+// in the warning colour. None: "Sold out", grey. text is the count's own wording (an item says "N left", a basket "N baskets").
+export function stockTagHtml(copy, left, text) {
+  if (left <= 0) return `<span class="stock-tag is-out">${esc(copy.item.soldOut)}</span>`;
+  if (left <= 3) return `<span class="stock-tag is-low">${esc(fill(copy.card.onlyLeft, {count: left}))}</span>`;
+  return `<span class="stock-tag">${esc(text)}</span>`;
 }
 
 // The product card: the picture (the favourite at the top right, the add button at the bottom left), the name and code, the rating, the price block, the promo code, the use-by date
@@ -954,28 +965,42 @@ export function productCardHtml(s, item, from, section = '', {loading = false, a
       // A late picture: the bag placeholder shows under it until the tile has been in view and the picture's own animation has faded it in (shop.css, is-late).
       ? `<div class="product-photo is-late">${artSvg('bags-placeholder.svg')}<div class="is-late-picture">${picture}</div><span class="photo-tag">${item.rate > 0 ? discountTagHtml(c, item) : ''}</span></div>`
       : `<div class="product-photo">${arriving ? `<div class="is-arriving">${picture}</div>` : picture}<span class="photo-tag">${item.rate > 0 ? discountTagHtml(c, item) : ''}</span></div>`;
-  const photoHtml = loading ? photo : photo.replace(/<\/div>$/, `${from === 'store' ? '' : logoTileHtml(item.branchLogo)}${fireChipHtml(s, item.code)}</div>`);
+  const photoHtml = loading ? photo : photo.replace(/<\/div>$/, `${fireChipHtml(s, item.code)}</div>`);
+  // The store's mark sits in the seller line under the price, not on the photo (R15, 17 Dec 2026: the photo already holds the discount tag, the heart and the add button).
+  const sellerMark = from === 'store' ? '' : logoTileHtml(item.branchLogo, false, true);
   // Pickup only: the walking mark, the branch, its distance and the pickup window, in one line. The line under the name holds the size and the time left.
   // Delivery shows its fee in place of the walk and the distance (the distance is the branch's, for pickup).
   // The market and its distance, then one short line for how it is got: Pickup 14:00-17:00 and Delivery 25-35 min (the market's own; every market offers both).
-  const walk = offer.mode === 'delivery' ? `<p class="product-meta card-walk">${feeLineHtml(offer)}</p>`
-    : (offer.branchDistance ? `<p class="product-meta card-walk"><span class="card-walk-text"><span>${esc(offer.brand || offer.branch)} · ${esc(offer.branchDistance)}</span></span></p>` : `<p class="product-meta">${esc(slotTextOf(offer, item))}</p>`);
+  // 18 Dec 2026 (owner): the line under the price is the market's name with its logo, and nothing else: no distance, no delivery fee, no walking or bag icon.
+  const walk = (offer.mode === 'delivery' || offer.branchDistance)
+    ? `<p class="product-meta card-walk">${sellerMark}<span class="card-walk-text"><span>${esc(offer.brand || offer.branch)}</span></span></p>`
+    : `<p class="product-meta">${esc(slotTextOf(offer, item))}</p>`;
+  // 18 Dec 2026 (R59): the card is shorter. The picture is 5 to 4 and holds only the discount tag, the add button and the fire bar; the stock and the rating share one line
+  // under the size and the date, then the price, the promo code and the market. The card is two links (the top and the foot) with that line between them,
+  // because the rating is a button and cannot sit inside a link.
+  const stock = !loading ? stockTagHtml(c, item.left, fill(c.item.left, {count: item.left})) : '';
+  const rating = item.rating ? ratingLinkHtml(c, 'item', item.code, `<span class="product-meta">${ratingHtml(c, item)}</span>`) : '';
+  const linkOpen = label => `<a class="product-link" href="#" data-route-to="${esc(ITEM_ROUTE)}" data-query="${esc(query)}"${label ? ` aria-label="${esc(label)}"` : ''}>`;
   return `<article class="product-card">` +
-    `<a class="product-link" href="#" data-route-to="${esc(ITEM_ROUTE)}" data-query="${esc(query)}">` +
+    linkOpen('') +
     photoHtml +
-    `<div class="product-body">` +
+    `<div class="product-body is-name">` +
     (item.sponsored ? `<p class="product-meta"><span class="sponsored-tag">${esc(c.card.sponsored)}</span></p>` : '') +
     `<h3 class="product-name">${esc(item.product)}</h3>` +
-    (!loading && item.left <= 0 ? `<p class="product-meta"><strong>${esc(c.item.soldOut)}</strong></p>` : '') +
     (`<p class="product-meta card-expiry">${item.size ? `<span>${esc(item.size)}</span>` : ''}${expiryChipHtml(c, s, item.expires)}</p>`) +
+    `</div></a>` +
+    (stock || rating ? `<div class="card-row">${stock}${rating}</div>` : '') +
+    linkOpen(item.product + where) + `<div class="product-body is-price">` +
     priceBlockHtml(c, item, {tagOnPhoto: true, card: true}) +
     (promo ? `<p class="product-meta"><span class="promo-code">${shopIcon('tag')}${esc(fill(c.card.promo, {code: promo.code}))}</span></p>` : '') +
     (from === 'store' ? '' : walk) +
     `${shelfNameHtml(section)}</div></a>` +
-    (item.rating ? ratingLinkHtml(c, 'item', item.code, `<span class="product-meta">${ratingHtml(c, item)}</span>`) : '') +
     // The store page's cards have no heart (the reference's store cards show the picture, the add button and the price only).
     (from === 'store' ? '' : favButtonHtml(s, item, {cls: 'fav-btn', label: fill(c.card.saveFav, {item: item.product}) + where})) +
-    `<button class="add-btn" type="button"${addAttr} aria-label="${esc(fill(c.card.addOne, {item: item.product}) + where)}">${shopIcon('plus')}</button>` +
+    // The plus opens the offer page, where the quantity and Add are (Slides item 3/5, 17 Dec 2026: the reference's plus opens the offer with its stepper); it is off when none is left.
+    (addAttr === ' disabled'
+      ? `<button class="add-btn" type="button" disabled aria-label="${esc(fill(c.card.addOne, {item: item.product}) + where)}">${shopIcon('plus')}</button>`
+      : `<a class="add-btn" href="#" data-route-to="${esc(ITEM_ROUTE)}" data-query="${esc(query)}" aria-label="${esc(fill(c.card.chooseQty, {item: item.product}) + where)}">${shopIcon('plus')}</a>`) +
     `</article>`;
 }
 
@@ -1107,3 +1132,34 @@ function stickyStep() {
 
 
 document.addEventListener('scroll', stickyStep, {capture: true, passive: true});
+
+
+// The three cards under a product or a basket page (R53, 17 Dec 2026): one build, so the two pages are the same. All text is copy.item.
+// How you get it: pickup and delivery, from the offer's branch (os = scopeOf) and the pickup window's label.
+export function getCardHtml(s, {os, pickupLabel}) {
+  const c = s.copy.item, d = os.branchDelivery;
+  const row = (ic, text, value, off = false) => `<li class="get-row${off ? ' is-off' : ''}">${shopIcon(ic)}<span class="get-text">${esc(text)}</span><span class="get-value">${esc(value)}</span></li>`;
+  return `<section class="get-card" aria-label="${esc(c.modeLabel)}"><ul>` +
+    row('walk', `${c.modePickup} ${String(pickupLabel).split(' · ').pop()}`, s.copy.store.free) +
+    (d.offered ? row('bike', `${c.modeDelivery} ${d.minutes}`, os.firstOrder ? c.freeFirst : money(d.fee)) : row('bike', c.deliveryOff, '', true)) +
+    `</ul></section>`;
+}
+// Dates: production date, expiry date and the shelf life as a bar (the item, or the basket's item that expires first).
+export function datesCardHtml(s, item) {
+  const c = s.copy.item, dt = datesOf(s, item), days = daysLeftOf(s, item.expires);
+  return `<section class="get-card dates-card" aria-labelledby="dates-h"><h2 class="sr-only" id="dates-h">${esc(c.datesTitle)}</h2><ul>` +
+    `<li class="get-row">${icon('calendar')}<span class="get-text">${esc(c.producedLabel)}</span><span class="get-value">${esc(dt.produced)}</span></li>` +
+    `<li class="get-row">${icon('calendar')}<span class="get-text">${esc(c.expiresLabel)}</span><span class="get-value">${esc(dt.expires)}</span></li>` +
+    `<li class="get-row"><span class="get-text">${esc(c.shelfLabel)}</span><span class="get-value">${esc(fill(c.shelfDays, {count: dt.shelfDays}))}</span></li>` +
+    `<li class="get-row"><progress class="validity" max="100" value="${Math.max(1, Math.round(dt.share * 100))}" aria-label="${esc(fill(c.daysLeftBar, {count: days}))}"></progress></li></ul></section>`;
+}
+// The store: its logo with View store, Notify me of similar offers, and the Return policy (a disclosure).
+export function sellerCardHtml(s, {os, logo, storeQuery, similarOn}) {
+  const c = s.copy.item;
+  return `<section class="get-card store-card" aria-label="${esc(os.brand || os.branch)}"><ul>` +
+    `<li><a class="get-row seller-row" href="#" data-route-to="s78.store" data-query="${esc(storeQuery)}">${logoTileHtml(logo)}` +
+    `<span class="get-text"><span>${esc([os.brand || os.branch, os.branchDistance].filter(Boolean).join(' · '))}</span><span class="product-meta">${esc(c.viewStore)}</span></span>${shopIcon('chevron')}</a></li>` +
+    `<li><button class="get-row seller-row" type="button" data-set="similar=${similarOn ? '0' : '1'}" aria-pressed="${similarOn}">${shopIcon('bell')}<span class="get-text">${esc(c.notifySimilar)}</span>` +
+    (similarOn ? `<span class="get-value">${esc(c.notifySimilarOn)}</span>` : shopIcon('chevron')) + `</button></li>` +
+    `<li>${disclosureHtml({className: 'policy', summaryClass: 'get-row seller-row', label: c.returnPolicy, summary: `${shopIcon('info')}<span class="get-text">${esc(c.returnPolicy)}</span>${shopIcon('chevron')}`, items: `<p class="shop-intro">${esc(c.returnPolicyText)}</p>`})}</li></ul></section>`;
+}

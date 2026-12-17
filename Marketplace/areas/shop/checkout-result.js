@@ -3,6 +3,7 @@
 // the customer can try another method or again. Hold expired places nothing either: the items are back on the shelf. The route decides which of
 // the five screens shows.
 import {mountShop, skeletonListHtml, splitActionsHtml} from '../../components/shop.js';
+import {markUsed} from '../../components/shop-promos.js';
 import {valueOf as pointsValue} from '../../components/loyalty-data.js';
 import {button, esc} from '../../components/ui.js';
 import {fill} from '../../components/discount.js';
@@ -45,11 +46,12 @@ function resultParts(s, route, params, view, lines) {
           pickupCode: pickupCodeFor(o.id), source: 'placed', group: params.get('kind') === 'group',
           mode: o.mode, address: o.address, fee: o.fee, serviceRate: serviceFeeRate(), window: windowLabel, windowId: o.mode === 'delivery' || !slot ? '' : slot.value,
           phone: o.mode === 'delivery' ? params.get('phone') || s.account.customer.phone : '',
-          account: s.account.customer.phone, points: orders.length === 1 ? Number(params.get('pts')) || 0 : 0,
+          promoCode: params.get('pcode') || '', account: s.account.customer.phone, points: orders.length === 1 ? Number(params.get('pts')) || 0 : 0,
           pointsOff: orders.length === 1 && Number(params.get('pts')) ? pointsValue(Number(params.get('pts'))) / 100 : 0,
         });
       }
     }
+    if (params.get('order') && params.get('pcode') && orders.length) markUsed(params.get('pcode'));
     const cash = method.id === 'cash';
     const delivered = orders.length > 0 && orders[0].mode === 'delivery';
     const many = orders.length > 1;
@@ -57,7 +59,7 @@ function resultParts(s, route, params, view, lines) {
     const text = many ? fill(c.successManyText, {count: orders.length})
       : fill(delivered ? c.successDeliveryText : c.successText, {id});
     // The confirmation is this screen: the code, the store, the window and the totals, with Directions to the store as the next step for one pickup order.
-    const body = confirmationHtml(s, {idText, ordered: params.has('ordered') ? params.get('ordered') : (view.ordered || ''), address, method, windowLabel, pointsOff: params.get('order') && !String(params.get('order')).includes(',') && Number(params.get('pts')) ? pointsValue(Number(params.get('pts'))) / 100 : 0});
+    const body = confirmationHtml(s, {idText, ordered: params.has('ordered') ? params.get('ordered') : (view.ordered || ''), address, method, windowLabel, promoCode: params.get('order') ? (params.get('pcode') || '') : '', pointsOff: params.get('order') && !String(params.get('order')).includes(',') && Number(params.get('pts')) ? pointsValue(Number(params.get('pts'))) / 100 : 0});
     const onePickup = !many && !delivered && orders.length === 1;
     // Other markets still in the cart: the next step is back to the cart (the one primary); otherwise Directions for one pickup, or View orders.
     const next = lines.length > 0

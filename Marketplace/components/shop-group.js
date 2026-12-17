@@ -126,8 +126,9 @@ function ruleTexts(s, market) {
     fill(c.ruleMin, {min: money(s.catalog.group.minOrder)}), fill(c.ruleWindow, {hours: s.catalog.group.windowHours})];  // the retailer's Store tab sets these for their own branch
 }
 // The checklist on the checkout card: the first three rules show, the rest sit behind "More rules" (a native disclosure), so the card is shorter (23 Nov 2026).
-export function groupRuleListHtml(s, market, {show = 3} = {}) {
-  const rows = ruleTexts(s, market).map(r => `<li>${shopIcon('check')}<span>${esc(r)}</span></li>`);
+export function groupRuleListHtml(s, market, {show = 3, compact = false} = {}) {
+  // compact: the minimum and the time to fill are shown with their bar, so the checklist leaves them out.
+  const rows = ruleTexts(s, market).filter((r, i, all) => !compact || i < all.length - 2).map(r => `<li>${shopIcon('check')}<span>${esc(r)}</span></li>`);
   const list = items => `<ul class="choice-rules">${items.join('')}</ul>`;
   if (rows.length <= show) return list(rows);
   return list(rows.slice(0, show)) + `<details class="choice-more"><summary>${esc(s.copy.group.moreRules)}</summary>${list(rows.slice(show))}</details>`;
@@ -242,4 +243,25 @@ export function progressHtml(s, market, buyers, status) {
   return `<div class="group-status">${statusChip}</div>` +
     `<p class="shop-intro"><strong>${esc(buyers === 1 ? c.buyerOne : fill(c.buyerMany, {count: buyers}))}</strong>. ${esc(line)}</p>` +
     (closesIn ? `<p class="product-meta">${esc(fill(c.closesIn, {time: closesIn, closes: closesAtOf(s, market)}))}</p>` : '');
+}
+
+// ---- The simpler flow (owner, 17 Dec 2026, R55): one closing time, one number of neighbours, one saving figure.
+// The closing time as shown on every group screen: the retailer's window from the first buyer, or earlier when the group is full.
+export const closeTimeOf = (s, market) => closesAtOf(s, market);
+// What one buyer saves at a number of buyers: the items against their own price, and the delivery fee when delivery is free.
+export function groupSavingOf(s, market, lines, buyers) {
+  const os = scopeOf(s, market.branch);
+  const items = round2(lines.reduce((n, l) => n + Math.max(0, l.source.price - unitAt(l.source, buyers)) * l.qty, 0));
+  const fee = buyers >= freeFromOf(s) && os.branchDelivery.offered && !s.firstOrder ? os.branchDelivery.fee : 0;
+  return {items, fee, total: round2(items + fee), free: buyers >= freeFromOf(s)};
+}
+// The one bar: neighbours in against the next goal (the next price level, or the top once reached), with one line on what the next neighbour does.
+export function groupBarHtml(s, market, buyers) {
+  const c = s.copy.group;
+  const next = nextLevelOf(market, buyers);
+  const goal = next ?? Math.max(buyers, market.top);
+  const text = fill(c.gjBar, {count: buyers, goal});
+  const more = next === null ? c.gjFull : next - buyers === 1 ? (buyers + 1 === freeFromOf(s) ? c.gjMoreFreeOne : c.gjMoreOne) : fill(c.gjMoreMany, {n: next - buyers});
+  return `<progress class="group-progress" max="${goal}" value="${Math.min(buyers, goal)}" aria-label="${esc(text)}"></progress>` +
+    `<p class="choice-meta">${esc(text)} · ${esc(more)}</p>`;
 }

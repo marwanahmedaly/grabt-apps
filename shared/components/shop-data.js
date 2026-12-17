@@ -4,11 +4,15 @@
 // The model is marketplace-like: one product (the stock batch's product name) can be offered by several stores. Each offer is an item with its
 // own store, price and stock. The address decides which stores are in range; the screens list offers from those stores, one card per product
 // (its best in-range offer), and the cart and the checkout hold offers from several stores, one order per store.
+import {mergeGroupSteps, defaultLadderOf} from './shop-group-steps.js';
+import {checkCode, codeOff} from './shop-promos.js';
+import {shopLang, mergeCopy} from './shop-lang.js';
 import {loadJson} from './data.js';
 import {priceAt, round2, fill, customRate, approvedOffersOf} from './discount.js';
 import {setShopMoney} from './shop-money.js';
 import {initialsOf} from './picture.js';
 import {distanceKm, distanceText} from './shop-distance.js';
+import {mergeAddresses} from './shop-addresses.js';
 import {loadDemo} from './demo-data.js';
 import {loadOrg} from './org-data.js';
 import {serviceFeeRate, hiddenVotes} from './grabt-link.js';
@@ -21,7 +25,7 @@ import {overlay, overlayBaskets, marketNotice, bridgeOrder, bridgeCancel, bridge
 // The tab bar's destinations. Each one is a state in flows-shop.json.
 export const TAB_ROUTES = {home: 's65.home', map: 's80.offers-map', discover: 's65.discover', orders: 's72.orders', profile: 's70.profile'};
 // Where an item, a card or the cart came from, so Back and Add to cart return there.
-export const FROM_ROUTES = {home: 's65.home', map: 's80.offers-map', discover: 's65.discover', profile: 's70.profile', store: 's78.store'};
+export const FROM_ROUTES = {home: 's65.home', map: 's80.offers-map', discover: 's65.discover', profile: 's70.profile', favourites: 's70.favourites', store: 's78.store', retailers: 's65.retailers'};
 
 // Orders placed in this browser tab, and status changes such as a cancel. They are kept in sessionStorage for the prototype session.
 // A state opened by its URL shows its own example data and places no order. Storage that is off or blocked is treated as empty.
@@ -343,8 +347,11 @@ export function orderTotals(s, lines, order = {}) {
   const fee = delivery ? round2(order.fee || 0) : 0;
   // Grabt's service fee, on the items after discounts, at the rate the order was placed with.
   const service = round2(total * (order.serviceRate ?? serviceFeeRate(order.id ? order.date : '')) / 100);
+  // A promo code placed with the order takes its percent off the goods (shop-promos.js).
+  const off = order.promoCode ? codeOff(s, order.promoCode, total) : 0;
   return {rows, before, total, savings: round2(before - total), count: lines.reduce((n, l) => n + l.qty, 0),
-    delivery, fee, service, ...(order.pointsOff ? {pointsOff: order.pointsOff} : {}), payable: round2(total + fee + service - (order.pointsOff || 0))};
+    delivery, fee, service, ...(order.pointsOff ? {pointsOff: order.pointsOff} : {}), ...(off ? {codeOff: off, codeName: order.promoCode} : {}),
+    payable: round2(total + fee + service - (order.pointsOff || 0) - off)};
 }
 
 // The rate an item is sold at (its approvedRate) is an approved preset (10, 20, 30), or a custom rate with its own approval: the same rate,
@@ -394,8 +401,10 @@ export function parseHolds(text) {
 export function loadShop(params = new URLSearchParams(), view = {}) {
   // The retailer's stock is loaded first, so the shop and the retailer's screens are one business even when the shop is opened first.
   return Promise.all([loadJson('shop-copy.json'), loadJson('shop-catalog.json'), loadJson('shop-account.json'),
-    loadJson('discount-shared.json'), loadJson('shop-orders.json'), loadJson('shop-baskets.json'), loadJson('shop-notifications.json'), loadDemo().catch(() => null)])
-    .then(([copy, catalog0, account, shared0, example, basketFile0, notifFile]) => {
+    loadJson('discount-shared.json'), loadJson('shop-orders.json'), loadJson('shop-baskets.json'), loadJson('shop-notifications.json'), loadDemo().catch(() => null),
+    shopLang(params) === 'ar' ? loadJson('shop-copy-ar.json') : Promise.resolve(null)])
+    .then(([copyEn, catalog0, account, shared0, example, basketFile0, notifFile, , copyAr]) => {
+      const copy = mergeCopy(copyEn, copyAr);
       const basketFile = overlayBaskets(basketFile0);
       // Al Olaya's items kept in Inventory follow the retailer's live marketplace offers (components/market-data.js).
       const {catalog, shared} = overlay(catalog0, shared0);
@@ -426,7 +435,7 @@ export function loadShop(params = new URLSearchParams(), view = {}) {
       const radiusKm = Number(catalog.radiusKm) || 5;
 
       // The address: the addr parameter, else the state's addr, else the customer's selected address.
-      const addresses = account.customer.addresses;
+      const addresses = mergeAddresses(account.customer.addresses, params.has('addrs') ? params.get('addrs') : (view.addrs || ''));
       const wantedAddress = params.has('addr') ? params.get('addr') : (view.addr !== undefined ? view.addr : account.customer.selectedAddress);
       const address = addresses.find(a => a.id === wantedAddress) || addresses.find(a => a.id === account.customer.selectedAddress) || addresses[0];
 
@@ -495,6 +504,8 @@ export function loadShop(params = new URLSearchParams(), view = {}) {
         const store = stores.get(entry.branch);
         const price = priceAt(batch, entry.approvedRate);
         const listing = batch.listingExample;
+        // The shop's sample stock (17 Dec 2026): an offer may list fewer units than the batch example, so the low and sold-out tags have real cases.
+        const listedQty = entry.listedQty !== undefined ? entry.listedQty : listing.qty;
         // The rate the shop sells at is an approved preset or a custom rate with its own approval; its price is not below cost; the listed quantity is not more than the units.
         const rateProblem = approvedRateProblem(entry, shared);
         if (rateProblem) throw new Error(rateProblem);
@@ -508,7 +519,10 @@ export function loadShop(params = new URLSearchParams(), view = {}) {
         // The group steps: the first is one buyer at the item's own approved rate (0 for an item with no approved rate, its regular price), so a
         // lone buyer pays the individual price. Each later step is an approved preset, higher than the step before it, for more buyers, and
         // below the individual price. No group price is below the cost. A step that breaks any of these stops the shop.
-        const groupSteps = (entry.groupSteps || []).map(st => ({buyers: st.buyers, rate: st.rate, price: priceAt(batch, st.rate)}));
+        // Every item can join its group: its own steps and the market's default ladder, the better of the two (components/shop-group-steps.js). Only an item that cannot be sold now has none.
+        const merged = entry.noGroup ? [] : mergeGroupSteps({first: entry.approvedRate, own: (entry.groupSteps || []).filter(st => st.buyers > 1), defaults: defaultLadderOf(catalog.group, entry.branch),
+          ok: r => shared.presets.includes(r) && priceAt(batch, r) < price && priceAt(batch, r) >= batch.cost});
+        const groupSteps = merged.map(st => ({buyers: st.buyers, rate: st.rate, price: priceAt(batch, st.rate)}));
         groupSteps.forEach((st, i) => {
           if (i === 0 && (st.buyers !== 1 || st.rate !== entry.approvedRate)) throw new Error(`${entry.code} group steps must start at one buyer, at its own approved rate`);
           if (i > 0) {
@@ -535,8 +549,8 @@ export function loadShop(params = new URLSearchParams(), view = {}) {
           rate: entry.approvedRate,
           price,
           saving: round2(batch.original - price),
-          listed: listing.qty,
-          left: Math.max(0, listing.qty - stockTaken(everyOrder, entry.code, basketDefs) - (heldMap[entry.code] || 0)),
+          listed: listedQty,
+          left: Math.max(0, listedQty - stockTaken(everyOrder, entry.code, basketDefs) - (heldMap[entry.code] || 0)),
           expires: batch.expires,
           shelfDays: shelfDaysOf(catalog, entry),
           description: listing.description,
@@ -601,7 +615,8 @@ export function loadShop(params = new URLSearchParams(), view = {}) {
         const saving = round2(original - price);
         // Group buying: the first step is the basket's own price (one buyer, its rate), and each further step is a higher rate for more buyers.
         // Each step is an approved preset, its price is not below cost and is below the items bought one by one, and the buyers rise.
-        const groupSteps = def.groupSteps.map(st => ({buyers: st.buyers, rate: st.rate, price: priceAt({original}, st.rate)}));
+        const groupSteps = mergeGroupSteps({first: def.rate, own: def.groupSteps.filter(st => st.buyers > 1), defaults: defaultLadderOf(catalog.group, def.branch),
+          ok: r => shared.presets.includes(r) && priceAt({original}, r) < approvedSum && priceAt({original}, r) >= cost}).map(st => ({buyers: st.buyers, rate: st.rate, price: priceAt({original}, st.rate)}));
         if (groupSteps.length > 0 && (groupSteps[0].buyers !== 1 || groupSteps[0].rate !== def.rate)) throw new Error(`basket ${def.code} group steps must start at one buyer, at its own rate`);
         groupSteps.forEach((st, i) => {
           if (!shared.presets.includes(st.rate)) throw new Error(`basket ${def.code} group step ${st.rate}% is not an approved rate`);
@@ -711,6 +726,9 @@ export function sortItems(items, sort, today = '') {
   const order = {
     ending: (a, b) => daysUntil(today, a.expires) - daysUntil(today, b.expires),
     savings: (a, b) => b.saving - a.saving,
+    nearest: (a, b) => a.km - b.km,
+    'top-rated': (a, b) => ((b.rating && b.rating.average) || 0) - ((a.rating && a.rating.average) || 0),
+    discount: (a, b) => (b.rate || 0) - (a.rate || 0),
     'price-low': (a, b) => a.price - b.price,
     'price-high': (a, b) => b.price - a.price,
   }[sort];
@@ -951,8 +969,12 @@ export function cartTotals(s, lines, promoCode) {
   const before = round2(rows.reduce((n, r) => n + r.lineBefore, 0));
   const total = round2(rows.reduce((n, r) => n + r.lineTotal, 0));
   const service = round2(total * serviceFeeRate() / 100);
+  // An account promo code (shop-promos.js) that is good now takes its percent off the goods, unless the code is an item promotion.
+  const check = !promo && promoCode ? checkCode(s, promoCode) : {kind: 'none'};
+  const off = check.kind === 'ok' ? codeOff(s, promoCode, total) : 0;
   return {
-    rows, before, total, service,
+    rows, before, total, service, codeOff: off, codeName: off ? check.code.code : '', codeCheck: check.kind,
+    codeInfo: check.code || null,
     savings: round2(before - total),
     count: lines.reduce((n, l) => n + l.qty, 0),
     promo,
@@ -961,7 +983,7 @@ export function cartTotals(s, lines, promoCode) {
     delivery: s.mode === 'delivery',
     fee: s.deliveryFee || 0,
     waived: s.mode === 'delivery' && s.firstOrder === true,
-    payable: round2(total + (s.deliveryFee || 0) + service),
+    payable: round2(total + (s.deliveryFee || 0) + service - off),
   };
 }
 
@@ -985,16 +1007,17 @@ export function cartAllTotals(s, lines, promoCode) {
     delivery: groups.some(g => g.t.delivery),
     fee,
     waived: groups.some(g => g.t.waived),
-    payable: round2(total + fee + service),
+    codeOff: sum('codeOff'), codeName: (groups.find(g => g.t.codeOff) || {t: {}}).t.codeName || '', codeCheck: (groups[0] || {t: {}}).t.codeCheck || 'none',
+    payable: round2(total + fee + service - sum('codeOff')),
   };
 }
 
 // The green dots on the tab bar (the reference shows them on Discover and Profile). Discover has one while the shop has a promotion to
-// see (the same promotion as the Discover banner). Profile has one while an order of the example customer is ready for pickup, at any
+// see (the same promotion as the Discover banner). My Orders has one (it was on Account until 17 Dec 2026, but the order is listed in My Orders) while an order of the example customer is ready for pickup, at any
 // store (the note on Notifications). Each dot carries its text, so it is never the only sign. Returns the text for each dot, or '' for no dot.
 export function tabDotsOf(s) {
   return {
     discover: s.bannerPromo ? s.copy.shell.dotDiscover : '',
-    profile: s.accountOrders.some(o => o.status === 'ready') ? s.copy.shell.dotProfile : '',
+    orders: s.accountOrders.some(o => o.status === 'ready') ? s.copy.shell.dotProfile : '',
   };
 }

@@ -7,7 +7,9 @@
 import {esc} from './ui.js';
 import {fill} from './discount.js';
 import {money} from './shop-money.js';
-import {productPhotoHtml, logoTileHtml, fireChipHtml, shelfNameHtml, ratingHtml, ratingLinkHtml, ratedHtml} from './shop.js';
+import {productPhotoHtml, logoTileHtml, fireChipHtml, shelfNameHtml, ratingHtml, ratingLinkHtml, priceBlockHtml, stockTagHtml, expiryChipHtml} from './shop.js';
+import {shopIcon} from './icons.js';
+import {distanceText} from './shop-distance.js';
 
 export const BASKET_ROUTE = 's81.basket';
 
@@ -29,21 +31,23 @@ export const lineThumbHtml = item => `<span class="cart-thumb">${item.basket ? b
 export function basketCardHtml(s, b, {variant = 'row', from = 'home', branch = '', section = ''} = {}) {
   const c = s.copy.basket;
   const query = new URLSearchParams({code: b.code, from, ...(branch ? {branch} : {})}).toString();
-  const photo = basketCollageHtml(b).replace(/<\/div>$/, `<span class="photo-tag"><span class="price-tag">${esc(fill(s.copy.card.basketSave, {amount: money(b.youSave)}))}</span></span>${logoTileHtml(b.branchLogo)}${fireChipHtml(s, b.code)}</div>`);
-  // In a row of product tiles the basket takes the tile's size and lines (tileHtml), so the row has one height (14 Dec 2026).
-  if (variant === 'pick') {
-    return ratedHtml('pick', `<a class="pick-tile is-basket" href="#" data-route-to="${esc(BASKET_ROUTE)}" data-query="${esc(query)}"><span class="pick-photo">${photo}</span>` +
-      `<span class="pick-name">${esc(b.product)}</span><span class="pick-price">${esc(money(b.price))} <s>${esc(money(b.itemsPrice))}</s></span>` +
-      `${shelfNameHtml(section)}</a>`, b.rating ? ratingLinkHtml(s.copy, 'basket', b.code, `<span class="pick-rating">${ratingHtml(s.copy, b)}</span>`) : '');
-  }
-  return ratedHtml(`basket-${variant}`, `<a class="basket-card is-${variant}" href="#" data-route-to="${esc(BASKET_ROUTE)}" data-query="${esc(query)}">` +
-    photo +
-    `<div class="basket-text">` +
-    `<p class="product-meta">${esc(oneBranch(b) ? b.brand : fill(c.market, {brand: b.brand, branch: b.branchName}))}</p>` +
-    `<h3 class="product-name">${esc(b.product)}</h3>` +
-    `<p class="product-meta">${esc(fill(c.itemCount, {count: b.items.length}))}</p>` +
-    `<p class="price-row"><span class="price-now">${esc(money(b.price))}</span> <s class="price-was">${esc(money(b.itemsPrice))}</s></p>` +
-    `${shelfNameHtml(section)}</div></a>`, b.rating ? ratingLinkHtml(s.copy, 'basket', b.code, `<span class="product-meta">${ratingHtml(s.copy, b)}</span>`) : '');
+  // The same full tile as a product (R50): the collage as the photo, then the name, the count and the date, the stock, the price, the store with its logo and distance, the rating.
+  const photo = `<div class="product-photo is-basket">${basketCollageHtml(b)}<span class="photo-tag"><span class="price-tag">${esc(fill(s.copy.card.basketSave, {amount: money(b.youSave)}))}</span></span>${fireChipHtml(s, b.code)}</div>`;
+  const store = oneBranch(b) ? b.brand : fill(c.market, {brand: b.brand, branch: b.branchName});
+  const where = section ? ` (${section})` : '';
+  const stock = b.left > 0 ? stockTagHtml(s.copy, b.left, fill(s.copy.item.left, {count: b.left})) : '';
+  const rating = b.rating ? ratingLinkHtml(s.copy, 'basket', b.code, `<span class="product-meta">${ratingHtml(s.copy, b)}</span>`) : '';
+  const linkOpen = label => `<a class="product-link" href="#" data-route-to="${esc(BASKET_ROUTE)}" data-query="${esc(query)}"${label ? ` aria-label="${esc(label)}"` : ''}>`;
+  return `<article class="product-card is-basket is-${esc(variant)}">` +
+    linkOpen('') + photo +
+    `<div class="product-body is-name"><h3 class="product-name">${esc(b.product)}</h3>` +
+    `<p class="product-meta card-expiry"><span>${esc(fill(c.itemCount, {count: b.items.length}))}</span>${expiryChipHtml(s.copy, s, b.ends)}</p></div></a>` +
+    (stock || rating ? `<div class="card-row">${stock}${rating}</div>` : '') +
+    linkOpen(b.product + where) + `<div class="product-body is-price">` +
+    priceBlockHtml(s.copy, {price: b.price, original: b.itemsPrice, rate: 1, lowest30: null}, {card: true}) +
+    (from === 'store' ? '' : `<p class="product-meta card-walk">${logoTileHtml(b.branchLogo, false, true)}<span class="card-walk-text"><span>${esc(store)}</span></span></p>`) +
+    `${shelfNameHtml(section)}</div></a>` +
+    `<a class="add-btn" href="#" data-route-to="${esc(BASKET_ROUTE)}" data-query="${esc(query)}" aria-label="${esc(b.product + where)}">${shopIcon('plus')}</a></article>`;
 }
 
 // The heading of the baskets on show: what they are (a title that says it) and what they give (a note with the best saving of these baskets,

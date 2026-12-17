@@ -1,28 +1,28 @@
 {
-  "_note": "Example customer and payment methods for the shop prototype. No account is created and no payment is taken. The card line shows a brand and example digits only.",
+  "_note": "Sara Al-Qahtani and payment methods for the shop prototype. No account is created and no payment is taken. The card line shows a brand and example digits only.",
   "customer": {
-    "name": "Example customer",
-    "initial": "E",
+    "name": "Sara Al-Qahtani",
+    "initial": "S",
     "phone": "0550000000",
     "addresses": [
       {
         "id": "home",
         "label": "Home",
-        "text": "Example address 1, Al Olaya",
+        "text": "King Fahd Road 214, Al Olaya",
         "lat": 24.691,
         "lng": 46.686
       },
       {
         "id": "work",
         "label": "Work",
-        "text": "Example address 2, Malaz",
+        "text": "Al Malaz Street 38, Malaz",
         "lat": 24.7179,
         "lng": 46.7058
       },
       {
         "id": "far",
-        "label": "Outside the example area",
-        "text": "Example address 3",
+        "label": "Family home",
+        "text": "Northern Ring Road 52, Al Narjis",
         "lat": 24.8707,
         "lng": 46.8837
       }
@@ -32,14 +32,14 @@
   "methods": [
     {
       "id": "card",
-      "label": "Example card",
-      "detail": "Card ending 0000",
+      "label": "Visa card",
+      "detail": "Card ending 4242",
       "default": true
     },
     {
       "id": "wallet",
-      "label": "Example wallet",
-      "detail": "Balance not shown"
+      "label": "Digital wallet",
+      "detail": "Pay with your wallet"
     },
     {
       "id": "cash",
@@ -53,5 +53,67 @@
   ],
   "favourites": [
     "YOG-018"
+  ],
+  "promoCodes": [
+    {
+      "code": "WELCOME10",
+      "text": {
+        "en": "10% off your first order",
+        "ar": "خصم 10% على أول طلب"
+      },
+      "until": "31 Dec 2026",
+      "status": "active",
+      "saved": true,
+      "percent": 10,
+      "firstOrder": true
+    },
+    {
+      "code": "FRESH5",
+      "text": {
+        "en": "5% off fresh items",
+        "ar": "خصم 5% على المنتجات الطازجة"
+      },
+      "until": "15 Jan 2027",
+      "status": "active",
+      "saved": false,
+      "percent": 5,
+      "firstOrder": false
+    },
+    {
+      "code": "EID20",
+      "text": {
+        "en": "20% off one order",
+        "ar": "خصم 20% على طلب واحد"
+      },
+      "until": "30 Sep 2026",
+      "status": "used",
+      "saved": true,
+      "percent": 20,
+      "firstOrder": false
+    },
+    {
+      "code": "SUMMER15",
+      "text": {
+        "en": "15% off dairy",
+        "ar": "خصم 15% على الألبان"
+      },
+      "until": "31 Aug 2026",
+      "status": "expired",
+      "saved": true,
+      "percent": 15,
+      "firstOrder": false
+    },
+    {
+      "code": "OLDDEAL",
+      "text": {
+        "en": "5% off",
+        "ar": "خصم 5%"
+      },
+      "until": "01 Jun 2026",
+      "status": "expired",
+      "saved": false,
+      "percent": 5,
+      "firstOrder": false
+    }
   ]
 }

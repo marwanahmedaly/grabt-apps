@@ -76,7 +76,7 @@ mountShop({
       ? {method: method.id}
       : {order: orderIdsFor(s.allOrders, t.groups.length).join(','),
         ordered: orderedText(t.rows.map(r => ({code: r.item.code, qty: r.qty, rate: r.rate}))),
-        cart: rest, store: '', window: '', how: '', promo: '', method: method.id, modes: modesText(s, lines), address: t.delivery ? address : '', slot: windowValue, phone: t.delivery ? phone : '', pts: use ? String(use.most) : ''};
+        cart: rest, store: '', window: '', how: '', promo: '', pcode: t.codeOff ? promo.trim().toUpperCase() : '', method: method.id, modes: modesText(s, lines), address: t.delivery ? address : '', slot: windowValue, phone: t.delivery ? phone : '', pts: use ? String(use.most) : ''};
     const blocks = t.groups.map(g => {
       const os = scopeOf(s, g.code);
       const delivered = os.mode === 'delivery';
@@ -93,14 +93,13 @@ mountShop({
       tab: null,
       back,
       heading: c.paymentTitle, main:
-        `<p class="shop-intro">${esc(fill(c.stepOf, {n: 2, total: 2}))}</p>` + holdNoticeHtml(s.copy) + blocks +
+        `<p class="shop-intro">${esc(fill(c.stepOf, {n: 2, total: 2}))}</p>` + holdNoticeHtml(s.copy) +
+        // The payment method comes first, with its change action beside it (R1, R18, 17 Dec 2026); then how the order is got, the items, the points and the totals.
         `<section class="shop-section" aria-labelledby="pay-h"><h2 class="shop-h2" id="pay-h">${esc(c.paymentSection)}</h2>` +
         `<dl class="shop-facts">${fact(method.label, method.detail)}</dl>` +
-        `<p class="field-help">${esc(method.id === 'cash' ? (t.delivery ? c.cashNoteDelivery : c.cashNote) : c.payNote)}</p>` + `</section>` +
-        pointsBlock + totalsFactsHtml(s.copy, use ? {...t, pointsOff: use.off, payable} : t) +
-        `<div class="shop-actions is-rows">` +
-        `${t.delivery ? button({label: c.changeAddress, variant: 'secondary', route: PICKUP}) : ''}` +
-        `${button({label: c.changePayment, variant: 'secondary', route: METHODS, query: {method: method.id}})}</div>` +
+        `<p class="field-help">${esc(method.id === 'cash' ? (t.delivery ? c.cashNoteDelivery : c.cashNote) : c.payNote)}</p>` +
+        `<div class="shop-actions is-rows">${button({label: c.changePayment, variant: 'secondary', route: METHODS, query: {method: method.id}})}${t.delivery ? button({label: c.changeAddress, variant: 'secondary', route: PICKUP}) : ''}</div></section>` +
+        blocks + pointsBlock + totalsFactsHtml(s.copy, use ? {...t, pointsOff: use.off, payable} : t) +
         `<div class="shop-actions is-foot">${button({label: payLabel, variant: 'primary', route: declines ? DECLINED : SUCCESS, query})}</div>`,
     };
   },

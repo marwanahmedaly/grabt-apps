@@ -3,12 +3,17 @@
 // countdown; one card for pickup, delivery and the store; About; the other products in one sideways row. "Also sold by" shows only when
 // another store is cheaper. The bar at the foot holds the quantity and Add to cart with the total. Sold out, out of range, all-in-cart and
 // loading are the state's view, not a timer.
-import {mountShop, ratingLinkHtml, ratingHtml, fireStripHtml, productCardHtml, favButtonHtml, DISCOVER_ROUTE, productPhotoHtml, buyFootHtml, skeletonListHtml} from '../../components/shop.js';
+import {mountShop, ratingLinkHtml, ratingHtml, fireStripHtml, productCardHtml, favButtonHtml, DISCOVER_ROUTE, productPhotoHtml, buyFootHtml, skeletonListHtml, stockTagHtml, logoTileHtml, disclosureHtml, getCardHtml, datesCardHtml, sellerCardHtml} from '../../components/shop.js';
 import {button, chip, emptyBlock, footerPrimary, notice, stepper, esc} from '../../components/ui.js';
 import {money} from '../../components/shop-money.js';
 import {fill} from '../../components/discount.js';
 import {FROM_ROUTES, cartWithQty, saveVote, scopeOf, slotTextOf, offersOfProduct, bestOffers, productKeyOf, unitsOf, datesOf, daysLeftOf} from '../../components/shop-data.js';
 import {icon, shopIcon} from '../../components/icons.js';
+
+// Notify me of similar offers is kept for the browser, by product (the customer's own choice; a state's view presets it).
+const SIMILAR_KEY = 'grabt-shop-similar';
+const readSimilar = () => { try { return JSON.parse(localStorage.getItem(SIMILAR_KEY) || '[]'); } catch (e) { return []; } };
+const writeSimilar = list => { try { localStorage.setItem(SIMILAR_KEY, JSON.stringify(list)); } catch (e) { /* this page only */ } };
 
 const DEFAULT_CODE = 'YOG-018';
 const ITEM_ROUTE = 's67.item';
@@ -112,7 +117,7 @@ function itemMain(s, v, lines) {
   // While the item loads: a grey picture and the status line, no price and no actions yet.
   if (v.net === 'loading') {
     return `<div class="item-hero"><div class="item-photo skeleton-photo" aria-hidden="true"></div></div>` +
-      `<div class="item-body"><p class="shop-status" role="status" aria-busy="true">${esc(c.loading)}</p>${skeletonListHtml(2)}<div class="shop-actions item-actions">${footerPrimary(button({label: c.addToCart, variant: 'primary', disabled: true}), '')}</div></div>`;
+      `<div class="item-body"><h1 class="sr-only">${esc(c.loading)}</h1><p class="shop-status" role="status" aria-busy="true">${esc(c.loading)}</p>${skeletonListHtml(2)}<div class="shop-actions item-actions">${footerPrimary(button({label: c.addToCart, variant: 'primary', disabled: true}), '')}</div></div>`;
   }
   const inCart = (lines.find(l => l.code === item.code) || {qty: 0}).qty;
   // Quantity left is what this customer can still add: the stock less what is in this cart, so adding or removing a line changes it.
@@ -168,17 +173,16 @@ function itemMain(s, v, lines) {
   const days = daysLeftOf(s, item.expires);
   const useBy = days === 0 ? c.useByToday : fill(days === 1 ? c.useByOne : c.useByMany, {date: item.expires, count: days});
   const info = `<div class="item-flags"><span class="use-chip${days <= 7 ? ' is-soon' : ''}">${icon('calendar')}${esc(useBy)}</span>` +
-    `<span class="item-meta">${esc([stock > 0 ? fill(c.left, {count: left}) : '', inCart > 0 ? fill(c.inCart, {count: inCart}) : ''].filter(Boolean).join(' · '))}</span></div>`;
+    `${stock <= 0 || left > 0 ? stockTagHtml(s.copy, stock <= 0 ? 0 : left, fill(c.left, {count: left})) : ''}${inCart > 0 ? `<span class="item-meta">${esc(fill(c.inCart, {count: inCart}))}</span>` : ''}</div>`;
 
   // Pickup, delivery and the store in one card. The customer chooses pickup or delivery at checkout.
   const storeQuery = new URLSearchParams({branch: item.branch, from: 'item', code: item.code, itemfrom: v.from}).toString();
   const delivery = os.branchDelivery;
-  const getRow = (icon, text, value, off = false) => `<li class="get-row${off ? ' is-off' : ''}">${shopIcon(icon)}<span class="get-text">${esc(text)}</span><span class="get-value">${esc(value)}</span></li>`;
-  const getCard = `<section class="get-card" aria-label="${esc(c.modeLabel)}"><ul>` +
-    getRow('walk', `${c.modePickup} ${String(item.pickupLabel).split(' · ').pop()}`, s.copy.store.free) +
-    (delivery.offered ? getRow('bike', `${c.modeDelivery} ${delivery.minutes}`, os.firstOrder ? c.freeFirst : money(delivery.fee)) : getRow('bike', c.deliveryOff, '', true)) +
-    `</ul><a class="get-row seller-row" href="#" data-route-to="${esc(STORE_ROUTE)}" data-query="${esc(storeQuery)}">${shopIcon('store')}` +
-    `<span class="get-text">${esc([os.brand || os.branch, os.branchDistance].filter(Boolean).join(' · '))}</span>${shopIcon('chevron')}</a></section>`;
+  const getCard = getCardHtml(s, {os, pickupLabel: item.pickupLabel});
+  // The dates card (Slides items 10 to 12: production date, expiry date and the shelf life as a bar) and the fixed store block under every offer: the store with its
+  // logo and View store, Notify me of similar offers, and the Return policy (a disclosure).
+  const datesCard = datesCardHtml(s, item);
+  const storeCard = sellerCardHtml(s, {os, logo: item.branchLogo, storeQuery, similarOn: v.similar === '1'});
 
   // A way on when the item cannot be bought here: sold out (Notify me, and the same product at another store that has it) or out of range (Change address).
   const elsewhere = stock === 0 ? offersOfProduct(s, item).filter(it => it.code !== item.code && it.left > 0)[0] : null;
@@ -220,14 +224,13 @@ function itemMain(s, v, lines) {
   }
 
   const about = `<section class="shop-section" aria-labelledby="about-h"><h2 class="shop-h2 item-target" id="about-h">${esc(c.about)}</h2>` +
-    `<p class="shop-intro">${esc(item.description)}</p>` +
-    `<p class="item-meta">${esc(fill(c.madeLine, {date: datesOf(s, item).produced, count: item.shelfDays}))}</p></section>`;
+    `<p class="shop-intro">${esc(item.description)}</p></section>`;
   // What it is, what it costs and how long it lasts; then how to get it and from whom; then the details.
   return hero +
     `<div class="item-body">` +
     `<div class="item-head">` + titleRow + price + info + (stock > 0 ? fireStripHtml(s, item.code) : '') + `</div>` +
     rangeNotice + nextSteps + (cheaperElsewhere ? alsoSoldHtml(s, item, v) : '') +
-    getCard + about +
+    getCard + datesCard + storeCard + about +
     promoSection +
     // The rating is in the line under the price; a section shows only to someone who can rate the item.
     (item.rateOrder ? `<section class="shop-section" aria-labelledby="rev-h"><h2 class="shop-h2 item-target" id="rev-h">${esc(c.reviews)}</h2>` +
@@ -251,8 +254,14 @@ mountShop({
       stars: params.get('stars') || view.stars || '',
       ret: params.get('ret') || view.ret || '',
       notify: params.get('notify') || view.notify || '',
+      similar: params.get('similar') || view.similar || '',
     };
     const item = itemFor(s, v.code);
+    {
+      const key = productKeyOf(item), kept = readSimilar();
+      if (params.has('similar')) writeSimilar(params.get('similar') === '1' ? [...new Set([...kept, key])] : kept.filter(k => k !== key));
+      else if (!view.similar) v.similar = kept.includes(key) ? '1' : '0';
+    }
     // The top bar: the item's name (shown once the picture has scrolled away) and the heart.
     const topTitle = v.net === 'loading' ? '' : esc(item.product);
     const topExtra = v.net === 'loading' ? '' : favButtonHtml(s, item, {cls: 'icon-btn', label: s.copy.item.saveFav});

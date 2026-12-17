@@ -3,11 +3,12 @@
 // items as cards. The browse sections (the welcome offer, the best promo code, the supermarkets, the baskets, the themes) are on Home: under 29 cards a customer never reached
 // them here. Every choice is a URL parameter (q, category, collection, savings, pickup, ending, fire, sort, panel), so a state opened by its URL shows the same result as a
 // click through. A category and a collection drop each other; Reset appears while a filter or a collection is on.
-import {mountShop, revealScroll, productCardHtml, chipLinkHtml, listReturnQuery, categoryRowHtml, searchFieldHtml, noStoresHtml, savedCodesOf, DISCOVER_ROUTE, skeletonListHtml, listFiltersHtml, addressMenuHtml} from '../../components/shop.js';
+import {mountShop, revealScroll, productCardHtml, promoBannersHtml, chipLinkHtml, listReturnQuery, categoryRowHtml, searchFieldHtml, noStoresHtml, savedCodesOf, DISCOVER_ROUTE, skeletonListHtml, listFiltersHtml, addressMenuHtml, bannerHtml} from '../../components/shop.js';
 import {button, emptyBlock, esc} from '../../components/ui.js';
 import {shopIcon} from '../../components/icons.js';
 import {fill} from '../../components/discount.js';
-import {listProducts, fireOfferOf} from '../../components/shop-data.js';
+import {productPhotoHtml} from '../../components/shop.js';
+import {listProducts, fireOfferOf, topSellersOf} from '../../components/shop-data.js';
 
 const DISCOVER = 's65.discover';
 
@@ -23,11 +24,26 @@ function resolveView(found, params) {
     pickup: pick('pickup', 'any'),
     ending: pick('ending', 'any'),
     fire: pick('fire', 'any'),
+    popular: pick('popular', 'any'),
     sort: pick('sort', 'recommended'),
     panel: pick('panel', 'none'),
     load: preset.load || '',
     photo: preset.photo || '',
   };
+}
+
+// The Popular banner (Slides item 4/6: the reference is a picture-led brand banner with a "Grab Now" button): the most ordered items' photos, the title, the top
+// saving and a button-looking label; the whole banner is one link to the Popular list.
+function popularBannerHtml(s, c) {
+  const seen = new Set();
+  const top = topSellersOf(s).filter(it => it.left > 0 && !seen.has(it.product) && seen.add(it.product)).slice(0, 3);
+  if (top.length === 0) return '';
+  const rate = Math.max(...top.map(it => it.rate || 0));
+  return `<a class="popular-banner" href="#" data-route-to="${DISCOVER_ROUTE}" data-query="popular=1" aria-labelledby="pop-h">` +
+    `<span class="popular-text"><span class="popular-title" id="pop-h">${esc(c.popularBannerTitle)}</span>` +
+    `<span class="popular-line">${esc(fill(c.popularBannerText, {rate}))}</span>` +
+    `<span class="popular-cta">${esc(c.popularBannerCta)}${shopIcon('chevron')}</span></span>` +
+    `<span class="popular-photos" aria-hidden="true">${top.map(it => productPhotoHtml(it.photo)).join('')}</span></a>`;
 }
 
 function discoverMain(s, v, savedCodes, actions) {
@@ -44,9 +60,13 @@ function discoverMain(s, v, savedCodes, actions) {
   const collection = s.discoverCollections.find(col => col.value === v.collection) || null;
   // The search and the filters run over the offers of the stores in range; each product then shows once, with its best offer (lowest price, then nearest).
   // Fire offers keeps the items that have a timer (the Map's Fire offers filter).
-  const pool = v.fire === '1' ? s.rangeItems.filter(it => fireOfferOf(s, it.code) !== null) : s.rangeItems;
-  const shown = loading ? [] : listProducts(pool, {...v, today: s.today, keys: collection ? collection.keys : null});
-  const filtersOn = v.savings !== 'any' || v.pickup !== 'any' || v.ending !== 'any' || v.fire === '1' || collection !== null;
+  let pool = v.fire === '1' ? s.rangeItems.filter(it => fireOfferOf(s, it.code) !== null) : s.rangeItems;
+  // Popular keeps the products customers order the most, most ordered first (topSellersOf); each product then shows once, with its best offer.
+  const topKeys = v.popular === '1' ? topSellersOf(s).map(it => it.product.toLowerCase()) : null;
+  if (topKeys) pool = pool.filter(it => topKeys.includes(it.product.toLowerCase()));
+  let shown = loading ? [] : listProducts(pool, {...v, today: s.today, keys: collection ? collection.keys : null});
+  if (topKeys && v.sort === 'recommended') shown = [...shown].sort((a, b) => topKeys.indexOf(a.product.toLowerCase()) - topKeys.indexOf(b.product.toLowerCase()));
+  const filtersOn = v.savings !== 'any' || v.pickup !== 'any' || v.ending !== 'any' || v.fire === '1' || v.popular === '1' || collection !== null;
   // The search field is bound to the q parameter (typing updates the URL in place). Clear search shows only when there is text.
   const search = searchFieldHtml({value: v.q, placeholder: c.searchPlaceholder, label: c.searchLabel, clearLabel: c.clear});
 
@@ -55,7 +75,7 @@ function discoverMain(s, v, savedCodes, actions) {
 
   // The list as it is now (its non-default choices), so an item opened from it returns here as it was (see listReturnQuery).
   const ret = listReturnQuery({q: [String(v.q).trim(), ''], category: [v.category, 'all'], collection: [v.collection, ''], savings: [v.savings, 'any'],
-    pickup: [v.pickup, 'any'], ending: [v.ending, 'any'], fire: [v.fire, 'any'], sort: [v.sort, 'recommended']});
+    pickup: [v.pickup, 'any'], ending: [v.ending, 'any'], fire: [v.fire, 'any'], popular: [v.popular, 'any'], sort: [v.sort, 'recommended']});
   let results;
   if (loading) {
     results = `<p class="shop-status" role="status" aria-busy="true">${esc(c.loading)}</p>` + skeletonListHtml(2);
@@ -85,9 +105,17 @@ function discoverMain(s, v, savedCodes, actions) {
   // A chosen collection names its list above the count.
   const heading = collection ? `<h2 class="shop-h2 is-spaced">${esc(collection.label)}</h2>` : '';
 
+  // The tab's dot says there is a promotion to see (tabDotsOf), so the promotion is here, labelled New, above the list (17 Dec 2026 review, finding 11). It shows on the plain list only.
+  const promoBanner = !loading && s.bannerPromo && !filtersOn && !String(v.q).trim() && v.category === 'all'
+    ? `<div class="shop-section">${bannerHtml({icon: 'tag', titleId: 'promo-h', label: s.copy.notifications.newLabel, compact: true, title: c.bannerTitle,
+      text: fill(c.bannerText, {code: s.bannerPromo.code, rate: s.bannerPromo.rate, item: s.bannerPromo.product})})}</div>`
+    : '';
+
+  // The Popular banner (Slides item 4): a clear way in to the most ordered items; it shows on the plain list and opens the list filtered to Popular.
+  const popularBanner = !loading && !filtersOn && !String(v.q).trim() && v.category === 'all' ? `<div class="shop-section">${popularBannerHtml(s, c)}</div>` : '';
   return top + head + categories +
     listFiltersHtml(s, v, {count: shown.length, reset: {route: DISCOVER}}) +
-    heading + `<div class="count-row"><p class="shop-count">${esc(count)}</p>${reset}</div>` + results;
+    (!filtersOn && !String(v.q).trim() && v.category === 'all' ? promoBannersHtml(s) : '') + popularBanner + promoBanner + heading + `<h2 class="sr-only">${esc(c.title)}</h2><div class="count-row"><p class="shop-count">${esc(count)}</p>${reset}</div>` + results;
 }
 
 mountShop({

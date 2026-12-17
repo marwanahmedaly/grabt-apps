@@ -23,7 +23,7 @@ mountShop({
       tab: null,
       back: {route: OPEN, label: s.copy.shell.back, query: keep},
       heading: c.leaveTitle, main:
-        `<p class="shop-intro">${esc(fill(c.leaveText, {group: groupCode}))}</p>` +
+        `<p class="shop-intro">${esc(fill(c.leaveBody, {store: market.name}))}</p>` +
         `<p class="shop-intro">${esc(fill(c.leaveFineText, {fine: s.catalog.group.leaveFine}))}</p>` +
         `<div class="shop-actions">${button({label: c.leave, variant: 'primary', route: page.route,
           query: {...page.query, notice: 'groupLeft', leftgroup: groupCode, group: '', buyers: '', glines: ''}})}` +
