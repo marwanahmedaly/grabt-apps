@@ -3,26 +3,29 @@ import {notice} from '../../components/ui.js';
 import {nameCell, part, panel, wide, moreMenu} from '../../components/retail-parts.js';
 import {textCell, numCell, statusCell, factsPanel, historyTable, recordHead, recordPage, missingPage} from '../../components/list-parts.js';
 import * as B from '../../components/brain-data.js';
-import {head, section, tabRow, listOf, mainButton, textLink, confirmWindow, toForm, cannot} from './frame.js';
+import {linkTabs} from '../../components/ui.js';
+import {head, section, listOf, mainButton, textLink, confirmWindow, toForm, cannot} from './frame.js';
 
 export const MESSAGE = {new: ['warning', 'To answer'], answered: ['success', 'Handled'], closed: ['neutral', 'Closed']};
 export const DEMO = {new: ['warning', 'To answer'], scheduled: ['neutral', 'Scheduled'], done: ['success', 'Done'], cancelled: ['neutral', 'Cancelled']};
 export const APPLICATION = {new: ['warning', 'To review'], interview: ['neutral', 'Scheduled'], hired: ['success', 'Done'], rejected: ['neutral', 'Rejected']};
 const options = map => Object.entries(map).map(([k, v]) => [k, v[1]]);
-const TABS = [['messages', 'Messages'], ['demos', 'Demos'], ['jobs', 'Job applications']];
+const TABS = [['messages', 'Messages'], ['chats', 'Chats'], ['demos', 'Demos'], ['jobs', 'Job applications']];
+// The tabs of Requests; Chats is its own page (the console), the others are lists on b.requests.
+export const requestTabs = (active, badge) => `<div id="sections">${linkTabs({label: 'Request sections', active, items: TABS.map(([key, label]) => ({key, label, route: key === 'chats' ? 'b.chats' : 'b.requests', query: key === 'chats' ? {} : {tab: key}, badge: badge[key] || 0}))})}</div>`;
+export const requestBadges = () => { const D = B.load(); return {messages: B.allMessages().filter(m => m.status === 'new').length, chats: B.chatsToAnswer(), demos: D.demos.filter(d => d.status === 'new' && B.here(d.country)).length, jobs: D.applications.filter(a => a.status === 'new').length}; };
 const jobTitle = id => B.load().jobs.find(j => j.id === id)?.title || '—';
 
 export function requestsPage(params) {
-  const tab = TABS.some(t => t[0] === params.get('tab')) ? params.get('tab') : 'messages', D = B.load();
+  const tab = ['messages', 'demos', 'jobs'].includes(params.get('tab')) ? params.get('tab') : 'messages', D = B.load();
   const demos = D.demos.filter(d => B.here(d.country));
-  const badge = {messages: D.messages.filter(m => m.status === 'new').length, demos: demos.filter(d => d.status === 'new').length, jobs: D.applications.filter(a => a.status === 'new').length};
   const base = {params, route: 'b.requests', query: {tab}};
   let body = '';
   if (tab === 'messages') {
     body = listOf({...base, label: 'Messages', search: 'Search name or words', noun: ['message', 'messages'], filters: [{id: 'st', label: 'Status', all: 'All statuses', options: options(MESSAGE)}, {id: 'k', label: 'From', all: 'Everyone', options: ['Store', 'Partner', 'Other']}],
       cols: [['From', 'minmax(0,1.4fr)'], ['Message', 'minmax(0,2.6fr)'], ['Day', 'minmax(0,0.9fr)'], ['Status', 'minmax(0,0.8fr)']],
-      rows: D.messages.map(m => ({text: `${m.name} ${m.from} ${m.text}`, f: {st: m.status, k: m.topic}, cells: [nameCell({title: m.name, sub: m.from || m.topic, route: 'b.message', query: {id: m.id}}), textCell(m.text), textCell(B.day(m.on)), statusCell(MESSAGE[m.status])]})),
-      empty: {title: 'No message', text: 'Messages from the website show here.', lead: 'inbox'}});
+      rows: B.allMessages().map(m => ({text: `${m.name} ${m.from} ${m.text}`, f: {st: m.status, k: m.topic}, cells: [nameCell({title: m.name, sub: m.from || m.topic, route: 'b.message', query: {id: m.id}}), textCell(m.text), textCell(B.day(m.on)), statusCell(MESSAGE[m.status])]})),
+      empty: {title: 'No message', text: 'Messages from the website show here. Shoppers write in Chats.', lead: 'inbox'}});
   } else if (tab === 'demos') {
     body = listOf({...base, label: 'Demo requests', search: 'Search company or name', noun: ['request', 'requests'], filters: [{id: 'st', label: 'Status', all: 'All statuses', options: options(DEMO)}],
       cols: [['Company', 'minmax(0,1.8fr)'], ['Country', 'minmax(0,1fr)'], ['Branches', 'minmax(0,0.7fr)'], ['Asked', 'minmax(0,1fr)'], ['Status', 'minmax(0,0.8fr)']],
@@ -34,13 +37,13 @@ export function requestsPage(params) {
       rows: D.applications.map(a => ({text: `${a.name} ${jobTitle(a.job)}`, f: {st: a.status, job: a.job}, cells: [nameCell({title: a.name, sub: a.id, route: 'b.application', query: {id: a.id}}), textCell(jobTitle(a.job)), textCell(B.day(a.on)), statusCell(APPLICATION[a.status])]})),
       empty: {title: 'No application', text: 'Applications for a job opening show here.', lead: 'users'}});
   }
-  return section(head('Requests', {menu: [{label: 'Job openings', icon: 'file', route: 'b.settings', query: {tab: 'jobs'}}].filter(() => B.areas().includes('settings'))}) + tabRow('Request sections', 'b.requests', TABS.map(([k, l]) => [k, l, badge[k]]), tab) + body);
+  return section(head('Requests', {menu: [{label: 'Job openings', icon: 'file', route: 'b.settings', query: {tab: 'jobs'}}].filter(() => B.areas().includes('settings'))}) + requestTabs(tab, requestBadges()) + body);
 }
 
 const back = tab => ({label: 'Requests', route: 'b.requests', query: {tab}});
 
 export function messagePage(params) {
-  const m = B.load().messages.find(x => x.id === params.get('id'));
+  const m = B.messageOf(params.get('id'));
   if (!m) return missingPage(back('messages'), 'Message not found', 'Open it from Requests.');
   const may = B.may('requests.handle'), store = B.allStores().find(s => s.name === m.from);
   const top = recordHead({back: back('messages'), title: m.name, state: MESSAGE[m.status], line: `${m.from || m.topic} · ${B.day(m.on)}`,

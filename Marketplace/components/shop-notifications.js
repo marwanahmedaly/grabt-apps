@@ -5,7 +5,7 @@
 // fixture; a state can preset them all read. The feed is newest first, this tab's events on top (they read "Just now"). Screen text is in
 // fixtures/shop-copy.json (copy.notifications).
 import {esc} from './ui.js';
-import {grabtMessages} from './grabt-link.js';
+import {grabtMessages, chatOfShopper} from './grabt-link.js';
 import {requests} from './offer-requests.js';
 import {fill} from './discount.js';
 import {marketGroupOf, minOrderOf} from './shop-group.js';
@@ -131,6 +131,14 @@ export function notificationsOf(s, {allRead = false, empty = false, keep = new S
     const [y, mo, day] = m.on.split('-');
     list.push({id: `grabt:${m.id}`, kind: 'grabt', at: m.now ? null : {date: `${Number(day)} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][mo - 1]} ${y}`, time: '10:00'},
       read: false, session: !!m.now, title: m.title, text: m.text, link: {route: DISCOVER, query: {}}});
+  }
+
+  // 3a. Grabt's answer to the customer's chat; it stays in the list once read and opens the chat.
+  const chat = chatOfShopper(s.account.customer.name), last = chat && chat.thread[chat.thread.length - 1];
+  if (last && last.from === 'grabt') {
+    const [y, mo, day] = last.on.split('-');
+    list.push({id: `chat:${chat.id}:${chat.thread.length}`, kind: 'grabt', at: {date: `${Number(day)} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][mo - 1]} ${y}`, time: last.time},
+      read: chat.seen >= chat.thread.length, title: s.copy.help.chatReplyTitle, text: last.text, link: {route: 's76.chat', query: {}}});
   }
 
   // 3b. A store's answer to "Ask for offers".

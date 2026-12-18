@@ -7,7 +7,7 @@ import {markUsed} from '../../components/shop-promos.js';
 import {valueOf as pointsValue} from '../../components/loyalty-data.js';
 import {button, esc} from '../../components/ui.js';
 import {fill} from '../../components/discount.js';
-import {serviceFeeRate} from '../../components/grabt-link.js';
+import {serviceFeeRate, serviceLimitsOf} from '../../components/grabt-link.js';
 import {parseOrdered, savePlacedOrder, pickupCodeFor, checkoutOrdersOf, windowOf} from '../../components/shop-data.js';
 import {methodOf, confirmationHtml} from '../../components/shop-checkout.js';
 
@@ -44,7 +44,7 @@ function resultParts(s, route, params, view, lines) {
         savePlacedOrder({
           id: o.id, lines: o.lines, status: o.mode === 'delivery' ? 'preparing' : 'ready', date: s.today, method: method.id,
           pickupCode: pickupCodeFor(o.id), source: 'placed', group: params.get('kind') === 'group',
-          mode: o.mode, address: o.address, fee: o.fee, serviceRate: serviceFeeRate(), window: windowLabel, windowId: o.mode === 'delivery' || !slot ? '' : slot.value,
+          mode: o.mode, address: o.address, fee: o.fee, serviceRate: serviceFeeRate(), serviceLimits: serviceLimitsOf('SA'), window: windowLabel, windowId: o.mode === 'delivery' || !slot ? '' : slot.value,
           phone: o.mode === 'delivery' ? params.get('phone') || s.account.customer.phone : '',
           promoCode: params.get('pcode') || '', account: s.account.customer.phone, points: orders.length === 1 ? Number(params.get('pts')) || 0 : 0,
           pointsOff: orders.length === 1 && Number(params.get('pts')) ? pointsValue(Number(params.get('pts'))) / 100 : 0,

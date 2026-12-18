@@ -34,17 +34,20 @@ export function messagesPage(params) {
   return section(head('Messages', {lead: 'Notifications to stores and shoppers', main: may ? mainButton('New message', 'b.form', {f: 'send'}, 'send') : ''}) + tabRow('Message sections', 'b.messages', [['sent', 'Sent', 0], ['planned', 'Planned', 0]], tab) + (may ? '' : cannot('message.send')) + body);
 }
 
-const SET_TABS = [['countries', 'Countries'], ['places', 'Cities and areas'], ['pricing', 'Pricing rules'], ['jobs', 'Job openings']];
+const SET_TABS = [['countries', 'Countries'], ['places', 'Cities and areas'], ['pricing', 'Automatic price drops'], ['jobs', 'Job openings']];
 export function settingsPage(params) {
   const tab = SET_TABS.some(t => t[0] === params.get('tab')) ? params.get('tab') : 'countries', D = B.load(), may = B.may('settings.edit');
   let body = '', main = '';
   if (tab === 'countries') {
-    const c = B.country() === 'all' ? (params.get('c') === 'EG' ? 'EG' : 'SA') : B.country(), s = D.settings[c], money = v => B.money(v, c);
-    const edit = part_ => (may ? button({label: 'Edit', route: 'b.form', query: {f: part_, id: c}, lead: 'pencil', aria: `Edit ${({fees: 'what Grabt charges', plans: 'yearly fee', delivery: 'orders and delivery', payments: 'payments and payouts'})[part_]}`}) : '');
+    const c = B.country() === 'all' ? (params.get('c') === 'EG' ? 'EG' : 'SA') : B.country(), s = D.settings[c], money = v => B.money(v, c), lim = B.feeTerms().serviceLimits[c], launch = (now, list) => (list > now ? `${money(now)} (was ${money(list)})` : money(now));
+    const edit = part_ => (may ? button({label: 'Edit', route: 'b.form', query: {f: part_, id: c}, lead: 'pencil', aria: `Edit ${({tiers: 'the commission', share: 'the delivery office share', service: 'the shopper service fee', fees: 'VAT and ads', plans: 'the yearly fee', delivery: 'orders and delivery', payments: 'payments and payouts'})[part_]}`}) : '');
     const pick = B.country() === 'all' ? `<div class="toolbar">${button({label: 'Saudi Arabia', set: 'c=SA'})}${button({label: 'Egypt', set: 'c=EG'})}</div>` : '';
     body = pick +
-      part('fees', 'What Grabt charges', 'The percentages are the same in both countries. A store or an office may have its own.', factsPanel([['Commission on marketplace sales', `${B.feeTerms().commission}%`], ['Products under ' + B.feeTerms().lowUnder + '% off', `${B.feeTerms().lowRate}%`], ['Service fee to shoppers', `${B.feeTerms().serviceFee}%`], ['Share of each office delivery', `${B.feeTerms().officeShare}%`], ['VAT', `${s.vat}%`], ['Ad plan a month', money(s.adPrice)]]), edit('fees')) +
-      part('plans', `Yearly fee in ${B.COUNTRIES[c].name}`, 'Paid once a year for every branch and warehouse.', factsPanel([['Each branch or warehouse', money(B.priceOf(c))], ['Users included in each', String(B.feeTerms().freeUsers[c])], ['Each extra user', money(B.feeTerms().extraUser[c])], ['Free trial', B.plural(s.trial, 'day')], ['To pay after a failed payment', B.plural(s.grace, 'day')]]), edit('plans')) +
+      part('plans', `1. Yearly fee in ${B.COUNTRIES[c].name}`, 'Paid once a year for every branch and warehouse. The launch price is shown with its list price.', factsPanel([['Each branch or warehouse', launch(B.priceOf(c), B.feeTerms().listYearly[c])], ['Each extra user', launch(B.feeTerms().extraUser[c], B.feeTerms().listExtraUser[c])], ['Users included in each', String(B.feeTerms().freeUsers[c])], ['Launch discount', `${B.feeTerms().discount[c]}%`], ['Free trial', B.plural(s.trial, 'day')], ['To pay after a failed payment', B.plural(s.grace, 'day')]]), edit('plans')) +
+      part('tiers', '2. Commission', 'What a store pays on a marketplace sale, by how much the product is discounted. The same in both countries. A store may have its own deal.', factsPanel(B.feeTerms().tiers.map(r => [r.label, `${r.rate}%`])), edit('tiers')) +
+      part('office', '3. Delivery office share', 'What Grabt takes from each delivery an office makes. An office may have its own share.', factsPanel([['Share of each delivery', `${B.feeTerms().officeShare}%`]]), edit('share')) +
+      part('service', '4. Shopper service fee', 'Paid by the shopper on each order.', factsPanel([['Service fee', `${B.feeTerms().serviceFee}% of the order`], ['Least on one order', money(lim.min)], ['Most on one order', money(lim.max)]]), edit('service')) +
+      part('fees', 'VAT and ads', '', factsPanel([['VAT', `${s.vat}%`], ['Ad plan a month', money(s.adPrice)]]), edit('fees')) +
       part('delivery', 'Orders and delivery', '', factsPanel([['Delivery fee', money(s.delivery)], ['Smallest order', money(s.minOrder)]]), edit('delivery')) +
       part('payments', 'Payments and payouts', '', factsPanel([['Shoppers pay by', s.methods.join(', ')], ['Payout approval', 'One person']]), edit('payments'));
   } else if (tab === 'places') {

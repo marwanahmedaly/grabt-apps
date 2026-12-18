@@ -2,7 +2,7 @@
 // kept in Inventory are sold only while the retailer has a live approved offer on that batch, marked "show in the marketplace", at that offer's rate
 // and for no more than the units Inventory can sell. A shop order for such an item becomes a customer order in Sales (it reserves the units), and a shop
 // cancel cancels it. Items the retailer does not keep in Inventory stay as the example market of other stores.
-import {serviceFeeRate} from './grabt-link.js';
+import {serviceFeeRate, serviceLimitsOf} from './grabt-link.js';
 import {peekDemo, available} from './demo-data.js';
 import {isLive, stateOf, batchOf, costOf, priceAt, loadOffers, marketOf, shopUnitsOf} from './offers-data.js';
 import {loadSales, saveSales, createOrder, cancelOrder, dayIso, saleableUnits, isMarketOrder, timeNow, duplicateOf} from './sales-data.js';
@@ -152,6 +152,7 @@ export function bridgeOrder(order, demo = peekDemo(), O = loadOffers()) {
     const r = createOrder(S, demo, {walkin: `Marketplace customer · ${order.id}`, channel: 'Online', pickup: dayIso(0), note, lines, method: delivery ? 'delivery' : 'pickup', address: order.address || '', market: true}, {name: 'Marketplace', role: 'System'});
     if (!r.order) return null;
     r.order.serviceRate = order.serviceRate ?? serviceFeeRate();
+    r.order.serviceLimits = order.serviceLimits ?? serviceLimitsOf('SA');
     // The shop customer is found by their phone number: the order earns points for them, and any they used come off their balance now.
     const member = duplicateOf(S, order.account || '');
     if (member) {

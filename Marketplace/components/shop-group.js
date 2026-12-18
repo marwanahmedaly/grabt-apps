@@ -4,7 +4,7 @@
 // buyers in the group; delivery is free from the catalogue's number of buyers. The system charges everyone when the group closes. The pieces: the market group
 // (marketGroupOf), the rules, the customer's items and price levels, the group's progress, the buyer's confirmation form, and the customer's group orders.
 // Screen text is in fixtures/shop-copy.json (copy.group).
-import {serviceFeeRate} from './grabt-link.js';
+import {serviceFeeRate, serviceFeeFor} from './grabt-link.js';
 import {shopIcon} from './icons.js';
 import {esc, button, chip, fact, checkRow} from './ui.js';
 import {fill} from './discount.js';
@@ -85,7 +85,7 @@ export function buyerAmountOf(s, market, lines, buyers = 1) {
   const os = scopeOf(s, market.branch);
   const goods = round2(lines.reduce((n, l) => n + unitAt(l.source, buyers) * l.qty, 0));
   const fee = buyers >= freeFromOf(s) || !os.branchDelivery.offered ? 0 : os.branchDelivery.fee;
-  const service = round2(goods * serviceFeeRate() / 100);
+  const service = round2(serviceFeeFor(goods, 'SA'));
   return {goods, fee, service, total: round2(goods + fee + service)};
 }
 

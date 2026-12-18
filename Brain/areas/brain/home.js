@@ -30,7 +30,8 @@ export function needs() {
   for (const s of B.stores()) for (const [app, state] of B.appsOf(s.id)) if (state === 'failed') add('stores', 'warning', `${s.name}: ${app} stopped syncing`, 'Its prices and stock are not sent to the app.', 'Today', 'View', 'b.store', {id: s.id});
   for (const l of B.listings().filter(x => x.flag && inScope(x.store))) add('market', l.flag.score === 'High' ? 'danger' : 'warning', `Check the photo of ${l.product}`, `${B.nameOfStore(l.store)}. ${l.flag.reason}`, 'Now', 'Check', 'b.listing', {id: l.id});
   for (const c of B.complaints().filter(x => x.status === 'new' && inScope(x.storeId))) add('shoppers', 'warning', `${c.who} complained`, c.text, ago(c.on), 'Answer', 'b.complaint', {id: c.id});
-  for (const m of D.messages.filter(x => x.status === 'new')) add('requests', 'warning', `Answer ${m.name}`, m.text, ago(m.on), 'Answer', 'b.message', {id: m.id});
+  for (const m of B.allMessages().filter(x => x.status === 'new')) add('requests', 'warning', `Answer ${m.name}`, m.text, ago(m.on), 'Answer', 'b.message', {id: m.id});
+  for (const c of B.chatList().filter(x => x.status === 'new')) add('requests', 'warning', `${c.who} is waiting in chat`, c.last, ago(c.on), c.owner ? 'Open' : 'Take', 'b.chats', {id: c.id});
   for (const d of D.demos.filter(x => x.status === 'new' && B.here(x.country))) add('requests', 'info', `${d.company} asked for a demo`, `${B.plural(d.branches, 'branch', 'branches')}, ${B.COUNTRIES[d.country].name}`, ago(d.on), 'View', 'b.demo', {id: d.id});
   for (const a of D.applications.filter(x => x.status === 'new')) add('requests', 'info', `${a.name} applied`, D.jobs.find(j => j.id === a.job).title, ago(a.on), 'View', 'b.application', {id: a.id});
   const rank = {danger: 0, warning: 1, info: 2};

@@ -1,7 +1,7 @@
 // Company settings store (owner, 25 Nov 2026). The one place the facts every module needs are kept: the business name and contact, the VAT rate, the return
 // window, the receipt text and which areas raise alerts. Sales reads the VAT rate and return window, Purchasing reads the VAT rate, the receipt shows the name
 // and the text, the bell reads the alerts. Kept in this tab (sessionStorage) as grabt.demo.settings.v1; a change is kept with who and when.
-import {commissionRate, lowRuleOn, yearlyBill} from './grabt-link.js';
+import {commissionRate, commissionText, tiersOn, tierLabel, yearlyBill, ownRateOn} from './grabt-link.js';
 import {permOf, TODAY_ISO, loadTeam, activeMembers} from './team-data.js';
 import {loadOrg, activeBranches} from './org-data.js';
 
@@ -201,7 +201,9 @@ export function planOf() {
 }
 export const paidSince = (p = planOf()) => (p.history.length ? p.history[0].from : '');
 export const commissionNow = () => commissionRate(TODAY_ISO);
-export const lowNow = () => lowRuleOn(TODAY_ISO);
+export const customNow = () => ownRateOn(TODAY_ISO) !== null;
+export const commissionTextNow = () => commissionText(TODAY_ISO);
+export const tiersNow = () => tiersOn(TODAY_ISO).map((r, i) => ({...r, label: tierLabel(i, TODAY_ISO)}));
 export const feeRateOn = date => (paidSince() && paidSince() <= date ? commissionRate(date) : 0);
 // Why the app is closed, or ''.
 export const planGate = () => (['ended', 'closed'].includes(planOf().status) ? planOf().status : '');

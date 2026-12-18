@@ -70,6 +70,13 @@ export function orderLinesHtml(s, rows) {
     `</div><p class="cart-line-total">${esc(money(r.lineTotal))}</p></div></article>`).join('') + `</div>`;
 }
 
+// The service fee's name with what it is: "Service fee (10% of your items, at least SAR 1)".
+export function serviceLabel(copy, t) {
+  const lim = t.serviceLimits || {}, c = copy.cart, parts = [fill(c.serviceNote, {rate: t.serviceRate})];
+  if (lim.min != null) parts.push(fill(c.serviceLeast, {min: money(lim.min)}));
+  if (lim.max != null) parts.push(fill(c.serviceMost, {max: money(lim.max)}));
+  return `${c.serviceFee} (${parts.join(c.serviceJoin || ', ')})`;
+}
 // The figures: before discounts, your savings, the delivery fee (delivery only; "free on your first order" when waived) and the total the
 // customer pays. t = the cartTotals or orderTotals figures.
 export function totalsFactsHtml(copy, t) {
@@ -77,7 +84,7 @@ export function totalsFactsHtml(copy, t) {
     fact(copy.cart.beforeDiscounts, money(t.before)) +
     fact(copy.cart.savings, money(t.savings)) +
     (t.delivery ? fact(copy.cart.deliveryFee, t.fee > 0 ? money(t.fee) : copy.cart.deliveryFree) : '') +
-    (t.service ? fact(copy.cart.serviceFee, money(t.service)) : '') +
+    (t.service ? fact(serviceLabel(copy, t), money(t.service)) : '') +
     (t.codeOff ? fact(fill(copy.cart.promoLine, {code: t.codeName}), `−${money(t.codeOff)}`) : '') +
     (t.pointsOff ? fact('Loyalty points', `−${money(t.pointsOff)}`) : '') +
     fact(copy.cart.total, money(t.payable)) + `</dl>`;

@@ -2,7 +2,7 @@
 // sales that were paid. A sale reads its price from the catalog and its units from Inventory, takes the units from the batches that expire first
 // (the same first-expiring, first-sold rule as the replenishment need), and puts the cash it takes into the register session, so the closing count
 // has a real expected figure. Kept in this tab (sessionStorage) like the other stores; the clock is the fixed 18 Oct 2026. Money is whole cents.
-import {grabtDrives, serviceFeeRate} from './grabt-link.js';
+import {grabtDrives, serviceFeeRate, serviceFeeFor} from './grabt-link.js';
 import {isWarehouse} from './place.js';
 import {TODAY, CURRENT_USER, showDate, saveDemo, daysUntil, available, addBatch} from './demo-data.js';
 import {approvedOffersOf} from './discount.js';
@@ -425,7 +425,7 @@ function settle(s, demo, b, pay, by, ignoreReserved = false) {
   refreshOffers(demo, b);
   const t = totalsOf(b.lines);
   // A marketplace delivery's fee is added as the customer saw it: no tax is worked out on top of it.
-  const fee = b.fee || 0, service = b.serviceRate ? Math.round(t.total * b.serviceRate / 100) : 0, total = t.total + fee + service;
+  const fee = b.fee || 0, service = b.serviceRate ? Math.round(serviceFeeFor(t.total, 'SA', '', 100, {rate: b.serviceRate, limits: b.serviceLimits || {min: null, max: null}})) : 0, total = t.total + fee + service;
   // Loyalty points pay part (or all) of the total; the rest is paid as usual.
   const member = b.customer ? customerOf(s, b.customer) : null;
   const used = member ? Number(b.points || (pay || {}).pts || 0) : 0;
@@ -716,7 +716,7 @@ export const deliveryFeeText = o => (deliveryFeeOf(o) ? money(deliveryFeeOf(o)) 
 export const pointsOffOf = o => (o && o.mk && o.mk.points ? valueOf(o.mk.points) : 0);
 // The customer's service fee on a marketplace order (Grabt's, not the store's): a share of the goods after discounts.
 export const serviceRateOf = o => (isMarketOrder(o) ? o.serviceRate ?? serviceFeeRate(o.createdOn) : 0);
-export const serviceFeeOf = (demo, o) => Math.round(totalsOf(withOffers(demo, handoverLines(o))).total * serviceRateOf(o) / 100);
+export const serviceFeeOf = (demo, o) => { const total = totalsOf(withOffers(demo, handoverLines(o))).total; return Math.round(!isMarketOrder(o) ? 0 : serviceFeeFor(total, 'SA', o.createdOn, 100, {rate: o.serviceRate ?? undefined, limits: o.serviceLimits || {min: null, max: null}})); };
 export const handoverTotal = (demo, o) => Math.max(0, totalsOf(withOffers(demo, handoverLines(o))).total + deliveryFeeOf(o) + serviceFeeOf(demo, o) - pointsOffOf(o));
 const pointsOfOrder = o => ({customer: o.customer || o.member || '', ...(o.mk && o.mk.points ? {points: o.mk.points, taken: true} : {})});
 export const deliveryDue = o => (!isDelivery(o) ? '' : o.delivery.window || (o.mk && o.mk.minutes ? `${o.mk.minutes} from ${o.mk.at}` : ''));
@@ -807,7 +807,7 @@ export function handOver(s, demo, order, {recipient, evidence, pay}, by) {
 export function sellAtDoor(s, demo, order, {method, recipient, evidence}) {
   if (!order || order.status !== 'open' || !isDelivery(order) || order.delivery.state !== 'out') return {error: 'Only an order that is out for delivery can be delivered.'};
   const driver = order.delivery.driver;
-  const basket = {id: nextId(s, 'sale', 'S-'), register: '', session: '', ...pointsOfOrder(order), order: order.id, lines: handoverLines(order), fee: deliveryFeeOf(order), serviceRate: serviceRateOf(order), door: method === 'cod' ? {method, driver} : {method}};
+  const basket = {id: nextId(s, 'sale', 'S-'), register: '', session: '', ...pointsOfOrder(order), order: order.id, lines: handoverLines(order), fee: deliveryFeeOf(order), serviceRate: serviceRateOf(order), serviceLimits: order.serviceLimits, door: method === 'cod' ? {method, driver} : {method}};
   const r = settle(s, demo, basket, {}, {name: driver}, true);
   if (r.error) return r;
   Object.assign(order, {status: 'handed', handedOn: TODAY_ISO, handedBy: driver, recipient, evidence, sale: r.sale.id});

@@ -3,6 +3,7 @@
 // copy.help; the prototype's contact, terms and privacy are examples, and the copy says so.
 import {mountShop, rowLinkHtml} from '../../components/shop.js';
 import {button, esc, footerPrimary} from '../../components/ui.js';
+import {chatOfShopper, shopperSays, chatSeen, LINK_TODAY} from '../../components/grabt-link.js';
 
 const HELP = 's76.help';
 const PROFILE = 's70.profile';
@@ -44,20 +45,22 @@ mountShop({
       return {tab: null, back, heading: c.contactTitle, main: `<p class="shop-intro">${esc(c.contactText)}</p>` +
         `<div class="form-stack">${field}<div class="shop-actions">${send}</div></div>`};
     }
-    // Chat (slide 20): the conversation is kept for this browser; the customer's message is answered once with an example reply.
+    // Chat: one conversation with Grabt, kept in the shared chat store. What the customer writes reaches the Brain (Requests, Messages) and Grabt's answers
+    // come back here; a chat Grabt closed stays readable and the next message starts a new one.
     if (topic === 'chat') {
-      const KEY = 'grabt-shop-chat';
-      let log; try { log = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { log = null; }
-      if (!Array.isArray(log) || log.length === 0) log = [{from: 'support', text: c.chatGreeting}];
+      const me = s.account.customer.name;
       const sent = params.get('send');
+      let chat = chatOfShopper(me);
       if (sent && sent.trim()) {
-        const last = log[log.length - 2];
-        if (!(last && last.from === 'me' && last.text === sent.trim())) log = [...log, {from: 'me', text: sent.trim()}, {from: 'support', text: c.chatReply}];
+        const open = chat && chat.status !== 'closed' ? chat : null, lastLine = open && open.thread[open.thread.length - 1];
+        if (!(lastLine && lastLine.from === 'shopper' && lastLine.text === sent.trim())) { shopperSays(me, 'SA', sent.trim(), LINK_TODAY, new Date().toTimeString().slice(0, 5)); chat = chatOfShopper(me); }
       }
-      try { localStorage.setItem(KEY, JSON.stringify(log)); } catch (e) { /* this page only */ }
+      if (chat) chatSeen(chat.id);
+      const lines = chat ? chat.thread.map(l => ({from: l.from === 'shopper' ? 'me' : 'support', text: l.text})) : [{from: 'support', text: c.chatGreeting}];
       const draft = params.has('msg') ? params.get('msg') : (view.msg || '');
-      const bubbles = log.map(m => `<li class="chat-line is-${m.from}"><p class="product-meta">${esc(m.from === 'me' ? c.chatYou : c.chatSupport)}</p><p class="chat-text">${esc(m.text)}</p></li>`).join('');
-      return {tab: null, back, heading: c.chatTitle, main: `<p class="shop-intro">${esc(c.chatIntro)}</p><ul class="chat-list" aria-live="polite">${bubbles}</ul>` +
+      const bubbles = lines.map(m => `<li class="chat-line is-${m.from}"><p class="product-meta">${esc(m.from === 'me' ? c.chatYou : c.chatSupport)}</p><p class="chat-text" dir="auto">${esc(m.text)}</p></li>`).join('');
+      const note = chat && chat.status === 'closed' ? c.chatClosed : chat && chat.status === 'new' ? c.chatWaiting : c.chatIntro;
+      return {tab: null, back, heading: c.chatTitle, main: `<p class="shop-intro">${esc(note)}</p><ul class="chat-list" aria-live="polite">${bubbles}</ul>` +
         `<div class="form-stack"><div class="form-field"><label for="msg">${esc(c.chatLabel)}</label><textarea class="input" id="msg" data-param="msg" data-key="msg" rows="3">${esc(draft)}</textarea></div>` +
         `<div class="shop-actions">${button({label: c.chatSend, variant: 'primary', route: 's76.chat', query: {send: draft, msg: ''}, disabled: !draft.trim()})}</div></div>`};
     }

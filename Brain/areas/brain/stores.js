@@ -105,7 +105,7 @@ export function storePage(params) {
     ['Branches and warehouses', `${B.billOf(s).places} × ${B.money(B.billOf(s).perPlace, s.country)}`],
     ['Users', `${B.billOf(s).users} · ${B.billOf(s).included} included`],
     ['Extra users', `${B.billOf(s).extra} × ${B.money(B.billOf(s).perUser, s.country)}`],
-    ['Commission', `${B.rateOf(s.id)}% of marketplace sales${s.commission ? ' · custom deal' : `, ${B.feeTerms().lowRate}% under ${B.feeTerms().lowUnder}% off`}`],
+    ['Commission', `${B.rateOf(s.id)} of marketplace sales${s.commission ? ' · custom deal' : ', by how much each product is discounted'}`],
     s.plan.model === 'year' ? ['Renews', B.day(s.plan.renews)] : ['Trial ends', B.day(s.plan.trialEnds)],
     ['Balance', balanceText(s)],
     B.heldOf(s.id) > 0 ? ['Held by the bank', `${B.money(B.heldOf(s.id), s.country)} of it`] : null,

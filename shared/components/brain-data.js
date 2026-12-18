@@ -14,7 +14,7 @@ export const TODAY_ISO = '2026-10-18';
 export const ERP_STORE = 'S-101';
 import * as OF from './offers-data.js';
 import {peekDemo, loadDemo} from './demo-data.js';
-import {grabtSuspended, grabtHolds, suspendByGrabt, reopenByGrabt, holdOffer, releaseOffer, deliverMessage, takeRefund, grabtDrives, setDriversBy, setGrabtRates, grabtTerms, setGrabtTerms, yearlyBill, commissionRate, serviceFeeRate, hiddenVotes, hideVote, showVote} from './grabt-link.js';
+import {grabtSuspended, grabtHolds, suspendByGrabt, reopenByGrabt, holdOffer, releaseOffer, deliverMessage, takeRefund, grabtDrives, setDriversBy, setGrabtRates, grabtTerms, setGrabtTerms, yearlyBill, commissionRate, commissionText, tiersOn, tierLabel, serviceFeeRate, serviceLimitsOf, hiddenVotes, hideVote, showVote, chatsAll, grabtSays, closeChat, noteChat, takeChat, reopenChat} from './grabt-link.js';
 import {marketReports} from './market-feedback.js';
 import {shopOrderIdOf, pushShopStatus, groupCodeOf, buyerOf} from './market-data.js';
 import {resolveReport, allVotesOf, voteDetail, allOrders} from './shop-data.js';
@@ -119,29 +119,29 @@ function seed() {
   const ledger = [];
   const led = (storeId, on, kind, amount, what, ref = '') => ledger.push({id: `L-${1000 + ledger.length}`, store: storeId, on, kind, amount, what, ref});
   led('S-102', '2026-10-12', 'sales', 3860, 'Online orders paid by card', '5 orders');
-  led('S-102', '2026-10-12', 'fee', -386, '10% commission on online orders', '5 orders');
+  led('S-102', '2026-10-12', 'fee', -386, '10% commission, 20% to under 30% off', '5 orders');
   led('S-102', '2026-10-15', 'sales', 1420.5, 'Online orders paid by card', '3 orders');
-  led('S-102', '2026-10-15', 'fee', -142.05, '10% commission on online orders', '3 orders');
+  led('S-102', '2026-10-15', 'fee', -142.05, '7% commission, 10% to under 20% off', '3 orders');
   led('S-102', '2026-10-04', 'sales', 2200, 'Online orders paid by card', '4 orders');
-  led('S-102', '2026-10-04', 'fee', -220, '10% commission on online orders', '4 orders');
+  led('S-102', '2026-10-04', 'fee', -220, '10% commission, 20% to under 30% off', '4 orders');
   led('S-102', '2026-10-16', 'sales', 600, 'Online orders paid by card', '2 orders');
-  led('S-102', '2026-10-16', 'fee', -30, '5% commission, small discounts', '2 orders');
+  led('S-102', '2026-10-16', 'fee', -30, '5% commission, less than 10% off', '2 orders');
   led('S-102', '2026-10-06', 'payout', -1980, 'Payout sent to the bank', 'GP-1040');
   led('S-103', '2026-10-13', 'sales', 980, 'Online orders paid by card', '11 orders');
-  led('S-103', '2026-10-13', 'fee', -98, '10% commission on online orders', '11 orders');
+  led('S-103', '2026-10-13', 'fee', -98, '12% commission, 30% to under 50% off', '11 orders');
   led('S-104', '2026-10-09', 'sales', 640, 'Online orders paid by card', '6 orders');
-  led('S-104', '2026-10-09', 'fee', -64, '10% commission on online orders', '6 orders');
-  led('S-105', '2026-10-08', 'fee', -429, '10% commission on cash orders', '9 orders');
-  led('S-105', '2026-10-16', 'fee', -192.5, '10% commission on cash orders', '4 orders');
+  led('S-104', '2026-10-09', 'fee', -64, '10% commission, 20% to under 30% off', '6 orders');
+  led('S-105', '2026-10-08', 'fee', -429, '10% commission, 20% to under 30% off', '9 orders');
+  led('S-105', '2026-10-16', 'fee', -192.5, '10% commission, 20% to under 30% off', '4 orders');
   led('S-201', '2026-10-10', 'sales', 18400, 'Online orders paid by card', '31 orders');
-  led('S-201', '2026-10-10', 'fee', -1840, '10% commission on online orders', '31 orders');
+  led('S-201', '2026-10-10', 'fee', -1840, '10% commission, 20% to under 30% off', '31 orders');
   led('S-201', '2026-10-16', 'sales', 7600, 'Online orders paid by card', '12 orders');
-  led('S-201', '2026-10-16', 'fee', -760, '10% commission on online orders', '12 orders');
+  led('S-201', '2026-10-16', 'fee', -760, '15% commission, 50% off or more', '12 orders');
   led('S-202', '2026-10-07', 'sales', 2300, 'Online orders paid by card', '9 orders');
-  led('S-202', '2026-10-07', 'fee', -230, '10% commission on online orders', '9 orders');
+  led('S-202', '2026-10-07', 'fee', -230, '10% commission, 20% to under 30% off', '9 orders');
   led('S-202', '2026-10-09', 'payout', -2070, 'Payout sent to the wallet', 'GP-1041');
   led('S-107', '2026-10-09', 'sales', 410, 'Online orders paid by card', '2 orders');
-  led('S-107', '2026-10-09', 'fee', -41, '10% commission on online orders', '2 orders');
+  led('S-107', '2026-10-09', 'fee', -41, '10% commission, 20% to under 30% off', '2 orders');
 
   const payouts = [
     {id: 'GP-1044', store: 'S-102', amount: 4542.45, status: 'approve', on: '2026-10-17', what: '8 card orders, less the commission'},
@@ -432,8 +432,8 @@ export function statusOf(s) {
   return s.plan.status === 'trial' ? 'trial' : 'active';
 }
 export const STORE_STATUS = {active: ['success', 'Active'], trial: ['neutral', 'Trial'], owes: ['warning', 'Owes'], failed: ['danger', 'Failed'], closed: ['neutral', 'Closed'], suspended: ['danger', 'Suspended']};
-export const rateOf = id => (id === ERP_STORE ? commissionRate(TODAY_ISO) : rawStore(id).commission?.rate ?? grabtTerms().commission.at(-1).rate);
-export const paysText = s => (s.plan.model === 'year' ? `Yearly fee and ${rateOf(s.id)}% commission` : s.plan.status === 'trial' ? 'Free trial' : 'Not paid');
+export const rateOf = id => (id === ERP_STORE ? commissionText(TODAY_ISO) : rawStore(id).commission?.rate != null ? `${rawStore(id).commission.rate}%` : commissionText(TODAY_ISO));
+export const paysText = s => (s.plan.model === 'year' ? `Yearly fee and ${rateOf(s.id)} commission` : s.plan.status === 'trial' ? 'Free trial' : 'Not paid');
 export const lastOrderOf = id => (id === ERP_STORE ? ownOrders().map(o => o.on) : load().orders.filter(o => o.store === id).map(o => o.on)).sort().pop() || '';
 export const priceOf = c => grabtTerms().yearly[c];
 // A store's yearly fee: its open branches and warehouses, and its users above the ones they include.
@@ -522,7 +522,7 @@ export const setStoreCommission = (id, rate, reason) => done('settings.edit', ()
   if (id === ERP_STORE) setGrabtTerms({custom: [...grabtTerms().custom, {rate: own, from: TODAY_ISO}]});
   log(`Set the commission to ${own === null ? 'the standard' : own + '%'}`, id, 'Stores', reason.trim());
 });
-export const feeTerms = () => { const t = grabtTerms(); return {commission: t.commission.at(-1).rate, serviceFee: serviceFeeRate(), officeShare: t.officeShare, yearly: t.yearly, extraUser: t.extraUser, freeUsers: t.freeUsers, lowRate: t.lowCommission.at(-1).rate, lowUnder: t.lowCommission.at(-1).under}; };
+export const feeTerms = () => { const t = grabtTerms(); return {tiers: tiersOn(TODAY_ISO).map((r, i) => ({...r, label: tierLabel(i, TODAY_ISO)})), commissionText: commissionText(TODAY_ISO), serviceFee: serviceFeeRate(), serviceLimits: {SA: serviceLimitsOf('SA'), EG: serviceLimitsOf('EG')}, officeShare: t.officeShare, yearly: t.yearly, listYearly: t.listYearly, extraUser: t.extraUser, listExtraUser: t.listExtraUser, freeUsers: t.freeUsers, discount: Object.fromEntries(['SA', 'EG'].map(c => [c, t.listYearly[c] > t.yearly[c] ? Math.round((1 - t.yearly[c] / t.listYearly[c]) * 100) : 0]))}; };
 
 /* ---------- the log ---------- */
 function log(what, storeId, module, reason = '') {
@@ -690,12 +690,44 @@ export const retryPayout = id => done('money.pay', () => { const p = held(id); O
 export const accountChanged = s => !!s.account && daysFrom(s.account.changedOn) > -14;
 
 /* ---------- requests ---------- */
+// Messages from the website and the app. Chats from shoppers are separate (Requests, Chats).
+export const allMessages = () => load().messages.slice().sort((a, b) => b.on.localeCompare(a.on) || b.id.localeCompare(a.id, 'en', {numeric: true}));
+export const messageOf = id => load().messages.find(m => m.id === id) || null;
 export const replyMessage = (id, text) => done('requests.handle', () => {
   if (need(text, 'x')) return {error: 'Enter your answer.'};
-  const m = load().messages.find(x => x.id === id);
-  m.replies.push({by: me().name, on: TODAY_ISO, text: text.trim()}); m.status = 'answered'; log(`Answered ${m.name}`, null, 'Requests');
+  const m = messageOf(id);
+  m.replies.push({by: me().name, on: TODAY_ISO, text: text.trim()}); m.status = 'answered';
+  log(`Answered ${m.name}`, null, 'Requests');
 });
-export const closeMessage = id => done('requests.handle', () => { const m = load().messages.find(x => x.id === id); m.status = 'closed'; log(`Closed the message from ${m.name}`, null, 'Requests'); });
+export const closeMessage = id => done('requests.handle', () => { const m = messageOf(id); m.status = 'closed'; log(`Closed the message from ${m.name}`, null, 'Requests'); });
+
+/* ---------- live chat with shoppers (Requests, Chats) ---------- */
+const hhmm = () => new Date().toTimeString().slice(0, 5);
+// A chat as the console shows it. state: waiting (nobody has it), mine, theirs (another person has it), closed.
+export const chatList = () => chatsAll().filter(c => here(c.country)).map(c => {
+  const last = [...c.thread].reverse().find(l => l.from !== 'note'), line = last || c.thread[0];
+  return {...c, last: line.text, lastBy: line.from, on: c.thread[c.thread.length - 1].on, time: c.thread[c.thread.length - 1].time, waits: c.status === 'new', visible: c.thread.filter(l => l.from !== 'note').length};
+});
+export const chatOf = id => chatList().find(c => c.id === id) || null;
+export const chatView = (c, name) => (c.status === 'closed' ? 'closed' : !c.owner ? 'waiting' : c.owner === name ? 'mine' : 'theirs');
+export const chatsWaiting = () => chatList().filter(c => c.status === 'new' && !c.owner).length;
+export const chatsToAnswer = () => chatList().filter(c => c.status === 'new').length;
+const chatCheck = id => { const c = chatOf(id); return c || null; };
+export const takeChatBy = id => done('requests.handle', () => { if (!chatCheck(id)) return {error: 'Chat not found.'}; takeChat(id, me().name); log(`Took the chat with ${chatOf(id).who}`, null, 'Requests'); });
+export const sayInChat = (id, mode, text) => done('requests.handle', () => {
+  const c = chatCheck(id); if (!c) return {error: 'Chat not found.'};
+  if (c.status === 'closed') return {error: 'This chat is closed. Open it again to answer.'};
+  if (c.owner && c.owner !== me().name) return {error: `${c.owner} has this chat. Take it over first.`};
+  if (need(text, 'x')) return {error: mode === 'note' ? 'Write the note.' : 'Write your answer.'};
+  if (mode === 'note') noteChat(id, me().name, text.trim(), TODAY_ISO, hhmm());
+  else { grabtSays(id, me().name, text.trim(), TODAY_ISO, hhmm()); log(`Answered ${c.who} in chat`, null, 'Requests'); }
+});
+export const closeChatBy = id => done('requests.handle', () => { const c = chatCheck(id); if (!c) return {error: 'Chat not found.'}; closeChat(id, me().name, TODAY_ISO, hhmm()); log(`Closed the chat with ${c.who}`, null, 'Requests'); });
+export const reopenChatBy = id => done('requests.handle', () => { const c = chatCheck(id); if (!c) return {error: 'Chat not found.'}; reopenChat(id, me().name, TODAY_ISO, hhmm()); log(`Opened the chat with ${c.who} again`, null, 'Requests'); });
+export const passChat = (id, to) => done('requests.handle', () => { const c = chatCheck(id); if (!c) return {error: 'Chat not found.'}; if (!to) return {error: 'Choose who gets the chat.'}; takeChat(id, to); noteChat(id, me().name, `Passed to ${to}.`, TODAY_ISO, hhmm()); log(`Passed the chat with ${c.who} to ${to}`, null, 'Requests'); });
+export const SAVED_REPLIES = [{label: 'Checking now', text: 'Thank you for writing to Grabt. I am checking this now.'}, {label: 'Send order number', text: 'Please send the order number and I will look into it.'}, {label: 'Refund on its way', text: 'Your refund is on its way. It can take a few days to show.'}, {label: 'Store told', text: 'The store has been told. They will contact you shortly.'}];
+export const salesPeople = () => load().team.filter(t => t.status === 'active').map(t => t.name);
+
 export const setDemo = (id, status, v = {}) => done('requests.handle', () => {
   const d = load().demos.find(x => x.id === id);
   if (status === 'scheduled' && !v.when) return {error: 'Choose the day of the demo.'};
@@ -962,21 +994,30 @@ export const setMember = (id, change) => done('team.manage', () => {
 });
 export const saveSettings = (c, part, v) => done('settings.edit', () => {
   // What Grabt charges is kept where the store app and the shop read it.
-  const t = grabtTerms(), pct = x => Number(x) >= 0 && Number(x) <= 100;
-  if (['commission', 'lowRate', 'lowUnder', 'serviceFee', 'officeShare'].some(k => k in v && (String(v[k]).trim() === '' || !pct(v[k])))) return {error: 'Enter each percentage from 0 to 100.'};
+  const t = grabtTerms(), pct = x => String(x).trim() !== '' && Number(x) >= 0 && Number(x) <= 100;
+  const rates = ['serviceFee', 'officeShare', 'discount', 'vat'].concat(part === 'tiers' ? [0, 1, 2, 3, 4].map(i => `r${i}`) : []);
+  if (rates.some(k => k in v && !pct(v[k]))) return {error: 'Enter each percentage from 0 to 100.'};
   const bad = Object.entries(v).find(([k, x]) => k !== 'methods' && !(Number(x) >= 0 && String(x).trim() !== ''));
   if (bad) return {error: 'Enter a number in every field.'};
   const s = load().settings[c];
-  if ('commission' in v && Number(v.commission) !== t.commission.at(-1).rate) setGrabtTerms({commission: [...t.commission, {rate: Number(v.commission), from: TODAY_ISO}]});
-  if ('serviceFee' in v) setGrabtTerms({officeShare: Number(v.officeShare), ...(Number(v.serviceFee) !== serviceFeeRate() ? {serviceFee: [...t.serviceFee, {rate: Number(v.serviceFee), from: TODAY_ISO}]} : {})});
-  if ('lowRate' in v) {
-    const last = t.lowCommission.at(-1), rule = {rate: Number(v.lowRate), under: Number(v.lowUnder)};
-    if (rule.rate !== last.rate || rule.under !== last.under) setGrabtTerms({lowCommission: [...t.lowCommission, {...rule, from: TODAY_ISO}]});
+  if (part === 'tiers') {
+    // The bands stay as they are; each row's commission is changed.
+    const last = t.tiers.at(-1), rows = last.rows.map((r, i) => ({min: r.min, rate: Number(v[`r${i}`])}));
+    if (JSON.stringify(rows) !== JSON.stringify(last.rows)) setGrabtTerms({tiers: [...t.tiers.filter(h => h.from !== TODAY_ISO), {from: TODAY_ISO, rows}]});
   }
-  if ('yearly' in v) setGrabtTerms({yearly: {...t.yearly, [c]: Number(v.yearly)}, extraUser: {...t.extraUser, [c]: Number(v.extraUser)}, freeUsers: {...t.freeUsers, [c]: Number(v.freeUsers)}});
-  Object.entries(v).filter(([k]) => !['commission', 'lowRate', 'lowUnder', 'serviceFee', 'officeShare', 'yearly', 'extraUser', 'freeUsers'].includes(k)).forEach(([k, x]) => { s[k] = k === 'methods' ? x : Number(x); });
+  if (part === 'share') setGrabtTerms({officeShare: Number(v.officeShare)});
+  if (part === 'service') {
+    if (Number(v.serviceMin) > Number(v.serviceMax)) return {error: 'The least cannot be more than the most.'};
+    setGrabtTerms({...(Number(v.serviceFee) !== serviceFeeRate() ? {serviceFee: [...t.serviceFee, {rate: Number(v.serviceFee), from: TODAY_ISO}]} : {}), serviceLimits: {...t.serviceLimits, [c]: {min: Number(v.serviceMin), max: Number(v.serviceMax)}}});
+  }
+  if (part === 'yearly') {
+    // The launch price is the price before the discount, less the launch discount (0 ends the offer).
+    const off = 1 - Number(v.discount) / 100, round2 = n => Math.round(n * 100) / 100;
+    setGrabtTerms({listYearly: {...t.listYearly, [c]: Number(v.listYearly)}, yearly: {...t.yearly, [c]: round2(Number(v.listYearly) * off)}, listExtraUser: {...t.listExtraUser, [c]: Number(v.listExtraUser)}, extraUser: {...t.extraUser, [c]: round2(Number(v.listExtraUser) * off)}, freeUsers: {...t.freeUsers, [c]: Number(v.freeUsers)}});
+  }
+  Object.entries(v).filter(([k]) => !/^(r[0-4]|serviceFee|serviceMin|serviceMax|officeShare|discount|listYearly|listExtraUser|freeUsers)$/.test(k)).forEach(([k, x]) => { s[k] = k === 'methods' ? x : Number(x); });
   if (c === 'SA') setGrabtRates(s.delivery, s.minOrder);
-  log(`Changed ${part} for ${COUNTRIES[c].name}`, null, 'Settings');
+  log(`Changed ${({tiers: 'the commission', share: 'the delivery office share', service: 'the service fee', yearly: 'the yearly fee'})[part] || part} for ${COUNTRIES[c].name}`, null, 'Settings');
 });
 export const savePricing = v => done('settings.edit', () => {
   if (Object.values(v).some(x => !(Number(x) >= 0 && String(x).trim() !== ''))) return {error: 'Enter a number in every field.'};

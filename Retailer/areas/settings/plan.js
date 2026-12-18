@@ -16,7 +16,7 @@ import {daysOf} from '../../components/market-ops.js';
 import {showDate, TODAY_ISO} from '../../components/finance-data.js';
 import {acts} from '../../components/access.js';
 import * as ST from '../../components/settings-data.js';
-import {serviceFeeRate} from '../../components/grabt-link.js';
+import {serviceFeeRate, serviceLimitsOf} from '../../components/grabt-link.js';
 
 const HOME = 'f65.subscription';
 const PAY = 'f65.pay';
@@ -94,12 +94,12 @@ function planPage(T) {
   const renewal = !trial && owns && p.status === 'active' ? button({label: p.auto ? 'Turn renewal off' : 'Turn renewal on', id: 'ask-renew'}) : '';
   const now = part('now', trial ? 'Your free trial' : 'Yearly fee', lead, factsPanel(facts), renewal);
   const commission = part('commission', 'Marketplace commission', trial ? 'Nothing during the trial.' : 'Taken from your marketplace sales. Register sales are free.',
-    factsPanel([['Commission', `${rate}% of marketplace sales`], ['Small discounts', `${ST.lowNow().rate}% on products under ${ST.lowNow().under}% off`], ['Delivery fees', 'No commission'], ['Your shoppers pay', `${serviceFeeRate()}% service fee on their order`], ['This month, this branch', money(month / 100)], ['Balance', linkAction({route: 'f64.listings', query: {tab: 'money'}, label: 'See it'}), 'html']]));
+    factsPanel([...(ST.tiersNow().length && !ST.customNow() ? ST.tiersNow().map(r => [r.label, `${r.rate}% commission`]) : [['Commission', `${rate}% of marketplace sales (your own deal)`]]), ['Delivery fees', 'No commission'], ['Your shoppers pay', `${serviceFeeRate()}% service fee, at least ${money(serviceLimitsOf('SA').min)} and at most ${money(serviceLimitsOf('SA').max)}`], ['This month, this branch', money(month / 100)], ['Balance', linkAction({route: 'f64.listings', query: {tab: 'money'}, label: 'See it'}), 'html']]));
   const b = ST.billNow();
   const bill = wide('bill', trial ? 'What you will pay each year' : 'What makes up your yearly fee', `${price(b.total)} a year on today’s count. A branch or user added during the year is counted at the next renewal.`, pagedTable({label: 'Yearly fee', noun: ['line', 'lines'],
     cols: [['For', 'minmax(0,1.6fr)'], ['How many', 'minmax(0,1fr)'], ['Each, a year', 'minmax(0,1fr)'], ['A year', 'minmax(0,1fr)']],
-    rows: [{cells: [textCell('Branches and warehouses', `Each includes ${b.included / (b.places || 1)} user`), textCell(String(b.places)), numCell(price(b.perPlace)), numCell(price(b.placesTotal))]},
-      {cells: [textCell('Extra users', `${b.users} users, ${b.included} included`), textCell(String(b.extra)), numCell(price(b.perUser)), numCell(price(b.usersTotal))]}]}));
+    rows: [{cells: [textCell('Branches and warehouses', `Each includes ${b.included / (b.places || 1)} user${b.listPerPlace > b.perPlace ? `. Launch price, was ${price(b.listPerPlace)}` : ''}`), textCell(String(b.places)), numCell(price(b.perPlace)), numCell(price(b.placesTotal))]},
+      {cells: [textCell('Extra users', `${b.users} users, ${b.included} included${b.listPerUser > b.perUser ? `. Launch price, was ${price(b.listPerUser)}` : ''}`), textCell(String(b.extra)), numCell(price(b.perUser)), numCell(price(b.usersTotal))]}]}));
   const soon = ST.renewalReminders(p);
   const reminders = !soon.length ? '' : wide('reminders', 'Renewal reminders', 'When each reminder arrives in the bell.', pagedTable({label: 'Renewal reminders', noun: ['reminder', 'reminders'],
     cols: [['When', 'minmax(0,1.2fr)'], ['Reminder', 'minmax(0,2.4fr)']], rows: soon.map(r => ({cells: [textCell(showDate(r.on), r.before), textCell(`${r.title}. ${r.text}`)]}))}));

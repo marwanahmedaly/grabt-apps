@@ -10,6 +10,7 @@ import {homePage} from './home.js';
 import {storesPage, storePage, typesPage, typePage, customTypesPage} from './stores.js';
 import {moneyPage, payoutPage, adsPage, analyticsPage} from './money.js';
 import {requestsPage, messagePage, demoPage, applicationPage} from './requests.js';
+import {chatsPage} from './chats.js';
 import {marketPage, listingPage, orderPage, deliveryPage, driverPage, officePage, closingPage, shoppersPage, shopperPage, complaintPage} from './market.js';
 import {teamPage, messagesPage, settingsPage, activityPage} from './admin.js';
 import {formPage, formOf, valuesOf} from './forms.js';
@@ -17,14 +18,14 @@ import {formPage, formOf, valuesOf} from './forms.js';
 // route: [page, the area of the menu it belongs to]
 const PAGES = {
   'b.home': [homePage, 'home'], 'b.stores': [storesPage, 'stores'], 'b.store': [storePage, 'stores'], 'b.types': [typesPage, 'stores'], 'b.type': [typePage, 'stores'], 'b.types-custom': [customTypesPage, 'stores'],
-  'b.requests': [requestsPage, 'requests'], 'b.message': [messagePage, 'requests'], 'b.demo': [demoPage, 'requests'], 'b.application': [applicationPage, 'requests'],
+  'b.requests': [requestsPage, 'requests'], 'b.message': [messagePage, 'requests'], 'b.chats': [chatsPage, 'requests'], 'b.demo': [demoPage, 'requests'], 'b.application': [applicationPage, 'requests'],
   'b.market': [marketPage, 'market'], 'b.listing': [listingPage, 'market'], 'b.order': [orderPage, 'delivery'],
   'b.delivery': [deliveryPage, 'delivery'], 'b.driver': [driverPage, 'delivery'], 'b.office': [officePage, 'delivery'], 'b.closing': [closingPage, 'delivery'], 'b.shoppers': [shoppersPage, 'shoppers'], 'b.shopper': [shopperPage, 'shoppers'], 'b.complaint': [complaintPage, 'shoppers'],
   'b.money': [moneyPage, 'money'], 'b.payout': [payoutPage, 'money'], 'b.ads': [adsPage, 'ads'], 'b.analytics': [analyticsPage, 'analytics'],
   'b.team': [teamPage, 'team'], 'b.messages': [messagesPage, 'messages'], 'b.settings': [settingsPage, 'settings'], 'b.activity': [activityPage, 'activity'], 'b.form': [formPage, ''],
 };
 const TITLES = {home: 'Home', stores: 'Stores', requests: 'Requests', market: 'Marketplace', delivery: 'Delivery', shoppers: 'Shoppers', money: 'Money', ads: 'Ads', analytics: 'Analytics', team: 'Team', messages: 'Messages', settings: 'Settings', activity: 'Activity'};
-const AREA_OF_FORM = {store: 'stores', details: 'stores', branch: 'stores', person: 'stores', note: 'stores', suspend: 'stores', trial: 'stores', payment: 'money', balance: 'money', enter: 'stores', paid: 'money', failed: 'money', reject: 'money', reply: 'requests', demo: 'requests', appnote: 'requests', assign: 'delivery', undelivered: 'delivery', cancel: 'delivery', driver: 'delivery', point: 'delivery', remove: 'market', pause: 'market', block: 'shoppers', refund: 'shoppers', answer: 'shoppers', norefund: 'shoppers', ad: 'ads', send: 'messages', member: 'team', role: 'team', fees: 'settings', plans: 'settings', commission: 'stores', officeshare: 'delivery', office: 'delivery', settle: 'delivery', delivery: 'settings', payments: 'settings', pricing: 'settings', city: 'settings', job: 'settings'};
+const AREA_OF_FORM = {chatpass: 'requests', store: 'stores', details: 'stores', branch: 'stores', person: 'stores', note: 'stores', suspend: 'stores', trial: 'stores', payment: 'money', balance: 'money', enter: 'stores', paid: 'money', failed: 'money', reject: 'money', reply: 'requests', demo: 'requests', appnote: 'requests', assign: 'delivery', undelivered: 'delivery', cancel: 'delivery', driver: 'delivery', point: 'delivery', remove: 'market', pause: 'market', block: 'shoppers', refund: 'shoppers', answer: 'shoppers', norefund: 'shoppers', ad: 'ads', send: 'messages', member: 'team', role: 'team', fees: 'settings', tiers: 'settings', share: 'settings', service: 'settings', plans: 'settings', commission: 'stores', officeshare: 'delivery', office: 'delivery', settle: 'delivery', delivery: 'settings', payments: 'settings', pricing: 'settings', city: 'settings', job: 'settings'};
 
 // What a button does, by the state it opens and its do= word: [action, what to say].
 function act(route, p) {
@@ -39,6 +40,10 @@ function act(route, p) {
     office: () => [B.setOffice(id, to), to === 'suspended' ? 'Office suspended.' : 'Office let back.'],
     retry: () => [B.retryPayout(id), 'Ready to send again.'],
     close: () => [B.closeMessage(id), 'Message closed.'],
+    chattake: () => [B.takeChatBy(id), 'You have this chat.'],
+    chatsay: () => [B.sayInChat(id, p.get('mode') === 'note' ? 'note' : 'reply', p.get('draft') || ''), p.get('mode') === 'note' ? 'Note added.' : 'Answer sent. The shopper sees it in the chat.'],
+    chatclose: () => [B.closeChatBy(id), 'Chat closed.'],
+    chatreopen: () => [B.reopenChatBy(id), 'Chat open again.'],
     demo: () => [B.setDemo(id, to), to === 'done' ? 'Demo done.' : 'Request cancelled.'],
     app: () => [B.setApplication(id, to), 'Application updated.'],
     ad: () => [B.setAd(id, to), to === 'off' ? 'Ad turned off.' : to === 'ended' ? 'Ad ended.' : 'Ad turned on.'],
@@ -92,7 +97,7 @@ function perform(route, params) {
     return false;
   }
   const result = act(route, params);
-  for (const key of ['do', 'to', 'name']) url.searchParams.delete(key);
+  for (const key of ['do', 'to', 'name', 'draft']) url.searchParams.delete(key);
   // These pages are about one record, which stays in the address; a list does not keep the row's id.
   if (['b.stores', 'b.money', 'b.ads', 'b.market', 'b.delivery', 'b.team', 'b.messages', 'b.settings'].includes(route)) url.searchParams.delete('id');
   if (result?.[2]) url.searchParams.set('id', result[2]);

@@ -1,7 +1,7 @@
 // What the retailer does every day on the marketplace (owner, 26 Nov 2026): the orders queue by pickup window with a pickup-code hand-over, missed pickups and
 // substitutions; closing the branch's group; the marketplace money; what sold and what did not; suggested listings; and what needs attention now (shop and Inventory
 // disagreeing, late pickups, groups closing). Reads Sales, Inventory, Offers and the market store; writes only through their own functions.
-import {isLowDiscount} from './grabt-link.js';
+import {discountOf, tierIndex} from './grabt-link.js';
 import {loadSales, saveSales, setPicked, handOver, cancelOrder, createOrder, orderOf, saleableUnits, openSessions, TODAY_ISO, dayIso, netOf, totalsOf, handoverLines, isMarketOrder, isDelivery, marketPayOf, deliveryFeeOf, handoverTotal, payOf, timeNow, deliveryLate, readyToGo, unassign} from './sales-data.js';
 import {outcomeOf} from './offers-outcomes.js';
 import * as O from './offers-data.js';
@@ -189,7 +189,7 @@ const saleOfOrder = (S, o) => (o.sale ? S.sales.find(x => x.id === o.sale) : nul
 export const orderValue = (S, o) => { const sale = saleOfOrder(S, o); return sale ? sale.total - (sale.service || 0) : totalsOf(handoverLines(o)).total + deliveryFeeOf(o); };
 // A day's money: sales include the delivery fees; Grabt's fee is on the goods only; cash is already in the register, so the bank pays the rest less the fee.
 const withMoney = (d, settled = 0) => {
-  const delivery = d.delivery || 0, cash = d.cash || 0, fee = feeOf(d.sales - delivery, d.date, d.low || 0), bank = d.sales - cash - fee + settled;
+  const delivery = d.delivery || 0, cash = d.cash || 0, fee = feeOf(d.sales - delivery, d.date, d.rows || []), bank = d.sales - cash - fee + settled;
   const status = settled && !bank ? 'paid' : d.status !== 'expected' ? d.status : bank < 0 ? 'topay' : 'expected';
   return {...d, delivery, cash, fee, settled, status, net: d.sales - fee, bank, refunds: 0};
 };
@@ -202,7 +202,8 @@ export function daysOf(M, S) {
     const office = !!o.delivery?.byGrabt, fee = sale ? sale.fee || 0 : deliveryFeeOf(o);
     d.orders += 1; d.sales += orderValue(S, o) - (office ? fee : 0); d.delivery += office ? 0 : fee;
     d.cash += office ? (o.delivery.handover || {}).paid || 0 : sale ? sale.payments.filter(p => p.method === 'cash' || p.method === 'cod').reduce((n, p) => n + p.amount, 0) : 0;
-    d.low = (d.low || 0) + (sale ? sale.lines : handoverLines(o)).filter(l => isLowDiscount(l.was, l.price, o.handedOn)).reduce((n, l) => n + l.qty * l.price - (l.off || 0), 0);
+    d.rows = d.rows || [];
+    for (const l of (sale ? sale.lines : handoverLines(o))) { const i = tierIndex(discountOf(l.was, l.price), o.handedOn); d.rows[i] = (d.rows[i] || 0) + l.qty * l.price - (l.off || 0); }
     byDay.set(o.handedOn, d);
   }
   const rows = M.payouts.map(p => withMoney(p, M.settled?.[p.date]));

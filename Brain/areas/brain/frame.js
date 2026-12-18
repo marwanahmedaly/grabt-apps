@@ -23,7 +23,7 @@ const BAR = ['home', 'stores', 'money', 'delivery', 'requests', 'market', 'shopp
 export function waiting() {
   const D = B.load(), inScope = id => B.here(B.storeOf(id).country);
   return {
-    requests: D.messages.filter(m => m.status === 'new').length + D.demos.filter(d => d.status === 'new' && B.here(d.country)).length + D.applications.filter(a => a.status === 'new').length,
+    requests: B.allMessages().filter(m => m.status === 'new').length + B.chatsToAnswer() + D.demos.filter(d => d.status === 'new' && B.here(d.country)).length + D.applications.filter(a => a.status === 'new').length,
     money: B.payouts().filter(p => ['approve', 'failed'].includes(p.status)).length,
     delivery: B.grabtOrders().filter(o => o.status === 'toassign' || o.status === 'failed' || o.late).length,
     shoppers: B.complaints().filter(c => c.status === 'new' && inScope(c.storeId)).length,

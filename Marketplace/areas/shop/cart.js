@@ -13,6 +13,7 @@ import {button, emptyBlock, stepper, esc, fact} from '../../components/ui.js';
 import {fill} from '../../components/discount.js';
 import {money} from '../../components/shop-money.js';
 import {lineThumbHtml} from '../../components/shop-basket.js';
+import {serviceLabel} from '../../components/shop-checkout.js';
 import {checkCode} from '../../components/shop-promos.js';
 import {readSaved} from '../../components/shop-promos.js';
 import {shopLang} from '../../components/shop-lang.js';
@@ -69,7 +70,7 @@ function groupHtml(s, lines, g, t, promo, code, promoOpen, shared) {
     `<p class="product-meta">${esc(os.branch === name ? os.branchDistance : `${os.branch} · ${os.branchDistance}`)}</p></div></div>` +
     `<div class="cart-lines">${t.rows.map(r => lineHtml(s, lines, r, promo, shared.has(r.item.product) ? name : '')).join('')}</div>` +
     promoHtml(s, g, t, code, promoOpen) + groupLineHtml(s, lines, g) +
-    `<dl class="shop-facts">${t.service ? fact(c.itemsTotal, money(t.total)) + fact(c.serviceFee, money(t.service)) : ''}${t.savings > 0 ? fact(c.youSave, money(t.savings)) : ''}${t.codeOff ? fact(fill(c.promoLine, {code: t.codeName}), `−${money(t.codeOff)}`) : ''}${fact(c.groupSubtotal, money(Math.round((t.total + t.service - t.codeOff) * 100) / 100))}</dl>` +
+    `<dl class="shop-facts">${t.service ? fact(c.itemsTotal, money(t.total)) + fact(serviceLabel(s.copy, t), money(t.service)) : ''}${t.savings > 0 ? fact(c.youSave, money(t.savings)) : ''}${t.codeOff ? fact(fill(c.promoLine, {code: t.codeName}), `−${money(t.codeOff)}`) : ''}${fact(c.groupSubtotal, money(Math.round((t.total + t.service - t.codeOff) * 100) / 100))}</dl>` +
     `<div class="shop-actions">${button({label: fill(c.checkoutAt, {store: name}), variant: 'primary', route: CHECKOUT, query: {store: g.code, window: '', how: ''}})}</div>` +
     `</section>`;
 }

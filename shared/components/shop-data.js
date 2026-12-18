@@ -15,7 +15,7 @@ import {distanceKm, distanceText} from './shop-distance.js';
 import {mergeAddresses} from './shop-addresses.js';
 import {loadDemo} from './demo-data.js';
 import {loadOrg} from './org-data.js';
-import {serviceFeeRate, hiddenVotes} from './grabt-link.js';
+import {serviceFeeRate, serviceFeeFor, serviceLimitsOf, hiddenVotes} from './grabt-link.js';
 // The logo the retailer added to a branch shows on that branch in the shop.
 const ownMark = b => (b.brand === 'Al Noor Markets' && loadOrg().branches.find(x => x.name === b.name)?.logoPicture) || '';
 import {overlay, overlayBaskets, marketNotice, bridgeOrder, bridgeCancel, bridgeLeave, OWN_STORE, SHOP_STATUS_KEY, SHOP_EVENTS_KEY} from './market-data.js';
@@ -346,11 +346,11 @@ export function orderTotals(s, lines, order = {}) {
   const delivery = order.mode === 'delivery';
   const fee = delivery ? round2(order.fee || 0) : 0;
   // Grabt's service fee, on the items after discounts, at the rate the order was placed with.
-  const service = round2(total * (order.serviceRate ?? serviceFeeRate(order.id ? order.date : '')) / 100);
+  const service = round2(serviceFeeFor(total, 'SA', order.id ? order.date : '', 1, {rate: order.serviceRate ?? undefined, limits: order.serviceLimits || (order.id ? {min: null, max: null} : undefined)}));
   // A promo code placed with the order takes its percent off the goods (shop-promos.js).
   const off = order.promoCode ? codeOff(s, order.promoCode, total) : 0;
   return {rows, before, total, savings: round2(before - total), count: lines.reduce((n, l) => n + l.qty, 0),
-    delivery, fee, service, ...(order.pointsOff ? {pointsOff: order.pointsOff} : {}), ...(off ? {codeOff: off, codeName: order.promoCode} : {}),
+    delivery, fee, service, serviceRate: order.serviceRate ?? serviceFeeRate(order.id ? order.date : ''), serviceLimits: order.serviceLimits || (order.id ? {min: null, max: null} : serviceLimitsOf('SA')), ...(order.pointsOff ? {pointsOff: order.pointsOff} : {}), ...(off ? {codeOff: off, codeName: order.promoCode} : {}),
     payable: round2(total + fee + service - (order.pointsOff || 0) - off)};
 }
 
@@ -968,12 +968,12 @@ export function cartTotals(s, lines, promoCode) {
   });
   const before = round2(rows.reduce((n, r) => n + r.lineBefore, 0));
   const total = round2(rows.reduce((n, r) => n + r.lineTotal, 0));
-  const service = round2(total * serviceFeeRate() / 100);
+  const service = round2(serviceFeeFor(total, 'SA'));
   // An account promo code (shop-promos.js) that is good now takes its percent off the goods, unless the code is an item promotion.
   const check = !promo && promoCode ? checkCode(s, promoCode) : {kind: 'none'};
   const off = check.kind === 'ok' ? codeOff(s, promoCode, total) : 0;
   return {
-    rows, before, total, service, codeOff: off, codeName: off ? check.code.code : '', codeCheck: check.kind,
+    rows, before, total, service, serviceRate: serviceFeeRate(), serviceLimits: serviceLimitsOf('SA'), codeOff: off, codeName: off ? check.code.code : '', codeCheck: check.kind,
     codeInfo: check.code || null,
     savings: round2(before - total),
     count: lines.reduce((n, l) => n + l.qty, 0),

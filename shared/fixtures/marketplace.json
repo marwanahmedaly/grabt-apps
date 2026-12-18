@@ -13,7 +13,7 @@
   "listedStatus": "Listed",
   "listedTone": "success",
   "summary": "{rate}% off · {price} per unit · Ends {expires}",
-  "commission": "Marketplace commission: 10% of each successful order’s value, 5% on products under 20% off. Shown for information only; it is not in any figure on this page.",
+  "commission": "Marketplace commission: 5% to 15% of each successful order’s goods, by how much the product is discounted. Shown for information only; it is not in any figure on this page.",
   "empty": {
     "title": "Nothing is listed on the marketplace",
     "text": "A discount can be listed when it is approved. Listed discounts appear here.",
